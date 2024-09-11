@@ -1,14 +1,4 @@
-target("geo")
-    add_packages("glm")
-    add_packages("boost")
-    set_kind("static")
-    add_includedirs("./",{public=true})
-    add_files(
-        "MeshStatic.cpp",
-        "Point.cpp"
-        )
-
-target("geo-test")
+target("cpie-test")
     add_packages("glm")
     add_packages("boost")
     set_kind("binary")

@@ -1,0 +1,62 @@
+{
+    ["tool_target_geo-test_windows_x64_cc"] = {
+        toolname = "clang",
+        program = "clang",
+        toolchain_info = {
+            plat = "windows",
+            arch = "x64",
+            name = "clang",
+            cachekey = "clang_arch_x64_plat_windows"
+        }
+    },
+    tool_target_geo_windows_x64_cc = {
+        toolname = "clang",
+        program = "clang",
+        toolchain_info = {
+            plat = "windows",
+            arch = "x64",
+            name = "clang",
+            cachekey = "clang_arch_x64_plat_windows"
+        }
+    },
+    ["tool_target_cpie-test_windows_x64_cxx"] = {
+        toolname = "clang",
+        program = "clang",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        }
+    },
+    tool_target_geo_windows_x64_cxx = {
+        toolname = "clang",
+        program = "clang",
+        toolchain_info = {
+            plat = "windows",
+            arch = "x64",
+            name = "clang",
+            cachekey = "clang_arch_x64_plat_windows"
+        }
+    },
+    ["tool_target_geo-test_windows_x64_cxx"] = {
+        toolname = "clang",
+        program = "clang",
+        toolchain_info = {
+            plat = "windows",
+            arch = "x64",
+            name = "clang",
+            cachekey = "clang_arch_x64_plat_windows"
+        }
+    },
+    ["tool_target_cpie-test_windows_x64_cc"] = {
+        toolname = "clang",
+        program = "clang",
+        toolchain_info = {
+            plat = "windows",
+            name = "clang",
+            arch = "x64",
+            cachekey = "clang_arch_x64_plat_windows"
+        }
+    }
+}
