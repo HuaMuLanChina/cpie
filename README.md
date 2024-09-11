@@ -1,9 +1,9 @@
 # cpie
 
 #### 介绍
-1 c++ header only 
-2 numpy like 
-3 graphic
+1.  c++ header only 
+2.  numpy like 
+3.  graphic
 
 #### 概念说明
 核心数据结构tesnor相当于numpy的数组
@@ -30,8 +30,8 @@ fashion的numpy配fashion的模板元functional,view,range等
 
 #### 使用说明
 
-1.  个人使用xmake+vscode开发
-2.  没有文档具体参见pie_test测试项目
+1.  个人使用vscode开发xmake作为编译工具
+2.  没有文档具体使用参见pie_test测试项目
 3.  所有数据都是栈分配，没有规划堆，大型数据考虑分块处理
 4.  个人项目，本作测试的力度不强
 
