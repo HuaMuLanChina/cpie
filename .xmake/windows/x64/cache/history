@@ -19,6 +19,7 @@
         "xmake ",
         "xmake ",
         [[xmake l c:\Users\qq343\.vscode\extensions\tboox.xmake-vscode-2.3.7\assets\default_target.lua]],
-        "xmake run cpie-test"
+        "xmake run cpie-test",
+        "xmake check"
     }
 }
