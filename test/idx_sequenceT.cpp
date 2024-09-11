@@ -1,0 +1,122 @@
+// #include <functiona
+#include "mpl/mpl_common_defines.hpp"
+#include "mpl/idx_sequence.hpp"
+#include"idx_sequenceT.hpp"
+
+#pragma region idx_sequence
+
+// template<size_t I>
+// struct is_one:std::false_type
+// {
+// };
+
+// template<>
+// struct is_one<1>:std::true_type
+// {
+// };
+
+// template<size_t I>
+// struct greate_than2 : std::bool_constant<(I>2)>
+// {
+// };
+
+void test_Idx()
+{
+    using namespace geo;
+    {
+        using namespace mpl::idx_seq;
+        {
+            using t_dimension = mpl::t_dimension;
+            const t_dimension i0 = 0;
+            const t_dimension i1 = 1;
+            const t_dimension i2 = 2;
+            const t_dimension i3 = 3;
+            using T = idx_sequence<
+                t_dimension,
+                (std::integral_constant<t_dimension, i0>()),
+                std::integral_constant<t_dimension, i1>::value,
+                i2, i3>;
+            using TR = idx_sequence<
+                t_dimension,
+                (std::integral_constant<t_dimension, i0>()),
+                std::integral_constant<t_dimension, i1>::value,
+                i2, i3>;
+            // using t = idx_sequence<t_dimension,1,2,3>;
+            static_assert(details::FrontT<T>::type::value == i0);
+            static_assert(front_t<T>::type::value == i0);
+            static_assert(equal_v<push_front_t<T, 4>, idx_sequence<t_dimension,4,i0,i1,i2,i3>>);
+            static_assert(equal_v<pop_front_t<T>, idx_sequence<t_dimension,i1,i2,i3>>);
+            using NPopFront2 = idx_sequence<t_dimension,2,3>;
+            static_assert(equal_v<details::NPopFrontT<T,2>::type,NPopFront2>);
+            static_assert(equal_v<pop_nfront_t<T,2>,NPopFront2>);
+            using NRemoveLast2 = idx_sequence<t_dimension,0,1>;
+            static_assert(equal_v<details::NPopBackT<T,2>::type,NRemoveLast2>);
+            static_assert(equal_v<pop_nback_t<T,2>,NRemoveLast2>);
+            static_assert(equal_v<push_back_t<T, 4>, idx_sequence<t_dimension,i0,i1,i2,i3,4>>);
+            static_assert(equal_v<reverse_t<T>,idx_sequence<t_dimension,i3,i2,i1,i0>>);
+            static_assert(details::BackT<T>::type::value == i3);
+            static_assert(back_t<T>::value == i3);
+            static_assert(equal_v<details::repeatT<t_dimension,3,4>::type,idx_sequence<t_dimension,3,3,3,3>>);
+            static_assert(equal_v<repeat_t<t_dimension,3,4>,idx_sequence<t_dimension,3,3,3,3>>);
+            using N0 = idx_sequence<t_dimension>;
+            static_assert(equal_v<concatenate_t<T,TR>,idx_sequence<t_dimension,i0,i1,i2,i3,i0,i1,i2,i3>>);
+            static_assert(equal_v<concatenate_t<T,N0>,T>);
+            static_assert(equal_v<nfront_t<T,0>,idx_sequence<t_dimension>>);
+            static_assert(equal_v<nfront_t<T,2>,idx_sequence<t_dimension,i0,i1>>);
+            static_assert(equal_v<nfront_t<T,3>,idx_sequence<t_dimension,i0,i1,i2>>);
+            static_assert(equal_v<nfront_t<T,4>,idx_sequence<t_dimension,i0,i1,i2,i3>>);
+            static_assert(equal_v<nfront_t<T,4>,idx_sequence<t_dimension,i0,i1,i2,i3>>);
+            static_assert(equal_v<nback_t<T,2>,idx_sequence<t_dimension,i2,i3>>);
+            static_assert(equal_v<nback_t<T,3>,idx_sequence<t_dimension,i1,i2,i3>>);
+            static_assert(equal_v<nback_t<T,4>,idx_sequence<t_dimension,i0,i1,i2,i3>>);
+            static_assert(equal_v<nback_t<T,0>,idx_sequence<t_dimension>>);
+
+            static_assert(details::NthT<T, 2>::type::value == i2);
+            static_assert(nth_t<T, 1>::value == i1);
+            // static_assert(equal_v<remove_nth_t<T,0>, idx_sequence<t_dimension, i0,i1,i3>>);
+            static_assert(equal_v<remove_nth_t<T,2>, idx_sequence<t_dimension, i0,i1,i3>>);
+            static_assert(equal_v<remove_nth_t<T,3>, idx_sequence<t_dimension, i0,i1,i2>>);
+            // static_assert(equal_v<nfront_t<T,5>,idx_sequence<t_dimension,i0,i1,i2,i3>>);
+            static_assert(equal_v<filter<T, filter_x_compare_to<t_dimension,1>::is_equal_to>,idx_sequence<t_dimension,i0,i2,i3>>);
+            static_assert(equal_v<filter<T, filter_x_compare_to<t_dimension,2>::is_greate_than>,idx_sequence<t_dimension,i0,i1,i2>>);
+            static_assert(details::IsEmptyT<N0>::value);
+            static_assert(!details::IsEmptyT<T>::value);
+            static_assert(is_empty_v<N0>);
+            static_assert(!is_empty_v<T>);
+
+            static_assert(std::equality_comparable_with<N0::value_type,N0::value_type>);
+            static_assert(equal_v<N0,N0>);
+            static_assert(std::equality_comparable_with<T::value_type,TR::value_type>);
+            std::conditional_t<T::size() == TR::size(), std::true_type, std::false_type>::value;
+
+            static_assert(equal_v<T,TR>);
+
+            static_assert(!equal_v<T,N0>);
+            const bool h = std::less<t_dimension>{}(2,3);
+            details::_AllT0<T, TR, std::less<t_dimension>>::type;
+            details::_AllT1<T, TR, std::less>::_exact_type;
+            details::_AllT1<T, TR, std::less>::type;
+            details::AllT<T, TR, std::less>::type;
+            details::AllT<T, TR, std::equal_to>::type;
+
+            static_assert(all_v<T,TR, std::equal_to>);
+            static_assert(!all_v<T,TR, std::less>);
+            static_assert(all_v<T,TR, std::less_equal>);
+            static_assert(!all_v<T,TR, std::greater>);
+            static_assert(all_v<T,TR, std::greater_equal>);
+
+            static_assert(all_v<N0,N0, std::equal_to>);
+            static_assert(all_v<N0,N0, std::less>);
+            static_assert(all_v<N0,N0, std::less_equal>);
+            static_assert(all_v<N0,N0, std::greater>);
+            static_assert(all_v<N0,N0, std::greater_equal>);
+
+            static_assert(!all_v<N0,TR, std::equal_to>);
+            static_assert(!all_v<T,N0, std::less>);
+            static_assert(!all_v<N0,TR, std::less_equal>);
+            static_assert(!all_v<T,N0, std::greater>);
+            static_assert(!all_v<T,N0, std::greater_equal>);
+        } // namespace mpl
+    } // namespace name
+}
+#pragma endregion

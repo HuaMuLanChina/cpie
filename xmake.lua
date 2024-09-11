@@ -1,0 +1,28 @@
+target("geo")
+    add_packages("glm")
+    add_packages("boost")
+    set_kind("static")
+    add_includedirs("./",{public=true})
+    add_files(
+        "MeshStatic.cpp",
+        "Point.cpp"
+        )
+
+target("geo-test")
+    add_packages("glm")
+    add_packages("boost")
+    set_kind("binary")
+    add_includedirs("./")
+    add_files(
+        "test/main.cpp",
+        "test/tensorT.cpp",
+        "test/idx_sequenceT.cpp",
+        "test/pointT.cpp",
+        "test/shapeT.cpp",
+        "test/sliceT.cpp",
+        "test/matrixT.cpp",
+        "test/arrayT.cpp",
+        "test/vecT.cpp",
+        "test/accumulateT.cpp",
+        "test/typelistT.cpp"
+        )

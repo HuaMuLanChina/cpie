@@ -1,0 +1,139 @@
+#include <iostream>
+#include <cassert>
+#include <numbers>
+
+#include "matrixT.hpp"
+#include "mpl/math.hpp"
+#include "mpl/tensor.hpp"
+#include "mpl/matrix.hpp"
+#include "mpl/utls/for_range_i.hpp"
+#include <glm/glm.hpp>
+#include "glm/gtc/matrix_transform.hpp"
+
+using namespace geo::mpl;
+
+namespace matrixT_test_data
+{
+    static const float range[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+    static const float result[12] = {42, 48, 54, 114, 136, 158, 186, 224, 262};
+    static const float vec4f_data[4] = {1, 3, 4, 1};
+    static const float result_vec[3] = {14, 50, 86};
+    static const float translate_vec[3] = {1, 0, 1};
+    static const float translate[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1};
+    static const float rotX45[9] = {1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107};
+    using m34 = geo::mpl::matrix<float, 3, 4>;
+    using m43 = geo::mpl::matrix<float, 4, 3>;
+    using m33 = geo::mpl::matrix<float, 3, 3>;
+    using m44 = geo::mpl::matrix<float, 4, 4>;
+    using v2 = geo::mpl::vec2<float>;
+} // namespace matrixT_test_data
+
+static void test_static()
+{
+    using namespace matrixT_test_data;
+    using namespace shape_idx;
+
+    static_assert(concepts::PieMatrix4x4<m44>);
+    static_assert(concepts::PieMatrix4x4<int[4][4]>);
+    static_assert(concepts::PieMatrix4x4<float[4][4]>);
+    static_assert(!concepts::PieMatrix4x4<float>);
+
+    static_assert(concepts::PieMatrix3x3<m33>);
+    static_assert(concepts::PieMatrix3x3<int[3][3]>);
+    static_assert(concepts::PieMatrix3x3<float[3][3]>);
+    static_assert(!concepts::PieMatrix3x3<float>);
+
+    static_assert(concepts::PieVec<decltype(range)>);
+    static_assert(concepts::PieVec4<decltype(vec4f_data)>);
+    static_assert(concepts::PieVec3<decltype(result_vec)>);
+    static_assert(concepts::PieVec2<float[2]>);
+    static_assert(!concepts::PieVec2<float>);
+    static_assert(concepts::PieVec2<v2>);
+
+    static_assert(concepts::PieVec3<geo::mpl::vec3d>);
+    static_assert(concepts::PieVec2<geo::mpl::vec2d>);
+    static_assert(concepts::PieVec4<geo::mpl::vec4d>);
+
+    static_assert(is_shape_can_do_matrix_mult_v<shape<5, 6>, shape<6, 5>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<4, 5, 6>, shape<6, 5, 5>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<5, 6>, shape<6>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<4, 5, 6>, shape<6, 5>>);
+    static_assert(!is_shape_can_do_matrix_mult_v<shape<5, 7>, shape<6, 5>>);
+    static_assert(is_matrix_v<shape<3, 4>>);
+    static_assert(is_matrix_v<shape<5, 4>>);
+    static_assert(!is_matrix_v<shape<5, 4, 5>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<3, 4>, shape<4, 3>>, shape<3, 3>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<3, 4>, shape<4>>, shape<3>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<5, 6, 3, 4>, shape<4>>, shape<5, 6, 3>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<4, 4, 4, 4>, shape<4>>, shape<4, 4, 4>>);
+}
+
+void test_matrix()
+{
+    using namespace matrixT_test_data;
+    using namespace shape_slc;
+
+    m34 a(range);
+    m43 b(range);
+    // matrix matrix_multiply (3,4)@(4,3)=(3,3)
+    {
+        auto c = math::matrix_multiply(a, b);
+        utls::for_range_i<9>(
+            [&](auto i)
+            {
+                assert(c.get<i>() == result[i]);
+            });
+    }
+    // matrix matrix_multiply (3,4)@(3)=(3)
+    {
+        vec4f t0(vec4f_data);
+        auto d = math::matrix_multiply(a, t0);
+        utls::for_range_i<3>(
+            [&](auto i)
+            {
+                assert(d.get<i>() == result_vec[i]);
+                // std::cout<< d.get<i>()<<"+";
+            });
+        // std::cout << std::endl;
+    }
+
+    // matrix translate
+    {
+        auto id44 = identity<4, 2, float>();
+        using T = decltype(id44);
+        {
+            vec3f to(translate_vec);
+            auto trans = math::translate(id44, to);
+            utls::for_range_i<4 * 4>(
+                [&](auto i)
+                {
+                    assert(trans.get<i>() == translate[i]);
+                });
+        }
+
+        {
+            vec4f to0({translate_vec[0], translate_vec[1], translate_vec[2], 1});
+            auto trans0 = math::translate(id44, to0);
+            utls::for_range_i<4 * 4>(
+                [&](auto i)
+                {
+                    assert(trans0.get<i>() == translate[i]);
+                });
+        }
+
+        {
+            vec3f to0({1, 0, 0});
+            auto rotate0 = math::rotation_from_axis(to0, float((45.0f / 180) * std::numbers::pi));
+            utls::for_range_i<3 * 3>(
+                [&](auto i)
+                {
+                    // assert(rotate0.get<i>() == rotX45[i]);
+                    if ((i + 1) % 3 == 0)
+                        std::cout << rotate0.get<i>() << "," << std::endl;
+                    else
+                        std::cout << rotate0.get<i>() << ",";
+                });
+            std::cout << std::endl;
+        }
+    }
+}

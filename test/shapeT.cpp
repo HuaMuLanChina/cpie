@@ -1,0 +1,134 @@
+#include "shapeT.hpp"
+#include "mpl/shape.hpp"
+
+void test_shape()
+{
+    using namespace geo;
+    {
+        using namespace mpl;
+        {
+            using namespace shape_idx;
+            {
+                const t_dimension i0 = 0;
+                const t_dimension i1 = 1;
+                const t_dimension i2 = 2;
+                const t_dimension i3 = 3;
+                using T = shape<i0, i1, i2, i3>;
+                using TR = shape<i0, i1, i2, i3>;
+                // using N0 = shape<>;
+
+                static_assert(idx_seq::details::FrontT<T>::type::value == i0);
+                static_assert(front_t<T>::type::value == i0);
+                static_assert(equal_v<idx_seq::details::PushFrontT<T, 4>::type, shape<4, i0, i1, i2, i3>>);
+                static_assert(equal_v<push_front_t<T, 4>, shape<4, i0, i1, i2, i3>>);
+                static_assert(equal_v<idx_seq::details::PopFrontT<T>::type, shape<i1, i2, i3>>);
+                static_assert(equal_v<pop_front_t<T>, shape<i1, i2, i3>>);
+                static_assert(equal_v<idx_seq::details::PushBackT<T, 4>::type, shape<i0, i1, i2, i3, 4>>);
+                static_assert(equal_v<push_back_t<T, 4>, shape<i0, i1, i2, i3, 4>>);
+                static_assert(idx_seq::details::NthT<T, 2>::type::value == i2);
+                static_assert(nth_t<T, 1>::value == i1);
+                static_assert(equal_v<idx_seq::details::ReverseT<T>::type, shape<i3, i2, i1, i0>>);
+                static_assert(equal_v<reverse_t<T>, shape<i3, i2, i1, i0>>);
+                static_assert(idx_seq::details::BackT<T>::type::value == i3);
+                static_assert(back_t<T>::value == i3);
+                static_assert(shape_equivalent_v<T, shape<i0, i2, i3>>);
+                static_assert(shape_equivalent_v<shape<1>, shape<1>>);
+                static_assert(shape_equivalent_v<shape<1, 1, 1, 1>, shape<1>>);
+                // static_assert(details::IsEmptyT<N0>::value);
+                static_assert(!idx_seq::details::IsEmptyT<T>::value);
+                // static_assert(is_empty_v<N0>);
+                static_assert(!is_empty_v<T>);
+
+                // static_assert(std::equality_comparable_with<N0::value_type, N0::value_type>);
+                // static_assert(equal_v<N0, N0>);
+                static_assert(std::equality_comparable_with<T::value_type, TR::value_type>);
+
+                static_assert(equal_v<T, TR>);
+
+                // static_assert(!equal_v<T, N0>);
+                const bool h = std::less<t_dimension>{}(2, 3);
+                idx_seq::details::_AllT0<T, TR, std::less<t_dimension>>::type;
+                idx_seq::details::_AllT1<T, TR, std::less>::_exact_type;
+                idx_seq::details::_AllT1<T, TR, std::less>::type;
+                idx_seq::details::AllT<T, TR, std::less>::type;
+                idx_seq::details::AllT<T, TR, std::equal_to>::type;
+
+                static_assert(all_v<T, TR, std::equal_to>);
+                static_assert(!all_v<T, TR, std::less>);
+                static_assert(all_v<T, TR, std::less_equal>);
+                static_assert(!all_v<T, TR, std::greater>);
+                static_assert(all_v<T, TR, std::greater_equal>);
+
+                // static_assert(all_v<N0, N0, std::equal_to>);
+                // static_assert(all_v<N0, N0, std::less>);
+                // static_assert(all_v<N0, N0, std::less_equal>);
+                // static_assert(all_v<N0, N0, std::greater>);
+                // static_assert(all_v<N0, N0, std::greater_equal>);
+
+                // static_assert(!all_v<N0, TR, std::equal_to>);
+                // static_assert(!all_v<T, N0, std::less>);
+                // static_assert(!all_v<N0, TR, std::less_equal>);
+                // static_assert(!all_v<T, N0, std::greater>);
+                // static_assert(!all_v<T, N0, std::greater_equal>);
+
+                // 2*3*4
+                /*
+                 ****
+                 ****
+                 ****
+                -
+                 ****
+                 ****
+                 ****
+                 */
+
+                // 1*1*2 values
+                // 18 = 1*3*4*1 + 1*4*1 + 2*1
+                //-----(1)-------(1)-----(2)   as value;
+                //-------(3*4*1)---(4*1)---(1)   as steps;
+                /*
+                 ****
+                 ****
+                 ****
+                -
+                 ****
+                 **-*
+                 ****
+                 */
+                const t_dimension shape0 = 2, shape1 = 3, shape2 = 4;
+                const t_dimension sel0 = 1, sel1 = 1, sel2 = 2;
+
+                const t_dimension prod_value = shape0 * shape1 * shape2;
+                const t_dimension linear = sel0 * shape1 * shape2 + sel1 * shape2 + sel2;
+
+                using shp = shape<shape0, shape1, shape2>;
+                using sel = shape<sel0, sel1, sel2>;
+                static_assert(details::prodT<shp>::value == prod_value);
+                static_assert(prod_v<shp> == prod_value);
+                static_assert(prod_v<shape<6>> == 6);
+                // static_assert(prod_v<shape<>> == 0);
+                static_assert(is_shape_1_v<shape<1>>);
+                static_assert(!is_shape_1_v<shape<3>>);
+                static_assert(!is_shape_1_v<shape<1, 2, 1>>);
+                static_assert(equal_v<shape<1>, shape<1>>);
+                static_assert(map_shape_2_linear_v<shp, sel> == linear);
+                static_assert(map_shape_2_linear_v<shp, sel> == linear);
+                static_assert(map_shape_2_linear_v<shp, sel> == linear);
+                static_assert(map_indices_2_linear_v<shp, 1, 1, 2> == linear);
+                static_assert(map_indices_2_linear_v<shp, 1> == 1);
+                static_assert(map_indices_2_linear_v<shp, 15> == 15);
+                static_assert(equal_v<map_linear_2_shape_t<shp, map_shape_2_linear_v<shp, sel>>, sel>);
+                static_assert(equal_v<map_linear_2_shape_t<shp, map_shape_2_linear_v<shp, shape<1, 2, 3>>>, shape<1, 2, 3>>);
+                static_assert(equal_v<map_linear_2_shape_t<shp, map_shape_2_linear_v<shp, shape<0, 2, 3>>>, shape<0, 2, 3>>);
+                static_assert(equal_v<map_linear_2_shape_t<shp, map_shape_2_linear_v<shp, shape<0, 1, 3>>>, shape<0, 1, 3>>);
+                static_assert(equal_v<map_linear_2_shape_t<shp, map_shape_2_linear_v<shp, shape<0, 0, 0>>>, shape<0, 0, 0>>);
+
+                static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);
+                static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);
+                static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);
+                static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<1>>);
+                static_assert(is_shape_broadcasting_v<shape<6, 1>, shape<1>>);
+            } // namespace shape_idx
+        } // namespace mpl
+    } // namespace geo
+}

@@ -1,0 +1,8 @@
+#include "virtual_primary_template/access.hpp"
+#include "virtual_primary_template/coords_sys.hpp"
+#include "virtual_primary_template/coords_type.hpp"
+#include "virtual_primary_template/data_type.hpp"
+#include "virtual_primary_template/dimension.hpp"
+#include "virtual_primary_template/reshape.hpp"
+#include "virtual_primary_template/tag.hpp"
+#include "virtual_primary_template/type_name.hpp"
