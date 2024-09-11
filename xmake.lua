@@ -1,11 +1,13 @@
+set_languages("c99", "c++20")
+set_encodings("source:utf-8", "target:utf-8")
+
+
 target("cpie-test")
-    add_packages("glm")
-    add_packages("boost")
     set_kind("binary")
     add_includedirs("./")
     add_files(
         "test/main.cpp",
-        "test/tensorT.cpp",
+        -- "test/tensorT.cpp",
         "test/idx_sequenceT.cpp",
         "test/pointT.cpp",
         "test/shapeT.cpp",

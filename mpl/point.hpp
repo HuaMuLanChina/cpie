@@ -26,6 +26,8 @@ namespace cpie
         */
         template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
             requires shape_requires::gt_than<Dimension, 0>::value
+
+        [[deprecated("use vec3")]]
         class point
         {
         public:

@@ -1,62 +1,72 @@
 {
-    ["tool_target_geo-test_windows_x64_cc"] = {
-        toolname = "clang",
-        program = "clang",
-        toolchain_info = {
-            plat = "windows",
-            arch = "x64",
-            name = "clang",
-            cachekey = "clang_arch_x64_plat_windows"
-        }
-    },
-    tool_target_geo_windows_x64_cc = {
-        toolname = "clang",
-        program = "clang",
-        toolchain_info = {
-            plat = "windows",
-            arch = "x64",
-            name = "clang",
-            cachekey = "clang_arch_x64_plat_windows"
-        }
-    },
     ["tool_target_cpie-test_windows_x64_cxx"] = {
-        toolname = "clang",
-        program = "clang",
+        toolname = "cl",
+        program = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\bin\HostX64\x64\cl.exe]],
         toolchain_info = {
-            plat = "windows",
-            name = "clang",
             arch = "x64",
-            cachekey = "clang_arch_x64_plat_windows"
+            name = "msvc",
+            cachekey = "msvc_arch_x64_plat_windows",
+            plat = "windows"
         }
     },
-    tool_target_geo_windows_x64_cxx = {
-        toolname = "clang",
-        program = "clang",
-        toolchain_info = {
-            plat = "windows",
-            arch = "x64",
-            name = "clang",
-            cachekey = "clang_arch_x64_plat_windows"
-        }
+    msvc_arch_x64_plat_windows = {
+        vcvars = {
+            WindowsSdkBinPath = [[D:\Windows Kits\10\bin\]],
+            ExtensionSdkDir = [[C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs]],
+            VSInstallDir = [[D:\Program Files\Microsoft Visual Studio\2022\Community\]],
+            VS170COMNTOOLS = [[D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\]],
+            LIBPATH = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\ATLMFC\lib\x64;D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\lib\x64;D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\lib\x86\store\references;D:\Windows Kits\10\UnionMetadata\10.0.22000.0;D:\Windows Kits\10\References\10.0.22000.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319]],
+            WindowsSDKVersion = "10.0.22000.0",
+            VCIDEInstallDir = [[D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\VC\]],
+            UCRTVersion = "10.0.22000.0",
+            VSCMD_ARG_app_plat = "Desktop",
+            VCToolsRedistDir = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\14.38.33135\]],
+            WindowsSdkDir = [[D:\Windows Kits\10\]],
+            VCToolsVersion = "14.38.33130",
+            VSCMD_ARG_HOST_ARCH = "x64",
+            UniversalCRTSdkDir = [[D:\Windows Kits\10\]],
+            VCToolsInstallDir = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\]],
+            VSCMD_VER = "17.8.6",
+            INCLUDE = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include;D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\ATLMFC\include;D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\VS\include;D:\Windows Kits\10\include\10.0.22000.0\ucrt;D:\Windows Kits\10\\include\10.0.22000.0\\um;D:\Windows Kits\10\\include\10.0.22000.0\\shared;D:\Windows Kits\10\\include\10.0.22000.0\\winrt;D:\Windows Kits\10\\include\10.0.22000.0\\cppwinrt]],
+            WindowsSdkVerBinPath = [[D:\Windows Kits\10\bin\10.0.22000.0\]],
+            LIB = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\ATLMFC\lib\x64;D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\lib\x64;D:\Windows Kits\10\lib\10.0.22000.0\ucrt\x64;D:\Windows Kits\10\\lib\10.0.22000.0\\um\x64]],
+            PATH = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\bin\HostX64\x64;D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\VC\VCPackages;D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TestWindow;D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;D:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\bin\Roslyn;D:\Program Files\Microsoft Visual Studio\2022\Community\Team Tools\Performance Tools\x64;D:\Program Files\Microsoft Visual Studio\2022\Community\Team Tools\Performance Tools;D:\Program Files\Microsoft Visual Studio\2022\Community\Team Tools\DiagnosticsHub\Collector;D:\Windows Kits\10\bin\10.0.22000.0\\x64;D:\Windows Kits\10\bin\\x64;D:\Program Files\Microsoft Visual Studio\2022\Community\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\;D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.8\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.8\libnvvp;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files\NVIDIA Corporation\Nsight Compute 2022.3.0\;C:\Program Files\Git\cmd;C:\Program Files\TortoiseGit\bin;C:\Program Files\TortoiseSVN\bin;C:\Program Files\dotnet\;;C:\Program Files\xmake;C:\Users\qq343\AppData\Local\Microsoft\WindowsApps;C:\Users\qq343\AppData\Local\GitHubDesktop\bin;C:\Users\qq343\AppData\Local\Programs\Microsoft VS Code\bin;D:\llvm-mingw-msvcrt-x86_64\llvm-mingw-20240606-msvcrt-x86_64\bin;;D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\VC\Linux\bin\ConnectionManagerExe]],
+            VisualStudioVersion = "17.0",
+            VSCMD_ARG_TGT_ARCH = "x64",
+            DevEnvdir = [[D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\]],
+            WindowsLibPath = [[D:\Windows Kits\10\UnionMetadata\10.0.22000.0;D:\Windows Kits\10\References\10.0.22000.0]],
+            VCInstallDir = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\]]
+        },
+        __global = true,
+        arch = "x64",
+        vs_sdkver = "10.0.22000.0",
+        vcarchs = {
+            "arm64",
+            "x64",
+            "x86"
+        },
+        vs_toolset = "14.38.33130",
+        plat = "windows",
+        vs = "2022"
     },
-    ["tool_target_geo-test_windows_x64_cxx"] = {
-        toolname = "clang",
-        program = "clang",
+    ["tool_target_cpie-test_windows_x64_ld"] = {
+        toolname = "link",
+        program = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\bin\HostX64\x64\link.exe]],
         toolchain_info = {
-            plat = "windows",
             arch = "x64",
-            name = "clang",
-            cachekey = "clang_arch_x64_plat_windows"
+            name = "msvc",
+            cachekey = "msvc_arch_x64_plat_windows",
+            plat = "windows"
         }
     },
     ["tool_target_cpie-test_windows_x64_cc"] = {
-        toolname = "clang",
-        program = "clang",
+        toolname = "cl",
+        program = [[D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\bin\HostX64\x64\cl.exe]],
         toolchain_info = {
-            plat = "windows",
-            name = "clang",
             arch = "x64",
-            cachekey = "clang_arch_x64_plat_windows"
+            name = "msvc",
+            cachekey = "msvc_arch_x64_plat_windows",
+            plat = "windows"
         }
     }
 }

@@ -1,7 +1,13 @@
 #ifndef PIE_GEOMETRY_MPL_ALGRITHM_DISTANCE_HPP
 #define PIE_GEOMETRY_MPL_ALGRITHM_DISTANCE_HPP
 
+/*
+    Refer:
+    https://www.boost.org/doc/libs/1_85_0/libs/geometry/doc/html/geometry/reference/models/model_point.html
+*/
+
 #include "mpl/virtual_primary_template.hpp"
+#include "mpl/shape.hpp"
 
 namespace cpie
 {
@@ -84,7 +90,8 @@ namespace cpie
                           coords_sys_t<P1>,
                           data_type_t<P0>,
                           data_type_t<P1>,
-                          dimension<P0>::value>
+                          shape_idx::front_t<dimension_t<P0>>::value
+                          >
                 {
                 };
 

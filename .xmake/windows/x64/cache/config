@@ -1,0 +1,11 @@
+{
+    recheck = false,
+    options = {
+        plat = "windows",
+        mode = "debug",
+        arch = "x64"
+    },
+    mtimes = {
+        ["xmake.lua"] = 1726043020
+    }
+}

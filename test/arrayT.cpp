@@ -6,7 +6,6 @@
 #include "arrayT.hpp"
 #include "mpl/tensor.hpp"
 #include "mpl/math.hpp"
-#include "point.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
 #define DA0 {da0[0], da0[1], da0[2], da0[3], da0[4], da0[5]}
@@ -109,13 +108,13 @@ static void s_b_o_213f_scalar()
     }
 }
 
-static void s_b_o_213f_3f_Point3f()
+static void s_b_o_213f_3f_vec3f()
 {
     using namespace arrayT_test_data;
     {
         T213 bro1 = DA0;
-        cpie::Point3f v1(vv0);
-        dimension<cpie::Point3f>::type;
+        cpie::mpl::vec3f v1(vv0);
+        dimension<cpie::mpl::vec3f>::type;
         dimension<T3>::type;
         math::inplace_shape_broadcasting_op<std::plus>(bro1, v1);
         std::cout << std::endl;
@@ -306,7 +305,7 @@ static void shape_broadcasting_op()
     std::cout << "}----broadcasting_op-----{" << std::endl;
     s_b_o_213f_213f();
     s_b_o_213f_3f();
-    s_b_o_213f_3f_Point3f();
+    s_b_o_213f_3f_vec3f();
     s_b_o_213f_1f();
     s_b_o_213f_1d();
     s_b_o_213f_scalar();
