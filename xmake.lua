@@ -7,7 +7,7 @@ target("cpie-test")
     add_includedirs("./")
     add_files(
         "test/main.cpp",
-        -- "test/tensorT.cpp",
+        "test/tensorT.cpp",
         "test/idx_sequenceT.cpp",
         "test/pointT.cpp",
         "test/shapeT.cpp",
