@@ -5,7 +5,7 @@
 #include "mpl_common_defines.hpp"
 
 using namespace std::literals::string_view_literals;
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -105,6 +105,6 @@ namespace geo
         template <typename T>
         inline constexpr char *type_name_full = typeid(T).name();
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 
 #endif

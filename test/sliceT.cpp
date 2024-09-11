@@ -7,7 +7,7 @@
 #include "mpl/math.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
-using namespace geo::mpl;
+using namespace cpie::mpl;
 
 namespace sliceT_test_data
 {

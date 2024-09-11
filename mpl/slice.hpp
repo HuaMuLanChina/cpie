@@ -4,7 +4,7 @@
 #include "shape.hpp"
 #include "type_list.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {

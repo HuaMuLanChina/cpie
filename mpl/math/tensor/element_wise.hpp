@@ -6,7 +6,7 @@
 #include "mpl/shape.hpp"
 #include "functional_op.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -78,5 +78,5 @@ namespace geo
             }
         } // namespace math
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 #endif

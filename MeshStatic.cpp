@@ -1,6 +1,6 @@
 #include "MeshStatic.hpp"
 
-namespace geo
+namespace cpie
 {
     template <NumericF F>
     MeshStatic<F>::MeshStatic()

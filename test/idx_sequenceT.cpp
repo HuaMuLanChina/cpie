@@ -22,7 +22,7 @@
 
 void test_Idx()
 {
-    using namespace geo;
+    using namespace cpie;
     {
         using namespace mpl::idx_seq;
         {

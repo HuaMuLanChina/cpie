@@ -9,7 +9,7 @@
 #include "to_range.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -220,6 +220,6 @@ namespace geo
             };
         } // namespace traits
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 
 #endif

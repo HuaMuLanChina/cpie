@@ -4,7 +4,7 @@
 #include "mpl/mpl_common_defines.hpp"
 
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {

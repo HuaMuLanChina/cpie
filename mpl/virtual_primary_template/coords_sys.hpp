@@ -5,7 +5,7 @@
 #include "tag.hpp"
 #include "mpl_common_defines.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -58,6 +58,6 @@ namespace geo
         using coords_sys_t = coords_sys<T>::type;
 
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 
 #endif

@@ -4,7 +4,7 @@
 #include "concept.hpp"
 #include "shape.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -47,5 +47,5 @@ namespace geo
         } // namespace traits
 
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 #endif

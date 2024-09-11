@@ -1,7 +1,7 @@
 #ifndef PIE_GEOMETRY_MPL_RESHAPE_HPP
 #define PIE_GEOMETRY_MPL_RESHAPE_HPP
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {

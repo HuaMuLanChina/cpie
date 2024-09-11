@@ -20,8 +20,8 @@ void test_point2f()
 
     std::cout << std::endl;
     /*constructor*/
-    geo::Point2f tp0;
-    geo::Point2f tp1{.1f, 3.2f};
+    cpie::Point2f tp0;
+    cpie::Point2f tp1{.1f, 3.2f};
     std::cout << boost::format("}----%1%----{") % typeid(tp0).name() << std::endl;
     assert(tp1.x() == .1f);
     assert(tp1.y() == 3.2f);
@@ -39,16 +39,16 @@ void test_point2f()
     std::cout << boost::format("{%1%,%2%}---------{%3%,%4%}") % tp0.x() % tp0.y() % tp1.x() % tp1.y() << std::endl;
 
     /*alg distance*/
-    auto d = geo::mpl::alg::distance(tp0, tp1);
+    auto d = cpie::mpl::alg::distance(tp0, tp1);
     assert(float(d) == od);
     std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
     /*inplace add*/
-    geo::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
+    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << boost::format("{%1%,%2%}---add---{%3%,%4%}") % tp0.x() % tp0.y() % (x0 + x1) % (y0 + y1) << std::endl;
     assert(tp0.x() == (x0 + x1));
     assert(tp0.y() == (y0 + y1));
 
-    geo::mpl::math::inplace_element_wise_op<std::plus>(tp0, 1.0);
+    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, 1.0);
     std::cout << boost::format("{%1%,%2%}---add---{%3%,%4%}") % tp0.x() % tp0.y() % (x0 + x1 + 1) % (y0 + y1 + 1) << std::endl;
     assert(tp0.x() == (x0 + x1 + 1));
     assert(tp0.y() == (y0 + y1 + 1));
@@ -67,8 +67,8 @@ void test_point3f()
 
     std::cout << std::endl;
     /*constructor*/
-    geo::Point3f tp0;
-    geo::Point3f tp1(2.1f, 3.1f, 4.1f);
+    cpie::Point3f tp0;
+    cpie::Point3f tp1(2.1f, 3.1f, 4.1f);
     std::cout << boost::format("}----%1%----{") % typeid(tp0).name() << std::endl;
     assert(tp1.x() == 2.1f);
     assert(tp1.y() == 3.1f);
@@ -90,7 +90,7 @@ void test_point3f()
     std::cout << boost::format("{%1%,%2%,%3%}---------{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % tp1.x() % tp1.y() % tp1.z() << std::endl;
 
     /*alg distance*/
-    auto d = geo::mpl::alg::distance(tp0, tp1);
+    auto d = cpie::mpl::alg::distance(tp0, tp1);
     dx = (tp0.x() - tp1.x());
     dy = (tp0.y() - tp1.y());
     dz = (tp0.z() - tp1.z());
@@ -98,7 +98,7 @@ void test_point3f()
     assert(float(d) == od);
 
     /*inplace add*/
-    geo::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
+    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << boost::format("{%1%,%2%,%3%}---add---{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % (x0 + x1) % (y0 + y1) % (z0 + z1) << std::endl;
     assert(tp0.x() == (x0 + x1));
     assert(tp0.y() == (y0 + y1));
@@ -119,8 +119,8 @@ void test_point4f()
 
     std::cout << std::endl;
     /*constructor*/
-    geo::Point4f tp0{};
-    geo::Point4f tp1(2.1f, 3.1f, 4.1f, 0.5f);
+    cpie::Point4f tp0{};
+    cpie::Point4f tp1(2.1f, 3.1f, 4.1f, 0.5f);
     std::cout << boost::format("}----%1%----{") % typeid(tp0).name() << std::endl;
     assert(tp0.x() == 0);
     assert(tp0.y() == 0);
@@ -154,12 +154,12 @@ void test_point4f()
     std::cout << boost::format("{%1%,%2%,%3%,%4%}---------{%5%,%6%,%7%,%8%}") % tp0.x() % tp0.y() % tp0.z() % tp0.w() % tp1.x() % tp1.y() % tp1.z() % tp1.w() << std::endl;
 
     /*alg distance*/
-    auto d = geo::mpl::alg::distance(tp0, tp1);
+    auto d = cpie::mpl::alg::distance(tp0, tp1);
     std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
     assert(float(d) == od);
 
     /*inplace add*/
-    geo::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
+    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << boost::format("{%1%,%2%,%3%,%4%}---add---{%5%,%6%,%7%,%8%}") % tp0.x() % tp0.y() % tp0.z() % tp0.w() % (x0 + x1) % (y0 + y1) % (z0 + z1) % (w0 + w1) << std::endl;
 
     assert(tp0.x() == (x0 + x1));
@@ -184,8 +184,8 @@ void test_point5f()
 
     std::cout << std::endl;
     /*constructor*/
-    geo::mpl::point<float, geo::mpl::cs::cartesian, 5> tp0{}; // zero initialization
-    geo::mpl::point<float, geo::mpl::cs::cartesian, 5> tp1({x0, 3.1f, 4.1f, 0.5f, 3.0f});
+    cpie::mpl::point<float, cpie::mpl::cs::cartesian, 5> tp0{}; // zero initialization
+    cpie::mpl::point<float, cpie::mpl::cs::cartesian, 5> tp1({x0, 3.1f, 4.1f, 0.5f, 3.0f});
     std::cout << boost::format("}----%1%----{") % typeid(tp0).name() << std::endl;
     assert(tp0.x() == 0);
     assert(tp0.y() == 0);
@@ -199,10 +199,10 @@ void test_point5f()
     assert(tp1.w() == 0.5f);
     assert(tp1.get<4>() == 3.0f);
     /*get set*/
-    std::cout << boost::format("{%1%,%2%,%3%,%4%,%5%}---------{%6%,%7%,%8%,%9%,%10%}") % tp0.x() % tp0.y() % tp0.z() % tp0.w() % tp0.get<4>() % tp1.x() % tp1.y() % tp1.z() % tp1.w() % geo::mpl::get<4>(tp1) << std::endl;
+    std::cout << boost::format("{%1%,%2%,%3%,%4%,%5%}---------{%6%,%7%,%8%,%9%,%10%}") % tp0.x() % tp0.y() % tp0.z() % tp0.w() % tp0.get<4>() % tp1.x() % tp1.y() % tp1.z() % tp1.w() % cpie::mpl::get<4>(tp1) << std::endl;
     std::cout << boost::format("{%1%,%2%,%3%,%4%,%5%}---------{%6%,%7%,%8%,%9%,%10%}") % x0 % y0 % z0 % w0 % u0 % x1 % y1 % z1 % w1 % u1 << std::endl;
     // tp0.set<0>(x0);
-    geo::mpl::set<0>(tp0, x0);
+    cpie::mpl::set<0>(tp0, x0);
     tp0.set<1>(y0);
     tp0.set<2>(z0);
     tp0.set<3>(w0);
@@ -228,15 +228,15 @@ void test_point5f()
 
     const size_t n = 4;
     tp1.template set<n>(u1);
-    std::cout << boost::format("{%1%,%2%,%3%,%4%,%5%}---------{%6%,%7%,%8%,%9%,%10%}") % tp0.x() % tp0.y() % tp0.z() % tp0.w() % tp0.get<4>() % tp1.x() % tp1.y() % tp1.z() % tp1.w() % geo::mpl::get<4>(tp1) << std::endl;
+    std::cout << boost::format("{%1%,%2%,%3%,%4%,%5%}---------{%6%,%7%,%8%,%9%,%10%}") % tp0.x() % tp0.y() % tp0.z() % tp0.w() % tp0.get<4>() % tp1.x() % tp1.y() % tp1.z() % tp1.w() % cpie::mpl::get<4>(tp1) << std::endl;
 
     /*alg distance*/
-    auto d = geo::mpl::alg::distance(tp0, tp1);
+    auto d = cpie::mpl::alg::distance(tp0, tp1);
     std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
     assert(float(d) == od);
 
     /*inplace add*/
-    geo::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
+    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << boost::format("{%1%,%2%,%3%,%4%,%5%}---add---{%6%,%7%,%8%,%9%,%10%}") % tp0.x() % tp0.y() % tp0.z() % tp0.w() % tp0.get<4>() % (x0 + x1) % (y0 + y1) % (z0 + z1) % (w0 + w1) % (u0 + u1) << std::endl;
 
     assert(tp0.x() == (x0 + x1));
@@ -252,15 +252,15 @@ void test_math()
     float x1 = x0 + 1, y1 = y0 + 1, z1 = z0 + 1;
     float dot = x0 * x1 + y0 * y1 + z0 * z1;
 
-    using namespace geo::mpl;
+    using namespace cpie::mpl;
 
     std::cout << std::endl;
     std::cout << "}----test_math----{" << std::endl;
 
-    geo::Point3f tp0(x0, y0, z0);
-    geo::Point3f tp1(x1, y1, z1);
+    cpie::Point3f tp0(x0, y0, z0);
+    cpie::Point3f tp1(x1, y1, z1);
 
-    geo::mpl::math::inplace_element_wise_op<std::plus>(tp0, 2.0f);
+    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, 2.0f);
     std::cout << boost::format("math::inplace_element_wise_op<std::plus>(%1%, %2%)") % get_type_name(tp0) % get_type_name(2.0f) << std::endl;
     std::cout << boost::format("{%1%,%2%,%3%}---add---{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % (x0 + 2) % (y0 + 2) % (z0 + 2) << std::endl;
     assert(tp0.x() == (x0 + 2));
@@ -270,7 +270,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    geo::mpl::math::inplace_element_wise_op<std::multiplies>(tp0, tp1);
+    cpie::mpl::math::inplace_element_wise_op<std::multiplies>(tp0, tp1);
     std::cout << boost::format("math::inplace_element_wise_op<std::multiplies>(%1%, %2%)") % get_type_name(tp0) % get_type_name(tp1) << std::endl;
     std::cout << boost::format("{%1%,%2%,%3%}---mul---{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % (x0 * x1) % (y0 * y1) % (z0 * z1) << std::endl;
     assert(tp0.x() == (x0 * x1));
@@ -280,7 +280,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    geo::mpl::math::inplace_element_wise_op<std::multiplies>(tp0, 2.0f);
+    cpie::mpl::math::inplace_element_wise_op<std::multiplies>(tp0, 2.0f);
     std::cout << boost::format("math::inplace_element_wise_op<std::multiplies>(%1%, %2%)") % get_type_name(tp0) % get_type_name(2.0f) << std::endl;
     std::cout << boost::format("{%1%,%2%,%3%}---mul---{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % (x0 * 2) % (y0 * 2) % (z0 * 2) << std::endl;
     assert(tp0.x() == (x0 * 2));
@@ -290,7 +290,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    geo::mpl::math::inplace_element_wise_op<std::minus>(tp0, tp1);
+    cpie::mpl::math::inplace_element_wise_op<std::minus>(tp0, tp1);
     std::cout << boost::format("math::inplace_element_wise_op<std::multiplies>(%1%, %2%)") % get_type_name(tp0) % get_type_name(tp1) << std::endl;
     std::cout << boost::format("{%1%,%2%,%3%}---sub---{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % (x0 - x1) % (y0 - y1) % (z0 - z1) << std::endl;
     assert(tp0.x() == (x0 - x1));
@@ -300,7 +300,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    geo::mpl::math::inplace_element_wise_op<std::minus>(tp0, 1.0f);
+    cpie::mpl::math::inplace_element_wise_op<std::minus>(tp0, 1.0f);
     std::cout << boost::format("math::inplace_element_wise_op<std::minus>(%1%, %2%)") % get_type_name(tp0) % get_type_name(1.0f) << std::endl;
     std::cout << boost::format("{%1%,%2%,%3%}---sub---{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % (x0 - 1) % (y0 - 1) % (z0 - 1) << std::endl;
     assert(tp0.x() == (x0 - 1));
@@ -310,7 +310,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    geo::mpl::math::inplace_element_wise_op<std::divides>(tp0, tp1);
+    cpie::mpl::math::inplace_element_wise_op<std::divides>(tp0, tp1);
     std::cout << boost::format("math::inplace_element_wise_op<std::divides>(%1%, %2%)") % get_type_name(tp0) % get_type_name(tp1) << std::endl;
     std::cout << boost::format("{%1%,%2%,%3%}---div---{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % (x0 / x1) % (y0 / y1) % (z0 / z1) << std::endl;
     assert(tp0.x() == (x0 / x1));
@@ -320,7 +320,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    geo::mpl::math::inplace_element_wise_op<std::divides>(tp0, 2.0f);
+    cpie::mpl::math::inplace_element_wise_op<std::divides>(tp0, 2.0f);
     std::cout << boost::format("math::inplace_element_wise_op<std::divides>(%1%, %2%)") % get_type_name(tp0) % get_type_name(2.0f) << std::endl;
     std::cout << boost::format("{%1%,%2%,%3%}---div---{%4%,%5%,%6%}") % tp0.x() % tp0.y() % tp0.z() % (x0 / 2) % (y0 / 2) % (z0 / 2) << std::endl;
     assert(tp0.x() == (x0 / 2));
@@ -330,9 +330,9 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    shape_idx::is_vector_v<geo::Point3f>;
-    assert(geo::mpl::math::dot(tp0, tp1) == dot);
-    geo::Point3f r = geo::mpl::math::cross(tp0, tp1);
+    shape_idx::is_vector_v<cpie::Point3f>;
+    assert(cpie::mpl::math::dot(tp0, tp1) == dot);
+    cpie::Point3f r = cpie::mpl::math::cross(tp0, tp1);
     assert(r.x() == y0*z1 - y1*z0);
     assert(r.y() == z0*x1 - z1*x0);
     assert(r.z() == x0*y1 - x1*y0);

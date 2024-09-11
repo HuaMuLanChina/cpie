@@ -8,7 +8,7 @@
 #include "mpl/utls/for_range_i.hpp"
 #include "Point.hpp"
 
-using namespace geo::mpl;
+using namespace cpie::mpl;
 
 namespace tensorT_test_data
 {
@@ -136,8 +136,8 @@ static void s_b_o_213f_3f_Point3f()
     using namespace tensorT_test_data;
     {
         T213 bro1(da0);
-        geo::Point3f v1(vv0);
-        dimension<geo::Point3f>::type;
+        cpie::Point3f v1(vv0);
+        dimension<cpie::Point3f>::type;
         dimension<T3>::type;
         math::inplace_shape_broadcasting_op<std::plus>(bro1, v1);
         std::cout << std::endl;
@@ -358,9 +358,9 @@ void test_tensor()
             120,121,122,123};
         */
         const float row_major[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
-        using T = geo::mpl::tensor<float, geo::mpl::shape_idx::shape<2, 3, 4>>;
+        using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 4>>;
         T t0(row_major);
-        auto idx = geo::mpl::shape_idx::map_indices_2_linear_v<T::shape, 1, 1, 2>;
+        auto idx = cpie::mpl::shape_idx::map_indices_2_linear_v<T::shape, 1, 1, 2>;
         assert(idx == 18);
         set<1, 1, 2>(t0, 3.0f);
         assert((get<1, 1, 2>(t0)) == 3.0f);
@@ -378,7 +378,7 @@ void test_tensor()
         assert((get<shape_idx::shape<17>>(t0)) == 111.0f);
 
         // traits get set....
-        using namespace geo::mpl;
+        using namespace cpie::mpl;
         {
             traits::access<T, 18>::set(t0, 99.0f);
             assert((traits::access<T, 18>::get(t0)) == 99.0f);
@@ -392,7 +392,7 @@ void test_tensor()
             assert((get<shape_idx::shape<4, 8, 9>>(5)) == 5);
 
             // shape<1> scalar
-            using T1 = geo::mpl::tensor<float, geo::mpl::shape_idx::shape<1>>;
+            using T1 = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<1>>;
             T1 t1({8.0});
             assert((traits::access<T1, 0>::get(t1)) == 8.0);
         }
@@ -407,7 +407,7 @@ void test_tensor()
         static_assert(shape_idx::equal_v<dimension_t<reshape_t<T213, shape_idx::shape<2, 3>>>, shape_idx::shape<2, 3>>);
         T213 add0(da0);
         T213 add1(da1);
-        assert((traits::access<T213, 4>::get(add0) == geo::mpl::get<4>(add0)));
+        assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));
     }
     test_name();
     test_math();

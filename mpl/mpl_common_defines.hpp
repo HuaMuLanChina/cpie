@@ -10,12 +10,12 @@
 // #define _STRINGIFICATOR(X) _STRING(X)
 // #define STRINGIFICATOR(X) _STRINGIFICATOR(X)
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
         using t_dimension = size_t;
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 
 #endif

@@ -7,7 +7,7 @@
 #include "shape.hpp"
 #include "slice.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {

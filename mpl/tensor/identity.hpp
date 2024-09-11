@@ -7,7 +7,7 @@
 #include "mpl/shape.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {

@@ -5,7 +5,7 @@
 #include <type_traits>
 #include <string>
 
-namespace geo
+namespace cpie
 {
     using Uint = unsigned int;
 

@@ -6,7 +6,7 @@
 #include "mpl/shape.hpp"
 #include "mpl/vec.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -88,5 +88,5 @@ namespace geo
 
     } // namespace mpl
 
-} // namespace geo
+} // namespace cpie
 #endif

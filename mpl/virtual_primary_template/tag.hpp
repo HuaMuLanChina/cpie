@@ -3,7 +3,7 @@
 
 #include "mpl_common_defines.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -30,6 +30,6 @@ namespace geo
         template <typename T>
         using tag_t = tag<T>::type;
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 
 #endif

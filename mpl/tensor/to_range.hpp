@@ -5,7 +5,7 @@
 #include "slice.hpp"
 #include "virtual_primary_template.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {

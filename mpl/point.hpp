@@ -12,7 +12,7 @@
     https://www.boost.org/doc/libs/1_85_0/libs/geometry/doc/html/geometry/reference/models/model_point.html
 */
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -197,6 +197,6 @@ namespace geo
 
         } /*end traits*/
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 
 #endif

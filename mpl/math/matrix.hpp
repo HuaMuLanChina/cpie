@@ -9,7 +9,7 @@
 #include "tensor.hpp"
 #include "mpl/vec.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -163,6 +163,6 @@ namespace geo
             }
         } // namespace math
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 
 #endif

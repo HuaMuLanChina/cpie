@@ -5,7 +5,7 @@
 #include "mpl/math.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
-using namespace geo::mpl;
+using namespace cpie::mpl;
 
 namespace data_vec
 {

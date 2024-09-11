@@ -3,7 +3,7 @@
 
 #include "mpl/point.hpp"
 
-namespace geo
+namespace cpie
 {
     using Point2f = mpl::point<float, mpl::cs::cartesian, 2>;
     using Point3f = mpl::point<float, mpl::cs::cartesian, 3>;

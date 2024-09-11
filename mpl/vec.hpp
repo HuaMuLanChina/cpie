@@ -4,7 +4,7 @@
 #include "virtual_primary_template.hpp"
 #include "tensor.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -70,6 +70,6 @@ namespace geo
         }
 
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 
 #endif

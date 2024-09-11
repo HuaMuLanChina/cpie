@@ -6,7 +6,7 @@
 #include "coords_type.hpp"
 #include "mpl_common_defines.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -60,6 +60,6 @@ namespace geo
             return traits::access_by_seq<T, IdxSeq>::set(p, v);
         }
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 
 #endif

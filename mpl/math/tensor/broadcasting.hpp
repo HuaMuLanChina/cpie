@@ -6,7 +6,7 @@
 #include "mpl/shape.hpp"
 #include "mpl/idx_sequence.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -98,6 +98,6 @@ namespace geo
             };
         } // namespace math
     }
-} // namespace geo
+} // namespace cpie
 
 #endif

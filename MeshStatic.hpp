@@ -3,7 +3,7 @@
 
 #include "geo_common_defines.hpp"
 
-namespace geo
+namespace cpie
 {
     template <NumericF F >
     class MeshStatic

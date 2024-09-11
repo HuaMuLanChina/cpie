@@ -10,7 +10,7 @@
 #include <glm/glm.hpp>
 #include "glm/gtc/matrix_transform.hpp"
 
-using namespace geo::mpl;
+using namespace cpie::mpl;
 
 namespace matrixT_test_data
 {
@@ -21,11 +21,11 @@ namespace matrixT_test_data
     static const float translate_vec[3] = {1, 0, 1};
     static const float translate[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1};
     static const float rotX45[9] = {1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107};
-    using m34 = geo::mpl::matrix<float, 3, 4>;
-    using m43 = geo::mpl::matrix<float, 4, 3>;
-    using m33 = geo::mpl::matrix<float, 3, 3>;
-    using m44 = geo::mpl::matrix<float, 4, 4>;
-    using v2 = geo::mpl::vec2<float>;
+    using m34 = cpie::mpl::matrix<float, 3, 4>;
+    using m43 = cpie::mpl::matrix<float, 4, 3>;
+    using m33 = cpie::mpl::matrix<float, 3, 3>;
+    using m44 = cpie::mpl::matrix<float, 4, 4>;
+    using v2 = cpie::mpl::vec2<float>;
 } // namespace matrixT_test_data
 
 static void test_static()
@@ -50,9 +50,9 @@ static void test_static()
     static_assert(!concepts::PieVec2<float>);
     static_assert(concepts::PieVec2<v2>);
 
-    static_assert(concepts::PieVec3<geo::mpl::vec3d>);
-    static_assert(concepts::PieVec2<geo::mpl::vec2d>);
-    static_assert(concepts::PieVec4<geo::mpl::vec4d>);
+    static_assert(concepts::PieVec3<cpie::mpl::vec3d>);
+    static_assert(concepts::PieVec2<cpie::mpl::vec2d>);
+    static_assert(concepts::PieVec4<cpie::mpl::vec4d>);
 
     static_assert(is_shape_can_do_matrix_mult_v<shape<5, 6>, shape<6, 5>>);
     static_assert(is_shape_can_do_matrix_mult_v<shape<4, 5, 6>, shape<6, 5, 5>>);

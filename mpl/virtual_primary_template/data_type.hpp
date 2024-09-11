@@ -4,7 +4,7 @@
 #include "tag.hpp"
 #include "mpl_common_defines.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -48,6 +48,6 @@ namespace geo
         template <typename T>
         using data_type_t = data_type<T>::type;
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 
 #endif

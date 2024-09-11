@@ -3,7 +3,7 @@
 
 #include "virtual_primary_template.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -59,5 +59,5 @@ namespace geo
             };
         }/*end traits*/
     }/*end mpl*/
-}/*end geo*/
+}/*end cpie*/
 #endif

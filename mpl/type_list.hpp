@@ -3,7 +3,7 @@
 
 #include <cstddef>
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -113,6 +113,6 @@ namespace geo
             
         } // namespace TypeList
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 
 #endif

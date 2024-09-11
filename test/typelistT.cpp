@@ -3,7 +3,7 @@
 
 static void test_type_list()
 {
-    using namespace geo::mpl::type_list;
+    using namespace cpie::mpl::type_list;
 
     
     using lIF = typelist<int,float>;

@@ -3,7 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -16,7 +16,7 @@ namespace geo
                 {
                     static auto apply(const P0 &p0, const P1 &p1)
                     {
-                        auto dD = geo::mpl::get<Dim - 1>(p0) - geo::mpl::get<Dim - 1>(p1);
+                        auto dD = cpie::mpl::get<Dim - 1>(p0) - cpie::mpl::get<Dim - 1>(p1);
                         return dD * dD + L2Distance<P0, P1, Dim - 1>::apply(p0, p1);
                     }
                 };
@@ -102,5 +102,5 @@ namespace geo
             }
         }
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 #endif

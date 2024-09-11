@@ -4,7 +4,7 @@
 #include <cstddef> //size_t
 #include <functional>
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -48,6 +48,6 @@ namespace geo
             }
         } // namespace utls
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 
 #endif

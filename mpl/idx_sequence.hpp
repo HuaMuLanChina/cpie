@@ -6,7 +6,7 @@
 #include <functional>
 #include "concept.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -351,6 +351,6 @@ namespace geo
             inline constexpr bool all_v = details::AllT<List0, List1, BinaryPred>::type::value;
         } // namespace idx_sequence
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 
 #endif

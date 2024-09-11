@@ -5,7 +5,7 @@
 #include "tag.hpp"
 #include "idx_sequence.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -35,5 +35,5 @@ namespace geo
         //     concept Dimensional = requires {dimension<T>::type;};
         // } // namespace concepts
     } /*end mpl*/
-} /*end geo*/
+} /*end cpie*/
 #endif

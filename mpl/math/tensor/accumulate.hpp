@@ -8,7 +8,7 @@
 #include "mpl/shape.hpp"
 #include "mpl/tensor.hpp"
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {

@@ -1,7 +1,7 @@
 
 #include "Point.hpp"
 
-namespace geo
+namespace cpie
 {
     template class mpl::point<float, mpl::cs::cartesian, 2>;
     template class mpl::point<float, mpl::cs::cartesian, 3>;

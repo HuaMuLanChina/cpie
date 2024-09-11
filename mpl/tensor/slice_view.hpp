@@ -7,7 +7,7 @@
 
 using namespace std::string_literals;
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -39,7 +39,7 @@ namespace geo
             {
                 // shape_idx::map_linear_2_shape_t<shape, K> linear index K to select index shape(idx_sequence) within shape
                 // map_slice_i_2_base_i_t transform to original select index shape(idx_sequence) within _base_shape;
-                return geo::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_shape_t<shape, K>>>(_value);
+                return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_shape_t<shape, K>>>(_value);
             }
 
             /// @brief Get a coordinate
@@ -49,7 +49,7 @@ namespace geo
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
             constexpr Coords_Type const &get() const
             {
-                return geo::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
+                return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
             }
 
             /// @brief Set a coordinate
@@ -57,7 +57,7 @@ namespace geo
             template <t_dimension K>
             void set(const Coords_Type &v)
             {
-                geo::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_shape_t<shape, K>>>(_value, v);
+                cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_shape_t<shape, K>>>(_value, v);
             }
 
             /// @brief Set a coordinate
@@ -66,7 +66,7 @@ namespace geo
                 requires(_base_shape::size() == sizeof...(K)) && (shape::size() > 1)
             void set(const Coords_Type &v)
             {
-                geo::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value, v);
+                cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value, v);
             }
 
         private:

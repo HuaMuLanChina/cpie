@@ -4,7 +4,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/math.hpp"
 
-using namespace geo::mpl;
+using namespace cpie::mpl;
 
 namespace accumulateT_test_data
 {

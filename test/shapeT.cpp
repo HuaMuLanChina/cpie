@@ -3,7 +3,7 @@
 
 void test_shape()
 {
-    using namespace geo;
+    using namespace cpie;
     {
         using namespace mpl;
         {

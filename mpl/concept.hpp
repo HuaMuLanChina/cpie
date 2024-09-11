@@ -4,7 +4,7 @@
 #include <type_traits>
 #include <cstddef>
 
-namespace geo
+namespace cpie
 {
     namespace mpl
     {
@@ -54,6 +54,6 @@ namespace geo
                                std::is_null_pointer_v<T>);
         } // namespace concepts
     } // namespace mpl
-} // namespace geo
+} // namespace cpie
 
 #endif
