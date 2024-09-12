@@ -29,13 +29,13 @@ namespace cpie
                     using type = Head;
                 };
 
-                template <typename T, typename List>
+                template <typename List, typename T>
                 struct PushFrontT;
 
-                template <typename T, typename... Types>
-                struct PushFrontT<T, typelist<Types...>>
+                template <typename NewHead, typename... Types>
+                struct PushFrontT<typelist<Types...>, NewHead>
                 {
-                    using type = typelist<T, Types...>;
+                    using type = typelist<NewHead, Types...>;
                 };
 
                 template <typename List>
@@ -47,11 +47,11 @@ namespace cpie
                     using type = typelist<Types...>;
                 };
 
-                template <typename T, typename List>
+                template <typename List, typename T>
                 struct PushBackT;
 
                 template <typename T, typename... Types>
-                struct PushBackT<T, typelist<Types...>>
+                struct PushBackT<typelist<Types...>, T>
                 {
                     using type = typelist<Types..., T>;
                 };
@@ -80,7 +80,7 @@ namespace cpie
                 template <typename T, size_t Repeat>
                 struct repeatT
                 {
-                    using type = typename PushBackT<T, typename repeatT<T, Repeat - 1>::type>::type;
+                    using type = typename PushBackT<typename repeatT<T, Repeat - 1>::type, T>::type;
                 };
 
                 template <typename T>
@@ -93,14 +93,14 @@ namespace cpie
             template <typename List>
             using front_t = typename details::FrontT<List>::type;
 
-            template <typename T, typename List>
-            using push_front_t = typename details::PushFrontT<T, List>::type;
+            template <typename List, typename T>
+            using push_front_t = typename details::PushFrontT<List,T>::type;
 
             template <typename List>
             using pop_front_t = typename details::PopFrontT<List>::type;
 
-            template <typename T, typename List>
-            using push_back_t = typename details::PushBackT<T, List>::type;
+            template <typename List, typename T>
+            using push_back_t = typename details::PushBackT<List,T>::type;
 
             template <typename List, int N>
             using nth_t = typename details::NthT<List, N>::type;

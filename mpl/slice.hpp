@@ -60,7 +60,7 @@ namespace cpie
                         std::integral_constant<t_dimension, IHead>,
                         std::integral_constant<t_dimension, IHead + 1>,
                         std::integral_constant<t_dimension, 1>>;
-                    using type = type_list::push_front_t<_slice, typename idx_2_slicesT<ITails...>::type>;
+                    using type = type_list::push_front_t< typename idx_2_slicesT<ITails...>::type, _slice>;
                 };
 
                 template <t_dimension ILast>
