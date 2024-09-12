@@ -403,7 +403,7 @@ void test_tensor()
         dimension<T213>::type;
         static_assert(shape_idx::equal_v<shape, shape>);
         static_assert(shape_idx::prod_v<shape> == 6);
-        static_assert(shape_idx::equal_v<dimension_t<reshape_t<T213, shape_idx::shape<2, 3>>>, shape_idx::shape<2, 3>>);
+        static_assert(shape_idx::equal_v<dimension_t<shape_replacement_t<T213, shape_idx::shape<2, 3>>>, shape_idx::shape<2, 3>>);
         T213 add0(da0);
         T213 add1(da1);
         assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));

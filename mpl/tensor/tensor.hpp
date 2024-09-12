@@ -152,7 +152,7 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
-            struct reshape<tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>
+            struct shape_replacement<tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>
             {
                 using type = tensor<Coords_Type, NewShape, Coords_Sys, order>;
             };

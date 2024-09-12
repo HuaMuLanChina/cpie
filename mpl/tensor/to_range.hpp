@@ -21,7 +21,7 @@ namespace cpie
             {
             public:
                 using shape = dimension_t<T>;
-                using value_type = reshape_t<T, shape_idx::pop_front_t<shape>>;
+                using value_type = shape_replacement_t<T, shape_idx::pop_front_t<shape>>;
                 using pointer = std::add_pointer_t<value_type>;
                 using reference = std::add_lvalue_reference_t<value_type>;
 
