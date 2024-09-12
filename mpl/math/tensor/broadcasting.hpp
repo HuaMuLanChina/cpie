@@ -14,7 +14,7 @@ namespace cpie
         {
             namespace details
             {
-                //213->2,3->1,2,3
+                // 213->2,3->1,2,3
                 template <std::size_t Ioutter, std::size_t Iinner, std::size_t Istride>
                 struct _double_loopT
                 {
@@ -37,7 +37,7 @@ namespace cpie
                     {
                         set<_i>(p, _Op{}(get<_i>(p), get<0>(v)));
                         // std::cout << _i << ":" << 0 << std::endl;
-                        _double_loopT<Ioutter - 1, Istride-1, Istride>::apply<_Op>(p, v);
+                        _double_loopT<Ioutter - 1, Istride - 1, Istride>::apply<_Op>(p, v);
                     }
                 };
 
@@ -52,33 +52,55 @@ namespace cpie
                     }
                 };
 
-                template <typename BinaryPred, typename Tdiff, typename Tshape, typename T0 , typename T1>
+                template <typename BinaryPred, typename Tdiff, typename Tshape, typename T0, typename T1>
                 inline void _shape_broadcasting_foreach(T0 &p, const T1 &v)
                 {
                     static constexpr std::size_t outer = shape_idx::prod_v<Tdiff>;
                     static constexpr std::size_t inner = shape_idx::prod_v<Tshape>;
-                    _double_loopT<outer-1, inner-1, inner>::apply<BinaryPred>(p, v);
+                    _double_loopT<outer - 1, inner - 1, inner>::apply<BinaryPred>(p, v);
                 }
 
-                template<typename _S0, typename _S1>
+                /*!
+                \brief _diff_shape  shape 去掉 被broadcasting的shape后的shape
+                \ingroup tensor
+                \tparam _S0 
+                \tparam _S1
+                */
+                template <typename _S0, typename _S1>
                 struct _diff_shape
                 {
                     using type = shape_idx::pop_nback_t<_S0, _S0::size() - _S1::size()>;
                 };
 
-                template<typename _S0>
-                struct _diff_shape<_S0,_S0>
+                /*!
+                \brief _diff_shape  相同的shape时 返回shape<1>
+                \ingroup tensor
+                \tparam _S0 
+                \tparam _S0
+                */
+                template <typename _S0>
+                struct _diff_shape<_S0, _S0>
                 {
                     using type = shape_idx::shape<1>;
                 };
 
-                template<>
-                struct _diff_shape<shape_idx::shape<1>,shape_idx::shape<1>>
+                /*!
+                \brief _diff_shape  都是shape<1>时 返回shape<1>
+                \ingroup tensor
+                \tparam _S0 
+                \tparam _S0
+                */
+                template <>
+                struct _diff_shape<shape_idx::shape<1>, shape_idx::shape<1>>
                 {
                     using type = shape_idx::shape<1>;
                 };
-
-                template<typename _S0>
+                
+                /*!
+                \brief _diff_shape  被broadcasting的shape时shape<1> 返回shape<1>
+                \ingroup tensor
+                */
+                template <typename _S0>
                 struct _diff_shape<_S0, shape_idx::shape<1>>
                 {
                     using type = _S0;

@@ -82,9 +82,9 @@ namespace cpie
                 );
             }
 
-            /// @brief Get a coordinate
-            /// @tparam K coordinate to get
-            /// @return the coordinate
+            /// @brief Get use a flattened linear address K
+            /// @tparam K  to get
+            /// @return the data at K
             template <t_dimension K>
             requires((shape_idx::prod_v<shape>) > K)
             constexpr Coords_Type const &get() const
@@ -92,9 +92,9 @@ namespace cpie
                 return _value[K];
             }
 
-            /// @brief Get a coordinate
-            /// @tparam K coordinate to get
-            /// @return the coordinate
+            /// @brief Use indices K to select data
+            /// @tparam K indices
+            /// @return the data at K
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1) && (sizeof...(K) > 1)
             constexpr Coords_Type const &get() const
@@ -102,8 +102,8 @@ namespace cpie
                 return _value[shape_idx::map_indices_2_linear_v<shape, K...>];
             }
 
-            /// @brief Set a coordinate
-            /// @tparam K coordinate to set
+            /// @brief Set use a flattened linear address K
+            /// @tparam K linear address
             template <t_dimension K>
             // requires dimension_requires::gt_than<Dim, k>::value
             void set(const Coords_Type &v)
@@ -111,8 +111,8 @@ namespace cpie
                 _value[K] = v;
             }
 
-            /// @brief Set a coordinate
-            /// @tparam K coordinate to set
+            /// @brief Use indices K to set data
+            /// @tparam K indices
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
             void set(const Coords_Type &v)
