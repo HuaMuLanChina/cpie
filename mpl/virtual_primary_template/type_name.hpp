@@ -94,7 +94,7 @@ namespace cpie
         }
 
         template <typename T>
-        inline constexpr const std::string type_name = traits::type_name<std::remove_cvref_t<T>>::name(); // constexpr 编译期可确定表达式 与 object的“常性”不是一回事
+        constexpr const std::string type_name = traits::type_name<std::remove_cvref_t<T>>::name(); // constexpr 编译期可确定表达式 与 object的“常性”不是一回事
 
         template <typename T>
         inline constexpr const std::string get_type_name(T&&) 
@@ -103,7 +103,7 @@ namespace cpie
         }
 
         template <typename T>
-        inline constexpr char *type_name_full = typeid(T).name();
+        constexpr char *type_name_full = typeid(T).name();
     } /*end mpl*/
 } /*end cpie*/
 

@@ -1,5 +1,5 @@
-#ifndef PIE_GEOMETRY_MPL_UTLS_HPP
-#define PIE_GEOMETRY_MPL_UTLS_HPP
+#ifndef PIE_GEOMETRY_MPL_UTLS_FOR_RANGE_I_HPP
+#define PIE_GEOMETRY_MPL_UTLS_FOR_RANGE_I_HPP
 
 #include <cstddef> //size_t
 #include <functional>
@@ -10,7 +10,7 @@ namespace cpie
     {
         namespace utls
         {
-            namespace utls_detail
+            namespace details
             {
                 template <size_t Start, size_t End>
                 struct for_each_i
@@ -32,19 +32,18 @@ namespace cpie
                     {
                     }
                 };
-
-            } // namespace utls_detail
+            } // namespace details
 
             template <size_t I, typename F>
             constexpr inline void for_range_i(F f)
             {
-                utls_detail::for_each_i<0, I>::template apply(f);
+                details::for_each_i<0, I>::template apply(f);
             }
 
             template <size_t S,size_t E, typename F>
             constexpr inline void for_range_i(F f)
             {
-                utls_detail::for_each_i<S, E>::template apply(f);
+                details::for_each_i<S, E>::template apply(f);
             }
         } // namespace utls
     } // namespace mpl

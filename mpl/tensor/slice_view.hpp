@@ -37,9 +37,9 @@ namespace cpie
             template <t_dimension K>
             constexpr Coords_Type const &get() const
             {
-                // shape_idx::map_linear_2_shape_t<shape, K> linear index K to select index shape(idx_sequence) within shape
+                // shape_idx::map_linear_2_select_t<shape, K> linear index K to select index shape(idx_sequence) within shape
                 // map_slice_i_2_base_i_t transform to original select index shape(idx_sequence) within _base_shape;
-                return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_shape_t<shape, K>>>(_value);
+                return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value);
             }
 
             /// @brief Get a coordinate
@@ -57,7 +57,7 @@ namespace cpie
             template <t_dimension K>
             void set(const Coords_Type &v)
             {
-                cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_shape_t<shape, K>>>(_value, v);
+                cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value, v);
             }
 
             /// @brief Set a coordinate
@@ -93,9 +93,9 @@ namespace cpie
             template <t_dimension K>
             constexpr Coords_Type const &get() const
             {
-                // shape_idx::map_linear_2_shape_t<shape, K> linear index K to select index shape(idx_sequence) within shape
-                // map_slice_i_2_base_i_t transform to original select index shape(idx_sequence) within _base_shape;
-                return _value.get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_shape_t<shape, K>>>();
+                // shape_idx::map_linear_2_select_t<shape, K> linear index K to select within shape
+                // map_slice_i_2_base_i_t transform to original select within _base_shape;
+                return _value.get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>();
             }
 
             /// @brief Get a coordinate

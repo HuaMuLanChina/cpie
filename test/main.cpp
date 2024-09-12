@@ -8,6 +8,7 @@
 #include "shapeT.hpp"
 #include "vecT.hpp"
 #include "accumulateT.hpp"
+#include "for_shape_iT.hpp"
 
 int main()
 {
@@ -20,4 +21,5 @@ int main()
     test_matrix();
     test_vec();
     test_accumulate();
+    test_for_shape_i();
 }

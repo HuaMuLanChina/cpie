@@ -73,7 +73,7 @@ namespace cpie
                 template <concepts::Integral T, T... Idx>
                 struct ReverseT<idx_sequence<T, Idx...>>
                 {
-                    using _remove_front =typename PopFrontT<idx_sequence<T, Idx...>>::type;
+                    using _remove_front = typename PopFrontT<idx_sequence<T, Idx...>>::type;
                     using _front = FrontT<idx_sequence<T, Idx...>>::type;
                     using type = PushBackT<typename ReverseT<_remove_front>::type, _front::value>::type;
                 };
@@ -154,22 +154,22 @@ namespace cpie
                 {
                 };
 
-                template<typename List, size_t N>
+                template <typename List, size_t N>
                 struct NFrontT;
 
                 template <concepts::Integral T, T Head, T... Tails, size_t N>
-                requires(N > 1)
+                    requires(N > 1)
                 struct NFrontT<idx_sequence<T, Head, Tails...>, N>
                 {
-                    using _tails = idx_sequence<T,Tails...>;
-                    using _remains = typename NFrontT<_tails, N-1>::type;
+                    using _tails = idx_sequence<T, Tails...>;
+                    using _remains = typename NFrontT<_tails, N - 1>::type;
                     using type = typename PushFrontT<_remains, Head>::type;
                 };
 
                 template <concepts::Integral T, T Head, T... Tails>
                 struct NFrontT<idx_sequence<T, Head, Tails...>, 1>
                 {
-                    using type = idx_sequence<T,Head>;
+                    using type = idx_sequence<T, Head>;
                 };
 
                 template <concepts::Integral T, T... Idx>
@@ -178,22 +178,23 @@ namespace cpie
                     using type = idx_sequence<T>;
                 };
 
-                template<typename List, size_t N>
-                struct NBackT : ReverseT<typename NFrontT<typename ReverseT<List>::type,N>::type>
-                {};
+                template <typename List, size_t N>
+                struct NBackT : ReverseT<typename NFrontT<typename ReverseT<List>::type, N>::type>
+                {
+                };
 
                 template <concepts::Integral T, T... Idx>
-                struct NBackT<idx_sequence<T, Idx...>,0>
+                struct NBackT<idx_sequence<T, Idx...>, 0>
                 {
                     using type = idx_sequence<T>;
                 };
 
-                template<typename List, size_t N>
+                template <typename List, size_t N>
                 struct RemoveNth
                 {
                     using _fronts = typename NFrontT<List, N>::type;
-                    using _backs = typename NBackT<List,List::size()-N-1>::type;
-                    using type = typename concatenateT<_fronts,_backs>::type;
+                    using _backs = typename NBackT<List, List::size() - N - 1>::type;
+                    using type = typename concatenateT<_fronts, _backs>::type;
                 };
 
                 template <typename _List, template <typename> class _UnaryPred>
@@ -281,8 +282,8 @@ namespace cpie
             template <typename T>
             using front_t = typename details::FrontT<T>::type;
 
-            template<typename List, size_t N>
-            requires(List::size() >= N)
+            template <typename List, size_t N>
+                requires(List::size() >= N)
             using nfront_t = typename details::NFrontT<List, N>::type;
 
             template <typename List, typename List::value_type Head>
@@ -315,8 +316,8 @@ namespace cpie
             template <typename List>
             using back_t = typename details::BackT<List>::type;
 
-            template<typename List, size_t N>
-            requires(List::size() >= N)
+            template <typename List, size_t N>
+                requires(List::size() >= N)
             using nback_t = typename details::NBackT<List, N>::type;
 
             template <typename List>
@@ -331,17 +332,20 @@ namespace cpie
             template <concepts::Integral T, T _Tcompared_to_value>
             using filter_x_compare_to = details::filter_x_compare_toT<T, _Tcompared_to_value>;
 
+            template<typename List>
+            constexpr bool is_all_zeros_v = std::is_same_v<typename details::repeatT<typename List::value_type,0,List::size()>::type,List>;
+
             template <typename List>
-            inline constexpr bool is_empty_v = details::IsEmptyT<List>::value;
+            constexpr bool is_empty_v = details::IsEmptyT<List>::value;
 
             template <typename List0, typename List1>
-            inline constexpr bool equal_v = details::AllT<List0, List1, std::equal_to>::type::value;
+            constexpr bool equal_v = details::AllT<List0, List1, std::equal_to>::type::value;
 
             template <typename List0, typename List1>
             using concatenate_t = typename details::concatenateT<List0, List1>::type;
 
-            template <concepts::Integral T, t_dimension I, size_t Repeat>
-            using repeat_t = typename details::repeatT<T, I, Repeat>::type;
+            template <concepts::Integral T, t_dimension I, size_t NumOfRepeats>
+            using repeat_t = typename details::repeatT<T, I, NumOfRepeats>::type;
 
             /// @brief BinaryPred each of List0,List1 pair if all fullfill BinaryPred 比较空序列总是返回true
             /// @tparam List0 idx_sequence type
@@ -349,6 +353,16 @@ namespace cpie
             /// @tparam BinaryPred Pred function
             template <typename List0, typename List1, template <typename> class BinaryPred>
             inline constexpr bool all_v = details::AllT<List0, List1, BinaryPred>::type::value;
+
+            /// @brief 合法的shape每个索引不等于0,索引不能为空
+            template <typename _Tshape>
+            constexpr bool is_valid_shape_v = all_v<_Tshape, repeat_t<t_dimension,0, _Tshape::size()>, std::not_equal_to> && (!is_empty_v<_Tshape>);
+
+            /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空
+            template <typename _Tshape, typename _Tselect>
+            constexpr bool is_valid_select_v = is_valid_shape_v<_Tshape> &&
+                                               all_v<_Tselect, repeat_t<t_dimension,0, _Tselect::size()>, std::greater_equal> &&
+                                               all_v<_Tselect, _Tshape, std::less>;
         } // namespace idx_sequence
     } // namespace mpl
 } // namespace cpie

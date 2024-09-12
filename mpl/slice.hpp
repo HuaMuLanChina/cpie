@@ -74,12 +74,12 @@ namespace cpie
                 };
 
                 template <typename Ishape>
-                struct shape_idx_2_slicesT
+                struct select_2_slicesT
                 {
                 };
 
                 template <t_dimension... Idx>
-                struct shape_idx_2_slicesT<shape_idx::shape<Idx...>>
+                struct select_2_slicesT<shape_idx::select<Idx...>>
                 {
                     using type = typename idx_2_slicesT<Idx...>::type;
                 };
@@ -163,13 +163,13 @@ namespace cpie
                                             std::integral_constant<t_dimension, _To>,
                                             std::integral_constant<t_dimension, _Step>>,
                                         _Tslice_tails...>,
-                    shape_idx::shape<_Tslect_head, _Tslect_tails...>, axis>
+                    shape_idx::select<_Tslect_head, _Tslect_tails...>, axis>
                 //_Tshape_head > _Tslect_head
                 {
                     // static constexpr t_dimension _Off = _Tslect_head * _Step + _From;
                     using _nextshape = shape_idx::shape<_Tshape_tails...>;
                     using _nextslice = type_list::typelist<_Tslice_tails...>;
-                    using _nextselect = shape_idx::shape<_Tslect_tails...>;
+                    using _nextselect = shape_idx::select<_Tslect_tails...>;
                     using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
                     using type = shape_idx::push_front_t<_back, _Tslect_head * _Step + _From>;
                 };
@@ -184,10 +184,10 @@ namespace cpie
                         std::integral_constant<t_dimension, _From>,
                         std::integral_constant<t_dimension, _To>,
                         std::integral_constant<t_dimension, _Step>>>,
-                    shape_idx::shape<_Tslect_head>, 0>
+                    shape_idx::select<_Tslect_head>, 0>
                 //_Tshape_head > _Tslect_head
                 {
-                    using type = shape_idx::shape<_Tslect_head * _Step + _From>;
+                    using type = shape_idx::select<_Tslect_head * _Step + _From>;
                 };
 
                 template <
@@ -197,12 +197,12 @@ namespace cpie
                 struct map_shape_2_sliceT<
                     shape_idx::shape<_Tshape_head, _Tshape_tails...>,
                     type_list::typelist<slice_defaultT, _Tslice_tails...>,
-                    shape_idx::shape<_Tslect_head, _Tslect_tails...>, axis>
+                    shape_idx::select<_Tslect_head, _Tslect_tails...>, axis>
                 //_Tshape_head > _Tslect_head
                 {
                     using _nextshape = shape_idx::shape<_Tshape_tails...>;
                     using _nextslice = type_list::typelist<_Tslice_tails...>;
-                    using _nextselect = shape_idx::shape<_Tslect_tails...>;
+                    using _nextselect = shape_idx::select<_Tslect_tails...>;
                     using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
                     using type = shape_idx::push_front_t<_back, _Tslect_head>;
                 };
@@ -213,10 +213,10 @@ namespace cpie
                 struct map_shape_2_sliceT<
                     shape_idx::shape<_Tshape_head>,
                     type_list::typelist<slice_defaultT>,
-                    shape_idx::shape<_Tslect_head>, 0>
+                    shape_idx::select<_Tslect_head>, 0>
                 //_Tshape_head > _Tslect_head
                 {
-                    using type = shape_idx::shape<_Tslect_head>;
+                    using type = shape_idx::select<_Tslect_head>;
                 };
 
                 template <
@@ -230,13 +230,13 @@ namespace cpie
                                             void,
                                             void>,
                                         _Tslice_tails...>,
-                    shape_idx::shape<_Tslect_head, _Tslect_tails...>, axis>
+                    shape_idx::select<_Tslect_head, _Tslect_tails...>, axis>
                 //_Tshape_head > _Tslect_head
                 {
                     static constexpr t_dimension _Off = idx_seq::nth_t<idx_seq::idx_sequence<t_dimension, _Indices...>, _Tslect_head>::value;
                     using _nextshape = shape_idx::shape<_Tshape_tails...>;
                     using _nextslice = type_list::typelist<_Tslice_tails...>;
-                    using _nextselect = shape_idx::shape<_Tslect_tails...>;
+                    using _nextselect = shape_idx::select<_Tslect_tails...>;
                     using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
                     using type = shape_idx::push_front_t<_back, _Off>;
                 };
@@ -251,16 +251,23 @@ namespace cpie
                         idx_seq::idx_sequence<t_dimension, _Indices...>,
                         void,
                         void>>,
-                    shape_idx::shape<_Tslect_head>, 0>
+                    shape_idx::select<_Tslect_head>, 0>
                 //_Tshape_head > _Tslect_head
                 {
-                    using type = shape_idx::shape<idx_seq::nth_t<idx_seq::idx_sequence<t_dimension, _Indices...>, _Tslect_head>::value>;
+                    using type = shape_idx::select<idx_seq::nth_t<idx_seq::idx_sequence<t_dimension, _Indices...>, _Tslect_head>::value>;
                 };
             } // namespace details
 
             template <typename Tshape, typename _Tslices>
             using slice_shape_t = typename details::slice_shapeT<Tshape, _Tslices>::type;
 
+            /*!
+            \brief 用Tslices对Tshape进行剪切后选取Tselect对应到没有剪切的Tshape中的选取类型
+            \details slicing
+            \tparam Tshape
+            \tparam Tslices
+            \tparam Tselect
+            */
             template <typename Tshape, typename Tslices, typename Tselect>
             using map_slice_i_2_base_i_t = typename details::map_shape_2_sliceT<Tshape, Tslices, Tselect>::type;
 
@@ -310,8 +317,8 @@ namespace cpie
             template <t_dimension... Idx>
             using _lranges_of_range1_from_idx = typename details::idx_2_slicesT<Idx...>::type;
 
-            template <typename Ishape>
-            using _lranges_of_range1_from_shape_idx = typename details::shape_idx_2_slicesT<Ishape>::type;
+            template <typename Tselect>
+            using _lranges_of_range1_from_select = typename details::select_2_slicesT<Tselect>::type;
 
             template <typename Tshape, t_dimension... I>
             using lranges_from_idx = typename details::slice_selectT<Tshape, I...>::type;

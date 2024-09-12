@@ -210,6 +210,15 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                static std::string get(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
+                {
+                    
+                }
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
                 inline constexpr static const std::string name()

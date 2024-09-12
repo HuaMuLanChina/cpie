@@ -38,7 +38,7 @@ static void test_static()
 
     static_assert(std::is_same_v<_lranges_of_range1_from_idx<1, 2, 3>, typelist<lrange1<1>, lrange1<2>, lrange1<3>>>);
     static_assert(std::is_same_v<_lranges_of_range1_from_idx<0, 2, 3>, typelist<lrange1<0>, lrange1<2>, lrange1<3>>>);
-    static_assert(std::is_same_v<_lranges_of_range1_from_shape_idx<shape_idx::shape<0, 2, 3>>, typelist<lrange1<0>, lrange1<2>, lrange1<3>>>);
+    static_assert(std::is_same_v<_lranges_of_range1_from_select<shape_idx::shape<0, 2, 3>>, typelist<lrange1<0>, lrange1<2>, lrange1<3>>>);
     static_assert(std::is_same_v<lranges_from_idx<shape_idx::shape<3, 4, 5, 6>, 1, 2>, typelist<lrange1<1>, lrange1<2>, lrange0, lrange0>>);
 }
 
@@ -210,12 +210,12 @@ void test_slice()
         assert((view.get<3>() == da0[3] + 1));
         assert((view.get<4>() == da0[4] + 1));
         assert((view.get<5>() == da0[5] + 1));
-        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_shape_t<slice_shape_t<dimension_t<T423>, slices>, 0>>>(t423) == da0[0] + 1));
-        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_shape_t<slice_shape_t<dimension_t<T423>, slices>, 1>>>(t423) == da0[1] + 1));
-        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_shape_t<slice_shape_t<dimension_t<T423>, slices>, 2>>>(t423) == da0[2] + 1));
-        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_shape_t<slice_shape_t<dimension_t<T423>, slices>, 3>>>(t423) == da0[3] + 1));
-        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_shape_t<slice_shape_t<dimension_t<T423>, slices>, 4>>>(t423) == da0[4] + 1));
-        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_shape_t<slice_shape_t<dimension_t<T423>, slices>, 5>>>(t423) == da0[5] + 1));
+        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_select_t<slice_shape_t<dimension_t<T423>, slices>, 0>>>(t423) == da0[0] + 1));
+        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_select_t<slice_shape_t<dimension_t<T423>, slices>, 1>>>(t423) == da0[1] + 1));
+        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_select_t<slice_shape_t<dimension_t<T423>, slices>, 2>>>(t423) == da0[2] + 1));
+        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_select_t<slice_shape_t<dimension_t<T423>, slices>, 3>>>(t423) == da0[3] + 1));
+        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_select_t<slice_shape_t<dimension_t<T423>, slices>, 4>>>(t423) == da0[4] + 1));
+        assert((get<map_slice_i_2_base_i_t<dimension_t<T423>, slices, shape_idx::map_linear_2_select_t<slice_shape_t<dimension_t<T423>, slices>, 5>>>(t423) == da0[5] + 1));
     }
 
     // slice_view math inplace_shape_broadcasting_op slice_view + tensor 广播

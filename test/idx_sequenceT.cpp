@@ -84,6 +84,9 @@ void test_Idx()
             static_assert(is_empty_v<N0>);
             static_assert(!is_empty_v<T>);
 
+            static_assert(is_all_zeros_v<idx_sequence<t_dimension,0,0,0,0>>);
+            static_assert(!is_all_zeros_v<idx_sequence<t_dimension,1,0,0,0>>);
+
             static_assert(std::equality_comparable_with<N0::value_type,N0::value_type>);
             static_assert(equal_v<N0,N0>);
             static_assert(std::equality_comparable_with<T::value_type,TR::value_type>);
