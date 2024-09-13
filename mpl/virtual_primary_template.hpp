@@ -6,4 +6,5 @@
 #include "virtual_primary_template/shape_replace.hpp"
 #include "virtual_primary_template/tag.hpp"
 #include "virtual_primary_template/type_name.hpp"
+#include "virtual_primary_template/views.hpp"
 #include "virtual_primary_template/repr.hpp"

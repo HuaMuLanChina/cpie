@@ -13,7 +13,6 @@
 int main()
 {
     test_point();
-    test_tensor();
     test_Idx();
     test_slice();
     test_array();
@@ -22,4 +21,5 @@ int main()
     test_vec();
     test_accumulate();
     test_for_shape_i();
+    test_tensor();
 }

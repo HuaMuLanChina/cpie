@@ -8,6 +8,7 @@
 #include "slice_view.hpp"
 #include "to_range.hpp"
 #include "mpl/utls/for_range_i.hpp"
+#include "mpl/utls/shape_format.hpp"
 
 namespace cpie
 {
@@ -59,34 +60,32 @@ namespace cpie
             }
 
             template <typename T, typename slices>
-            requires(shape_idx::shape_equivalent_v<shape, dimension_t<slice_view<T, slices>>>)
-            constexpr explicit tensor(const slice_view<T, slices> &v)
+                requires(shape_idx::shape_equivalent_v<shape, dimension_t<views::slice_view<T, slices>>>)
+            constexpr explicit tensor(const views::slice_view<T, slices> &v)
             {
                 utls::for_range_i<(... * Dim)>(
                     [&](auto i)
                     {
                         _value[i] = v.template get<i>();
-                    }
-                );
+                    });
             }
 
             template <typename T, typename slices>
-            requires(shape_idx::shape_equivalent_v<shape, dimension_t<const_slice_view<T, slices>>>)
-            constexpr explicit tensor(const const_slice_view<T, slices> &v)
+                requires(shape_idx::shape_equivalent_v<shape, dimension_t<views::const_slice_view<T, slices>>>)
+            constexpr explicit tensor(const views::const_slice_view<T, slices> &v)
             {
                 utls::for_range_i<(... * Dim)>(
                     [&](auto i)
                     {
                         _value[i] = v.template get<i>();
-                    }
-                );
+                    });
             }
 
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
             /// @return the data at K
             template <t_dimension K>
-            requires((shape_idx::prod_v<shape>) > K)
+                requires((shape_idx::prod_v<shape>) > K)
             constexpr Coords_Type const &get() const
             {
                 return _value[K];
@@ -120,23 +119,23 @@ namespace cpie
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
             }
 
-            constexpr view::trange<tensor> trange()
+            constexpr views::trange<tensor> trange()
             {
-                return view::trange<tensor>(_value);
+                return views::trange<tensor>(_value);
             }
 
             template <typename slices>
-            requires(slices::size()==shape::size())
-            constexpr slice_view<tensor, slices> to_slice()
+                requires(slices::size() == shape::size())
+            constexpr views::slice_view<tensor, slices> to_slice()
             {
-                return slice_view<tensor, slices>{*this};
+                return views::slice_view<tensor, slices>{*this};
             }
 
             template <typename slices>
-            requires(slices::size()==shape::size())
-            constexpr const_slice_view<tensor, slices> to_slice() const
+                requires(slices::size() == shape::size())
+            constexpr views::const_slice_view<tensor, slices> to_slice() const
             {
-                return const_slice_view<tensor, slices>{*this};
+                return views::const_slice_view<tensor, slices>{*this};
             }
 
         private:
@@ -178,7 +177,7 @@ namespace cpie
             //     {
             //         return p.template get<0>();
             //     }
-                
+
             //     static void set(tensor<Coords_Type, shape_idx::shape<1>, Coords_Sys, order> &p, const Coords_Type &v)
             //     {
             //         p.template set<K...>(v);
@@ -210,21 +209,22 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>
-            {
-                static std::string get(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
-                {
-                    
-                }
-            };
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
                 inline constexpr static const std::string name()
                 {
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return ("tensor:" + type_name<Shape>::name() + type_name<Coords_Type>::name());
+                }
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                constexpr static void print(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
+                {
+                    std::cout << type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>::name()<< std::endl;
+                    std::cout << utls::shape_format(v) << std::endl;
                 }
             };
         } // namespace traits

@@ -45,6 +45,7 @@ static void test_static()
 void test_slice()
 {
     using namespace sliceT_test_data;
+    using namespace views;
     // view range
     {
         T213 a(da0);

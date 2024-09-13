@@ -9,7 +9,7 @@ namespace cpie
 {
     namespace mpl
     {
-        namespace view
+        namespace views
         {
             template <typename T, typename slices = void>
             class trange
@@ -115,7 +115,7 @@ namespace cpie
             private:
                 pointer _ptr;
             };
-        } // namespace view
+        } // namespace views
     }
 }
 
