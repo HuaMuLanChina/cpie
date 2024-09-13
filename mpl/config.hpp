@@ -1,6 +1,0 @@
-#ifndef CPIE_MPL_CONFIG_HPP
-#define CPIE_MPL_CONFIG_HPP
-
-#define CPIE_REPR_VISION_SIZE 10
-
-#endif

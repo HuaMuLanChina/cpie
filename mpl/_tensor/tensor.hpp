@@ -221,10 +221,10 @@ namespace cpie
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
-                constexpr static void print(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
+                constexpr static void print(const tensor<Coords_Type, Shape, Coords_Sys, order> &v, size_t max_len=1)
                 {
                     std::cout << type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>::name()<< std::endl;
-                    std::cout << utls::shape_format(v) << std::endl;
+                    std::cout << utls::shape_format(v,max_len) << std::endl;
                 }
             };
         } // namespace traits
