@@ -2,7 +2,7 @@
 #include "accumulateT.hpp"
 
 #include "mpl/tensor.hpp"
-#include "mpl/math.hpp"
+#include "mpl/alg.hpp"
 
 using namespace cpie::mpl;
 
@@ -33,12 +33,12 @@ void test_accumulate()
     T2134 t2134(row_major);
 
     {
-        auto sum = math::accumulate<std::plus>(t2134);
+        auto sum = alg::accumulate<std::plus>(t2134);
         assert(sum == 1476);
     }
 
     {
-        auto sum = math::accumulate<std::plus>(t2134,6);
+        auto sum = alg::accumulate<std::plus>(t2134,6);
         assert(sum == 1476+6);
     }
 }

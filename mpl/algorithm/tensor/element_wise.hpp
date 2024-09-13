@@ -11,7 +11,7 @@ namespace cpie
     namespace mpl
     {
         /*爱因斯坦求积参考下*/
-        namespace math
+        namespace alg
         {
             namespace details
             {

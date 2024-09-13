@@ -187,7 +187,7 @@ void test_slice()
         using slices = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
         auto view = t423.to_slice<slices>();
 
-        math::inplace_element_wise_op<std::plus>(ele0, view);
+        alg::inplace_element_wise_op<std::plus>(ele0, view);
         assert((ele0.get<0>() == da0[0] + 1));
         assert((ele0.get<1>() == da0[1] + 1));
         assert((ele0.get<2>() == da0[2] + 1));
@@ -204,7 +204,7 @@ void test_slice()
         auto view = t423.to_slice<slices>();
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices>>);
-        math::inplace_element_wise_op<std::plus>(view, ele0);
+        alg::inplace_element_wise_op<std::plus>(view, ele0);
         assert((view.get<0>() == da0[0] + 1));
         assert((view.get<1>() == da0[1] + 1));
         assert((view.get<2>() == da0[2] + 1));
@@ -228,7 +228,7 @@ void test_slice()
         auto view = t423.to_slice<slices213>();
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
-        math::inplace_shape_broadcasting_op<std::plus>(view, ele0);
+        alg::inplace_shape_broadcasting_op<std::plus>(view, ele0);
         auto F = [&](auto i)
         {
             int n = i % 3;
@@ -246,7 +246,7 @@ void test_slice()
         auto view = t423.to_slice<slices213>();
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
-        math::inplace_shape_broadcasting_op<std::plus>(view, 3);
+        alg::inplace_shape_broadcasting_op<std::plus>(view, 3);
         auto F = [&](auto i)
         {
             int n = i % 3;
@@ -264,7 +264,7 @@ void test_slice()
         auto view = t423.to_slice<slices213>();
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
-        math::inplace_shape_broadcasting_op<math::func_op::binary::assign>(view, 6);
+        alg::inplace_shape_broadcasting_op<alg::func_op::binary::assign>(view, 6);
         auto F = [&](auto i)
         {
             int n = i % 3;

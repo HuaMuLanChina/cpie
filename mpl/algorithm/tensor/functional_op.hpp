@@ -7,7 +7,7 @@ namespace cpie
 {
     namespace mpl
     {
-        namespace math
+        namespace alg
         {
             namespace func_op
             {

@@ -58,9 +58,9 @@ static void s_b_o_213f_213f()
     {
         T213 add0 = DA0;
         T213 add1 = DA1;
-        math::inplace_shape_broadcasting_op<std::plus>(add0, add1);
+        alg::inplace_shape_broadcasting_op<std::plus>(add0, add1);
         // concepts::Dimensional<T213>;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", (type_name<T213>), (type_name<T213>)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", (type_name<T213>), (type_name<T213>)) << std::endl;
 
         assert(get<i0>(add0) == add[0]);
         assert(get<i1>(add0) == add[1]);
@@ -77,9 +77,9 @@ static void s_b_o_213f_1f()
     {
         T213 bro2 = DA0;
         T1 scalar2({i5});
-        math::inplace_shape_broadcasting_op<std::plus>(bro2, scalar2);
+        alg::inplace_shape_broadcasting_op<std::plus>(bro2, scalar2);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, type_name<T1>) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, type_name<T1>) << std::endl;
 
         assert(get<i0>(bro2) == (da0[0] + i5));
         assert(get<i1>(bro2) == (da0[1] + i5));
@@ -95,9 +95,9 @@ static void s_b_o_213f_scalar()
     using namespace arrayT_test_data;
     {
         T213 bro2 = DA0;
-        math::inplace_shape_broadcasting_op<std::plus>(bro2, i5);
+        alg::inplace_shape_broadcasting_op<std::plus>(bro2, i5);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, get_type_name(i5)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, get_type_name(i5)) << std::endl;
 
         assert(get<i0>(bro2) == (da0[0] + i5));
         assert(get<i1>(bro2) == (da0[1] + i5));
@@ -116,9 +116,9 @@ static void s_b_o_213f_3f_vec3f()
         cpie::mpl::vec3f v1(vv0);
         dimension<cpie::mpl::vec3f>::type;
         dimension<T3>::type;
-        math::inplace_shape_broadcasting_op<std::plus>(bro1, v1);
+        alg::inplace_shape_broadcasting_op<std::plus>(bro1, v1);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, get_type_name(v1)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, get_type_name(v1)) << std::endl;
 
         assert(get<i0>(bro1) == (da0[0] + i0));
         assert(get<i1>(bro1) == (da0[1] + i1));
@@ -135,9 +135,9 @@ static void s_b_o_213f_3f()
     {
         T213 bro0 = DA0;
         T3 v0 = VV0;
-        math::inplace_shape_broadcasting_op<std::plus>(bro0, v0);
+        alg::inplace_shape_broadcasting_op<std::plus>(bro0, v0);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro0), get_type_name(v0)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro0), get_type_name(v0)) << std::endl;
 
         assert(get<i0>(bro0) == (da0[0] + i0));
         assert(get<i1>(bro0) == (da0[1] + i1));
@@ -154,9 +154,9 @@ static void s_b_o_1f_1f()
     {
         T1 scalar0({i5});
         T1 scalar1({i5});
-        math::inplace_shape_broadcasting_op<std::plus>(scalar0, scalar1);
+        alg::inplace_shape_broadcasting_op<std::plus>(scalar0, scalar1);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar0), get_type_name(scalar1)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar0), get_type_name(scalar1)) << std::endl;
         assert((get<i0>(scalar0)) == (i5 + i5));
     }
 }
@@ -167,9 +167,9 @@ static void s_b_o_1f_1d()
     {
         T1 scalar3({i5});
         TD1 scalar4({i5});
-        math::inplace_shape_broadcasting_op<std::plus>(scalar3, scalar4);
+        alg::inplace_shape_broadcasting_op<std::plus>(scalar3, scalar4);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(scalar4)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(scalar4)) << std::endl;
         assert((get<i0>(scalar3)) == (i5 + i5));
     }
 }
@@ -179,9 +179,9 @@ static void s_b_o_1f_scalar()
     using namespace arrayT_test_data;
     {
         T1 scalar3({i5});
-        math::inplace_shape_broadcasting_op<std::plus>(scalar3, i5);
+        alg::inplace_shape_broadcasting_op<std::plus>(scalar3, i5);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(i5)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(i5)) << std::endl;
         assert((get<i0>(scalar3)) == (i5 + i5));
     }
 }
@@ -192,9 +192,9 @@ static void i_e_w_o_213f_213f()
     {
         T213 add0 = DA0;
         T213 add1 = DA1;
-        math::inplace_element_wise_op<std::plus>(add0, add1);
+        alg::inplace_element_wise_op<std::plus>(add0, add1);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_element_wise_op<std::plus>({}, {})", get_type_name(add0), get_type_name(add1)) << std::endl;
+        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(add0), get_type_name(add1)) << std::endl;
 
         assert(get<i0>(add0) == add[0]);
         assert(get<i1>(add0) == add[1]);
@@ -211,9 +211,9 @@ static void i_e_w_o_1f_1f()
     {
         T1 scalar0({i5});
         T1 scalar1({i5});
-        math::inplace_element_wise_op<std::plus>(scalar0, scalar1);
+        alg::inplace_element_wise_op<std::plus>(scalar0, scalar1);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_element_wise_op<std::plus>({}, {})", get_type_name(scalar0), get_type_name(scalar1)) << std::endl;
+        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(scalar0), get_type_name(scalar1)) << std::endl;
         assert((get<i0>(scalar0)) == (i5 + i5));
     }
 }
@@ -223,9 +223,9 @@ static void i_e_w_o_213f_scalar()
     using namespace arrayT_test_data;
     {
         T213 bro = DA0;
-        math::inplace_element_wise_op<std::plus>(bro, 2);
+        alg::inplace_element_wise_op<std::plus>(bro, 2);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_element_wise_op<std::plus>({}, {})", get_type_name(bro), get_type_name(2)) << std::endl;
+        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(bro), get_type_name(2)) << std::endl;
 
         assert(get<i0>(bro) == (da0[0] + 2));
         assert(get<i1>(bro) == (da0[1] + 2));
@@ -243,9 +243,9 @@ static void s_b_o_213f_1d()
         T213 bro = DA0;
         TD1 scalar4({i2});
 
-        math::inplace_shape_broadcasting_op<std::plus>(bro, scalar4);
+        alg::inplace_shape_broadcasting_op<std::plus>(bro, scalar4);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro), get_type_name(scalar4)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro), get_type_name(scalar4)) << std::endl;
 
         assert(get<i0>(bro) == (da0[0] + 2));
         assert(get<i1>(bro) == (da0[1] + 2));
@@ -262,9 +262,9 @@ static void i_e_w_o_1f_1d()
     {
         T1 scalar3({i5});
         TD1 scalar4({i5});
-        math::inplace_element_wise_op<std::plus>(scalar3, scalar4);
+        alg::inplace_element_wise_op<std::plus>(scalar3, scalar4);
         std::cout << std::endl;
-        std::cout << std::format("math::inplace_element_wise_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(scalar4)) << std::endl;
+        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(scalar4)) << std::endl;
         assert((get<i0>(scalar3)) == (i5 + i5));
     }
 }
@@ -273,9 +273,9 @@ static void i_e_w_o_neg()
 {
     using namespace arrayT_test_data;
     T213 bro = {da0[0], da0[1], da0[2], da0[3], da0[4], da0[5]};
-    math::inplace_element_wise_op<std::negate>(bro);
+    alg::inplace_element_wise_op<std::negate>(bro);
     std::cout << std::endl;
-    std::cout << std::format("math::inplace_element_wise_op<std::negate>({})", get_type_name(bro)) << std::endl;
+    std::cout << std::format("alg::inplace_element_wise_op<std::negate>({})", get_type_name(bro)) << std::endl;
     assert(get<i0>(bro) == (-da0[0]));
     assert(get<i1>(bro) == (-da0[1]));
     assert(get<i2>(bro) == (-da0[2]));

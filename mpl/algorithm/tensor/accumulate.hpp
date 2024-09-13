@@ -12,7 +12,7 @@ namespace cpie
 {
     namespace mpl
     {
-        namespace math
+        namespace alg
         {
             namespace details
             {

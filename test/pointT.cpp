@@ -2,7 +2,7 @@
 #include <format>
 #include <cassert>
 #include "pointT.hpp"
-#include "mpl/algrithm/distance.hpp"
+#include "mpl/alg.hpp"
 #include "mpl/math.hpp"
 #include "mpl/shape.hpp"
 #include "point.hpp"
@@ -42,12 +42,12 @@ void test_point2f()
     assert(float(d) == od);
     std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
     /*inplace add*/
-    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
+    cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << std::format("{},{}---add---{},{}", tp0.get<0>() , tp0.get<1>() , (x0 + x1) , (y0 + y1))  << std::endl;
     assert(tp0.get<0>() == (x0 + x1));
     assert(tp0.get<1>() == (y0 + y1));
 
-    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, 1.0);
+    cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, 1.0);
     std::cout << std::format("{},{}---add---{},{}", tp0.get<0>() , tp0.get<1>() , (x0 + x1 + 1) , (y0 + y1 + 1))  << std::endl;
     assert(tp0.get<0>() == (x0 + x1 + 1));
     assert(tp0.get<1>() == (y0 + y1 + 1));
@@ -97,7 +97,7 @@ void test_point3f()
     // assert(float(d) == od);
 
     /*inplace add*/
-    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
+    cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << std::format("{},{},{}---add---{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 + x1) , (y0 + y1) , (z0 + z1))  << std::endl;
     assert(tp0.x() == (x0 + x1));
     assert(tp0.y() == (y0 + y1));
@@ -158,7 +158,7 @@ void test_point4f()
     // assert(float(d) == od);
 
     /*inplace add*/
-    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
+    cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << std::format("{},{},{},{}---add---{},{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , tp0.get<3>() , (x0 + x1) , (y0 + y1) , (z0 + z1) , (w0 + w1))  << std::endl;
 
     assert(tp0.x() == (x0 + x1));
@@ -235,7 +235,7 @@ void test_point5f()
     // assert(float(d) == od);
 
     /*inplace add*/
-    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, tp1);
+    cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << std::format("{},{},{},{},{}---add---{},{},{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , tp0.get<3>() , tp0.get<4>() , (x0 + x1) , (y0 + y1) , (z0 + z1) , (w0 + w1) , (u0 + u1) ) << std::endl;
 
     assert(tp0.get<0>() == (x0 + x1));
@@ -259,7 +259,7 @@ void test_math()
     cpie::Point3f tp0(x0, y0, z0);
     cpie::Point3f tp1(x1, y1, z1);
 
-    cpie::mpl::math::inplace_element_wise_op<std::plus>(tp0, 2.0f);
+    cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, 2.0f);
     std::cout << std::format("math::inplace_element_wise_op<std::plus>({}, {})", get_type_name(tp0) , get_type_name(2.0f))  << std::endl;
     std::cout << std::format("{},{},{}---add---{},{},{}" , tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 + 2) , (y0 + 2) , (z0 + 2)) << std::endl;
     assert(tp0.get<0>() == (x0 + 2));
@@ -269,7 +269,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    cpie::mpl::math::inplace_element_wise_op<std::multiplies>(tp0, tp1);
+    cpie::mpl::alg::inplace_element_wise_op<std::multiplies>(tp0, tp1);
     std::cout << std::format("math::inplace_element_wise_op<std::multiplies>({}, {})", get_type_name(tp0) , get_type_name(tp1))  << std::endl;
     std::cout << std::format("{},{},{}---mul---{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 * x1) , (y0 * y1) , (z0 * z1))  << std::endl;
     assert(tp0.get<0>() == (x0 * x1));
@@ -279,7 +279,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    cpie::mpl::math::inplace_element_wise_op<std::multiplies>(tp0, 2.0f);
+    cpie::mpl::alg::inplace_element_wise_op<std::multiplies>(tp0, 2.0f);
     std::cout << std::format("math::inplace_element_wise_op<std::multiplies>({}, {})", get_type_name(tp0) , get_type_name(2.0f) ) << std::endl;
     std::cout << std::format("{},{},{}---mul---{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 * 2) , (y0 * 2) , (z0 * 2))  << std::endl;
     assert(tp0.get<0>() == (x0 * 2));
@@ -289,7 +289,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    cpie::mpl::math::inplace_element_wise_op<std::minus>(tp0, tp1);
+    cpie::mpl::alg::inplace_element_wise_op<std::minus>(tp0, tp1);
     std::cout << std::format("math::inplace_element_wise_op<std::multiplies>({}, {})", get_type_name(tp0) , get_type_name(tp1))  << std::endl;
     std::cout << std::format("{},{},{}---sub---{},{},{}" , tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 - x1) , (y0 - y1) , (z0 - z1)) << std::endl;
     assert(tp0.get<0>() == (x0 - x1));
@@ -299,7 +299,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    cpie::mpl::math::inplace_element_wise_op<std::minus>(tp0, 1.0f);
+    cpie::mpl::alg::inplace_element_wise_op<std::minus>(tp0, 1.0f);
     std::cout << std::format("math::inplace_element_wise_op<std::minus>({}, {})", get_type_name(tp0) , get_type_name(1.0f))  << std::endl;
     std::cout << std::format("{},{},{}---sub---{},{},{}" , tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 - 1) , (y0 - 1) , (z0 - 1)) << std::endl;
     assert(tp0.get<0>() == (x0 - 1));
@@ -309,7 +309,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    cpie::mpl::math::inplace_element_wise_op<std::divides>(tp0, tp1);
+    cpie::mpl::alg::inplace_element_wise_op<std::divides>(tp0, tp1);
     std::cout << std::format("math::inplace_element_wise_op<std::divides>({}, {})", get_type_name(tp0) , get_type_name(tp1))  << std::endl;
     std::cout << std::format("{},{},{}---div---{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 / x1) , (y0 / y1) , (z0 / z1) ) << std::endl;
     assert(tp0.get<0>() == (x0 / x1));
@@ -319,7 +319,7 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    cpie::mpl::math::inplace_element_wise_op<std::divides>(tp0, 2.0f);
+    cpie::mpl::alg::inplace_element_wise_op<std::divides>(tp0, 2.0f);
     std::cout << std::format("math::inplace_element_wise_op<std::divides>({}, {})" , get_type_name(tp0) , get_type_name(2.0f)) << std::endl;
     std::cout << std::format("{},{},{}---div---{},{},{}" , tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 / 2) , (y0 / 2) , (z0 / 2)) << std::endl;
     assert(tp0.get<0>() == (x0 / 2));
