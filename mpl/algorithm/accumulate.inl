@@ -1,10 +1,5 @@
-#ifndef PIE_GEOMETRY_MPL_MATH_TENSOR_ACCUMULATE_HPP
-#define PIE_GEOMETRY_MPL_MATH_TENSOR_ACCUMULATE_HPP
-
-// #include <functional>
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/mpl_common_defines.hpp"
-#include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
 #include "mpl/tensor.hpp"
 
@@ -48,7 +43,7 @@ namespace cpie
             } // namespace details
 
             template <template <typename> class BinaryPred, typename T>
-            inline constexpr auto accumulate(const T &v, coords_type_t<T> zero = 0)
+            inline constexpr auto accumulate(const T &v, coords_type_t<T> zero)
             {
                 using Pred = BinaryPred<coords_type_t<T>>;
                 using shape = dimension_t<T>;
@@ -65,4 +60,3 @@ namespace cpie
         }
     }
 }
-#endif

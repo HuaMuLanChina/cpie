@@ -1,10 +1,5 @@
-#ifndef PIE_GEOMETRY_MLP_TENSOR_TENSOR_HPP
-#define PIE_GEOMETRY_MLP_TENSOR_TENSOR_HPP
-
 #include <initializer_list>
 #include <algorithm>
-#include "virtual_primary_template.hpp"
-#include "shape.hpp"
 #include "slice_view.hpp"
 #include "to_range.hpp"
 #include "mpl/utls/for_range_i.hpp"
@@ -14,12 +9,6 @@ namespace cpie
 {
     namespace mpl
     {
-        enum class mem_order
-        {
-            col_major,
-            row_major
-        };
-
         /*!
         \brief tensor
         \details 多维表示.
@@ -29,7 +18,7 @@ namespace cpie
         \tparam Dim 数据维度
         \tparam mem_order row_major or col_major(opengl)
         */
-        template <typename Coords_Type, typename Shape, typename Coords_Sys = cs::cartesian, mem_order Order = mem_order::col_major>
+        template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order Order>
         class tensor;
 
         template <typename Coords_Type, typename Coords_Sys, mem_order Order, t_dimension... Dim>
@@ -50,9 +39,6 @@ namespace cpie
             }
 
             constexpr explicit tensor(const tensor &v) = default;
-            // {
-            //     std::copy(v._value, v._value + (... * Dim), _value);
-            // }
 
             constexpr explicit tensor(const Coords_Type (&arr)[(... * Dim)])
             {
@@ -221,14 +207,12 @@ namespace cpie
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
-                constexpr static void print(const tensor<Coords_Type, Shape, Coords_Sys, order> &v, size_t max_len=1)
+                constexpr static void print(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
                 {
-                    std::cout << type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>::name()<< std::endl;
-                    std::cout << utls::shape_format(v,max_len) << std::endl;
+                    std::cout << type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>::name() << std::endl;
+                    std::cout << utls::shape_format(v) << std::endl;
                 }
             };
         } // namespace traits
     } // namespace mpl
 } // namespace cpie
-
-#endif

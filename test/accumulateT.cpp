@@ -3,6 +3,7 @@
 
 #include "mpl/tensor.hpp"
 #include "mpl/alg.hpp"
+#include "mpl/functional.hpp"
 
 using namespace cpie::mpl;
 
@@ -39,7 +40,7 @@ void test_accumulate()
 
     {
         T2134 t2134(max_len);
-        auto sum = alg::accumulate<alg::func_op::binary::acc_max_format_str_len>(t2134);
+        auto sum = alg::accumulate<functional::binary::acc_max_format_str_len>(t2134);
         assert(sum == 12347);
     }
 }

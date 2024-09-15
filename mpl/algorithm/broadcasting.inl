@@ -1,8 +1,5 @@
-#ifndef PIE_GEOMETRY_MPL_MATH_TENSOR_BROADCASTING_HPP
-#define PIE_GEOMETRY_MPL_MATH_TENSOR_BROADCASTING_HPP
 
 #include <type_traits>
-#include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
 #include "mpl/idx_sequence.hpp"
 
@@ -121,5 +118,3 @@ namespace cpie
         } // namespace math
     }
 } // namespace cpie
-
-#endif

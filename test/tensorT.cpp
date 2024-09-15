@@ -51,9 +51,7 @@ static void test_repr()
         using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 1, 2, 2>>;
         T t0(row_major);
         alg::inplace_element_wise_op<std::divides>(t0,3);
-        auto sum = alg::accumulate<alg::func_op::binary::acc_max_format_str_len>(t0);
-        std::size_t max_len = std::format("{}",sum).length();
-        repr<T>::print(t0,max_len);
+        repr<T>::print(t0);
     }
 }
 

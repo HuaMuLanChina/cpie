@@ -1,5 +1,3 @@
-#ifndef PIE_GEOMETRY_MPL_TENSOR_SLICE_VIEW_HPP
-#define PIE_GEOMETRY_MPL_TENSOR_SLICE_VIEW_HPP
 
 #include "shape.hpp"
 #include "slice.hpp"
@@ -13,13 +11,6 @@ namespace cpie
     {
         namespace views
         {
-
-            template <typename T, typename slices>
-            class slice_view;
-
-            template <typename T, typename slices>
-            class const_slice_view;
-
             template <typename T, typename... _Tslices>
             // requires(dimension_t<T>::size() == sizeof...(_Tslices))
             class slice_view<T, type_list::typelist<_Tslices...>>
@@ -237,5 +228,3 @@ namespace cpie
         } // namespace traits
     }
 }
-
-#endif

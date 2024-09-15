@@ -1,0 +1,53 @@
+#ifndef PIE_GEOMETRY_MLP_TENSOR_ARRAY_HPP
+#define PIE_GEOMETRY_MLP_TENSOR_ARRAY_HPP
+
+#include <type_traits>
+#include <iostream>
+#include "concept.hpp"
+#include "shape.hpp"
+
+namespace cpie
+{
+    namespace mpl
+    {
+        namespace shape_idx
+        {
+            namespace details
+            {
+                template <typename T>
+                struct shape_from_arrayT;
+            } // namespace details
+
+            template <typename T>
+            using shape_from_array = typename details::shape_from_arrayT<T>::type;
+        } // namespace shape
+        
+
+        namespace traits
+        {
+            template <concepts::Arr _T>
+            struct dimension<_T>;
+
+            template <concepts::Arr _T, t_dimension... K>
+            struct access<_T, K...>;
+
+            template <concepts::Arr _T, t_dimension K>
+            struct access<_T, K>;
+
+            template <concepts::Arr _T>
+            struct tag<_T>;
+
+            template <concepts::Arr _T>
+            struct data_type<_T>;
+
+            template <concepts::Arr _T>
+            struct coords_type<_T>;
+
+            template <concepts::Arr _T>
+            struct type_name<_T>;
+        } // namespace traits
+    } // namespace details
+} // namespace cpie
+
+#include "array.inl"
+#endif

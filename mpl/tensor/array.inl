@@ -1,5 +1,3 @@
-#ifndef PIE_GEOMETRY_MLP_TENSOR_ARRAY_HPP
-#define PIE_GEOMETRY_MLP_TENSOR_ARRAY_HPP
 
 #include <type_traits>
 #include <iostream>
@@ -66,9 +64,6 @@ namespace cpie
                     using type = push_front_t<typename shape_from_arrayT<_Arr>::type, N>;
                 };
             } // namespace details
-
-            template <typename T>
-            using shape_from_array = typename details::shape_from_arrayT<T>::type;
         } // namespace shape
         
 
@@ -148,4 +143,3 @@ namespace cpie
         } // namespace traits
     } // namespace details
 } // namespace cpie
-#endif

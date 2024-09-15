@@ -8,6 +8,7 @@
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/vec.hpp"
 #include "mpl/alg.hpp"
+#include "mpl/functional.hpp"
 
 namespace cpie
 {
@@ -97,7 +98,7 @@ namespace cpie
                 using result_type = mat4x4<compute_type>;
                 result_type result{m};
                 auto rcol3 = result.to_slice<lranges<lrange1<3>, lrange2<0, 4>>>();
-                alg::inplace_element_wise_op<alg::func_op::binary::assign>(rcol3, matrix_multiply(m, t));
+                alg::inplace_element_wise_op<functional::binary::assign>(rcol3, matrix_multiply(m, t));
                 return result_type{result};
             }
 

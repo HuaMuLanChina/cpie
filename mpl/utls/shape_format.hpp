@@ -8,6 +8,8 @@
 #include "mpl/mpl_common_defines.hpp"
 #include "virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
+#include "mpl/alg.hpp"
+#include "mpl/functional.hpp"
 #include "for_range_i.hpp"
 
 namespace cpie
@@ -99,8 +101,10 @@ namespace cpie
             } // namespace details
 
             template <typename _T>
-            constexpr std::string shape_format(const _T &v, size_t max_len)
+            constexpr std::string shape_format(const _T &v)
             {
+                auto max = alg::accumulate<functional::binary::acc_max_format_str_len>(v);
+                std::size_t max_len = std::format("{}", max).length();
                 return details::_shape_fomat(v, max_len);
             }
         } // namespace utls

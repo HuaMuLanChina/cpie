@@ -5,6 +5,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/slice.hpp"
 #include "mpl/math.hpp"
+#include "mpl/functional.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
 using namespace cpie::mpl;
@@ -264,7 +265,7 @@ void test_slice()
         auto view = t423.to_slice<slices213>();
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
-        alg::inplace_shape_broadcasting_op<alg::func_op::binary::assign>(view, 6);
+        alg::inplace_shape_broadcasting_op<functional::binary::assign>(view, 6);
         auto F = [&](auto i)
         {
             int n = i % 3;

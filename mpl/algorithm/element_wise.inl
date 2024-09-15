@@ -1,10 +1,7 @@
-#ifndef PIE_GEOMETRY_MPL_MATH_TENSOR_ELEMENT_WISE_HPP
-#define PIE_GEOMETRY_MPL_MATH_TENSOR_ELEMENT_WISE_HPP
 
 #include <type_traits>
-#include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
-#include "functional_op.hpp"
+#include "mpl/functional.hpp"
 
 namespace cpie
 {
@@ -79,4 +76,3 @@ namespace cpie
         } // namespace math
     } /*end mpl*/
 } /*end cpie*/
-#endif

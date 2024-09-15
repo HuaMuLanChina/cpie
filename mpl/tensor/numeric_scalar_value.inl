@@ -1,8 +1,3 @@
-#ifndef PIE_GEOMETRY_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HPP
-#define PIE_GEOMETRY_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HPP
-
-#include "concept.hpp"
-#include "shape.hpp"
 
 namespace cpie
 {
@@ -48,4 +43,3 @@ namespace cpie
 
     } // namespace mpl
 } // namespace cpie
-#endif
