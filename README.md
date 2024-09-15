@@ -12,7 +12,7 @@ shape概念一致
 只有1个轴的定义为vec
 
 #### 软件架构
-fashion的numpy配fashion的模板元functional,view,range等
+fashion的numpy配fashion的模板元functional,view等
 比较烧脑还在开发过程中...
 
 1.  使用大量模板元编程在编译期间处理shape信息以正确处理数据。

@@ -5,7 +5,7 @@
 #include "mpl/alg.hpp"
 #include "mpl/math.hpp"
 #include "mpl/shape.hpp"
-#include "point.hpp"
+#include "mpl/pointxx.hpp"
 
 #pragma region test_point
 void test_point2f()
@@ -20,8 +20,8 @@ void test_point2f()
 
     std::cout << std::endl;
     /*constructor*/
-    cpie::Point2f tp0;
-    cpie::Point2f tp1({.1f, 3.2f});
+    cpie::mpl::point2f tp0;
+    cpie::mpl::point2f tp1({.1f, 3.2f});
     std::cout << std::format("----{}----", typeid(tp0).name())  << std::endl;
     assert(tp1.x() == .1f);
     assert(tp1.y() == 3.2f);
@@ -66,8 +66,8 @@ void test_point3f()
 
     std::cout << std::endl;
     /*constructor*/
-    cpie::Point3f tp0;
-    cpie::Point3f tp1(2.1f, 3.1f, 4.1f);
+    cpie::mpl::point3f tp0;
+    cpie::mpl::point3f tp1(2.1f, 3.1f, 4.1f);
     std::cout << std::format("----{}----", typeid(tp0).name())  << std::endl;
     assert(tp1.x() == 2.1f);
     assert(tp1.y() == 3.1f);
@@ -118,8 +118,8 @@ void test_point4f()
 
     std::cout << std::endl;
     /*constructor*/
-    cpie::Point4f tp0{};
-    cpie::Point4f tp1(2.1f, 3.1f, 4.1f, 0.5f);
+    cpie::mpl::point4f tp0{};
+    cpie::mpl::point4f tp1(2.1f, 3.1f, 4.1f, 0.5f);
     std::cout << std::format("----{}----", typeid(tp0).name())  << std::endl;
     assert(tp0.x() == 0);
     assert(tp0.y() == 0);
@@ -256,8 +256,8 @@ void test_math()
     std::cout << std::endl;
     std::cout << "}----test_math----{" << std::endl;
 
-    cpie::Point3f tp0(x0, y0, z0);
-    cpie::Point3f tp1(x1, y1, z1);
+    cpie::mpl::point3f tp0(x0, y0, z0);
+    cpie::mpl::point3f tp1(x1, y1, z1);
 
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, 2.0f);
     std::cout << std::format("math::inplace_element_wise_op<std::plus>({}, {})", get_type_name(tp0) , get_type_name(2.0f))  << std::endl;
@@ -329,9 +329,9 @@ void test_math()
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    shape_idx::is_vector_v<cpie::Point3f>;
+    shape_idx::is_vector_v<cpie::mpl::point3f>;
     assert(cpie::mpl::math::dot(tp0, tp1) == dot);
-    cpie::Point3f r = cpie::mpl::math::cross(tp0, tp1);
+    cpie::mpl::point3f r = cpie::mpl::math::cross(tp0, tp1);
     assert(r.get<0>() == y0*z1 - y1*z0);
     assert(r.get<1>() == z0*x1 - z1*x0);
     assert(r.get<2>() == x0*y1 - x1*y0);
