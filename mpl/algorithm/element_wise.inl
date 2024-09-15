@@ -52,8 +52,6 @@ namespace cpie
             
             template <template <typename> class BinaryPred, typename T0, typename T1>
                 requires (shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> 
-                //   dimension<T1>::type shape<1> use brodcasting when dimension<T0>::type not shape<1>
-                // || shape_idx::is_shape_1_v<typename dimension<T1>::type> 
                 || std::is_arithmetic_v<T1>)
             inline constexpr void inplace_element_wise_op(T0 &p, const T1 &v)
             {

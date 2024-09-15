@@ -69,7 +69,7 @@ static void test_static()
 void test_matrix()
 {
     using namespace matrixT_test_data;
-    using namespace shape_slc;
+    using namespace views::shape_slc;
 
     m34 a(range);
     m43 b(range);

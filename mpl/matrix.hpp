@@ -1,5 +1,5 @@
-#ifndef PIE_GEOMETRY_MLP_MATRIX_HPP
-#define PIE_GEOMETRY_MLP_MATRIX_HPP
+#ifndef CPIE_MLP_MATRIX_HPP
+#define CPIE_MLP_MATRIX_HPP
 
 #include "virtual_primary_template.hpp"
 #include "tensor.hpp"
@@ -22,26 +22,13 @@ namespace cpie
             namespace details
             {
                 template <typename T>
-                struct is_matrixT : std::false_type
-                {
-                };
-
-                template <t_dimension M, t_dimension N>
-                struct is_matrixT<shape<M, N>> : std::true_type
-                {
-                };
+                struct is_matrixT;
 
                 template <typename _Tsl, typename _Tsr>
-                struct is_shape_can_do_matrix_multT
-                {
-                    static constexpr bool value = std::is_same_v<back_t<_Tsl>, front_t<_Tsr>>;
-                };
+                struct is_shape_can_do_matrix_multT;
 
                 template <typename _Tsl, typename _Tsr>
-                struct result_shape_of_matrix_multiplyT
-                {
-                    using type = concatenate_t<idx_seq::pop_back_t<_Tsl>, idx_seq::pop_front_t<_Tsr>>;
-                };
+                struct result_shape_of_matrix_multiplyT;
             } // namespace details
 
             template <typename _Tsl, typename _Tsr>
@@ -69,5 +56,7 @@ namespace cpie
 
     } // namespace mpl
 } // namespace cpie
+
+#include "matrix.inl"
 
 #endif

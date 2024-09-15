@@ -10,84 +10,30 @@ namespace cpie
         namespace type_list
         {
             template <typename... Types>
-            struct typelist
-            {
-                _NODISCARD static constexpr size_t size() noexcept
-                {
-                    return sizeof...(Types);
-                }
-            };
+            struct typelist;
 
             namespace details
             {
                 template <typename List>
                 struct FrontT;
 
-                template <typename Head, typename... Tails>
-                struct FrontT<typelist<Head, Tails...>>
-                {
-                    using type = Head;
-                };
-
                 template <typename List, typename T>
                 struct PushFrontT;
-
-                template <typename NewHead, typename... Types>
-                struct PushFrontT<typelist<Types...>, NewHead>
-                {
-                    using type = typelist<NewHead, Types...>;
-                };
 
                 template <typename List>
                 struct PopFrontT;
 
-                template <typename Head, typename... Types>
-                struct PopFrontT<typelist<Head, Types...>>
-                {
-                    using type = typelist<Types...>;
-                };
-
                 template <typename List, typename T>
                 struct PushBackT;
 
-                template <typename T, typename... Types>
-                struct PushBackT<typelist<Types...>, T>
-                {
-                    using type = typelist<Types..., T>;
-                };
-
                 template <typename List, int N>
-                struct NthT : public NthT<typename PopFrontT<List>::type, N - 1>
-                {
-                };
-
-                template <typename List>
-                struct NthT<List, 0> : public FrontT<List>
-                {
-                };
+                struct NthT;
 
                 template <typename List0, typename List1>
-                struct concatenateT
-                {
-                };
-
-                template <typename... Types0, typename... Types1>
-                struct concatenateT<typelist<Types0...>, typelist<Types1...>>
-                {
-                    using type = typelist<Types0..., Types1...>;
-                };
+                struct concatenateT;
 
                 template <typename T, size_t Repeat>
-                struct repeatT
-                {
-                    using type = typename PushBackT<typename repeatT<T, Repeat - 1>::type, T>::type;
-                };
-
-                template <typename T>
-                struct repeatT<T,0>
-                {
-                    using type = typelist<>;
-                };
+                struct repeatT;
             }
 
             template <typename List>
@@ -114,5 +60,7 @@ namespace cpie
         } // namespace TypeList
     } // namespace mpl
 } // namespace cpie
+
+#include "type_list.inl"
 
 #endif

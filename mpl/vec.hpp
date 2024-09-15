@@ -1,5 +1,5 @@
-#ifndef PIE_GEOMETRY_MLP_VEC_HPP
-#define PIE_GEOMETRY_MLP_VEC_HPP
+#ifndef CPIE_MLP_VEC_HPP
+#define CPIE_MLP_VEC_HPP
 
 #include "virtual_primary_template.hpp"
 #include "tensor.hpp"
@@ -36,40 +36,35 @@ namespace cpie
         {
             namespace details
             {
-                 template <typename T>
-                struct is_vectorT : std::false_type
-                {
-                };
+                template <typename T>
+                struct is_vectorT;
 
                 template <t_dimension Dim>
-                // requires shape_requires::gt_than<Dim, 1>::value
-                struct is_vectorT<shape_idx::shape<Dim>> : std::true_type
-                {
-                };
+                struct is_vectorT<shape_idx::shape<Dim>>;
             }
 
             template <typename _Tshape>
             inline constexpr bool is_vector_v = details::is_vectorT<_Tshape>::value;
         } // namespace shape_idx
-        
-
 
         namespace concepts
         {
-            template<typename T>
+            template <typename T>
             concept PieVec = shape_idx::is_vector_v<dimension_t<T>>;
 
-            template<typename T>
+            template <typename T>
             concept PieVec4 = std::is_same_v<dimension_t<T>, shape_idx::shape<4>>;
 
-            template<typename T>
+            template <typename T>
             concept PieVec3 = std::is_same_v<dimension_t<T>, shape_idx::shape<3>>;
 
-            template<typename T>
+            template <typename T>
             concept PieVec2 = std::is_same_v<dimension_t<T>, shape_idx::shape<2>>;
         }
 
     } // namespace mpl
 } // namespace cpie
+
+#include "vec.inl"
 
 #endif

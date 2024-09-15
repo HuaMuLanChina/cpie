@@ -12,7 +12,6 @@ namespace cpie
         namespace views
         {
             template <typename T, typename... _Tslices>
-            // requires(dimension_t<T>::size() == sizeof...(_Tslices))
             class slice_view<T, type_list::typelist<_Tslices...>>
             {
                 using slices = type_list::typelist<_Tslices...>;
@@ -68,7 +67,6 @@ namespace cpie
             };
 
             template <typename T, typename... _Tslices>
-            // requires(dimension_t<T>::size() == sizeof...(_Tslices))
             class const_slice_view<T, type_list::typelist<_Tslices...>>
             {
                 using slices = type_list::typelist<_Tslices...>;

@@ -8,322 +8,127 @@ namespace cpie
 {
     namespace mpl
     {
-        namespace shape_slc
+        namespace views
         {
-            namespace details
+            namespace shape_slc
             {
-                struct slice_defaultT;
-
-                template <typename _From, typename _To = void, typename _Step = void>
-                struct sliceT;
-
-                template <t_dimension _From, t_dimension _To, t_dimension _Step>
-                struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_dimension, _Step>>
+                namespace details
                 {
-                    static constexpr bool is_contiguous = false;
-                    _NODISCARD static constexpr size_t size() noexcept
-                    {
-                        return (_To - _From - 1) / _Step + 1;
-                    }
-                };
+                    struct slice_defaultT;
 
-                template <t_dimension _From, t_dimension _To>
-                struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_dimension, 1>>
-                {
-                    static constexpr bool is_contiguous = true;
-                    _NODISCARD static constexpr size_t size() noexcept
-                    {
-                        return (_To - _From);
-                    }
-                };
+                    template <typename _From, typename _To = void, typename _Step = void>
+                    struct sliceT;
 
-                template <t_dimension... _Indices>
-                struct sliceT<idx_seq::idx_sequence<t_dimension, _Indices...>, void, void>
-                {
-                    static constexpr bool is_contiguous = false; // to do : is_contigous_sequence ?
-                    static constexpr t_dimension Idx[sizeof...(_Indices)] = {_Indices...};
-                    _NODISCARD static constexpr size_t size() noexcept
-                    {
-                        return sizeof...(_Indices);
-                    }
-                };
+                    template <t_dimension... Idx>
+                    struct idx_2_slicesT;
 
-                template <t_dimension... Idx>
-                struct idx_2_slicesT
-                {
-                };
+                    template <typename Ishape>
+                    struct select_2_slicesT;
+                    
+                    template <typename Tshape, t_dimension... Iselect>
+                    struct slice_selectT;
 
-                template <t_dimension IHead, t_dimension... ITails>
-                struct idx_2_slicesT<IHead, ITails...>
-                {
-                    using _slice = sliceT<
-                        std::integral_constant<t_dimension, IHead>,
-                        std::integral_constant<t_dimension, IHead + 1>,
-                        std::integral_constant<t_dimension, 1>>;
-                    using type = type_list::push_front_t< typename idx_2_slicesT<ITails...>::type, _slice>;
-                };
+                    template <typename Tshape, typename _Tslices>
+                    struct slice_shapeT;
 
-                template <t_dimension ILast>
-                struct idx_2_slicesT<ILast>
-                {
-                    using _slice = sliceT<
-                        std::integral_constant<t_dimension, ILast>,
-                        std::integral_constant<t_dimension, ILast + 1>,
-                        std::integral_constant<t_dimension, 1>>;
-                    using type = type_list::typelist<_slice>;
-                };
-
-                template <typename Ishape>
-                struct select_2_slicesT
-                {
-                };
-
-                template <t_dimension... Idx>
-                struct select_2_slicesT<shape_idx::select<Idx...>>
-                {
-                    using type = typename idx_2_slicesT<Idx...>::type;
-                };
-
-                template <typename Tshape, t_dimension... Iselect>
-                struct slice_selectT
-                {
-                    using _fronts = typename idx_2_slicesT<Iselect...>::type;
-                    using _backs = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iselect)>;
-                    using type = type_list::concatenate_t<_fronts, _backs>;
-                };
+                    /*!
+                    \brief 对Tshape进行Tslices切片后进行Tselect访问 map_slice_i_2_base_i_t::type是相对于原数据的Tselect
+                    \details
+                    // Tshape = <4,2,3> Tslices = <1,3,1>,<1,2,3>,[0,2,2,1] to slice_shape_t<slices>::type=shape<2,1,4> with Tselect = <1,0,2>  select Tshape with <2,1,2>
+                    //[0,1,2,3]               [0,1]                 [0,1,2]         Tshape   shape range [0,4) [0,2) [0,3)
+                    //  [1,2]=slice<1,3,1>      [1]=slice<1,2,3>  as[0,2,2,1]       sliced range
+                    //     1                     0                       2          Tselect = <1,0,2>
+                    //     *=2                   *=1                     *=2
+                    //
+                    in numpy like:
+                        >>> a = np.arange(24)
+                        >>> b= a.reshape(4,2,3)
+                        >>> c = b[1:3:1,1:2:3,[0,2,2,1]]
+                        >>> c.shape
+                        (2, 1, 4)
+                        >>> c[1,0,2]
+                        np.int64(17)
+                        >>> b[2,1,2]
+                        np.int64(17)
+                    \ingroup geometry
+                    \tparam Tshape 数据类型
+                    \tparam Tslices 坐标类型 example cs::cartesian
+                    \tparam Tselect 数据维度
+                    \tparam axis
+                    */
+                    template <typename Tshape, typename Tslices, typename Tselect, size_t axis = Tshape::size() - 1>
+                    struct map_shape_2_sliceT;
+                } // namespace details
 
                 template <typename Tshape, typename _Tslices>
-                struct slice_shapeT
-                {
-                };
-
-                template <t_dimension _Tshape_head, t_dimension... _Tshape_tails, typename _Tslice_head, typename... _Tslice_tails>
-                struct slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_head, _Tshape_tails...>, type_list::typelist<_Tslice_head, _Tslice_tails...>>
-                {
-                    using _recursive = typename slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_tails...>, type_list::typelist<_Tslice_tails...>>::type;
-                    using type = shape_idx::push_front_t<_recursive, _Tslice_head::size()>;
-                };
+                using slice_shape_t = typename details::slice_shapeT<Tshape, _Tslices>::type;
 
                 /*!
-                \brief specialize for slice_default to select all elements as it is was;
+                \brief 用Tslices对Tshape进行剪切后选取Tselect对应到没有剪切的Tshape中的选取类型
                 \details slicing
-                \tparam _Tshape_head
-                \tparam _Tshape_tails
-                \tparam _Tslice_tails
+                \tparam Tshape
+                \tparam Tslices
+                \tparam Tselect
                 */
-                template <t_dimension _Tshape_head, t_dimension... _Tshape_tails, typename... _Tslice_tails>
-                struct slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_head, _Tshape_tails...>, type_list::typelist<slice_defaultT, _Tslice_tails...>>
-                {
-                    using _recursive = typename slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_tails...>, type_list::typelist<_Tslice_tails...>>::type;
-                    using type = shape_idx::push_front_t<_recursive, _Tshape_head>;
-                };
-
-                template <>
-                struct slice_shapeT<idx_seq::idx_sequence<t_dimension>, type_list::typelist<>>
-                {
-                    using type = idx_seq::idx_sequence<t_dimension>;
-                };
+                template <typename Tshape, typename Tslices, typename Tselect>
+                using map_slice_i_2_base_i_t = typename details::map_shape_2_sliceT<Tshape, Tslices, Tselect>::type;
 
                 /*!
-                \brief 对Tshape进行Tslices切片后进行Tselect访问 map_slice_i_2_base_i_t::type是相对于原数据的Tselect
-                \details
-                // Tshape = <4,2,3> Tslices = <1,3,1>,<1,2,3>,[0,2,2,1] to slice_shape_t<slices>::type=shape<2,1,4> with Tselect = <1,0,2>  select Tshape with <2,1,2>
-                //[0,1,2,3]               [0,1]                 [0,1,2]         Tshape   shape range [0,4) [0,2) [0,3)
-                //  [1,2]=slice<1,3,1>      [1]=slice<1,2,3>  as[0,2,2,1]       sliced range
-                //     1                     0                       2          Tselect = <1,0,2>
-                //     *=2                   *=1                     *=2
-                //
-                in numpy like:
-                    >>> a = np.arange(24)
-                    >>> b= a.reshape(4,2,3)
-                    >>> c = b[1:3:1,1:2:3,[0,2,2,1]]
-                    >>> c.shape
-                    (2, 1, 4)
-                    >>> c[1,0,2]
-                    np.int64(17)
-                    >>> b[2,1,2]
-                    np.int64(17)
-                \ingroup geometry
-                \tparam Tshape 数据类型
-                \tparam Tslices 坐标类型 example cs::cartesian
-                \tparam Tselect 数据维度
-                \tparam axis
+                \brief slice From:To:Step
+                \details slicing
+                \tparam From
+                \tparam To
+                \tparam Step
                 */
-                template <typename Tshape, typename Tslices, typename Tselect, size_t axis = Tshape::size() - 1>
-                struct map_shape_2_sliceT;
+                template <t_dimension From, t_dimension To, t_dimension Step>
+                using lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, Step>>;
 
-                template <
-                    t_dimension _Tshape_head, t_dimension... _Tshape_tails,
-                    t_dimension _From, t_dimension _To, t_dimension _Step, typename... _Tslice_tails,
-                    t_dimension _Tslect_head, t_dimension... _Tslect_tails, size_t axis>
-                struct map_shape_2_sliceT<
-                    shape_idx::shape<_Tshape_head, _Tshape_tails...>,
-                    type_list::typelist<sliceT<
-                                            std::integral_constant<t_dimension, _From>,
-                                            std::integral_constant<t_dimension, _To>,
-                                            std::integral_constant<t_dimension, _Step>>,
-                                        _Tslice_tails...>,
-                    shape_idx::select<_Tslect_head, _Tslect_tails...>, axis>
-                //_Tshape_head > _Tslect_head
-                {
-                    // static constexpr t_dimension _Off = _Tslect_head * _Step + _From;
-                    using _nextshape = shape_idx::shape<_Tshape_tails...>;
-                    using _nextslice = type_list::typelist<_Tslice_tails...>;
-                    using _nextselect = shape_idx::select<_Tslect_tails...>;
-                    using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
-                    using type = shape_idx::push_front_t<_back, _Tslect_head * _Step + _From>;
-                };
+                /*!
+                \brief slice From:To:1
+                \details slicing
+                \tparam From
+                \tparam To
+                \tparam Step
+                */
+                template <t_dimension From, t_dimension To>
+                using lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, 1>>;
 
-                template <
-                    t_dimension _Tshape_head,
-                    t_dimension _From, t_dimension _To, t_dimension _Step,
-                    t_dimension _Tslect_head>
-                struct map_shape_2_sliceT<
-                    shape_idx::shape<_Tshape_head>,
-                    type_list::typelist<sliceT<
-                        std::integral_constant<t_dimension, _From>,
-                        std::integral_constant<t_dimension, _To>,
-                        std::integral_constant<t_dimension, _Step>>>,
-                    shape_idx::select<_Tslect_head>, 0>
-                //_Tshape_head > _Tslect_head
-                {
-                    using type = shape_idx::select<_Tslect_head * _Step + _From>;
-                };
+                /*!
+                \brief slice From:From+1:1  only select index From within the aix;
+                \details slicing
+                \tparam index
+                */
+                template <t_dimension From>
+                using lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_dimension, 1>>;
 
-                template <
-                    t_dimension _Tshape_head, t_dimension... _Tshape_tails,
-                    typename... _Tslice_tails,
-                    t_dimension _Tslect_head, t_dimension... _Tslect_tails, size_t axis>
-                struct map_shape_2_sliceT<
-                    shape_idx::shape<_Tshape_head, _Tshape_tails...>,
-                    type_list::typelist<slice_defaultT, _Tslice_tails...>,
-                    shape_idx::select<_Tslect_head, _Tslect_tails...>, axis>
-                //_Tshape_head > _Tslect_head
-                {
-                    using _nextshape = shape_idx::shape<_Tshape_tails...>;
-                    using _nextslice = type_list::typelist<_Tslice_tails...>;
-                    using _nextselect = shape_idx::select<_Tslect_tails...>;
-                    using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
-                    using type = shape_idx::push_front_t<_back, _Tslect_head>;
-                };
+                using lrange0 = details::slice_defaultT;
 
-                template <
-                    t_dimension _Tshape_head,
-                    t_dimension _Tslect_head>
-                struct map_shape_2_sliceT<
-                    shape_idx::shape<_Tshape_head>,
-                    type_list::typelist<slice_defaultT>,
-                    shape_idx::select<_Tslect_head>, 0>
-                //_Tshape_head > _Tslect_head
-                {
-                    using type = shape_idx::select<_Tslect_head>;
-                };
+                /*!
+                \brief indexing [[idx0,idx1,idx2...]] select the indexed dim within the aix;
+                \details slicing
+                \tparam From
+                \tparam To
+                \tparam Step
+                */
+                template <t_dimension... idx>
+                using lrangeN = details::sliceT<idx_seq::idx_sequence<t_dimension, idx...>, void, void>;
 
-                template <
-                    t_dimension _Tshape_head, t_dimension... _Tshape_tails,
-                    t_dimension... _Indices, typename... _Tslice_tails,
-                    t_dimension _Tslect_head, t_dimension... _Tslect_tails, size_t axis>
-                struct map_shape_2_sliceT<
-                    shape_idx::shape<_Tshape_head, _Tshape_tails...>,
-                    type_list::typelist<sliceT<
-                                            idx_seq::idx_sequence<t_dimension, _Indices...>,
-                                            void,
-                                            void>,
-                                        _Tslice_tails...>,
-                    shape_idx::select<_Tslect_head, _Tslect_tails...>, axis>
-                //_Tshape_head > _Tslect_head
-                {
-                    static constexpr t_dimension _Off = idx_seq::nth_t<idx_seq::idx_sequence<t_dimension, _Indices...>, _Tslect_head>::value;
-                    using _nextshape = shape_idx::shape<_Tshape_tails...>;
-                    using _nextslice = type_list::typelist<_Tslice_tails...>;
-                    using _nextselect = shape_idx::select<_Tslect_tails...>;
-                    using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
-                    using type = shape_idx::push_front_t<_back, _Off>;
-                };
+                template <typename... slices>
+                using lranges = type_list::typelist<slices...>;
 
-                template <
-                    t_dimension _Tshape_head,
-                    t_dimension... _Indices,
-                    t_dimension _Tslect_head>
-                struct map_shape_2_sliceT<
-                    shape_idx::shape<_Tshape_head>,
-                    type_list::typelist<sliceT<
-                        idx_seq::idx_sequence<t_dimension, _Indices...>,
-                        void,
-                        void>>,
-                    shape_idx::select<_Tslect_head>, 0>
-                //_Tshape_head > _Tslect_head
-                {
-                    using type = shape_idx::select<idx_seq::nth_t<idx_seq::idx_sequence<t_dimension, _Indices...>, _Tslect_head>::value>;
-                };
-            } // namespace details
+                template <t_dimension... Idx>
+                using _lranges_of_range1_from_idx = typename details::idx_2_slicesT<Idx...>::type;
 
-            template <typename Tshape, typename _Tslices>
-            using slice_shape_t = typename details::slice_shapeT<Tshape, _Tslices>::type;
+                template <typename Tselect>
+                using _lranges_of_range1_from_select = typename details::select_2_slicesT<Tselect>::type;
 
-            /*!
-            \brief 用Tslices对Tshape进行剪切后选取Tselect对应到没有剪切的Tshape中的选取类型
-            \details slicing
-            \tparam Tshape
-            \tparam Tslices
-            \tparam Tselect
-            */
-            template <typename Tshape, typename Tslices, typename Tselect>
-            using map_slice_i_2_base_i_t = typename details::map_shape_2_sliceT<Tshape, Tslices, Tselect>::type;
+                template <typename Tshape, t_dimension... I>
+                using lranges_from_idx = typename details::slice_selectT<Tshape, I...>::type;
+            }
+        }// namespace views
+    } // namespace mpl
+}// namespace cpie
 
-            /*!
-            \brief slice From:To:Step
-            \details slicing
-            \tparam From
-            \tparam To
-            \tparam Step
-            */
-            template <t_dimension From, t_dimension To, t_dimension Step>
-            using lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, Step>>;
-
-            /*!
-            \brief slice From:To:1
-            \details slicing
-            \tparam From
-            \tparam To
-            \tparam Step
-            */
-            template <t_dimension From, t_dimension To>
-            using lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, 1>>;
-
-            /*!
-            \brief slice From:From+1:1  only select index From within the aix;
-            \details slicing
-            \tparam index
-            */
-            template <t_dimension From>
-            using lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_dimension, 1>>;
-
-            using lrange0 = details::slice_defaultT;
-
-            /*!
-            \brief indexing [[idx0,idx1,idx2...]] select the indexed dim within the aix;
-            \details slicing
-            \tparam From
-            \tparam To
-            \tparam Step
-            */
-            template <t_dimension... idx>
-            using lrangeN = details::sliceT<idx_seq::idx_sequence<t_dimension, idx...>, void, void>;
-
-            template <typename... slices>
-            using lranges = type_list::typelist<slices...>;
-
-            template <t_dimension... Idx>
-            using _lranges_of_range1_from_idx = typename details::idx_2_slicesT<Idx...>::type;
-
-            template <typename Tselect>
-            using _lranges_of_range1_from_select = typename details::select_2_slicesT<Tselect>::type;
-
-            template <typename Tshape, t_dimension... I>
-            using lranges_from_idx = typename details::slice_selectT<Tshape, I...>::type;
-        }
-    }
-}
+#include "slice.inl"
 
 #endif

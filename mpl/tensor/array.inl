@@ -65,7 +65,6 @@ namespace cpie
                 };
             } // namespace details
         } // namespace shape
-        
 
         namespace traits
         {
@@ -76,7 +75,7 @@ namespace cpie
             };
 
             template <concepts::Arr _T, t_dimension... K>
-            requires(sizeof...(K) > 1)&&(dimension_t<_T>::size() == sizeof...(K))
+                requires(sizeof...(K) > 1) && (dimension_t<_T>::size() == sizeof...(K))
             struct access<_T, K...>
             {
                 using value_type = typename coords_type<_T>::type;
@@ -93,7 +92,7 @@ namespace cpie
             };
 
             template <concepts::Arr _T, t_dimension K>
-            requires(shape_idx::prod_v<dimension_t<_T>> > K)
+                requires(shape_idx::prod_v<dimension_t<_T>> > K)
             struct access<_T, K>
             {
                 using value_type = typename coords_type<_T>::type;

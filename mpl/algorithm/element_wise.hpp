@@ -11,6 +11,8 @@ namespace cpie
         namespace alg
         {
             template <template <typename> class BinaryPred, typename T0, typename T1>
+                requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type>
+                         || std::is_arithmetic_v<T1>)
             inline constexpr void inplace_element_wise_op(T0 &p, const T1 &v);
 
             template <template <typename> class UnaryPred, typename T0>

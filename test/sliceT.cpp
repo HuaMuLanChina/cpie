@@ -34,7 +34,7 @@ namespace sliceT_test_data
 
 static void test_static()
 {
-    using namespace shape_slc;
+    using namespace views::shape_slc;
     using namespace type_list;
 
     static_assert(std::is_same_v<_lranges_of_range1_from_idx<1, 2, 3>, typelist<lrange1<1>, lrange1<2>, lrange1<3>>>);

@@ -21,7 +21,6 @@ namespace cpie
             template <typename T>
             using shape_from_array = typename details::shape_from_arrayT<T>::type;
         } // namespace shape
-        
 
         namespace traits
         {
@@ -29,9 +28,11 @@ namespace cpie
             struct dimension<_T>;
 
             template <concepts::Arr _T, t_dimension... K>
+                requires(sizeof...(K) > 1) && (dimension_t<_T>::size() == sizeof...(K))
             struct access<_T, K...>;
 
             template <concepts::Arr _T, t_dimension K>
+                requires(shape_idx::prod_v<dimension_t<_T>> > K)
             struct access<_T, K>;
 
             template <concepts::Arr _T>

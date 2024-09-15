@@ -12,9 +12,11 @@ namespace cpie
         namespace views
         {
             template <typename T, typename slices>
+                requires(dimension_t<T>::size() == slices::size())
             class slice_view;
 
             template <typename T, typename slices>
+                requires(dimension_t<T>::size() == slices::size())
             class const_slice_view;
         } // namespace views
 
@@ -67,6 +69,6 @@ namespace cpie
     }
 }
 
-#include"slice_view.inl"
+#include "slice_view.inl"
 
 #endif
