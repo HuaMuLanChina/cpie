@@ -84,7 +84,7 @@ namespace cpie
                 {
                     using type = typelist<>;
                 };
-            }
+            }//namespace details
         } // namespace TypeList
     } // namespace mpl
 } // namespace cpie

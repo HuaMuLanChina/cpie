@@ -91,7 +91,7 @@ namespace cpie
                 using compute_type = std::common_type_t<Coords_Type_mat, Coords_Type_vec>;
                 using result_type = mat4x4<compute_type>;
                 result_type result{m};
-                auto rcol3 = result.to_slice<lranges<lrange1<3>, lrange2<0, 4>>>();
+                auto rcol3 = slice<lranges<lrange1<3>, lrange2<0, 4>>>(result);
                 alg::inplace_element_wise_op<functional::binary::assign>(rcol3, matrix_multiply(m, t));
                 return result_type{result};
             }

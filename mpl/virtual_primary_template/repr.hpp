@@ -7,19 +7,15 @@ namespace cpie
     {
         namespace traits
         {
-            /*
-                Dimension of point
-            */
             template <typename T>
-            struct repr
-            {
-            };
+            struct repr;
         }
 
         template <typename T>
-        struct repr : traits::repr<std::remove_cvref_t<T>>
-        {
-        };
+        constexpr void repr(const T&v);
     }
 }
+
+#include "repr.inl"
+
 #endif

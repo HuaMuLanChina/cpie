@@ -37,6 +37,12 @@ namespace cpie
             }
 
             template <typename List>
+            constexpr bool is_list_v = false;
+
+            template <typename... Types>
+            constexpr bool is_list_v<typelist<Types...>> = true;
+
+            template <typename List>
             using front_t = typename details::FrontT<List>::type;
 
             template <typename List, typename T>
@@ -58,6 +64,13 @@ namespace cpie
             using repeat_t = typename details::repeatT<T, N>::type;
             
         } // namespace TypeList
+
+        namespace concepts
+        {
+            template<typename List>
+            concept PieTypeList = type_list::is_list_v<List>;
+        } // namespace concepts
+        
     } // namespace mpl
 } // namespace cpie
 

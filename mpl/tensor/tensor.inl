@@ -1,9 +1,10 @@
 #include <initializer_list>
 #include <algorithm>
-#include "slice_view.hpp"
+#include "views/slice_view.hpp"
 #include "to_range.hpp"
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/utls/shape_format.hpp"
+#include "virtual_primary_template.hpp"
 
 namespace cpie
 {
@@ -155,21 +156,6 @@ namespace cpie
                 }
             };
 
-            // /// @brief support shape<1> tensor as numeric_scalar_value when doing math
-            // template <typename Coords_Type, typename Coords_Sys, mem_order order, t_dimension... K>
-            // struct access<tensor<Coords_Type, shape_idx::shape<1>, Coords_Sys, order>, K...>
-            // {
-            //     static constexpr auto get(const tensor<Coords_Type, shape_idx::shape<1>, Coords_Sys, order> &p)
-            //     {
-            //         return p.template get<0>();
-            //     }
-
-            //     static void set(tensor<Coords_Type, shape_idx::shape<1>, Coords_Sys, order> &p, const Coords_Type &v)
-            //     {
-            //         p.template set<K...>(v);
-            //     }
-            // };
-
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct tag<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
@@ -209,7 +195,6 @@ namespace cpie
             {
                 constexpr static void print(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
                 {
-                    std::cout << type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>::name() << std::endl;
                     std::cout << utls::shape_format(v) << std::endl;
                 }
             };

@@ -140,5 +140,36 @@ namespace cpie
                 }
             };
         } // namespace traits
+
+        // namespace views
+        // {
+        //     template <concepts::Arr _T>
+        //     struct make_slice_view<_T>
+        //     {
+        //         template <typename _Tslices>
+        //         constexpr static auto make_view(_T &v)
+        //         {
+        //             return slice_view<_T,_Tslices>(v);
+        //         }
+        //     };
+
+        //     template <concepts::Arr _T>
+        //     struct make_const_slice_view<_T>
+        //     {
+        //         template <typename _Tslices>
+        //         constexpr static auto make_view(const _T &v)
+        //         {
+        //             return const_slice_view<_T,_Tslices>(v);
+        //         }
+        //     };
+
+        //     template <concepts::Arr _T>
+        //     struct make_reshape_view<_T>
+        //     {};
+
+        //     template <concepts::Arr _T>
+        //     struct make_const_reshape_view<_T>
+        //     {};
+        // } /*end views*/
     } // namespace details
 } // namespace cpie

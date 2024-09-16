@@ -2,5 +2,5 @@
 #include "mpl/tensor/numeric_scalar_value.hpp"
 #include "mpl/tensor/array.hpp"
 #include "mpl/tensor/identity.hpp"
-#include "mpl/tensor/slice_view.hpp"
+#include "mpl/tensor/views/slice_view.hpp"
 #include "mpl/tensor/to_range.hpp"

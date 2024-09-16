@@ -146,6 +146,23 @@ void test_slice()
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));
         }
     }
+    //slice slice view
+    {
+        T423 s423(row_major);
+        using testShape = shape_idx::shape<4, 2, 3>;
+        using slc131 = shape_slc::lrange2<1, 3>;
+        using slc0221 = shape_slc::lrangeN<0, 2, 2, 1>;
+        using slices = shape_slc::lranges<slc131, shape_slc::lrange0, slc0221>;
+        auto sview = slice<slices>(s423);
+        
+        {
+            using slectI = shape_idx::shape<0, 0, 0>;
+            using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, slices, slectI>;
+            assert((get<slectI>(sview)) == (get<mapI>(s423)));
+            auto to_v = s423.to_slice<slices>();
+            assert((get<slectI>(to_v)) == (get<mapI>(s423)));
+        }
+    }
     // slice view traits
     {
         using namespace shape_slc;

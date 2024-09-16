@@ -37,21 +37,21 @@ static void test_repr()
     {
         using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 4>>;
         T t0(row_major);
-        repr<T>::print(t0);
+        repr(t0);
     }
 
     {
         using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 2, 2>>;
         T t0(row_major);
         alg::inplace_element_wise_op<std::divides>(t0,5);
-        repr<T>::print(t0);
+        repr(t0);
     }
 
     {
         using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 1, 2, 2>>;
         T t0(row_major);
         alg::inplace_element_wise_op<std::divides>(t0,3);
-        repr<T>::print(t0);
+        repr(t0);
     }
 }
 
