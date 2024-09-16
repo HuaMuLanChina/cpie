@@ -65,6 +65,12 @@ namespace cpie
 
             template <typename T, typename slices>
             struct type_name<const_slice_view<T, slices>>;
+
+            template <typename T, typename slices>
+            struct repr<slice_view<T, slices>>;
+
+            template <typename T, typename slices>
+            struct repr<const_slice_view<T, slices>>;
         } // namespace traits
     }
 }

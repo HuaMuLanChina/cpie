@@ -9,6 +9,7 @@
 #include "vecT.hpp"
 #include "accumulateT.hpp"
 #include "for_shape_iT.hpp"
+#include "shape_viewT.hpp"
 
 int main()
 {
@@ -22,4 +23,5 @@ int main()
     test_slice();
     test_array();
     test_tensor();
+    test_shape_view();
 }

@@ -34,6 +34,11 @@ void test_shape_view()
         
         auto reshape_view_slice =  slice<slices>(t243);
         auto creshape_view_slice =  cslice<slices>(t243);
+
+        repr(t);
+        repr(t243);
+        repr(reshape_view_slice);
+        repr(creshape_view_slice);
     }
 
 }

@@ -185,7 +185,7 @@ namespace cpie
             {
                 inline constexpr static const std::string name()
                 {
-                    const std::string a = type_name<dimension_t<T>>::name();
+                    const std::string a = type_name<Tshape>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
                     const std::string c = "reshape:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
@@ -198,11 +198,29 @@ namespace cpie
             {
                 inline constexpr static const std::string name()
                 {
-                    const std::string a = type_name<dimension_t<T>>::name();
+                    const std::string a = type_name<Tshape>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
                     const std::string c = "reshape:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
+                }
+            };
+
+            template <typename T, typename Tshape>
+            struct repr<shape_view<T, Tshape>>
+            {
+                constexpr static std::string str(const shape_view<T, Tshape> &v)
+                {
+                    return utls::shape_format(v);
+                }
+            };
+
+            template <typename T, typename Tshape>
+            struct repr<const_shape_view<T, Tshape>>
+            {
+                constexpr static std::string str(const const_shape_view<T, Tshape> &v)
+                {
+                    return utls::shape_format(v);
                 }
             };
         } // namespace traits

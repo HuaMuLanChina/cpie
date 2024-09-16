@@ -2,6 +2,7 @@
 #include "shape.hpp"
 #include "slice.hpp"
 #include "virtual_primary_template.hpp"
+#include "mpl/utls/shape_format.hpp"
 
 namespace cpie
 {
@@ -201,7 +202,7 @@ namespace cpie
             {
                 inline constexpr static const std::string name()
                 {
-                    const std::string a = type_name<dimension_t<T>>::name();
+                    const std::string a = type_name<slice_view<T, slices>::shape>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
                     const std::string c = "slice:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
@@ -214,11 +215,29 @@ namespace cpie
             {
                 inline constexpr static const std::string name()
                 {
-                    const std::string a = type_name<dimension_t<T>>::name();
+                    const std::string a = type_name<const_slice_view<T, slices>::shape>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
                     const std::string c = "slice:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
+                }
+            };
+
+            template <typename T, typename slices>
+            struct repr<slice_view<T, slices>>
+            {
+                constexpr static std::string str(const slice_view<T, slices> &v)
+                {
+                    return utls::shape_format(v);
+                }
+            };
+
+            template <typename T, typename slices>
+            struct repr<const_slice_view<T, slices>>
+            {
+                constexpr static std::string str(const const_slice_view<T, slices> &v)
+                {
+                    return utls::shape_format(v);
                 }
             };
         } // namespace traits

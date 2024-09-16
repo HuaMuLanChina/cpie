@@ -79,6 +79,12 @@ namespace cpie
 
             template <typename T, typename Tshape>
             struct type_name<const_shape_view<T, Tshape>>;
+
+            template <typename T, typename Tshape>
+            struct repr<shape_view<T, Tshape>>;
+
+            template <typename T, typename Tshape>
+            struct repr<const_shape_view<T, Tshape>>;
         } // namespace traits
     }
 }
