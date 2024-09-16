@@ -18,24 +18,6 @@ namespace cpie
             template <typename T, typename slices>
                 requires(dimension_t<T>::size() == slices::size())
             class const_slice_view;
-
-            template <typename T, typename slices>
-            struct make_slice_view<slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct make_slice_view<const_slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct make_const_slice_view<const_slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct make_reshape_view<slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct make_reshape_view<const_slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct make_const_reshape_view<const_slice_view<T, slices>>;
         } // namespace views
 
         namespace traits
