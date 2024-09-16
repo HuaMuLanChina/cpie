@@ -39,6 +39,14 @@ namespace cpie
                 using type = _T;
             };
 
+            template <concepts::Arithmetic _T>
+            struct repr<_T>
+            {
+                constexpr static std::string str(const _T &v)
+                {
+                    return std::format("{}",v);
+                }
+            };
         } // namespace traits
 
     } // namespace mpl

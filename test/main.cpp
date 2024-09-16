@@ -14,12 +14,12 @@ int main()
 {
     test_point();
     test_Idx();
-    test_array();
     test_shape();
     test_matrix();
     test_vec();
     test_accumulate();
     test_for_shape_i();
-    test_tensor();
     test_slice();
+    test_array();
+    test_tensor();
 }

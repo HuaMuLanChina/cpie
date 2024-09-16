@@ -36,6 +36,13 @@ namespace arrayT_test_data
 
 } // namespace tensorT_test_data
 
+static void test_repr()
+{
+    using namespace arrayT_test_data;
+    T213 add0 = DA0;
+    repr(add0);
+}
+
 static void test_name()
 {
     using namespace arrayT_test_data;
@@ -290,7 +297,7 @@ static void inplace_element_wise_op()
     std::cout << "}----inplace_element_wise_op-----{" << std::endl;
     // binary op
     i_e_w_o_213f_213f();
-    
+
     i_e_w_o_213f_scalar();
     i_e_w_o_1f_1f();
     i_e_w_o_1f_1d();
@@ -389,4 +396,5 @@ void test_array()
 
     test_name();
     test_math();
+    test_repr();
 }

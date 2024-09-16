@@ -24,6 +24,9 @@ namespace cpie
 
             template <concepts::Arithmetic _T>
             struct coords_type<_T>;
+
+            template <concepts::Arithmetic _T>
+            struct repr<_T>;
         } // namespace traits
 
     } // namespace mpl

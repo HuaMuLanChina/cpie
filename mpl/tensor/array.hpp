@@ -46,22 +46,10 @@ namespace cpie
 
             template <concepts::Arr _T>
             struct type_name<_T>;
+
+            template <concepts::Arr _T>
+            struct repr<_T>;
         } // namespace traits
-
-        // namespace views
-        // {
-        //     template <concepts::Arr _T>
-        //     struct make_slice_view<_T>;
-
-        //     template <concepts::Arr _T>
-        //     struct make_const_slice_view<_T>;
-
-        //     template <concepts::Arr _T>
-        //     struct make_reshape_view<_T>;
-
-        //     template <concepts::Arr _T>
-        //     struct make_const_reshape_view<_T>;
-        // } /*end views*/
     } // namespace details
 } // namespace cpie
 

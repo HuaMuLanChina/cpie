@@ -53,6 +53,10 @@ static void test_repr()
         alg::inplace_element_wise_op<std::divides>(t0,3);
         repr(t0);
     }
+
+    {
+        repr(6);
+    }
 }
 
 static void test_static()

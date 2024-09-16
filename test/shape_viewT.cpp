@@ -25,4 +25,15 @@ void test_shape_view()
     assert(get<6>(t) == get<6>(ct243));
     assert((get<shape_idx::map_linear_2_select_t<dimension_t<T423>,6>>(t) == get<shape_idx::map_linear_2_select_t<shape243,6>>(t243)));
 
+    {
+        using namespace cpie::mpl::views::shape_slc;
+        using testShape = shape_idx::shape<4, 2, 3>;
+        using s0 = lrange1<0>;
+        using s1 = lrangeN<0, 3, 2, 1>;
+        using slices = lranges<s0, s1, lrange0>;
+        
+        auto reshape_view_slice =  slice<slices>(t243);
+        auto creshape_view_slice =  cslice<slices>(t243);
+    }
+
 }

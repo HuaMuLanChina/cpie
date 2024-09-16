@@ -179,9 +179,9 @@ namespace cpie
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
-                constexpr static void print(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
+                constexpr static std::string str(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
                 {
-                    std::cout << utls::shape_format(v) << std::endl;
+                    return utls::shape_format(v);
                 }
             };
         } // namespace traits
