@@ -3,8 +3,6 @@
 #include "slice.hpp"
 #include "virtual_primary_template.hpp"
 
-using namespace std::string_literals;
-
 namespace cpie
 {
     namespace mpl
@@ -56,7 +54,7 @@ namespace cpie
                 /// @brief Set a coordinate
                 /// @tparam K coordinate to set
                 template <t_dimension... K>
-                    requires(_base_shape::size() == sizeof...(K)) && (shape::size() > 1)
+                    requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
                 void set(const Coords_Type &v)
                 {
                     cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value, v);
@@ -87,7 +85,7 @@ namespace cpie
                 {
                     // shape_idx::map_linear_2_select_t<shape, K> linear index K to select within shape
                     // map_slice_i_2_base_i_t transform to original select within _base_shape;
-                    return _value.get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>();
+                    return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value);
                 }
 
                 /// @brief Get a coordinate
@@ -97,7 +95,7 @@ namespace cpie
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
                 constexpr Coords_Type const &get() const
                 {
-                    return _value.get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>();
+                    return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
                 }
 
             private:
@@ -205,7 +203,7 @@ namespace cpie
                 {
                     const std::string a = type_name<dimension_t<T>>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
-                    const std::string c = "view:" + b;
+                    const std::string c = "slice:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }
@@ -218,7 +216,7 @@ namespace cpie
                 {
                     const std::string a = type_name<dimension_t<T>>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
-                    const std::string c = "view:" + b;
+                    const std::string c = "slice:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }

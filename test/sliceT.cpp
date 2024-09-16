@@ -160,16 +160,20 @@ void test_slice()
         auto sview = slice<slices>(s423);
         using sslices = shape_slc::lranges<shape_slc::lrange0, shape_slc::lrange1<0>, shape_slc::lrange2<1, 3>>;
         auto ss_view = slice<sslices>(sview);
+        auto css_view = cslice<sslices>(sview);
         {
             using slectI = shape_idx::shape<0, 1, 0>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, slices, slectI>;
             assert((get<slectI>(sview)) == (get<mapI>(s423)));
             auto to_v = slice<slices>(s423);
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));
+            set<slectI>(ss_view, 6.0f);
             using mapII = shape_slc::map_slice_i_2_base_i_t<slice_shape224, sslices, slectI>;
-            assert((get<slectI>(ss_view)) == (get<mapII>(sview)));
+            assert((get<slectI>(css_view)) == (get<mapII>(sview)));
+            assert((get<slectI>(css_view)) == 6.0f);
             using mapIII = shape_slc::map_slice_i_2_base_i_t<testShape, slices, mapII>;
             assert((get<mapII>(sview)) == (get<mapIII>(s423)));
+            assert((get<mapII>(sview)) == 6.0f);
         }
     }
     // slice view traits

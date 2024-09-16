@@ -153,6 +153,12 @@ namespace cpie
             template <typename List0, typename List1, template <typename> class BinaryPred>
             inline constexpr bool all_v = details::AllT<List0, List1, BinaryPred>::type::value;
 
+            template <typename T>
+            constexpr bool is_idx_sequence_v = false;
+
+            template <concepts::Integral T, T... Idx>
+            constexpr bool is_idx_sequence_v<idx_sequence<T, Idx...>> = true;
+
             /// @brief 合法的shape每个索引不等于0,索引不能为空
             template <typename _Tshape>
             constexpr bool is_valid_shape_v = all_v<_Tshape, repeat_t<t_dimension,0, _Tshape::size()>, std::not_equal_to> && (!is_empty_v<_Tshape>);

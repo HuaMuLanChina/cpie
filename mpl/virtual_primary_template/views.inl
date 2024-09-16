@@ -21,11 +21,13 @@ namespace cpie
             template <typename _T>
             template <typename _TShape>
             constexpr auto make_reshape_view<_T>::make_view(_T &v) {
+                return shape_view<_T, _TShape>(v);
             };
 
             template <typename _T>
             template <typename _TShape>
             constexpr auto make_const_reshape_view<_T>::make_view(const _T &v) {
+                return const_shape_view<_T, _TShape>(v);
             };
         } /*end views*/
 

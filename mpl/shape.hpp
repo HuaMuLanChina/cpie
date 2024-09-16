@@ -14,7 +14,7 @@ namespace cpie
         namespace concepts
         {
             template <typename T>
-            concept PieShape = idx_seq::is_valid_shape_v<T>;
+            concept PieShape = idx_seq::is_valid_shape_v<T> && idx_seq::is_idx_sequence_v<T>;
         } // namespace concepts
 
         namespace shape_idx

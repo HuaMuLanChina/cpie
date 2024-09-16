@@ -111,20 +111,6 @@ namespace cpie
                 return views::trange<tensor>(_value);
             }
 
-            // template <typename slices>
-            //     requires(slices::size() == shape::size())
-            // constexpr views::slice_view<tensor, slices> to_slice()
-            // {
-            //     return views::slice_view<tensor, slices>{*this};
-            // }
-
-            // template <typename slices>
-            //     requires(slices::size() == shape::size())
-            // constexpr views::const_slice_view<tensor, slices> to_slice() const
-            // {
-            //     return views::const_slice_view<tensor, slices>{*this};
-            // }
-
         private:
             Coords_Type _value[(... * Dim)];
         };

@@ -3,4 +3,5 @@
 #include "mpl/tensor/array.hpp"
 #include "mpl/tensor/identity.hpp"
 #include "mpl/tensor/views/slice_view.hpp"
+#include "mpl/tensor/views/shape_view.hpp"
 #include "mpl/tensor/to_range.hpp"

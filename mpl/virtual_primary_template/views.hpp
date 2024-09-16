@@ -27,14 +27,14 @@ namespace cpie
             template <typename _T>
             struct make_reshape_view
             {
-                template <typename _TslicesList>
+                template <typename _TShape>
                 constexpr static auto make_view(_T &v);
             };
 
             template <typename _T>
             struct make_const_reshape_view
             {
-                template <typename _TslicesList>
+                template <typename _TShape>
                 constexpr static auto make_view(const _T &v);
             };
         } /*end views*/
