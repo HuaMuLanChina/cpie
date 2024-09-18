@@ -15,11 +15,7 @@ namespace accumulateT_test_data
     static const float sum = 1476;
 
     using T2134 = tensor<float, shape_idx::shape<2, 1, 3, 4>>;
-    using T213 = tensor<float, shape_idx::shape<2, 1, 3>>;
-    using T3 = tensor<float, shape_idx::shape<3>>;
-    using T1 = tensor<float, shape_idx::shape<1>>;
-    using TD1 = tensor<double, shape_idx::shape<1>>;
-
+    using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
 } // namespace accumulateT_test_data
 
 void test_accumulate()
@@ -41,6 +37,25 @@ void test_accumulate()
     {
         T2134 t2134(max_len);
         auto sum = alg::accumulate<functional::binary::acc_max_format_str_len>(t2134);
-        assert(sum == 12347);
+        assert(sum == max_len[23]);
+    }
+
+    //accumulate along axis
+    {
+        T234 t234(row_major);
+        auto sum = alg::accumulate<std::plus, 1>(t234);
+        repr(t234);
+        repr(sum);
+    }
+
+    //accumulate along axis
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234,1>;
+        using result_type = tensor<coords_type_t<T234>, result_shape, coords_sys_t<T234>>;
+        result_type r;
+        alg::accumulate<std::plus, 1>(t234,r);
+        repr(t234);
+        repr(r);
     }
 }

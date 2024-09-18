@@ -18,10 +18,10 @@ int main()
     test_shape();
     test_matrix();
     test_vec();
-    test_accumulate();
     test_for_shape_i();
     test_slice();
     test_array();
     test_tensor();
     test_shape_view();
+    test_accumulate();
 }
