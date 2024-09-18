@@ -85,8 +85,9 @@ namespace cpie
                             empty += shape_formatT<backs>::_print<shape_idx::select<i>>(v, max_len);
                             empty += "]";
                             // empty += std::to_string(backs::size());
-                            if constexpr ((backs::size() == 1) || (backs::size() >= 2) && (i != front::value - 1))
+                            if constexpr (((backs::size() == 1) || (backs::size() >= 2)) && (i != front::value - 1))
                             {
+                                // empty += std::to_string(i) + ":" + std::to_string(front::value - 1);
                                 empty += "\n";
                                 empty.insert(empty.size(), shape::size() - backs::size(), '+');
                             }
