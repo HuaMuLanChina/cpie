@@ -10,18 +10,6 @@ namespace cpie
 {
     namespace mpl
     {
-        /*!
-        \brief tensor
-        \details 多维表示.
-        \ingroup geometry
-        \tparam Coords_Type 数据类型
-        \tparam Coords_Sys 坐标类型 example cs::cartesian
-        \tparam Dim 数据维度
-        \tparam mem_order row_major or col_major(opengl)
-        */
-        template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order Order>
-        class tensor;
-
         template <typename Coords_Type, typename Coords_Sys, mem_order Order, t_dimension... Dim>
         class tensor<Coords_Type, shape_idx::shape<Dim...>, Coords_Sys, Order>
         {
@@ -115,6 +103,63 @@ namespace cpie
             Coords_Type _value[(... * Dim)];
         };
 
+        template <typename Coords_Type, typename Coords_Sys, mem_order Order, t_dimension... Dim>
+        class Tensor<Coords_Type, shape_idx::shape<Dim...>, Coords_Sys, Order>
+        {
+        public:
+            using shape = shape_idx::shape<Dim...>;
+
+            constexpr explicit Tensor(Coords_Type *v) : _value{v}
+            {
+            }
+
+            /// @brief Get use a flattened linear address K
+            /// @tparam K  to get
+            /// @return the data at K
+            template <t_dimension K>
+                requires((shape_idx::prod_v<shape>) > K)
+            constexpr Coords_Type const &get() const
+            {
+                return _value[K];
+            }
+
+            /// @brief Use indices K to select data
+            /// @tparam K indices
+            /// @return the data at K
+            template <t_dimension... K>
+                requires(shape::size() == sizeof...(K)) && (shape::size() > 1) && (sizeof...(K) > 1)
+            constexpr Coords_Type const &get() const
+            {
+                return _value[shape_idx::map_indices_2_linear_v<shape, K...>];
+            }
+
+            /// @brief Set use a flattened linear address K
+            /// @tparam K linear address
+            template <t_dimension K>
+            // requires dimension_requires::gt_than<Dim, k>::value
+            void set(const Coords_Type &v)
+            {
+                _value[K] = v;
+            }
+
+            /// @brief Use indices K to set data
+            /// @tparam K indices
+            template <t_dimension... K>
+                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
+            void set(const Coords_Type &v)
+            {
+                _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
+            }
+
+            constexpr views::trange<Tensor> trange()
+            {
+                return views::trange<Tensor>(_value);
+            }
+
+        private:
+            Coords_Type *_value;
+        };
+
         namespace traits
         {
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
@@ -180,6 +225,74 @@ namespace cpie
             struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
                 constexpr static std::string str(const tensor<Coords_Type, Shape, Coords_Sys, order> &v)
+                {
+                    return utls::shape_format(v);
+                }
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct dimension<Tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                using type = Shape;
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
+            struct shape_replacement<Tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>
+            {
+                using type = Tensor<Coords_Type, NewShape, Coords_Sys, order>;
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, t_dimension... K>
+            struct access<Tensor<Coords_Type, Shape, Coords_Sys, order>, K...>
+            {
+                static constexpr decltype(auto) get(const Tensor<Coords_Type, Shape, Coords_Sys, order> &p)
+                {
+                    return p.template get<K...>();
+                }
+                static void set(Tensor<Coords_Type, Shape, Coords_Sys, order> &p, const Coords_Type &v)
+                {
+                    p.template set<K...>(v);
+                }
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct tag<Tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                using type = tensor_tag;
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct data_type<Tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                using type = Tensor<Coords_Type, Shape, Coords_Sys, order>;
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct coords_type<Tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                using type = Coords_Type;
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct coords_sys<Tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                using type = Coords_Sys;
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct type_name<Tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                inline constexpr static const std::string name()
+                {
+                    // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    return ("Tensor:" + type_name<Shape>::name() + type_name<Coords_Type>::name());
+                }
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct repr<Tensor<Coords_Type, Shape, Coords_Sys, order>>
+            {
+                constexpr static std::string str(const Tensor<Coords_Type, Shape, Coords_Sys, order> &v)
                 {
                     return utls::shape_format(v);
                 }

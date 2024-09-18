@@ -25,9 +25,9 @@ namespace cpie
                 struct accumulateT
                 {
                     using shape = dimension_t<T>;
-                    inline static constexpr auto result(const T &v, const coords_type_t<T> &zero)
+                    inline static constexpr auto result(const T &v, const coords_type_t<T> &initial)
                     {
-                        return BinaryPred{}(get<Idx>(v), accumulateT<T, BinaryPred, Idx - 1>::result(v, zero));
+                        return BinaryPred{}(get<Idx>(v), accumulateT<T, BinaryPred, Idx - 1>::result(v, initial));
                     }
                 };
 
@@ -35,9 +35,9 @@ namespace cpie
                 struct accumulateT<T, BinaryPred, 0>
                 {
                     using shape = dimension_t<T>;
-                    inline static constexpr auto result(const T &v, const coords_type_t<T> &zero)
+                    inline static constexpr auto result(const T &v, const coords_type_t<T> &initial)
                     {
-                        return BinaryPred{}(get<0>(v), zero);
+                        return BinaryPred{}(get<0>(v), initial);
                     }
                 };
 
@@ -47,9 +47,9 @@ namespace cpie
                     using shape = dimension_t<T>;
                     using result_shape = dimension_t<R>;
                     using for_shape = std::conditional_t<axis == 0, shape_idx::shape<1>, shape_idx::nfront_t<shape, axis>>;
-                    inline static constexpr void apply(const T &v, R &r, const I &zero)
+                    inline static constexpr void apply(const T &v, R &r, const I &initial)
                     {
-                        inplace_element_wise_op<functional::binary::assign>(r, zero);
+                        inplace_element_wise_op<functional::binary::assign>(r, initial);
                         utls::for_shape_i<for_shape>(
                             [&](auto... i)
                             {
@@ -70,33 +70,34 @@ namespace cpie
             
 
             template <template <typename> class BinaryPred, typename T>
-            inline constexpr auto accumulate(const T &v, coords_type_t<T> zero)
+            inline constexpr auto accumulate(const T &v, coords_type_t<T> initial)
             {
                 using Pred = BinaryPred<coords_type_t<T>>;
                 using shape = dimension_t<T>;
-                return details::accumulateT<T, Pred, shape_idx::prod_v<shape> - 1>::result(v, zero);
+                return details::accumulateT<T, Pred, shape_idx::prod_v<shape> - 1>::result(v, initial);
             }
 
             template <template <typename> class BinaryPred, size_t axis, typename T, typename I>
-            inline constexpr auto accumulate(const T &v, const I &zero)
+            inline constexpr auto accumulate(const T &v, const I &initial)
             {
                 // using shape = dimension_t<T>;
                 // using result_shape = shape_idx::remove_nth_t<shape, axis>;
                 using result_shape = accumulate_result_shape_t<T,axis>;
                 using result_type = tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
                 result_type r;
-                details::accumulate_along_axisT<T, I, result_type, BinaryPred, axis>::apply(v, r, zero);
+                details::accumulate_along_axisT<T, I, result_type, BinaryPred, axis>::apply(v, r, initial);
                 return result_type{r};
             }
 
             template <template <typename> class BinaryPred, size_t axis, typename T, typename Result, typename I>
-            inline constexpr void accumulate(const T &v, Result &r, const I &zero)
+            requires(std::is_same_v<accumulate_result_shape_t<T,axis>, dimension_t<Result>>)
+            inline constexpr void Accumulate(const T &v, Result &r, const I &initial)
             {
                 // using shape = dimension_t<T>;
                 // using result_shape = shape_idx::remove_nth_t<shape, axis>;
                 using result_shape = accumulate_result_shape_t<T,axis>;
-                using result_type = tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
-                return details::accumulate_along_axisT<T, I, result_type, BinaryPred, axis>::apply(v, r, zero);
+                // using result_type = tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
+                details::accumulate_along_axisT<T, I, Result, BinaryPred, axis>::apply(v, r, initial);
             }
         }
     }

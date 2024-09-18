@@ -16,45 +16,84 @@ namespace cpie
         };
 
         /*!
-        \brief tensor
+        \brief tensor stack allocated.
         \details 多维表示.
-        \ingroup geometry
+        \ingroup tensor
         \tparam Coords_Type 数据类型
         \tparam Coords_Sys 坐标类型 example cs::cartesian
-        \tparam Dim 数据维度
+        \tparam Shape 数据维度
         \tparam mem_order row_major or col_major(opengl)
         */
         template <typename Coords_Type, typename Shape, typename Coords_Sys = cs::cartesian, mem_order Order = mem_order::col_major>
         class tensor;
+
+        /*!
+        \brief Tensor construct use pointer may allocate on heap;
+        \details 多维表示.
+        \ingroup tensor
+        \tparam Coords_Type 数据类型
+        \tparam Coords_Sys 坐标类型 example cs::cartesian
+        \tparam Shape 数据维度
+        \tparam mem_order row_major or col_major(opengl)
+        */
+        template <typename Coords_Type, typename Shape, typename Coords_Sys = cs::cartesian, mem_order Order = mem_order::col_major>
+        class Tensor;
 
         namespace traits
         {
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct dimension<tensor<Coords_Type, Shape, Coords_Sys, order>>;
 
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct dimension<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
             struct shape_replacement<tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>;
 
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
+            struct shape_replacement<Tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>;
+
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, t_dimension... K>
             struct access<tensor<Coords_Type, Shape, Coords_Sys, order>, K...>;
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, t_dimension... K>
+            struct access<Tensor<Coords_Type, Shape, Coords_Sys, order>, K...>;
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct tag<tensor<Coords_Type, Shape, Coords_Sys, order>>;
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct tag<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct data_type<tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct data_type<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct coords_type<tensor<Coords_Type, Shape, Coords_Sys, order>>;
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct coords_type<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct coords_sys<tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct coords_sys<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>;
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct type_name<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct repr<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
         } // namespace traits
     } // namespace mpl
 } // namespace cpie

@@ -4,6 +4,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
+#include "malloc.h"
 
 using namespace cpie::mpl;
 
@@ -44,18 +45,34 @@ void test_accumulate()
     {
         T234 t234(row_major);
         auto sum = alg::accumulate<std::plus, 1>(t234);
+        std::cout << "----accumulate along axis with return----" << std::endl;
         repr(t234);
         repr(sum);
     }
 
-    //accumulate along axis
+    //accumulate along axis no return
     {
         T234 t234(row_major);
         using result_shape = alg::accumulate_result_shape_t<T234,1>;
         using result_type = tensor<coords_type_t<T234>, result_shape, coords_sys_t<T234>>;
         result_type r;
-        alg::accumulate<std::plus, 1>(t234,r);
+        alg::Accumulate<std::plus, 1>(t234,r);
+        std::cout << "----accumulate along axis no return----" << std::endl;
         repr(t234);
         repr(r);
+    }
+
+    //accumulate along axis use heap Tensor no return
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234,1>;
+        using result_type = Tensor<coords_type_t<T234>, result_shape, coords_sys_t<T234>>;
+        float *p = (float*)malloc(sizeof(float)* shape_idx::prod_v<result_shape>);
+        result_type r(p);
+        alg::Accumulate<std::plus, 1>(t234,r);
+        std::cout << "----accumulate along axis use heap Tensor no return----" << std::endl;
+        repr(t234);
+        repr(r);
+        delete p;
     }
 }
