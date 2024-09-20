@@ -1,5 +1,5 @@
-#ifndef PIE_GEOMETRY_MLP_TENSOR_IDENTITY_HPP
-#define PIE_GEOMETRY_MLP_TENSOR_IDENTITY_HPP
+#ifndef CPIE_MLP_TENSOR_IDENTITY_HPP
+#define CPIE_MLP_TENSOR_IDENTITY_HPP
 
 namespace cpie
 {
@@ -19,4 +19,5 @@ namespace cpie
 }
 
 #include "identity.inl"
+
 #endif

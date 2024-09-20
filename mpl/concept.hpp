@@ -1,5 +1,5 @@
-#ifndef PIE_GEOMETRY_MPL_CONCEPT_HPP
-#define PIE_GEOMETRY_MPL_CONCEPT_HPP
+#ifndef CPIE_MPL_CONCEPT_HPP
+#define CPIE_MPL_CONCEPT_HPP
 
 #include <type_traits>
 #include <cstddef>

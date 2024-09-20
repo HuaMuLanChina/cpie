@@ -1,19 +1,15 @@
-#ifndef PIE_GEOMETRY_MLP_TENSOR_TENSOR_HPP
-#define PIE_GEOMETRY_MLP_TENSOR_TENSOR_HPP
+#ifndef CPIE_MLP_TENSOR_TENSOR_HPP
+#define CPIE_MLP_TENSOR_TENSOR_HPP
 
 #include "mpl/mpl_common_defines.hpp"
-#include "virtual_primary_template.hpp"
-#include "shape.hpp"
+#include "mpl/virtual_primary_template.hpp"
+#include "mpl/shape.hpp"
+#include "mpl/mem_order.hpp"
 
 namespace cpie
 {
     namespace mpl
     {
-        enum class mem_order
-        {
-            col_major,
-            row_major
-        };
 
         /*!
         \brief tensor stack allocated.
@@ -27,6 +23,9 @@ namespace cpie
         template <typename Coords_Type, typename Shape, typename Coords_Sys = cs::cartesian, mem_order Order = mem_order::col_major>
         class tensor;
 
+        template <typename Coords_Type, typename Coords_Sys, mem_order Order, t_dimension... Dim>
+        class tensor<Coords_Type, shape_idx::shape<Dim...>, Coords_Sys, Order>;
+
         /*!
         \brief Tensor construct use pointer may allocate on heap;
         \details 多维表示.
@@ -38,6 +37,9 @@ namespace cpie
         */
         template <typename Coords_Type, typename Shape, typename Coords_Sys = cs::cartesian, mem_order Order = mem_order::col_major>
         class Tensor;
+
+        template <typename Coords_Type, typename Coords_Sys, mem_order Order, t_dimension... Dim>
+        class Tensor<Coords_Type, shape_idx::shape<Dim...>, Coords_Sys, Order>;
 
         namespace traits
         {

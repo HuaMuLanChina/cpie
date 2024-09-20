@@ -1,7 +1,3 @@
-#include "shape.hpp"
-#include "slice.hpp"
-#include "virtual_primary_template.hpp"
-
 namespace cpie
 {
     namespace mpl

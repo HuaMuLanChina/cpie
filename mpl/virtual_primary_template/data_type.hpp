@@ -1,8 +1,8 @@
-#ifndef PIE_GEOMETRY_MPL_DATA_TYPE_HPP
-#define PIE_GEOMETRY_MPL_DATA_TYPE_HPP
+#ifndef cPIE_MPL_virtual_primary_template_DATA_TYPE_HPP
+#define cPIE_MPL_virtual_primary_template_DATA_TYPE_HPP
 
 #include "tag.hpp"
-#include "mpl_common_defines.hpp"
+#include "../mpl_common_defines.hpp"
 
 namespace cpie
 {

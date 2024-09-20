@@ -1,9 +1,9 @@
 #ifndef CPIE_MPL_TENSOR_VIEWS_SLICE_VIEW_HPP
 #define CPIE_MPL_TENSOR_VIEWS_SLICE_VIEW_HPP
 
-#include "shape.hpp"
-#include "slice.hpp"
-#include "virtual_primary_template.hpp"
+#include "mpl/shape.hpp"
+#include "mpl/slice.hpp"
+#include "mpl/virtual_primary_template.hpp"
 
 namespace cpie
 {

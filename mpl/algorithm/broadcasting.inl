@@ -21,7 +21,7 @@ namespace cpie
                     {
                         set<_i>(p, _Op{}(get<_i>(p), get<Iinner>(v)));
                         // std::cout << _i << ":" << Iinner << std::endl;
-                        _double_loopT<Ioutter, Iinner - 1, Istride>::apply<_Op>(p, v);
+                        _double_loopT<Ioutter, Iinner - 1, Istride>::template apply<_Op>(p, v);
                     }
                 };
 
@@ -34,7 +34,7 @@ namespace cpie
                     {
                         set<_i>(p, _Op{}(get<_i>(p), get<0>(v)));
                         // std::cout << _i << ":" << 0 << std::endl;
-                        _double_loopT<Ioutter - 1, Istride - 1, Istride>::apply<_Op>(p, v);
+                        _double_loopT<Ioutter - 1, Istride - 1, Istride>::template apply<_Op>(p, v);
                     }
                 };
 
@@ -54,7 +54,7 @@ namespace cpie
                 {
                     static constexpr std::size_t outer = shape_idx::prod_v<Tdiff>;
                     static constexpr std::size_t inner = shape_idx::prod_v<Tshape>;
-                    _double_loopT<outer - 1, inner - 1, inner>::apply<BinaryPred>(p, v);
+                    _double_loopT<outer - 1, inner - 1, inner>::template apply<BinaryPred>(p, v);
                 }
 
                 /*!

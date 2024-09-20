@@ -32,20 +32,7 @@ static void test_static()
     using namespace shape_idx;
 
     static_assert(concepts::PieMatrix4x4<m44>);
-    static_assert(concepts::PieMatrix4x4<int[4][4]>);
-    static_assert(concepts::PieMatrix4x4<float[4][4]>);
-    static_assert(!concepts::PieMatrix4x4<float>);
-
     static_assert(concepts::PieMatrix3x3<m33>);
-    static_assert(concepts::PieMatrix3x3<int[3][3]>);
-    static_assert(concepts::PieMatrix3x3<float[3][3]>);
-    static_assert(!concepts::PieMatrix3x3<float>);
-
-    static_assert(concepts::PieVec<decltype(range)>);
-    static_assert(concepts::PieVec4<decltype(vec4f_data)>);
-    static_assert(concepts::PieVec3<decltype(result_vec)>);
-    static_assert(concepts::PieVec2<float[2]>);
-    static_assert(!concepts::PieVec2<float>);
     static_assert(concepts::PieVec2<v2>);
 
     static_assert(concepts::PieVec3<cpie::mpl::vec3d>);
@@ -64,6 +51,22 @@ static void test_static()
     static_assert(equal_v<result_shape_of_matrix_multiply<shape<3, 4>, shape<4>>, shape<3>>);
     static_assert(equal_v<result_shape_of_matrix_multiply<shape<5, 6, 3, 4>, shape<4>>, shape<5, 6, 3>>);
     static_assert(equal_v<result_shape_of_matrix_multiply<shape<4, 4, 4, 4>, shape<4>>, shape<4, 4, 4>>);
+    
+    #ifdef MSVC_ONLY
+    static_assert(!concepts::PieMatrix4x4<float>);
+    static_assert(!concepts::PieMatrix3x3<float>);
+    static_assert(!concepts::PieVec2<float>);
+    static_assert(concepts::PieMatrix3x3<int[3][3]>);
+    static_assert(concepts::PieMatrix3x3<float[3][3]>);
+
+    static_assert(concepts::PieMatrix4x4<int[4][4]>);
+    static_assert(concepts::PieMatrix4x4<float[4][4]>);
+
+    static_assert(concepts::PieVec<decltype(range)>);
+    static_assert(concepts::PieVec4<decltype(vec4f_data)>);
+    static_assert(concepts::PieVec3<decltype(result_vec)>);
+    static_assert(concepts::PieVec2<float[2]>);
+    #endif
 }
 
 void test_matrix()

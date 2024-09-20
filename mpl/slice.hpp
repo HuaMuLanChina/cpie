@@ -1,5 +1,5 @@
-#ifndef PIE_GEOMETRY_MPL_SLICE_HPP
-#define PIE_GEOMETRY_MPL_SLICE_HPP
+#ifndef PIE_MPL_SLICE_HPP
+#define PIE_MPL_SLICE_HPP
 
 #include "shape.hpp"
 #include "type_list.hpp"

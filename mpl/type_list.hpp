@@ -1,7 +1,9 @@
-#ifndef PI_GEOMETRY_MPL_TYPE_LIST_HPP
-#define PI_GEOMETRY_MPL_TYPE_LIST_HPP
+#ifndef CPIE_MPL_TYPE_LIST_HPP
+#define CPIE_MPL_TYPE_LIST_HPP
 
-#include <cstddef>
+// #include <cstddef>
+#include <stddef.h>
+#include "mpl_common_defines.hpp"
 
 namespace cpie
 {

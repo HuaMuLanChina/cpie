@@ -1,13 +1,17 @@
 #include <cstddef> //size_t
 #include <iostream>
 #include <string>
-#include <format>
 #include "mpl/mpl_common_defines.hpp"
-#include "virtual_primary_template.hpp"
+#include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
-#include "mpl/alg.hpp"
+// #include "mpl/algorithm/accumulate.hpp"
+// #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
 #include "for_range_i.hpp"
+
+#ifdef MSVC_ONLY
+#include <format>
+#endif//MSVC_ONLY
 
 namespace cpie
 {
@@ -33,7 +37,7 @@ namespace cpie
                             [&](auto i)
                             {
                                 empty += "[";
-                                empty += shape_formatT<backs>::_print<shape_idx::push_back_t<_Tselect, i>>(v, max_len);
+                                empty += shape_formatT<backs>::template _print<shape_idx::push_back_t<_Tselect, i>>(v, max_len);
                                 empty += "]";
                                 // empty += std::to_string(backs::size());
                                 if constexpr (((backs::size() == 1) && (i != front::value - 1)) || ((backs::size() >= 2) && (i != front::value - 1)))
@@ -58,11 +62,17 @@ namespace cpie
                             {
                                 if constexpr (i == Last - 1)
                                 {
+                                    #ifdef MSVC_ONLY
                                     empty += std::format("{:{}}", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
+                                    #endif//MSVC_ONLY
+                                    empty += std::to_string(get<shape_idx::push_back_t<_Tselect, i>>(v));
                                 }
                                 else
                                 {
+                                    #ifdef MSVC_ONLY
                                     empty += std::format("{:{}},", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
+                                    #endif//MSVC_ONLY
+                                    empty += std::to_string(get<shape_idx::push_back_t<_Tselect, i>>(v));
                                 }
                             });
                         return empty;
@@ -82,7 +92,7 @@ namespace cpie
                         [&](auto i)
                         {
                             empty += "[";
-                            empty += shape_formatT<backs>::_print<shape_idx::select<i>>(v, max_len);
+                            empty += shape_formatT<backs>::template _print<shape_idx::select<i>>(v, max_len);
                             empty += "]";
                             // empty += std::to_string(backs::size());
                             if constexpr (((backs::size() == 1) || (backs::size() >= 2)) && (i != front::value - 1))
@@ -101,9 +111,10 @@ namespace cpie
             template <typename _T>
             constexpr std::string shape_format(const _T &v)
             {
-                auto max = alg::accumulate<functional::binary::acc_max_format_str_len>(v);
-                std::size_t max_len = std::format("{}", max).length();
-                return details::_shape_fomat(v, max_len);
+                // auto max = cpie::mpl::alg::accumulate<functional::binary::acc_max_format_str_len>(v);
+                // std::size_t max_len = std::format("{}", max).length();
+                // std::size_t max_len = std::to_string(max).length();
+                return details::_shape_fomat(v, 7);
             }
         } // namespace utls
     } // namespace mpl

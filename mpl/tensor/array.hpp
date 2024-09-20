@@ -1,10 +1,11 @@
-#ifndef PIE_GEOMETRY_MLP_TENSOR_ARRAY_HPP
-#define PIE_GEOMETRY_MLP_TENSOR_ARRAY_HPP
+#ifndef CPIE_MLP_TENSOR_ARRAY_HPP
+#define CPIE_MLP_TENSOR_ARRAY_HPP
+
+#ifdef MSVC_ONLY
 
 #include <type_traits>
 #include <iostream>
-#include "concept.hpp"
-#include "shape.hpp"
+
 
 namespace cpie
 {
@@ -54,4 +55,6 @@ namespace cpie
 } // namespace cpie
 
 #include "array.inl"
-#endif
+#endif//MSVC_ONLY
+
+#endif//CPIE_MLP_TENSOR_ARRAY_HPP

@@ -1,7 +1,9 @@
 #ifndef PIE_GEOMETRY_MPL_MATH_TENSOR_FUNCTIONAL_OP_HPP
 #define PIE_GEOMETRY_MPL_MATH_TENSOR_FUNCTIONAL_OP_HPP
 
+#ifdef MSVC_ONLY
 #include <format>
+#endif
 
 namespace cpie
 {
@@ -25,7 +27,10 @@ namespace cpie
                 {
                     _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
                     {
+#ifdef MSVC_ONLY
                         return std::format("{}", _Left).length() < std::format("{}", _Right).length() ? _Right : _Left;
+#endif // MSVC_ONLY
+                        return std::to_string(_Left).length() < std::to_string(_Right).length() ? _Right : _Left;
                     }
                 };
             } // namespace binary

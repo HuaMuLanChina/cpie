@@ -4,6 +4,7 @@
     https://www.boost.org/doc/libs/1_85_0/libs/geometry/doc/html/geometry/reference/models/model_point.html
 */
 
+#include <cmath>
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
 
@@ -48,7 +49,7 @@ namespace cpie
                     // inline static auto apply = L2Distance<P0,P1,traits::Dimension<P1>::value>::apply;
                     static auto apply(const P0 &p0, const P1 &p1, S s)
                     {
-                        return S::return_type(S::type::apply(p0, p1));
+                        return typename S::return_type(S::type::apply(p0, p1));
                     }
                 };
             }

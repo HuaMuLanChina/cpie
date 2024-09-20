@@ -1,8 +1,10 @@
-#ifndef PIE_GEOMETRY_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HPP
-#define PIE_GEOMETRY_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HPP
+#ifndef CPIE_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HPP
+#define CPIE_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HPP
 
-#include "concept.hpp"
-#include "shape.hpp"
+#ifdef MSVC_ONLY
+
+#include "mpl/concept.hpp"
+#include "mpl/shape.hpp"
 
 namespace cpie
 {
@@ -34,4 +36,5 @@ namespace cpie
 
 #include "numeric_scalar_value.inl"
 
-#endif
+#endif // MSVC_ONLY
+#endif // CPIE_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HPP

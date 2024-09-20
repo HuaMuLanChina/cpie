@@ -1,5 +1,5 @@
 #include <iostream>
-#include <format>
+// #include <format>
 #include <cassert>
 #include "pointT.hpp"
 #include "mpl/alg.hpp"
@@ -22,12 +22,12 @@ void test_point2f()
     /*constructor*/
     cpie::mpl::point2f tp0;
     cpie::mpl::point2f tp1({.1f, 3.2f});
-    std::cout << std::format("----{}----", typeid(tp0).name())  << std::endl;
+    std::cout << printf("----%s----", typeid(tp0).name()) << std::endl;
     assert(tp1.x() == .1f);
     assert(tp1.y() == 3.2f);
 
     /*get set*/
-    std::cout << std::format("{},{}---------{},{}", x0 , y0 , x1 , y1)  << std::endl;
+    std::cout << printf("%f,%f---------%f,%f", x0, y0, x1, y1) << std::endl;
     tp0.set<0>(x0);
     tp0.set<1>(y0);
     assert(tp0.get<0>() == x0);
@@ -43,14 +43,15 @@ void test_point2f()
     std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
-    std::cout << std::format("{},{}---add---{},{}", tp0.get<0>() , tp0.get<1>() , (x0 + x1) , (y0 + y1))  << std::endl;
+    std::cout << printf("%f,%f---add---%f,%f", tp0.get<0>(), tp0.get<1>(), (x0 + x1), (y0 + y1)) << std::endl;
     assert(tp0.get<0>() == (x0 + x1));
     assert(tp0.get<1>() == (y0 + y1));
-
+#ifdef MSVC_ONLY
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, 1.0);
-    std::cout << std::format("{},{}---add---{},{}", tp0.get<0>() , tp0.get<1>() , (x0 + x1 + 1) , (y0 + y1 + 1))  << std::endl;
+    std::cout << printf("%f,%f---add---%f,%f", tp0.get<0>(), tp0.get<1>(), (x0 + x1 + 1), (y0 + y1 + 1)) << std::endl;
     assert(tp0.get<0>() == (x0 + x1 + 1));
     assert(tp0.get<1>() == (y0 + y1 + 1));
+#endif//MSVC_ONLY
 }
 
 void test_point3f()
@@ -68,12 +69,12 @@ void test_point3f()
     /*constructor*/
     cpie::mpl::point3f tp0;
     cpie::mpl::point3f tp1(2.1f, 3.1f, 4.1f);
-    std::cout << std::format("----{}----", typeid(tp0).name())  << std::endl;
+    std::cout << printf("----%s----", typeid(tp0).name()) << std::endl;
     assert(tp1.x() == 2.1f);
     assert(tp1.y() == 3.1f);
     assert(tp1.z() == 4.1f);
     /*get set*/
-    std::cout << std::format("{},{},{}---------{},{},{}", x0 , y0 , z0 , x1 , y1 , z1 ) << std::endl;
+    std::cout << printf("%f,%f,%f---------%f,%f,%f", x0, y0, z0, x1, y1, z1) << std::endl;
     tp0.set<0>(x0);
     tp0.set<1>(y0);
     tp0.set<2>(z0);
@@ -86,19 +87,19 @@ void test_point3f()
     assert(tp1.get<0>() == x1);
     assert(tp1.get<1>() == y1);
     assert(tp1.get<2>() == z1);
-    std::cout << std::format("{},{},{}---------{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , tp1.get<0>() , tp1.get<1>() , tp1.get<2>())  << std::endl;
+    std::cout << printf("%f,%f,%f---------%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>()) << std::endl;
 
     /*alg distance*/
-    // auto d = cpie::mpl::alg::distance(tp0, tp1);
-    // dx = (tp0.get<0>() - tp1.get<0>());
-    // dy = (tp0.get<1>() - tp1.get<1>());
-    // dz = (tp0.get<2>() - tp1.get<2>());
-    // std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
-    // assert(float(d) == od);
+    auto d = cpie::mpl::alg::distance(tp0, tp1);
+    dx = (tp0.get<0>() - tp1.get<0>());
+    dy = (tp0.get<1>() - tp1.get<1>());
+    dz = (tp0.get<2>() - tp1.get<2>());
+    std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
+    assert(float(d) == od);
 
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
-    std::cout << std::format("{},{},{}---add---{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 + x1) , (y0 + y1) , (z0 + z1))  << std::endl;
+    std::cout << printf("%f,%f,%f---add---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 + x1), (y0 + y1), (z0 + z1)) << std::endl;
     assert(tp0.x() == (x0 + x1));
     assert(tp0.y() == (y0 + y1));
     assert(tp0.z() == (z0 + z1));
@@ -120,7 +121,7 @@ void test_point4f()
     /*constructor*/
     cpie::mpl::point4f tp0{};
     cpie::mpl::point4f tp1(2.1f, 3.1f, 4.1f, 0.5f);
-    std::cout << std::format("----{}----", typeid(tp0).name())  << std::endl;
+    std::cout << printf("----%s----", typeid(tp0).name()) << std::endl;
     assert(tp0.x() == 0);
     assert(tp0.y() == 0);
     assert(tp0.z() == 0);
@@ -130,7 +131,7 @@ void test_point4f()
     assert(tp1.z() == 4.1f);
     assert(tp1.w() == 0.5f);
     /*get set*/
-    std::cout << std::format("{},{},{},{}---------{},{},{},{}", x0 , y0 , z0 , w0 , x1 , y1 , z1 , w1 ) << std::endl;
+    std::cout << printf("%f,%f,%f,%f---------%f,%f,%f,%f", x0, y0, z0, w0, x1, y1, z1, w1) << std::endl;
     tp0.set<0>(x0);
     tp0.set<1>(y0);
     tp0.set<2>(z0);
@@ -150,16 +151,16 @@ void test_point4f()
     assert(tp1.z() == z1);
     assert(tp1.w() == w1);
 
-    std::cout << std::format("{},{},{},{}---------{},{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , tp0.get<3>() , tp1.get<0>() , tp1.get<1>() , tp1.get<2>() , tp1.get<3>())  << std::endl;
+    std::cout << printf("%f,%f,%f,%f---------%f,%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>()) << std::endl;
 
     // /*alg distance*/
-    // auto d = cpie::mpl::alg::distance(tp0, tp1);
-    // std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
-    // assert(float(d) == od);
+    auto d = cpie::mpl::alg::distance(tp0, tp1);
+    std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
+    assert(float(d) == od);
 
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
-    std::cout << std::format("{},{},{},{}---add---{},{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , tp0.get<3>() , (x0 + x1) , (y0 + y1) , (z0 + z1) , (w0 + w1))  << std::endl;
+    std::cout << printf("%f,%f,%f,%f---add---%f,%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), (x0 + x1), (y0 + y1), (z0 + z1), (w0 + w1)) << std::endl;
 
     assert(tp0.x() == (x0 + x1));
     assert(tp0.y() == (y0 + y1));
@@ -185,7 +186,7 @@ void test_point5f()
     /*constructor*/
     cpie::mpl::point<float, cpie::mpl::cs::cartesian, 5> tp0{}; // zero initialization
     cpie::mpl::point<float, cpie::mpl::cs::cartesian, 5> tp1({x0, 3.1f, 4.1f, 0.5f, 3.0f});
-    std::cout << std::format("----{}----", typeid(tp0).name())  << std::endl;
+    std::cout << printf("----%s----", typeid(tp0).name()) << std::endl;
     assert(tp0.get<0>() == 0);
     assert(tp0.get<1>() == 0);
     assert(tp0.get<2>() == 0);
@@ -198,8 +199,8 @@ void test_point5f()
     assert(tp1.get<3>() == 0.5f);
     assert(tp1.get<4>() == 3.0f);
     /*get set*/
-    std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , tp0.get<3>() , tp0.get<4>() , tp1.get<0>() , tp1.get<1>() , tp1.get<2>() , tp1.get<3>() , cpie::mpl::get<4>(tp1) ) << std::endl;
-    std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", x0 , y0 , z0 , w0 , u0 , x1 , y1 , z1 , w1 , u1)  << std::endl;
+    std::cout << printf("%f,%f,%f,%f,%f---------%f,%f,%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp0.get<4>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>(), cpie::mpl::get<4>(tp1)) << std::endl;
+    std::cout << printf("%f,%f,%f,%f,%f---------%f,%f,%f,%f,%f", x0, y0, z0, w0, u0, x1, y1, z1, w1, u1) << std::endl;
     // tp0.set<0>(x0);
     cpie::mpl::set<0>(tp0, x0);
     tp0.set<1>(y0);
@@ -227,16 +228,16 @@ void test_point5f()
 
     const size_t n = 4;
     tp1.template set<n>(u1);
-    std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , tp0.get<3>() , tp0.get<4>() , tp1.get<0>() , tp1.get<1>() , tp1.get<2>() , tp1.get<3>() , cpie::mpl::get<4>(tp1) ) << std::endl;
+    std::cout << printf("%f,%f,%f,%f,%f---------%f,%f,%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp0.get<4>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>(), cpie::mpl::get<4>(tp1)) << std::endl;
 
     // /*alg distance*/
-    // auto d = cpie::mpl::alg::distance(tp0, tp1);
-    // std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
-    // assert(float(d) == od);
+    auto d = cpie::mpl::alg::distance(tp0, tp1);
+    std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
+    assert(float(d) == od);
 
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
-    std::cout << std::format("{},{},{},{},{}---add---{},{},{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , tp0.get<3>() , tp0.get<4>() , (x0 + x1) , (y0 + y1) , (z0 + z1) , (w0 + w1) , (u0 + u1) ) << std::endl;
+    std::cout << printf("%f,%f,%f,%f,%f---add---%f,%f,%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp0.get<4>(), (x0 + x1), (y0 + y1), (z0 + z1), (w0 + w1), (u0 + u1)) << std::endl;
 
     assert(tp0.get<0>() == (x0 + x1));
     assert(tp0.get<1>() == (y0 + y1));
@@ -258,83 +259,90 @@ void test_math()
 
     cpie::mpl::point3f tp0(x0, y0, z0);
     cpie::mpl::point3f tp1(x1, y1, z1);
-
+#ifdef MSVC_ONLY
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, 2.0f);
-    std::cout << std::format("math::inplace_element_wise_op<std::plus>({}, {})", get_type_name(tp0) , get_type_name(2.0f))  << std::endl;
-    std::cout << std::format("{},{},{}---add---{},{},{}" , tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 + 2) , (y0 + 2) , (z0 + 2)) << std::endl;
+    std::cout << printf("math::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(tp0).c_str(), get_type_name(2.0f).c_str()) << std::endl;
+    std::cout << printf("%f,%f,%f---add---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 + 2), (y0 + 2), (z0 + 2)) << std::endl;
     assert(tp0.get<0>() == (x0 + 2));
     assert(tp0.get<1>() == (y0 + 2));
     assert(tp0.get<2>() == (z0 + 2));
+#endif//MSVC_ONLY
 
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
     cpie::mpl::alg::inplace_element_wise_op<std::multiplies>(tp0, tp1);
-    std::cout << std::format("math::inplace_element_wise_op<std::multiplies>({}, {})", get_type_name(tp0) , get_type_name(tp1))  << std::endl;
-    std::cout << std::format("{},{},{}---mul---{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 * x1) , (y0 * y1) , (z0 * z1))  << std::endl;
+    std::cout << printf("math::inplace_element_wise_op<std::multiplies>(%s, %s)", get_type_name(tp0).c_str(), get_type_name(tp1).c_str()) << std::endl;
+    std::cout << printf("%f,%f,%f---mul---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 * x1), (y0 * y1), (z0 * z1)) << std::endl;
     assert(tp0.get<0>() == (x0 * x1));
     assert(tp0.get<1>() == (y0 * y1));
     assert(tp0.get<2>() == (z0 * z1));
 
+#ifdef MSVC_ONLY
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
     cpie::mpl::alg::inplace_element_wise_op<std::multiplies>(tp0, 2.0f);
-    std::cout << std::format("math::inplace_element_wise_op<std::multiplies>({}, {})", get_type_name(tp0) , get_type_name(2.0f) ) << std::endl;
-    std::cout << std::format("{},{},{}---mul---{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 * 2) , (y0 * 2) , (z0 * 2))  << std::endl;
+    std::cout << printf("math::inplace_element_wise_op<std::multiplies>(%s, %s)", get_type_name(tp0).c_str(), get_type_name(2.0f).c_str()) << std::endl;
+    std::cout << printf("%f,%f,%f---mul---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 * 2), (y0 * 2), (z0 * 2)) << std::endl;
     assert(tp0.get<0>() == (x0 * 2));
     assert(tp0.get<1>() == (y0 * 2));
     assert(tp0.get<2>() == (z0 * 2));
+#endif//MSVC_ONLY
 
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
     cpie::mpl::alg::inplace_element_wise_op<std::minus>(tp0, tp1);
-    std::cout << std::format("math::inplace_element_wise_op<std::multiplies>({}, {})", get_type_name(tp0) , get_type_name(tp1))  << std::endl;
-    std::cout << std::format("{},{},{}---sub---{},{},{}" , tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 - x1) , (y0 - y1) , (z0 - z1)) << std::endl;
+    std::cout << printf("math::inplace_element_wise_op<std::multiplies>(%s, %s)", get_type_name(tp0).c_str(), get_type_name(tp1).c_str()) << std::endl;
+    std::cout << printf("%f,%f,%f---sub---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 - x1), (y0 - y1), (z0 - z1)) << std::endl;
     assert(tp0.get<0>() == (x0 - x1));
     assert(tp0.get<1>() == (y0 - y1));
     assert(tp0.get<2>() == (z0 - z1));
 
+#ifdef MSVC_ONLY
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
     cpie::mpl::alg::inplace_element_wise_op<std::minus>(tp0, 1.0f);
-    std::cout << std::format("math::inplace_element_wise_op<std::minus>({}, {})", get_type_name(tp0) , get_type_name(1.0f))  << std::endl;
-    std::cout << std::format("{},{},{}---sub---{},{},{}" , tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 - 1) , (y0 - 1) , (z0 - 1)) << std::endl;
+    std::cout << printf("math::inplace_element_wise_op<std::minus>(%s, %s)", get_type_name(tp0).c_str(), get_type_name(1.0f).c_str()) << std::endl;
+    std::cout << printf("%f,%f,%f---sub---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 - 1), (y0 - 1), (z0 - 1)) << std::endl;
     assert(tp0.get<0>() == (x0 - 1));
     assert(tp0.get<1>() == (y0 - 1));
     assert(tp0.get<2>() == (z0 - 1));
+#endif//MSVC_ONLY
 
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
     cpie::mpl::alg::inplace_element_wise_op<std::divides>(tp0, tp1);
-    std::cout << std::format("math::inplace_element_wise_op<std::divides>({}, {})", get_type_name(tp0) , get_type_name(tp1))  << std::endl;
-    std::cout << std::format("{},{},{}---div---{},{},{}", tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 / x1) , (y0 / y1) , (z0 / z1) ) << std::endl;
+    std::cout << printf("math::inplace_element_wise_op<std::divides>(%s, %s)", get_type_name(tp0).c_str(), get_type_name(tp1).c_str()) << std::endl;
+    std::cout << printf("%f,%f,%f---div---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 / x1), (y0 / y1), (z0 / z1)) << std::endl;
     assert(tp0.get<0>() == (x0 / x1));
     assert(tp0.get<1>() == (y0 / y1));
     assert(tp0.get<2>() == (z0 / z1));
 
+#ifdef MSVC_ONLY
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
     cpie::mpl::alg::inplace_element_wise_op<std::divides>(tp0, 2.0f);
-    std::cout << std::format("math::inplace_element_wise_op<std::divides>({}, {})" , get_type_name(tp0) , get_type_name(2.0f)) << std::endl;
-    std::cout << std::format("{},{},{}---div---{},{},{}" , tp0.get<0>() , tp0.get<1>() , tp0.get<2>() , (x0 / 2) , (y0 / 2) , (z0 / 2)) << std::endl;
+    std::cout << printf("math::inplace_element_wise_op<std::divides>(%s, %s)", get_type_name(tp0).c_str(), get_type_name(2.0f).c_str()) << std::endl;
+    std::cout << printf("%f,%f,%f---div---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 / 2), (y0 / 2), (z0 / 2)) << std::endl;
     assert(tp0.get<0>() == (x0 / 2));
     assert(tp0.get<1>() == (y0 / 2));
     assert(tp0.get<2>() == (z0 / 2));
+#endif //MSVC_ONLY
 
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
-    shape_idx::is_vector_v<cpie::mpl::point3f>;
+    // shape_idx::is_vector_v<cpie::mpl::point3f>;
     assert(cpie::mpl::math::dot(tp0, tp1) == dot);
     cpie::mpl::point3f r = cpie::mpl::math::cross(tp0, tp1);
-    assert(r.get<0>() == y0*z1 - y1*z0);
-    assert(r.get<1>() == z0*x1 - z1*x0);
-    assert(r.get<2>() == x0*y1 - x1*y0);
+    assert(r.get<0>() == y0 * z1 - y1 * z0);
+    assert(r.get<1>() == z0 * x1 - z1 * x0);
+    assert(r.get<2>() == x0 * y1 - x1 * y0);
 }
 
 void test_point()

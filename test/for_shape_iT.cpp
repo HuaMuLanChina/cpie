@@ -1,8 +1,11 @@
+// #ifdef MSVC_ONLY
+
+
 #include <cassert>
 
 #include "for_shape_iT.hpp"
 #include "mpl/utls/for_shape_i.hpp"
-#include "mpl/tensor.hpp"
+#include "mpl/tensor/tensor.hpp"
 #include "mpl/shape.hpp"
 
 using namespace cpie::mpl;
@@ -28,3 +31,5 @@ void test_for_shape_i()
     );
     std::cout  << std::endl;
 }
+
+// #endif// MSVC_ONLY

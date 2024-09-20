@@ -92,17 +92,17 @@ void test_Idx()
             static_assert(std::equality_comparable_with<N0::value_type,N0::value_type>);
             static_assert(equal_v<N0,N0>);
             static_assert(std::equality_comparable_with<T::value_type,TR::value_type>);
-            std::conditional_t<T::size() == TR::size(), std::true_type, std::false_type>::value;
+            // std::conditional_t<T::size() == TR::size(), std::true_type, std::false_type>::value;
 
             static_assert(equal_v<T,TR>);
 
             static_assert(!equal_v<T,N0>);
             const bool h = std::less<t_dimension>{}(2,3);
-            details::_AllT0<T, TR, std::less<t_dimension>>::type;
-            details::_AllT1<T, TR, std::less>::_exact_type;
-            details::_AllT1<T, TR, std::less>::type;
-            details::AllT<T, TR, std::less>::type;
-            details::AllT<T, TR, std::equal_to>::type;
+            // details::_AllT0<T, TR, std::less<t_dimension>>::type;
+            // details::_AllT1<T, TR, std::less>::_exact_type;
+            // details::_AllT1<T, TR, std::less>::type;
+            // details::AllT<T, TR, std::less>::type;
+            // details::AllT<T, TR, std::equal_to>::type;
 
             static_assert(all_v<T,TR, std::equal_to>);
             static_assert(!all_v<T,TR, std::less>);

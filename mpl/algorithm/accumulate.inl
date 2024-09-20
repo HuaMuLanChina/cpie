@@ -1,6 +1,6 @@
 #include "mpl/mpl_common_defines.hpp"
+#include "mpl/tensor/tensor.hpp"
 #include "mpl/shape.hpp"
-#include "mpl/tensor.hpp"
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/utls/for_shape_i.hpp"
 #include "mpl/algorithm/element_wise.hpp"
@@ -83,7 +83,7 @@ namespace cpie
                 // using shape = dimension_t<T>;
                 // using result_shape = shape_idx::remove_nth_t<shape, axis>;
                 using result_shape = accumulate_result_shape_t<T,axis>;
-                using result_type = tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
+                using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
                 result_type r;
                 details::accumulate_along_axisT<T, I, result_type, BinaryPred, axis>::apply(v, r, initial);
                 return result_type{r};

@@ -1,7 +1,12 @@
 #ifndef CPIE_MPL_MPL_COMMON_DEFINES_HPP
 #define CPIE_MPL_MPL_COMMON_DEFINES_HPP
 
-#include <cstddef>
+// #include <cstddef>
+#include <stddef.h>
+
+#ifdef _MSC_VER
+#define MSVC_ONLY
+#endif
 
 //long name wish no confliction
 #define PIE_GEOMETRY_MPL_NO_INIT(T) static_assert(sizeof(T)==0);

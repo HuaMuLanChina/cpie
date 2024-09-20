@@ -1,8 +1,8 @@
 
 #include <type_traits>
 #include <iostream>
-#include "concept.hpp"
-#include "shape.hpp"
+#include "mpl/concept.hpp"
+#include "mpl/shape.hpp"
 
 namespace cpie
 {

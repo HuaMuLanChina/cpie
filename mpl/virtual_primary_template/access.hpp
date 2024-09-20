@@ -1,10 +1,10 @@
-#ifndef PI_GEOMETRY_MPL_ACESSE_HPP
-#define PI_GEOMETRY_MPL_ACESSE_HPP
+#ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_ACESSE_HPP
+#define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_ACESSE_HPP
 
 #include <cstddef>
 #include <utility>
 #include "coords_type.hpp"
-#include "mpl_common_defines.hpp"
+#include "../mpl_common_defines.hpp"
 
 namespace cpie
 {

@@ -1,3 +1,6 @@
+#include "mpl/tensor/views/slice_view.hpp"
+#include "mpl/tensor/views/shape_view.hpp"
+
 namespace cpie
 {
     namespace mpl
@@ -34,25 +37,25 @@ namespace cpie
         template <typename _TslicesList, typename _T>
         constexpr auto slice(_T &v)
         {
-            return views::make_slice_view<_T>::make_view<_TslicesList>(v);
+            return views::make_slice_view<_T>::template make_view<_TslicesList>(v);
         }
 
         template <typename _TslicesList, typename _T>
         constexpr auto cslice(const _T &v)
         {
-            return views::make_const_slice_view<_T>::make_view<_TslicesList>(v);
+            return views::make_const_slice_view<_T>::template make_view<_TslicesList>(v);
         }
 
         template <typename _TShape, typename _T>
         constexpr auto reshape(_T &v)
         {
-            return views::make_reshape_view<_T>::make_view<_TShape>(v);
+            return views::make_reshape_view<_T>::template make_view<_TShape>(v);
         }
 
         template <typename _TShape, typename _T>
         constexpr auto creshape(const _T &v)
         {
-            return views::make_const_reshape_view<_T>::make_view<_TShape>(v);
+            return views::make_const_reshape_view<_T>::template make_view<_TShape>(v);
         }
     } /*end mpl*/
 } /*end cpie*/

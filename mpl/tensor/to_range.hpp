@@ -1,9 +1,9 @@
-#ifndef PIE_GEOMETRY_MPL_TENSOR_TO_RANGE_HPP
-#define PIE_GEOMETRY_MPL_TENSOR_TO_RANGE_HPP
+#ifndef CPIE_MPL_TENSOR_TENSOR_TO_RANGE_HPP
+#define CPIE_MPL_TENSOR_TENSOR_TO_RANGE_HPP
 
-#include "shape.hpp"
-#include "slice.hpp"
-#include "virtual_primary_template.hpp"
+#include "mpl/shape.hpp"
+#include "mpl/slice.hpp"
+#include "mpl/virtual_primary_template.hpp"
 
 namespace cpie
 {

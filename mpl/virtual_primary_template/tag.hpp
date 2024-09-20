@@ -1,7 +1,7 @@
-#ifndef PI_GEOMETRY_MPL_TAG_HPP
-#define PI_GEOMETRY_MPL_TAG_HPP
+#ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TAG_HPP
+#define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TAG_HPP
 
-#include "mpl_common_defines.hpp"
+#include "mpl/mpl_common_defines.hpp"
 
 namespace cpie
 {

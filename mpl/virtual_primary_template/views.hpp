@@ -1,8 +1,8 @@
-#ifndef PI_GEOMETRY_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HPP
-#define PI_GEOMETRY_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HPP
+#ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HPP
+#define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HPP
 
-#include "mpl_common_defines.hpp"
-#include "type_list.hpp"
+#include "mpl/mpl_common_defines.hpp"
+#include "mpl/type_list.hpp"
 
 namespace cpie
 {

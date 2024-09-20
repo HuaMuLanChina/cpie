@@ -20,7 +20,7 @@ namespace cpie
                     {
                         set<_i>(p, _Op{}(get<_i>(p), get<_i>(v)));
                         // std::cout << _i << std::endl;
-                        _element_wise_loopT<_i-1>::apply<_Op>(p,v);
+                        _element_wise_loopT<_i-1>::template apply<_Op>(p,v);
                     }
 
                     template <typename _Op, typename T0>
@@ -28,7 +28,7 @@ namespace cpie
                     {
                         set<_i>(p, _Op{}(get<_i>(p)));
                         // std::cout << _i << std::endl;
-                        _element_wise_loopT<_i-1>::apply<_Op>(p);
+                        _element_wise_loopT<_i-1>::template apply<_Op>(p);
                     }
                 };
 
@@ -60,7 +60,7 @@ namespace cpie
                 using d1 = shape_idx::decay_t<typename dimension<T1>::type>;
                 using compute_type = std::common_type_t<coords_type_t<T0>, coords_type_t<T1>>;
                 using pred = BinaryPred<compute_type>;
-                details::_element_wise_loopT<shape_idx::prod_v<d0>-1>::apply<pred>(p,v);
+                details::_element_wise_loopT<shape_idx::prod_v<d0>-1>::template apply<pred>(p,v);
             }
 
             template <template <typename> class UnaryPred, typename T0>
@@ -69,7 +69,7 @@ namespace cpie
                 using d0 = dimension<T0>::type;
                 using compute_type = coords_type_t<T0>;
                 using pred = UnaryPred<compute_type>;
-                details::_element_wise_loopT<shape_idx::prod_v<d0>-1>::apply<pred>(p);
+                details::_element_wise_loopT<shape_idx::prod_v<d0>-1>::template apply<pred>(p);
             }
         } // namespace math
     } /*end mpl*/

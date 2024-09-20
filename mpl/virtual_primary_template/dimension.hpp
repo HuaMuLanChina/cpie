@@ -1,9 +1,9 @@
-#ifndef PI_GEOMETRY_MPL_DIMENSION_HPP
-#define PI_GEOMETRY_MPL_DIMENSION_HPP
+#ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DIMENSION_HPP
+#define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DIMENSION_HPP
 
-#include "mpl_common_defines.hpp"
+#include "mpl/mpl_common_defines.hpp"
 #include "tag.hpp"
-#include "idx_sequence.hpp"
+#include "mpl/idx_sequence.hpp"
 
 namespace cpie
 {
@@ -15,10 +15,10 @@ namespace cpie
                 Dimension of point
             */
             template <typename T>
-            struct dimension
-            {
-                PIE_GEOMETRY_MPL_NO_INIT(T)
-            };
+            struct dimension;
+            // {
+            //     PIE_GEOMETRY_MPL_NO_INIT(T)
+            // };
         }
 
         template <typename T>

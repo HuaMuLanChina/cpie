@@ -1,5 +1,5 @@
-#ifndef PIE_GEOMETRY_MPL_SHAPE_HPP
-#define PIE_GEOMETRY_MPL_SHAPE_HPP
+#ifndef CPIE_MPL_SHAPE_HPP
+#define CPIE_MPL_SHAPE_HPP
 
 #include "mpl_common_defines.hpp"
 #include "idx_sequence.hpp"
@@ -84,12 +84,12 @@ namespace cpie
             /// @brief shape use indices to represent a numpy like shape;
             /// @tparam _Tindices indices at least have one index  empty indices makes no sense but have zero length idx_sequence
             template <t_dimension... _Tindices>
-                requires !details::is_empty_indicesT<_Tindices...>::value
+                requires (!details::is_empty_indicesT<_Tindices...>::value)
             using shape = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
             /// @brief 对shape进行选择时的索引数组,类型和shape一样用于代码中语义区分
             template <t_dimension... _Tindices>
-                requires !details::is_empty_indicesT<_Tindices...>::value
+                requires (!details::is_empty_indicesT<_Tindices...>::value)
             using select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
             template <t_dimension... _Tindices>

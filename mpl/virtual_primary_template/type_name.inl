@@ -1,5 +1,5 @@
 #include <string>
-#include "mpl_common_defines.hpp"
+#include "../mpl_common_defines.hpp"
 
 namespace cpie
 {
@@ -79,18 +79,16 @@ namespace cpie
                 inline constexpr static const char *value = "L";
             };
 
+
             template <typename T>
-            struct type_name : _type_name<T>
+            std::string type_name<T> :: name()
             {
-                inline constexpr static const std::string name()
-                {
-                    return _type_name<T>::value;
-                }
+                return _type_name<T>::value;
             };
         }
 
         template <typename T>
-        inline constexpr const std::string get_type_name(T&&) 
+        inline std::string get_type_name(T&&) 
         {
             return traits::type_name<std::remove_cvref_t<T>>::name();
         }

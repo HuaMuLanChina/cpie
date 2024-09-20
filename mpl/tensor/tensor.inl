@@ -4,7 +4,7 @@
 #include "to_range.hpp"
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/utls/shape_format.hpp"
-#include "virtual_primary_template.hpp"
+#include "mpl/virtual_primary_template.hpp"
 
 namespace cpie
 {

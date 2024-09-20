@@ -44,7 +44,7 @@ namespace cpie
             {
                 constexpr static std::string str(const _T &v)
                 {
-                    return std::format("{}",v);
+                    return std::to_string(v);
                 }
             };
         } // namespace traits

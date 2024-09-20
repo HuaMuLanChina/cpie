@@ -1,4 +1,5 @@
 #include "mpl/mpl_common_defines.hpp"
+#include "tensor.hpp"
 #include "mpl/shape.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
@@ -11,7 +12,7 @@ namespace cpie
             template <typename Coords_Type, t_dimension D, t_dimension rank, typename Coords_Sys>
             struct _identity
             {
-                using type = tensor<Coords_Type, shape_idx::repeat_t<D, rank>, Coords_Sys>;
+                using type = cpie::mpl::tensor<Coords_Type, shape_idx::repeat_t<D, rank>, Coords_Sys>;
 
                 inline static constexpr type get(Coords_Type &v)
                 {
