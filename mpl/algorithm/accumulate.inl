@@ -1,5 +1,5 @@
 #include "mpl/mpl_common_defines.hpp"
-#include "mpl/tensor/tensor.hpp"
+#include "mpl/tensor/tensor.hxx"
 #include "mpl/shape.hpp"
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/utls/for_shape_i.hpp"

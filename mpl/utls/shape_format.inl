@@ -4,7 +4,7 @@
 #include "mpl/mpl_common_defines.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
-// #include "mpl/algorithm/accumulate.hpp"
+#include "mpl/algorithm/accumulate.hxx"
 // #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
 #include "for_range_i.hpp"
