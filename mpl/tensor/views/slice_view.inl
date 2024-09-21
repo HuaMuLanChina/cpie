@@ -106,12 +106,12 @@ namespace cpie
             using namespace views;
 
             template <typename T, typename Tslices>
-            struct contiguous<slice_view<T, Tslices>> : contiguous<T>
+            struct contiguous<slice_view<T, Tslices>> : std::bool_constant<contiguous<T>::value && Tslices::is_contiguous>
             {
             };
 
             template <typename T, typename Tslices>
-            struct contiguous<const_slice_view<T, Tslices>> : contiguous<T>
+            struct contiguous<const_slice_view<T, Tslices>> : std::bool_constant<contiguous<T>::value && Tslices::is_contiguous>
             {
             };
 

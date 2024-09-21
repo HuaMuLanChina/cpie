@@ -1,4 +1,6 @@
 
+#include <type_traits>
+
 namespace cpie
 {
     namespace mpl
@@ -52,6 +54,16 @@ namespace cpie
                     using type = typelist<Types..., T>;
                 };
 
+                template <typename List>
+                struct IsEmptyT : std::false_type
+                {
+                };
+
+                template <>
+                struct IsEmptyT<typelist<>> : std::true_type
+                {
+                };
+
                 template <typename List, int N>
                 struct NthT : public NthT<typename PopFrontT<List>::type, N - 1>
                 {
@@ -80,11 +92,64 @@ namespace cpie
                 };
 
                 template <typename T>
-                struct repeatT<T,0>
+                struct repeatT<T, 0>
                 {
                     using type = typelist<>;
                 };
-            }//namespace details
+
+                template <typename List, template <typename X, typename Y> class F, typename I, bool IsEmpty>
+                struct accumulateT;
+
+                template <typename List, template <typename X, typename Y> class F, typename I>
+                struct accumulateT<List, F, I, false> : accumulateT<typename PopFrontT<List>::type, F, typename F<I, typename FrontT<List>::type>::type>
+                {
+                };
+
+                template <typename List, template <typename X, typename Y> class F, typename I>
+                struct accumulateT<List, F, I, true>
+                {
+                    using type = I;
+                };
+
+                template<typename T>
+                struct accumulate_funcT
+                {
+                    template <typename X, typename Y>
+                    struct all
+                    {
+                        using type = std::false_type;
+                    };
+
+                    template <>
+                    struct all<std::true_type, T>
+                    {
+                        using type = std::true_type;
+                    };
+
+                    using Iall = std::true_type;
+
+                    template <typename X, typename Y>
+                    struct any
+                    {
+                        using type = std::false_type;
+                    };
+
+                    template <typename X>
+                    struct any<X, T>
+                    {
+                        using type = std::true_type;
+                    };
+
+                    template <typename Y>
+                    struct any<std::true_type, Y>
+                    {
+                        using type = std::true_type;
+                    };
+
+                    using Iany = std::false_type;
+                };
+
+            } // namespace details
         } // namespace TypeList
     } // namespace mpl
 } // namespace cpie

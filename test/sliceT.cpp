@@ -80,6 +80,48 @@ void test_slice()
         assert(&(t0.get<0>()) == &(a.get<0>()));
         assert(&(t1.get<0>()) == &(a.get<3>()));
     }
+    // contiguous
+    {
+        using namespace shape_slc;
+
+        static_assert(lrange1<3>::is_contiguous);
+        static_assert(lrange2<3, 4>::is_contiguous);
+        static_assert(lrange3<3, 4, 1>::is_contiguous);
+        static_assert(!lrange3<3, 4, 3>::is_contiguous);
+
+        using s0 = lranges<lrange1<3>, lrange0>;
+        static_assert(is_contiguous<s0>::value);
+
+        using s1 = lranges<lrange1<3>>;
+        static_assert(is_contiguous<s1>::value);
+
+        using s2 = lranges<lrange2<3,5>>;
+        static_assert(is_contiguous<s2>::value);
+
+        using s3 = lranges<lrange3<3,5,1>>;
+        static_assert(is_contiguous<s3>::value);
+
+        using s4 = lranges<lrange3<3,5,3>>;
+        static_assert(!is_contiguous<s4>::value);
+
+        using s5 = lranges<lrangeN<3,5,3>>;
+        static_assert(!is_contiguous<s5>::value);
+
+        using s6 = lranges<lrangeN<3,5,3>,lrange0,lrange0>;
+        static_assert(!is_contiguous<s6>::value);
+
+        using s7 = lranges<lrange1<5>,lrange0,lrange0>;
+        static_assert(is_contiguous<s7>::value);
+
+        using s8 = lranges<lrange1<5>,lrange1<3>,lrange0>;
+        static_assert(!is_contiguous<s8>::value);
+
+        using s9 = lranges<lrange2<1,4>,lrange1<3>,lrange0>;
+        static_assert(!is_contiguous<s9>::value);
+
+        using s10 = lranges<lrange2<1,4>,lrange0,lrange0>;
+        static_assert(is_contiguous<s10>::value);
+    }
     // slice view
     {
         using testShape = shape_idx::shape<4, 2, 3>;

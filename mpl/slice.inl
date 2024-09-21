@@ -42,6 +42,28 @@ namespace cpie
                         }
                     };
 
+                    template <typename _Tsliceslist>
+                    struct is_contiguousT : std::false_type
+                    {
+                    };
+
+                    template <typename _Tslices_head, typename... _Tslices_tails>
+                    struct is_contiguousT<type_list::typelist<_Tslices_head, _Tslices_tails...>>
+                        : std::bool_constant<
+                              _Tslices_head::is_contiguous &&
+                              type_list::accumulate<
+                                  type_list::typelist<_Tslices_tails...>,
+                                  type_list::accumulate_func<slice_defaultT>::all,
+                                  type_list::accumulate_func<slice_defaultT>::Iall>::value>
+                    {
+                    };
+
+                    template <typename _Tslice>
+                    struct is_contiguousT<type_list::typelist<_Tslice>>
+                        : std::bool_constant<_Tslice::is_contiguous>
+                    {
+                    };
+
                     template <t_dimension... Idx>
                     struct idx_2_slicesT
                     {
@@ -252,6 +274,6 @@ namespace cpie
                     };
                 } // namespace details
             }
-        }// namespace views
+        } // namespace views
     } // namespace mpl
-}// namespace cpie
+} // namespace cpie

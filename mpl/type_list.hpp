@@ -28,6 +28,9 @@ namespace cpie
                 template <typename List, typename T>
                 struct PushBackT;
 
+                template<typename List>
+                struct IsEmptyT;
+
                 template <typename List, int N>
                 struct NthT;
 
@@ -36,6 +39,12 @@ namespace cpie
 
                 template <typename T, size_t Repeat>
                 struct repeatT;
+
+                template<typename List, template<typename X, typename Y> class F, typename I, bool = IsEmptyT<List>::value>
+                struct accumulateT;
+
+                template<typename T>
+                struct accumulate_funcT;
             }
 
             template <typename List>
@@ -56,6 +65,9 @@ namespace cpie
             template <typename List, typename T>
             using push_back_t = typename details::PushBackT<List,T>::type;
 
+            template <typename List>
+            using is_empty_v = typename details::IsEmptyT<List>::value;
+
             template <typename List, int N>
             using nth_t = typename details::NthT<List, N>::type;
 
@@ -64,6 +76,12 @@ namespace cpie
 
             template<typename T, size_t N>
             using repeat_t = typename details::repeatT<T, N>::type;
+
+            template<typename List, template<typename X, typename Y> class F, typename I>
+            using accumulate = typename details::accumulateT<List, F, I>::type;
+
+            template<typename T>
+            using accumulate_func = details::accumulate_funcT<T>;
             
         } // namespace TypeList
 

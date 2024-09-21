@@ -19,12 +19,15 @@ namespace cpie
                     template <typename _From, typename _To = void, typename _Step = void>
                     struct sliceT;
 
+                    template <typename _Tsliceslist>
+                    struct is_contiguousT;
+
                     template <t_dimension... Idx>
                     struct idx_2_slicesT;
 
                     template <typename Ishape>
                     struct select_2_slicesT;
-                    
+
                     template <typename Tshape, t_dimension... Iselect>
                     struct slice_selectT;
 
@@ -60,6 +63,9 @@ namespace cpie
                     struct map_shape_2_sliceT;
                 } // namespace details
 
+                template <typename _Tsliceslist>
+                using is_contiguous = typename details::is_contiguousT<_Tsliceslist>::type;
+
                 template <typename Tshape, typename _Tslices>
                 using slice_shape_t = typename details::slice_shapeT<Tshape, _Tslices>::type;
 
@@ -76,9 +82,9 @@ namespace cpie
                 /*!
                 \brief slice From:To:Step
                 \details slicing
-                \tparam From
-                \tparam To
-                \tparam Step
+                \tparam From >0
+                \tparam To >0
+                \tparam Step >0
                 */
                 template <t_dimension From, t_dimension To, t_dimension Step>
                 using lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, Step>>;
@@ -88,7 +94,6 @@ namespace cpie
                 \details slicing
                 \tparam From
                 \tparam To
-                \tparam Step
                 */
                 template <t_dimension From, t_dimension To>
                 using lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, 1>>;
@@ -96,7 +101,7 @@ namespace cpie
                 /*!
                 \brief slice From:From+1:1  only select index From within the aix;
                 \details slicing
-                \tparam index
+                \tparam From
                 */
                 template <t_dimension From>
                 using lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_dimension, 1>>;
@@ -125,9 +130,9 @@ namespace cpie
                 template <typename Tshape, t_dimension... I>
                 using lranges_from_idx = typename details::slice_selectT<Tshape, I...>::type;
             }
-        }// namespace views
+        } // namespace views
     } // namespace mpl
-}// namespace cpie
+} // namespace cpie
 
 #include "slice.inl"
 
