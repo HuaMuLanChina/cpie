@@ -121,8 +121,6 @@ static void s_b_o_213f_3f_vec3f()
     {
         T213 bro1 = DA0;
         cpie::mpl::vec3f v1(vv0);
-        dimension<cpie::mpl::vec3f>::type;
-        dimension<T3>::type;
         alg::inplace_shape_broadcasting_op<std::plus>(bro1, v1);
         std::cout << std::endl;
         std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", type_name<T213>.c_str(), get_type_name(v1).c_str()) << std::endl;

@@ -1,23 +1,7 @@
 #ifndef CPIE_MPL_MATH_LINALG_NORMALIZE_HPP
 #define CPIE_MPL_MATH_LINALG_NORMALIZE_HPP
 
-#include "mpl/mpl_common_defines.hpp"
-
-namespace cpie
-{
-    namespace mpl
-    {
-        namespace math
-        {
-            namespace linalg
-            {
-                template <typename T, t_dimension axis=0>
-                inline constexpr void norm(T &v);
-            } // namespace linalg
-        }
-    }
-}
-
+#include "normalize.hxx"
 #include "normalize.inl"
 
-#endif
+#endif//CPIE_MPL_MATH_LINALG_NORMALIZE_HPP

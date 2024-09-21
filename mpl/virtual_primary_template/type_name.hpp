@@ -1,34 +1,7 @@
 #ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TYPE_NAME_HPP
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TYPE_NAME_HPP
 
-#include <string>
-#include "mpl/mpl_common_defines.hpp"
-
-namespace cpie
-{
-    namespace mpl
-    {
-        namespace traits
-        {
-            template <typename T>
-            struct type_name
-            {
-                static std::string name();
-            };
-        }
-
-        template <typename T>
-        std::string type_name = traits::type_name<std::remove_cvref_t<T>>::name(); // constexpr 编译期可确定表达式 与 object的“常性”不是一回事
-
-        template <typename T>
-        std::string get_type_name(T&&);
-
-        template <typename T>
-        constexpr const char *type_name_full = typeid(T).name();
-    } /*end mpl*/
-} /*end cpie*/
-
-
+#include "type_name.hxx"
 #include "type_name.inl"
 
 #endif

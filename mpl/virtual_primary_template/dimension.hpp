@@ -15,10 +15,10 @@ namespace cpie
                 Dimension of point
             */
             template <typename T>
-            struct dimension;
-            // {
-            //     PIE_GEOMETRY_MPL_NO_INIT(T)
-            // };
+            struct dimension
+            {
+                PIE_GEOMETRY_MPL_NO_INIT(T)
+            };
         }
 
         template <typename T>
@@ -29,11 +29,6 @@ namespace cpie
         template <typename T>
         using dimension_t = dimension<T>::type;
 
-        // namespace concepts
-        // {
-        //     template<typename T>
-        //     concept Dimensional = requires {dimension<T>::type;};
-        // } // namespace concepts
     } /*end mpl*/
 } /*end cpie*/
 #endif
