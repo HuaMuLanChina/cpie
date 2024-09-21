@@ -41,23 +41,23 @@ static void test_repr()
         repr(t0);
     }
 
-    // {
-    //     using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 2, 2>>;
-    //     T t0(row_major);
-    //     alg::inplace_element_wise_op<std::divides>(t0,5);
-    //     repr(t0);
-    // }
+    {
+        using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 2, 2>>;
+        T t0(row_major);
+        alg::inplace_element_wise_op<std::divides>(t0,5);
+        repr(t0);
+    }
 
-    // {
-    //     using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 1, 2, 2>>;
-    //     T t0(row_major);
-    //     alg::inplace_element_wise_op<std::divides>(t0,3);
-    //     repr(t0);
-    // }
+    {
+        using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 1, 2, 2>>;
+        T t0(row_major);
+        alg::inplace_element_wise_op<std::divides>(t0,3);
+        repr(t0);
+    }
 
-    // {
-    //     repr(6);
-    // }
+    {
+        repr(6);
+    }
 }
 
 static void test_static()
@@ -143,20 +143,20 @@ static void s_b_o_213f_1f()
 
 static void s_b_o_213f_scalar()
 {
-    // using namespace tensorT_test_data;
-    // {
-    //     T213 bro2(da0);
-    //     alg::inplace_shape_broadcasting_op<std::plus>(bro2, i5);
-    //     std::cout << std::endl;
-    //     std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", type_name<T213>.c_str(), get_type_name(i5).c_str()) << std::endl;
+    using namespace tensorT_test_data;
+    {
+        T213 bro2(da0);
+        alg::inplace_shape_broadcasting_op<std::plus>(bro2, i5);
+        std::cout << std::endl;
+        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", type_name<T213>.c_str(), get_type_name(i5).c_str()) << std::endl;
 
-    //     assert(bro2.get<i0>() == (da0[0] + i5));
-    //     assert(bro2.get<i1>() == (da0[1] + i5));
-    //     assert(bro2.get<i2>() == (da0[2] + i5));
-    //     assert(bro2.get<i3>() == (da0[3] + i5));
-    //     assert(bro2.get<i4>() == (da0[4] + i5));
-    //     assert(bro2.get<i5>() == (da0[5] + i5));
-    // }
+        assert(bro2.get<i0>() == (da0[0] + i5));
+        assert(bro2.get<i1>() == (da0[1] + i5));
+        assert(bro2.get<i2>() == (da0[2] + i5));
+        assert(bro2.get<i3>() == (da0[3] + i5));
+        assert(bro2.get<i4>() == (da0[4] + i5));
+        assert(bro2.get<i5>() == (da0[5] + i5));
+    }
 }
 
 static void s_b_o_213f_3f_Point3f()
@@ -225,14 +225,14 @@ static void s_b_o_1f_1d()
 
 static void s_b_o_1f_scalar()
 {
-    // using namespace tensorT_test_data;
-    // {
-    //     T1 scalar3({i5});
-    //     alg::inplace_shape_broadcasting_op<std::plus>(scalar3, i5);
-    //     std::cout << std::endl;
-    //     std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(scalar3).c_str(), get_type_name(i5).c_str()) << std::endl;
-    //     assert((scalar3.get<i0>()) == (i5 + i5));
-    // }
+    using namespace tensorT_test_data;
+    {
+        T1 scalar3({i5});
+        alg::inplace_shape_broadcasting_op<std::plus>(scalar3, i5);
+        std::cout << std::endl;
+        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(scalar3).c_str(), get_type_name(i5).c_str()) << std::endl;
+        assert((scalar3.get<i0>()) == (i5 + i5));
+    }
 }
 
 static void i_e_w_o_213f_213f()
@@ -269,20 +269,20 @@ static void i_e_w_o_1f_1f()
 
 static void i_e_w_o_213f_scalar()
 {
-    // using namespace tensorT_test_data;
-    // {
-    //     T213 bro(da0);
-    //     alg::inplace_element_wise_op<std::plus>(bro, 2);
-    //     std::cout << std::endl;
-    //     std::cout << printf("alg::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(bro).c_str(), get_type_name(2).c_str()) << std::endl;
+    using namespace tensorT_test_data;
+    {
+        T213 bro(da0);
+        alg::inplace_element_wise_op<std::plus>(bro, 2);
+        std::cout << std::endl;
+        std::cout << printf("alg::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(bro).c_str(), get_type_name(2).c_str()) << std::endl;
 
-    //     assert(bro.get<i0>() == (da0[0] + 2));
-    //     assert(bro.get<i1>() == (da0[1] + 2));
-    //     assert(bro.get<i2>() == (da0[2] + 2));
-    //     assert(bro.get<i3>() == (da0[3] + 2));
-    //     assert(bro.get<i4>() == (da0[4] + 2));
-    //     assert(bro.get<i5>() == (da0[5] + 2));
-    // }
+        assert(bro.get<i0>() == (da0[0] + 2));
+        assert(bro.get<i1>() == (da0[1] + 2));
+        assert(bro.get<i2>() == (da0[2] + 2));
+        assert(bro.get<i3>() == (da0[3] + 2));
+        assert(bro.get<i4>() == (da0[4] + 2));
+        assert(bro.get<i5>() == (da0[5] + 2));
+    }
 }
 
 static void s_b_o_213f_1d()
@@ -410,12 +410,12 @@ void test_tensor()
             assert((traits::access<T, 18>::get(t0)) == 99.0f);
             assert((traits::access<T, 17>::get(t0)) == 111.0f);
 
-            // numeric_scalar_value
-            // assert((traits::access<float, 0>::get(5)) == 5);
-            // assert((traits::access<float, 1>::get(5)) == 5);
-            // assert((get<2>(5)) == 5);
-            // assert((get<shape_idx::shape<4, 8>>(5)) == 5);
-            // assert((get<shape_idx::shape<4, 8, 9>>(5)) == 5);
+            //numeric_scalar_value
+            assert((traits::access<float, 0>::get(5)) == 5);
+            assert((traits::access<float, 1>::get(5)) == 5);
+            assert((get<2>(5)) == 5);
+            assert((get<shape_idx::shape<4, 8>>(5)) == 5);
+            assert((get<shape_idx::shape<4, 8, 9>>(5)) == 5);
 
             // shape<1> scalar
             using T1 = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<1>>;
@@ -425,16 +425,15 @@ void test_tensor()
     }
 
     using namespace tensorT_test_data;
-    // using shape = traits::dimension<T213>::type;
-    // {
-    //     dimension<T213>::type;
-    //     static_assert(shape_idx::equal_v<shape, shape>);
-    //     static_assert(shape_idx::prod_v<shape> == 6);
-    //     static_assert(shape_idx::equal_v<dimension_t<shape_replacement_t<T213, shape_idx::shape<2, 3>>>, shape_idx::shape<2, 3>>);
-    //     T213 add0(da0);
-    //     T213 add1(da1);
-    //     assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));
-    // }
+    using shape = traits::dimension<T213>::type;
+    {
+        static_assert(shape_idx::equal_v<shape, shape>);
+        static_assert(shape_idx::prod_v<shape> == 6);
+        static_assert(shape_idx::equal_v<dimension_t<shape_replacement_t<T213, shape_idx::shape<2, 3>>>, shape_idx::shape<2, 3>>);
+        T213 add0(da0);
+        T213 add1(da1);
+        assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));
+    }
 
     test_name();
     test_math();

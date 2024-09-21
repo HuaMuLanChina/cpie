@@ -4,13 +4,17 @@
 #include "mpl/mpl_common_defines.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
-#include "mpl/mem_order.hpp"
 
 namespace cpie
 {
     namespace mpl
     {
 
+        enum class mem_order
+        {
+            col_major,
+            row_major
+        };
         /*!
         \brief tensor stack allocated.
         \details 多维表示.
@@ -100,6 +104,11 @@ namespace cpie
     } // namespace mpl
 } // namespace cpie
 
+// #ifndef INL_IMPLEMENTATION
+// #define INL_IMPLEMENTATION
+
 #include "tensor.inl"
 
-#endif
+// #endif//INL_IMPLEMENTATION
+
+#endif//CPIE_MLP_TENSOR_TENSOR_HPP

@@ -22,7 +22,6 @@ void test_vec()
     auto zero = TF{};
     std::cout << "zero:" << float() << std::endl;
 
-#ifdef MSVC_ONLY
     {
         using namespace data_vec;
         auto d = math::dot(a, b);
@@ -44,5 +43,4 @@ void test_vec()
         std::cout << get_type_name(c2) << std::endl;
         assert(c2 == a2corssb2);
     }
-#endif//MSVC_ONLY
 }

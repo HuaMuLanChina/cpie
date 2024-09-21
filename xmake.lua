@@ -21,7 +21,7 @@ target("cpie-test")
         "test/vecT.cpp",
         "test/arrayT.cpp",
         "test/sliceT.cpp",
-        -- "test/accumulateT.cpp",
+        "test/accumulateT.cpp",
         "test/typelistT.cpp",
         "test/for_shape_iT.cpp",
         "test/shape_viewT.cpp"

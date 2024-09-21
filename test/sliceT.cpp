@@ -3,14 +3,15 @@
 
 #include "sliceT.hpp"
 #include "mpl/slice.hpp"
-#include "mpl/tensor/tensor.hpp"
-#include "mpl/tensor/views/shape_view.hpp"
-#include "mpl/tensor/views/slice_view.hpp"
+#include "mpl/tensor.hpp"
+// #include "mpl/tensor/tensor.hpp"
+// #include "mpl/tensor/views/shape_view.hpp"
+// #include "mpl/tensor/views/slice_view.hpp"
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/algorithm/broadcasting.hpp"
-// #include "mpl/math.hpp"
-// #include "mpl/functional.hpp"
-// #include "mpl/utls/for_range_i.hpp"
+#include "mpl/math.hpp"
+#include "mpl/functional.hpp"
+#include "mpl/utls/for_range_i.hpp"
 
 using namespace cpie::mpl;
 
@@ -268,37 +269,37 @@ void test_slice()
 
     // slice_view math inplace_shape_broadcasting_op slice_view + scalar 广播
     {
-        // using namespace shape_slc;
-        // T423 t423(one_24);
-        // using slices213 = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
-        // auto view = slice<slices213>(t423);
-        // using T = decltype(view);
-        // static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
-        // alg::inplace_shape_broadcasting_op<std::plus>(view, 3);
-        // auto F = [&](auto i)
-        // {
-        //     int n = i % 3;
-        //     assert(view.get<i>() == 1 + 3);
-        //     // std::cout << view.get<i>() << ":" << (1 + 3) << ",";
-        // };
-        // utls::for_range_i<shape_idx::prod_v<slice_shape_t<dimension_t<T423>, slices213>>>(F);
+        using namespace shape_slc;
+        T423 t423(one_24);
+        using slices213 = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
+        auto view = slice<slices213>(t423);
+        using T = decltype(view);
+        static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
+        alg::inplace_shape_broadcasting_op<std::plus>(view, 3);
+        auto F = [&](auto i)
+        {
+            int n = i % 3;
+            assert(view.get<i>() == 1 + 3);
+            // std::cout << view.get<i>() << ":" << (1 + 3) << ",";
+        };
+        utls::for_range_i<shape_idx::prod_v<slice_shape_t<dimension_t<T423>, slices213>>>(F);
     }
 
     // slice_view math inplace_shape_broadcasting_op  assign scalar through slice_view 广播
-    // {
-    //     using namespace shape_slc;
-    //     T423 t423(one_24);
-    //     using slices213 = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
-    //     auto view = slice<slices213>(t423);
-    //     using T = decltype(view);
-    //     static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
-    //     alg::inplace_shape_broadcasting_op<functional::binary::assign>(view, 6);
-    //     auto F = [&](auto i)
-    //     {
-    //         int n = i % 3;
-    //         assert(view.get<i>() == 6);
-    //         // std::cout << view.get<i>() << ":" << (6) << ",";
-    //     };
-    //     utls::for_range_i<shape_idx::prod_v<slice_shape_t<dimension_t<T423>, slices213>>>(F);
-    // }
+    {
+        using namespace shape_slc;
+        T423 t423(one_24);
+        using slices213 = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
+        auto view = slice<slices213>(t423);
+        using T = decltype(view);
+        static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
+        alg::inplace_shape_broadcasting_op<functional::binary::assign>(view, 6);
+        auto F = [&](auto i)
+        {
+            int n = i % 3;
+            assert(view.get<i>() == 6);
+            // std::cout << view.get<i>() << ":" << (6) << ",";
+        };
+        utls::for_range_i<shape_idx::prod_v<slice_shape_t<dimension_t<T423>, slices213>>>(F);
+    }
 }

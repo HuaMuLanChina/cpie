@@ -46,12 +46,10 @@ void test_point2f()
     std::cout << printf("%f,%f---add---%f,%f", tp0.get<0>(), tp0.get<1>(), (x0 + x1), (y0 + y1)) << std::endl;
     assert(tp0.get<0>() == (x0 + x1));
     assert(tp0.get<1>() == (y0 + y1));
-#ifdef MSVC_ONLY
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, 1.0);
     std::cout << printf("%f,%f---add---%f,%f", tp0.get<0>(), tp0.get<1>(), (x0 + x1 + 1), (y0 + y1 + 1)) << std::endl;
     assert(tp0.get<0>() == (x0 + x1 + 1));
     assert(tp0.get<1>() == (y0 + y1 + 1));
-#endif//MSVC_ONLY
 }
 
 void test_point3f()
@@ -259,14 +257,12 @@ void test_math()
 
     cpie::mpl::point3f tp0(x0, y0, z0);
     cpie::mpl::point3f tp1(x1, y1, z1);
-#ifdef MSVC_ONLY
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, 2.0f);
     std::cout << printf("math::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(tp0).c_str(), get_type_name(2.0f).c_str()) << std::endl;
     std::cout << printf("%f,%f,%f---add---%f,%f,%f", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), (x0 + 2), (y0 + 2), (z0 + 2)) << std::endl;
     assert(tp0.get<0>() == (x0 + 2));
     assert(tp0.get<1>() == (y0 + 2));
     assert(tp0.get<2>() == (z0 + 2));
-#endif//MSVC_ONLY
 
     tp0.x(x0);
     tp0.y(y0);
@@ -278,7 +274,6 @@ void test_math()
     assert(tp0.get<1>() == (y0 * y1));
     assert(tp0.get<2>() == (z0 * z1));
 
-#ifdef MSVC_ONLY
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
@@ -288,7 +283,6 @@ void test_math()
     assert(tp0.get<0>() == (x0 * 2));
     assert(tp0.get<1>() == (y0 * 2));
     assert(tp0.get<2>() == (z0 * 2));
-#endif//MSVC_ONLY
 
     tp0.x(x0);
     tp0.y(y0);
@@ -300,7 +294,6 @@ void test_math()
     assert(tp0.get<1>() == (y0 - y1));
     assert(tp0.get<2>() == (z0 - z1));
 
-#ifdef MSVC_ONLY
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
@@ -310,7 +303,6 @@ void test_math()
     assert(tp0.get<0>() == (x0 - 1));
     assert(tp0.get<1>() == (y0 - 1));
     assert(tp0.get<2>() == (z0 - 1));
-#endif//MSVC_ONLY
 
     tp0.x(x0);
     tp0.y(y0);
@@ -322,7 +314,6 @@ void test_math()
     assert(tp0.get<1>() == (y0 / y1));
     assert(tp0.get<2>() == (z0 / z1));
 
-#ifdef MSVC_ONLY
     tp0.x(x0);
     tp0.y(y0);
     tp0.z(z0);
@@ -332,7 +323,6 @@ void test_math()
     assert(tp0.get<0>() == (x0 / 2));
     assert(tp0.get<1>() == (y0 / 2));
     assert(tp0.get<2>() == (z0 / 2));
-#endif //MSVC_ONLY
 
     tp0.x(x0);
     tp0.y(y0);

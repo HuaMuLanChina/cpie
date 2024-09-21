@@ -6,7 +6,7 @@
 #include "arrayT.hpp"
 #include "shapeT.hpp"
 #include "vecT.hpp"
-// #include "accumulateT.hpp"
+#include "accumulateT.hpp"
 #include "for_shape_iT.hpp"
 #include "shape_viewT.hpp"
 
@@ -14,7 +14,6 @@ int main()
 {
     test_tensor();
     test_shape();
-    test_slice();
     test_point();
     test_Idx();
     test_matrix();
@@ -22,5 +21,6 @@ int main()
     test_for_shape_i();
     test_array();
     test_shape_view();
-    // test_accumulate();
+    test_accumulate();
+    test_slice();
 }

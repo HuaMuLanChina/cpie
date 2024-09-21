@@ -74,9 +74,21 @@ namespace cpie
             };
 
             template <>
+            struct _type_name<long long>
+            {
+                inline constexpr static const char *value = "ll";
+            };
+
+            template <>
             struct _type_name<unsigned long>
             {
                 inline constexpr static const char *value = "L";
+            };
+
+            template <>
+            struct _type_name<unsigned long long>
+            {
+                inline constexpr static const char *value = "LL";
             };
 
 
