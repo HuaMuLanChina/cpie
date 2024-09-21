@@ -105,101 +105,131 @@ namespace cpie
         {
             using namespace views;
 
-            template <typename T, typename slices>
-            struct dimension<slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct contiguous<slice_view<T, Tslices>> : contiguous<T>
             {
-                using type = slice_view<T, slices>::shape;
             };
 
-            template <typename T, typename slices>
-            struct dimension<const_slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct contiguous<const_slice_view<T, Tslices>> : contiguous<T>
             {
-                using type = slice_view<T, slices>::shape;
             };
 
-            // template <typename T, typename slices, typename NewShape>
-            // struct reshape<slice_view<T, slices>, NewShape>
+            template <typename T, typename Tslices>
+            struct view<slice_view<T, Tslices>> : std::true_type
+            {
+            };
+
+            template <typename T, typename Tslices>
+            struct view<const_slice_view<T, Tslices>> : std::true_type
+            {
+            };
+
+            template <typename T, typename Tslices>
+            struct const_view<slice_view<T, Tslices>> : std::false_type
+            {
+            };
+
+            template <typename T, typename Tslices>
+            struct const_view<const_slice_view<T, Tslices>> : std::true_type
+            {
+            };
+
+            template <typename T, typename Tslices>
+            struct dimension<slice_view<T, Tslices>>
+            {
+                using type = slice_view<T, Tslices>::shape;
+            };
+
+            template <typename T, typename Tslices>
+            struct dimension<const_slice_view<T, Tslices>>
+            {
+                using type = slice_view<T, Tslices>::shape;
+            };
+
+            // template <typename T, typename Tslices, typename NewShape>
+            // struct reshape<slice_view<T, Tslices>, NewShape>
             // {
-            //     using type = slice_view<typename reshape<T,NewShape>::type, slices>;
+            //     using type = slice_view<typename reshape<T,NewShape>::type, Tslices>;
             // };
 
-            template <typename T, typename slices, t_dimension... K>
-            struct access<slice_view<T, slices>, K...>
+            template <typename T, typename Tslices, t_dimension... K>
+            struct access<slice_view<T, Tslices>, K...>
             {
-                static constexpr decltype(auto) get(const slice_view<T, slices> &p)
+                static constexpr decltype(auto) get(const slice_view<T, Tslices> &p)
                 {
                     return p.template get<K...>();
                 }
 
-                static void set(slice_view<T, slices> &p, const coords_type_t<T> &v)
+                static void set(slice_view<T, Tslices> &p, const coords_type_t<T> &v)
                 {
                     p.template set<K...>(v);
                 }
             };
 
-            template <typename T, typename slices, t_dimension... K>
-            struct access<const_slice_view<T, slices>, K...>
+            template <typename T, typename Tslices, t_dimension... K>
+            struct access<const_slice_view<T, Tslices>, K...>
             {
-                static constexpr auto get(const const_slice_view<T, slices> &p)
+                static constexpr auto get(const const_slice_view<T, Tslices> &p)
                 {
                     return p.template get<K...>();
                 }
             };
 
-            template <typename T, typename slices>
-            struct tag<slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct tag<slice_view<T, Tslices>>
             {
                 using type = tensor_tag;
             };
 
-            template <typename T, typename slices>
-            struct tag<const_slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct tag<const_slice_view<T, Tslices>>
             {
                 using type = tensor_tag;
             };
 
-            template <typename T, typename slices>
-            struct data_type<slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct data_type<slice_view<T, Tslices>>
             {
-                using type = slice_view<T, slices>;
+                using type = slice_view<T, Tslices>;
             };
 
-            template <typename T, typename slices>
-            struct data_type<const_slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct data_type<const_slice_view<T, Tslices>>
             {
-                using type = const_slice_view<T, slices>;
+                using type = const_slice_view<T, Tslices>;
             };
 
-            template <typename T, typename slices>
-            struct coords_type<slice_view<T, slices>>
-            {
-                using type = coords_type_t<T>;
-            };
-
-            template <typename T, typename slices>
-            struct coords_type<const_slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct coords_type<slice_view<T, Tslices>>
             {
                 using type = coords_type_t<T>;
             };
 
-            template <typename T, typename slices>
-            struct coords_sys<slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct coords_type<const_slice_view<T, Tslices>>
+            {
+                using type = coords_type_t<T>;
+            };
+
+            template <typename T, typename Tslices>
+            struct coords_sys<slice_view<T, Tslices>>
             {
                 using type = coords_sys_t<T>;
             };
 
-            template <typename T, typename slices>
-            struct coords_sys<const_slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct coords_sys<const_slice_view<T, Tslices>>
             {
                 using type = coords_sys_t<T>;
             };
 
-            template <typename T, typename slices>
-            struct type_name<slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct type_name<slice_view<T, Tslices>>
             {
                 inline constexpr static const std::string name()
                 {
-                    const std::string a = type_name<typename slice_view<T, slices>::shape>::name();
+                    const std::string a = type_name<typename slice_view<T, Tslices>::shape>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
                     const std::string c = "slice:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
@@ -207,12 +237,12 @@ namespace cpie
                 }
             };
 
-            template <typename T, typename slices>
-            struct type_name<const_slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct type_name<const_slice_view<T, Tslices>>
             {
                 inline constexpr static const std::string name()
                 {
-                    const std::string a = type_name<typename const_slice_view<T, slices>::shape>::name();
+                    const std::string a = type_name<typename const_slice_view<T, Tslices>::shape>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
                     const std::string c = "slice:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
@@ -220,19 +250,19 @@ namespace cpie
                 }
             };
 
-            template <typename T, typename slices>
-            struct repr<slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct repr<slice_view<T, Tslices>>
             {
-                constexpr static std::string str(const slice_view<T, slices> &v)
+                constexpr static std::string str(const slice_view<T, Tslices> &v)
                 {
                     return utls::shape_format(v);
                 }
             };
 
-            template <typename T, typename slices>
-            struct repr<const_slice_view<T, slices>>
+            template <typename T, typename Tslices>
+            struct repr<const_slice_view<T, Tslices>>
             {
-                constexpr static std::string str(const const_slice_view<T, slices> &v)
+                constexpr static std::string str(const const_slice_view<T, Tslices> &v)
                 {
                     return utls::shape_format(v);
                 }

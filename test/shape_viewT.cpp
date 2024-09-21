@@ -1,6 +1,7 @@
 #include "shape_viewT.hpp"
 #include <cassert>
 #include "mpl/tensor.hpp"
+#include "mpl/views.hpp"
 
 using namespace cpie::mpl;
 

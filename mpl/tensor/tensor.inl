@@ -163,6 +163,16 @@ namespace cpie
         namespace traits
         {
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct view<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
+            {
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct const_view<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
+            {
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct dimension<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
                 using type = Shape;

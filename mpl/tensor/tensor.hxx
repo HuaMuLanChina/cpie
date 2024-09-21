@@ -7,6 +7,18 @@
 #include "mpl/shape.hpp"
 #include "mpl/mem_order.hpp"
 
+#define TRAITS_DECLARE0(X)                                                                \
+    template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order> \
+    struct X<tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
+#define TRAITS_DECLARE1(X)                                                                \
+    template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order> \
+    struct X<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
+
+#define TRAITS_DECLARE(X) \
+    TRAITS_DECLARE0(X)    \
+    TRAITS_DECLARE1(X)
+
 namespace cpie
 {
     namespace mpl
@@ -43,11 +55,16 @@ namespace cpie
 
         namespace traits
         {
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct dimension<tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct dimension<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
+            TRAITS_DECLARE(contiguous)
+            TRAITS_DECLARE(view)
+            TRAITS_DECLARE(const_view)
+            TRAITS_DECLARE(dimension)
+            TRAITS_DECLARE(tag)
+            TRAITS_DECLARE(data_type)
+            TRAITS_DECLARE(coords_type)
+            TRAITS_DECLARE(coords_sys)
+            TRAITS_DECLARE(type_name)
+            TRAITS_DECLARE(repr)
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
             struct shape_replacement<tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>;
@@ -60,44 +77,13 @@ namespace cpie
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, t_dimension... K>
             struct access<Tensor<Coords_Type, Shape, Coords_Sys, order>, K...>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct tag<tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct tag<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct data_type<tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct data_type<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct coords_type<tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct coords_type<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct coords_sys<tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct coords_sys<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct type_name<tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct type_name<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct repr<tensor<Coords_Type, Shape, Coords_Sys, order>>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct repr<Tensor<Coords_Type, Shape, Coords_Sys, order>>;
+            
         } // namespace traits
     } // namespace mpl
 } // namespace cpie
+
+#undef TRAITS_DECLARE0
+#undef TRAITS_DECLARE1
+#undef TRAITS_DECLARE
 
 #endif

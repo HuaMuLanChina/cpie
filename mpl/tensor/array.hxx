@@ -4,6 +4,10 @@
 #include <type_traits>
 #include <iostream>
 
+#define TRAITS_DECLARE(X)              \
+    template <typename _Arr, size_t N> \
+    struct X<_Arr[N]>;
+
 namespace cpie
 {
     namespace mpl
@@ -52,8 +56,16 @@ namespace cpie
 #else
         namespace traits
         {
-            template <typename _Arr, size_t N>
-            struct dimension<_Arr[N]>;
+            TRAITS_DECLARE(contiguous)
+            TRAITS_DECLARE(view)
+            TRAITS_DECLARE(const_view)
+            TRAITS_DECLARE(dimension)
+            TRAITS_DECLARE(tag)
+            TRAITS_DECLARE(data_type)
+            TRAITS_DECLARE(coords_type)
+            // TRAITS_DECLARE(coords_sys)
+            TRAITS_DECLARE(type_name)
+            TRAITS_DECLARE(repr)
 
             template <typename _Arr, size_t N, t_dimension... K>
                 requires(sizeof...(K) > 1) && (dimension_t<_Arr[N]>::size() == sizeof...(K))
@@ -62,24 +74,11 @@ namespace cpie
             template <typename _Arr, size_t N, t_dimension K>
                 requires(shape_idx::prod_v<dimension_t<_Arr[N]>> > K)
             struct access<_Arr[N], K>;
-
-            template <typename _Arr, size_t N>
-            struct tag<_Arr[N]>;
-
-            template <typename _Arr, size_t N>
-            struct data_type<_Arr[N]>;
-
-            template <typename _Arr, size_t N>
-            struct coords_type<_Arr[N]>;
-
-            template <typename _Arr, size_t N>
-            struct type_name<_Arr[N]>;
-
-            template <typename _Arr, size_t N>
-            struct repr<_Arr[N]>;
         } // namespace traits
 #endif // MSVC_ONLY
     } // namespace details
 } // namespace cpie
+
+#undef TRAITS_DECLARE
 
 #endif // CPIE_MLP_TENSOR_ARRAY_HXX

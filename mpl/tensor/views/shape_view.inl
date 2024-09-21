@@ -59,7 +59,7 @@ namespace cpie
                 requires(shape_idx::prod_v<dimension_t<T>> == shape_idx::prod_v<Tshape>)
             class const_shape_view
             {
-                public:
+            public:
                 using Coords_Type = coords_type_t<T>;
                 using shape = Tshape;
                 constexpr explicit const_shape_view(const T &v) : _value{v}
@@ -84,6 +84,7 @@ namespace cpie
                 {
                     return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
                 }
+
             private:
                 const T &_value;
             };
@@ -92,6 +93,36 @@ namespace cpie
         namespace traits
         {
             using namespace views;
+
+            template <typename T, typename Tshape>
+            struct contiguous<shape_view<T, Tshape>> : contiguous<T>
+            {
+            };
+
+            template <typename T, typename Tshape>
+            struct contiguous<const_shape_view<T, Tshape>> : contiguous<T>
+            {
+            };
+
+            template <typename T, typename Tshape>
+            struct view<shape_view<T, Tshape>> : std::true_type
+            {
+            };
+
+            template <typename T, typename Tshape>
+            struct view<const_shape_view<T, Tshape>> : std::true_type
+            {
+            };
+
+            template <typename T, typename Tshape>
+            struct const_view<shape_view<T, Tshape>> : std::false_type
+            {
+            };
+
+            template <typename T, typename Tshape>
+            struct const_view<const_shape_view<T, Tshape>> : std::true_type
+            {
+            };
 
             template <typename T, typename Tshape>
             struct dimension<shape_view<T, Tshape>>

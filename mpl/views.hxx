@@ -1,5 +1,5 @@
-#ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HXX
-#define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HXX
+#ifndef CPIE_MPL_VIEWS_HXX
+#define CPIE_MPL_VIEWS_HXX
 
 #include "mpl/mpl_common_defines.hpp"
 #include "mpl/type_list.hpp"

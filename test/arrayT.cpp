@@ -83,7 +83,7 @@ static void s_b_o_213f_1f()
     using namespace arrayT_test_data;
     {
         T213 bro2 = DA0;
-        T1 scalar2({i5});
+        T1 scalar2(i5);
         alg::inplace_shape_broadcasting_op<std::plus>(bro2, scalar2);
         std::cout << std::endl;
         std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", type_name<T213>.c_str(), type_name<T1>.c_str()) << std::endl;
@@ -157,8 +157,8 @@ static void s_b_o_1f_1f()
 {
     using namespace arrayT_test_data;
     {
-        T1 scalar0({i5});
-        T1 scalar1({i5});
+        T1 scalar0(i5);
+        T1 scalar1(i5);
         alg::inplace_shape_broadcasting_op<std::plus>(scalar0, scalar1);
         std::cout << std::endl;
         std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(scalar0).c_str(), get_type_name(scalar1).c_str()) << std::endl;
@@ -170,8 +170,8 @@ static void s_b_o_1f_1d()
 {
     using namespace arrayT_test_data;
     {
-        T1 scalar3({i5});
-        TD1 scalar4({i5});
+        T1 scalar3(i5);
+        TD1 scalar4(i5);
         alg::inplace_shape_broadcasting_op<std::plus>(scalar3, scalar4);
         std::cout << std::endl;
         std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(scalar3).c_str(), get_type_name(scalar4).c_str()) << std::endl;
@@ -183,7 +183,7 @@ static void s_b_o_1f_scalar()
 {
     using namespace arrayT_test_data;
     {
-        T1 scalar3({i5});
+        T1 scalar3(i5);
         alg::inplace_shape_broadcasting_op<std::plus>(scalar3, i5);
         std::cout << std::endl;
         std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(scalar3).c_str(), get_type_name(i5).c_str()) << std::endl;
@@ -214,8 +214,8 @@ static void i_e_w_o_1f_1f()
 {
     using namespace arrayT_test_data;
     {
-        T1 scalar0({i5});
-        T1 scalar1({i5});
+        T1 scalar0(i5);
+        T1 scalar1(i5);
         alg::inplace_element_wise_op<std::plus>(scalar0, scalar1);
         std::cout << std::endl;
         std::cout << printf("alg::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(scalar0).c_str(), get_type_name(scalar1).c_str()) << std::endl;
@@ -246,7 +246,7 @@ static void s_b_o_213f_1d()
     using namespace arrayT_test_data;
     {
         T213 bro = DA0;
-        TD1 scalar4({i2});
+        TD1 scalar4(i2);
 
         alg::inplace_shape_broadcasting_op<std::plus>(bro, scalar4);
         std::cout << std::endl;
@@ -265,8 +265,8 @@ static void i_e_w_o_1f_1d()
 {
     using namespace arrayT_test_data;
     {
-        T1 scalar3({i5});
-        TD1 scalar4({i5});
+        T1 scalar3(i5);
+        TD1 scalar4(i5);
         alg::inplace_element_wise_op<std::plus>(scalar3, scalar4);
         std::cout << std::endl;
         std::cout << printf("alg::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(scalar3).c_str(), get_type_name(scalar4).c_str()) << std::endl;
@@ -349,7 +349,6 @@ void test_array()
         T234 t0{0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
         auto idx = cpie::mpl::shape_idx::map_indices_2_linear_v<dimension_t<T234>, 1, 1, 2>;
         assert(idx == 18);
-        std::remove_all_extents_t<T234>;
         set<1, 1, 2>(t0, 3.0f);
         assert((get<1, 1, 2>(t0)) == 3.0f);
         // using linear add.
@@ -376,16 +375,13 @@ void test_array()
                 // shape<1> array
 
                 using T1 = float[1];
-                T1 t1({8.0});
+                T1 t1(8.0);
                 assert((traits::access<T1, 0>::get(t1)) == 8.0);
-                // assert((traits::access<T1, 1>::get(t1)) == 8.0);
-                // assert((traits::access<T1, 2>::get(t1)) == 8.0);
             }
         }
 
         using shape = traits::dimension<T213>::type;
         {
-            dimension<T213>::type;
             T213 add0 = {da0[0], da0[1], da0[2], da0[3], da0[4], da0[5]};
             T213 add1 = {da1[0], da1[1], da1[2], da1[3], da1[4], da1[5]};
             assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));

@@ -5,6 +5,18 @@
 #include "mpl/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
 
+#define TRAITS_DECLARE0(X)                 \
+    template <typename T, typename Tshape> \
+    struct X<shape_view<T, Tshape>>;
+
+#define TRAITS_DECLARE1(X)                 \
+    template <typename T, typename Tshape> \
+    struct X<const_shape_view<T, Tshape>>;
+
+#define TRAITS_DECLARE(X) \
+    TRAITS_DECLARE0(X)    \
+    TRAITS_DECLARE1(X)
+
 namespace cpie
 {
     namespace mpl
@@ -38,11 +50,16 @@ namespace cpie
         {
             using namespace views;
 
-            template <typename T, typename Tshape>
-            struct dimension<shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct dimension<const_shape_view<T, Tshape>>;
+            TRAITS_DECLARE(contiguous)
+            TRAITS_DECLARE(view)
+            TRAITS_DECLARE(const_view)
+            TRAITS_DECLARE(dimension)
+            TRAITS_DECLARE(tag)
+            TRAITS_DECLARE(data_type)
+            TRAITS_DECLARE(coords_type)
+            TRAITS_DECLARE(coords_sys)
+            TRAITS_DECLARE(type_name)
+            TRAITS_DECLARE(repr)
 
             template <typename T, typename Tshape, t_dimension... K>
             struct access<shape_view<T, Tshape>, K...>;
@@ -50,43 +67,13 @@ namespace cpie
             template <typename T, typename Tshape, t_dimension... K>
             struct access<const_shape_view<T, Tshape>, K...>;
 
-            template <typename T, typename Tshape>
-            struct tag<shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct tag<const_shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct data_type<shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct data_type<const_shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct coords_type<shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct coords_type<const_shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct coords_sys<shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct coords_sys<const_shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct type_name<shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct type_name<const_shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct repr<shape_view<T, Tshape>>;
-
-            template <typename T, typename Tshape>
-            struct repr<const_shape_view<T, Tshape>>;
+            
         } // namespace traits
     }
 }
 
-#endif//CPIE_MPL_TENSOR_VIEWS_SHAPE_VIEW_HXX
+#undef TRAITS_DECLARE0
+#undef TRAITS_DECLARE1
+#undef TRAITS_DECLARE
+
+#endif // CPIE_MPL_TENSOR_VIEWS_SHAPE_VIEW_HXX

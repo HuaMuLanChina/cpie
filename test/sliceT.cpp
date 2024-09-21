@@ -4,6 +4,7 @@
 #include "sliceT.hpp"
 #include "mpl/slice.hpp"
 #include "mpl/tensor.hpp"
+#include "mpl/views.hpp"
 // #include "mpl/tensor/tensor.hpp"
 // #include "mpl/tensor/views/shape_view.hpp"
 // #include "mpl/tensor/views/slice_view.hpp"

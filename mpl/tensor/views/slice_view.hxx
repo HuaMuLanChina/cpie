@@ -5,18 +5,30 @@
 #include "mpl/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
 
+#define TRAITS_DECLARE0(X)                 \
+    template <typename T, typename Tslices> \
+    struct X<slice_view<T, Tslices>>;
+
+#define TRAITS_DECLARE1(X)                 \
+    template <typename T, typename Tslices> \
+    struct X<const_slice_view<T, Tslices>>;
+
+#define TRAITS_DECLARE(X) \
+    TRAITS_DECLARE0(X)    \
+    TRAITS_DECLARE1(X)
+
 namespace cpie
 {
     namespace mpl
     {
         namespace views
         {
-            template <typename T, typename slices>
-                requires(dimension_t<T>::size() == slices::size())
+            template <typename T, typename Tslices>
+                requires(dimension_t<T>::size() == Tslices::size())
             class slice_view;
 
-            template <typename T, typename slices>
-                requires(dimension_t<T>::size() == slices::size())
+            template <typename T, typename Tslices>
+                requires(dimension_t<T>::size() == Tslices::size())
             class const_slice_view;
         } // namespace views
 
@@ -24,55 +36,29 @@ namespace cpie
         {
             using namespace views;
 
-            template <typename T, typename slices>
-            struct dimension<slice_view<T, slices>>;
+            TRAITS_DECLARE(contiguous)
+            TRAITS_DECLARE(view)
+            TRAITS_DECLARE(const_view)
+            TRAITS_DECLARE(dimension)
+            TRAITS_DECLARE(tag)
+            TRAITS_DECLARE(data_type)
+            TRAITS_DECLARE(coords_type)
+            TRAITS_DECLARE(coords_sys)
+            TRAITS_DECLARE(type_name)
+            TRAITS_DECLARE(repr)
 
-            template <typename T, typename slices>
-            struct dimension<const_slice_view<T, slices>>;
+            template <typename T, typename Tslices, t_dimension... K>
+            struct access<slice_view<T, Tslices>, K...>;
 
-            template <typename T, typename slices, t_dimension... K>
-            struct access<slice_view<T, slices>, K...>;
-
-            template <typename T, typename slices, t_dimension... K>
-            struct access<const_slice_view<T, slices>, K...>;
-
-            template <typename T, typename slices>
-            struct tag<slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct tag<const_slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct data_type<slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct data_type<const_slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct coords_type<slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct coords_type<const_slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct coords_sys<slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct coords_sys<const_slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct type_name<slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct type_name<const_slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct repr<slice_view<T, slices>>;
-
-            template <typename T, typename slices>
-            struct repr<const_slice_view<T, slices>>;
+            template <typename T, typename Tslices, t_dimension... K>
+            struct access<const_slice_view<T, Tslices>, K...>;
+            
         } // namespace traits
     }
 }
+
+#undef TRAITS_DECLARE0
+#undef TRAITS_DECLARE1
+#undef TRAITS_DECLARE
 
 #endif//CPIE_MPL_TENSOR_VIEWS_SLICE_VIEW_HXX

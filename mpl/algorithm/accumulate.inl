@@ -6,6 +6,7 @@
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/functional/binary/functional_op.hpp"
 #include "mpl/slice.hpp"
+#include "mpl/views.hpp"
 
 namespace cpie
 {
