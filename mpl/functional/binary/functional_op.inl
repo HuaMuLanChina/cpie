@@ -29,8 +29,9 @@ namespace cpie
                     {
 #ifdef MSVC_ONLY
                         return std::format("{}", _Left).length() < std::format("{}", _Right).length() ? _Right : _Left;
-#endif // MSVC_ONLY
+#else
                         return std::to_string(_Left).length() < std::to_string(_Right).length() ? _Right : _Left;
+#endif // MSVC_ONLY
                     }
                 };
             } // namespace binary

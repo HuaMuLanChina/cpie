@@ -64,15 +64,17 @@ namespace cpie
                                 {
                                     #ifdef MSVC_ONLY
                                     empty += std::format("{:{}}", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
-                                    #endif//MSVC_ONLY
+                                    #else
                                     empty += std::to_string(get<shape_idx::push_back_t<_Tselect, i>>(v));
+                                    #endif//MSVC_ONLY
                                 }
                                 else
                                 {
                                     #ifdef MSVC_ONLY
                                     empty += std::format("{:{}},", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
-                                    #endif//MSVC_ONLY
+                                    #else
                                     empty += std::to_string(get<shape_idx::push_back_t<_Tselect, i>>(v));
+                                    #endif//MSVC_ONLY
                                 }
                             });
                         return empty;
@@ -114,6 +116,7 @@ namespace cpie
                 // auto max = cpie::mpl::alg::accumulate<functional::binary::acc_max_format_str_len>(v);
                 // std::size_t max_len = std::format("{}", max).length();
                 // std::size_t max_len = std::to_string(max).length();
+                // return details::_shape_fomat(v, max_len);
                 return details::_shape_fomat(v, 7);
             }
         } // namespace utls
