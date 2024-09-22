@@ -12,7 +12,7 @@ namespace cpie
         }
 
         template<typename T>
-        using is_contiguous_v = traits::contiguous<T>::value;
+        bool constexpr is_contiguous_v = traits::contiguous<T>::value;
 
     } /*end mpl*/
 } /*end cpie*/

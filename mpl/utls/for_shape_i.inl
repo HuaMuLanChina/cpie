@@ -40,6 +40,7 @@ namespace cpie
             } // namespace details
 
             template <concepts::PieShape S, typename F>
+            //设计并行时可以按shape的idx把F展开到并行计算单元
             constexpr inline void for_shape_i(F f)
             {
                 details::for_shape_iT<shape_idx::repeat_t<0,S::size()>,shape_idx::to_max_selection_idx<S>, S>::template apply(f);

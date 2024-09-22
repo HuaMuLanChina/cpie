@@ -106,12 +106,12 @@ namespace cpie
             using namespace views;
 
             template <typename T, typename Tslices>
-            struct contiguous<slice_view<T, Tslices>> : std::bool_constant<contiguous<T>::value && Tslices::is_contiguous>
+            struct contiguous<slice_view<T, Tslices>> : std::bool_constant<contiguous<T>::value && shape_slc::is_contiguous<Tslices>::value>
             {
             };
 
             template <typename T, typename Tslices>
-            struct contiguous<const_slice_view<T, Tslices>> : std::bool_constant<contiguous<T>::value && Tslices::is_contiguous>
+            struct contiguous<const_slice_view<T, Tslices>> : std::bool_constant<contiguous<T>::value && shape_slc::is_contiguous<Tslices>::value>
             {
             };
 
@@ -170,7 +170,7 @@ namespace cpie
             template <typename T, typename Tslices, t_dimension... K>
             struct access<const_slice_view<T, Tslices>, K...>
             {
-                static constexpr auto get(const const_slice_view<T, Tslices> &p)
+                static constexpr decltype(auto) get(const const_slice_view<T, Tslices> &p)
                 {
                     return p.template get<K...>();
                 }

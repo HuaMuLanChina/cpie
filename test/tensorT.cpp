@@ -30,6 +30,9 @@ namespace tensorT_test_data
     using T1 = tensor<float, shape_idx::shape<1>>;
     using TD1 = tensor<double, shape_idx::shape<1>>;
 
+    static_assert(!is_view_v<T213>);
+    static_assert(!is_const_view_v<T213>);
+    static_assert(is_contiguous_v<T213>);
 } // namespace tensorT_test_data
 
 static void test_repr()

@@ -15,10 +15,10 @@ namespace cpie
         }
 
         template <typename T>
-        using is_view = traits::view<T>::value;
+        bool constexpr is_view_v = traits::view<T>::value;
 
         template <typename T>
-        using is_const_view = traits::const_view<T>::value;
+        bool constexpr is_const_view_v = traits::const_view<T>::value;
     } /*end mpl*/
 } /*end cpie*/
 

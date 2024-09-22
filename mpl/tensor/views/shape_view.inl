@@ -153,7 +153,7 @@ namespace cpie
             template <typename T, typename Tshape, t_dimension... K>
             struct access<const_shape_view<T, Tshape>, K...>
             {
-                static constexpr auto get(const const_shape_view<T, Tshape> &p)
+                static constexpr decltype(auto) get(const const_shape_view<T, Tshape> &p)
                 {
                     return p.template get<K...>();
                 }

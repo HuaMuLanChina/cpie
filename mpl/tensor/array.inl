@@ -19,7 +19,7 @@ namespace cpie
             struct _array_get_set<Head, Tails...>
             {
                 template <typename T>
-                inline static constexpr auto get(const T &p)
+                inline static constexpr decltype(auto) get(const T &p)
                 {
                     return _array_get_set<Tails...>::get(p[Head]);
                 }
@@ -35,7 +35,7 @@ namespace cpie
             struct _array_get_set<Last>
             {
                 template <typename T>
-                inline static constexpr auto get(const T &v)
+                inline static constexpr auto &get(const T &v)
                 {
                     return v[Last];
                 }
@@ -66,93 +66,13 @@ namespace cpie
             } // namespace details
         } // namespace shape
 
-#ifdef MSVC_ONLY
         namespace traits
         {
-            template <concepts::Arr _T>
-            struct dimension<_T>
+            template <typename _Arr, size_t N>
+            struct contiguous<_Arr[N]> : std::true_type
             {
-                using type = shape_idx::shape_from_array<_T>;
             };
 
-            template <concepts::Arr _T, t_dimension... K>
-                requires(sizeof...(K) > 1) && (dimension_t<_T>::size() == sizeof...(K))
-            struct access<_T, K...>
-            {
-                using value_type = typename coords_type<_T>::type;
-
-                static constexpr auto get(const _T &p)
-                {
-                    return details_array::_array_get_set<K...>::get(p);
-                }
-
-                static void set(_T &p, const value_type &v)
-                {
-                    details_array::_array_get_set<K...>::set(p, v);
-                }
-            };
-
-            template <concepts::Arr _T, t_dimension K>
-                requires(shape_idx::prod_v<dimension_t<_T>> > K)
-            struct access<_T, K>
-            {
-                using value_type = typename coords_type<_T>::type;
-                using pointer = std::add_pointer_t<value_type>;
-                using const_pointer = std::add_pointer_t<std::add_const_t<value_type>>;
-
-                static constexpr auto get(const _T &arr)
-                {
-                    const_pointer cp = reinterpret_cast<const_pointer>(arr);
-                    return cp[K];
-                }
-
-                static void set(_T &arr, const value_type &v)
-                {
-                    pointer p = reinterpret_cast<pointer>(arr);
-                    p[K] = v;
-                }
-            };
-
-            template <concepts::Arr _T>
-            struct tag<_T>
-            {
-                using type = tensor_tag;
-            };
-
-            template <concepts::Arr _T>
-            struct data_type<_T>
-            {
-                using type = _T;
-            };
-
-            template <concepts::Arr _T>
-            struct coords_type<_T>
-            {
-                using type = std::remove_all_extents_t<_T>;
-            };
-
-            template <concepts::Arr _T>
-            struct type_name<_T>
-            {
-                inline constexpr static const std::string name()
-                {
-                    // return "Array" + type_name<dimension_t<_T>>;
-                    return "array" + type_name<dimension_t<_T>>::name();
-                }
-            };
-
-            template <concepts::Arr _T>
-            struct repr<_T>
-            {
-                constexpr static std::string str(const _T &v)
-                {
-                    return utls::shape_format(v);
-                }
-            };
-        } // namespace traits
-#else
-        namespace traits
-        {
             template <typename _Arr, size_t N>
             struct view<_Arr[N]> : std::false_type
             {
@@ -176,7 +96,7 @@ namespace cpie
                 using _T = _Arr[N];
                 using value_type = typename coords_type<_T>::type;
 
-                static constexpr auto get(const _T &p)
+                static constexpr decltype(auto) get(const _T &p)
                 {
                     return details::_array_get_set<K...>::get(p);
                 }
@@ -196,7 +116,7 @@ namespace cpie
                 using pointer = std::add_pointer_t<value_type>;
                 using const_pointer = std::add_pointer_t<std::add_const_t<value_type>>;
 
-                static constexpr auto get(const _T &arr)
+                static constexpr auto &get(const _T &arr)
                 {
                     const_pointer cp = reinterpret_cast<const_pointer>(arr);
                     return cp[K];
@@ -247,7 +167,5 @@ namespace cpie
                 }
             };
         } // namespace traits
-
-#endif // MSVC_ONLY
     } // namespace details
 } // namespace cpie
