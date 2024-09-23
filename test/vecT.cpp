@@ -1,6 +1,6 @@
 #include "vecT.hpp"
 #include <iostream>
-// #include <format>
+#include <format>
 #include <cassert>
 #include "mpl/vec.hpp"
 #include "mpl/math.hpp"
@@ -20,8 +20,7 @@ void test_vec()
 {
     using TF = std::integral_constant<float, 1.0f>;
     auto zero = TF{};
-    // std::cout << std::format("zero:{}", float()) << std::endl;
-
+    std::cout << std::format("zero:{}", float()) << std::endl;
     {
         using namespace data_vec;
         auto d = math::dot(a, b);
@@ -43,17 +42,5 @@ void test_vec()
         std::cout << get_type_name(c2) << std::endl;
         assert(c2 == a2corssb2);
     }
-    {
-        #ifdef GCC_ONLY
-        std::cout << "GCC_ONLY" << std::endl;
-        #endif
-
-        #ifdef CLANG_ONLY
-        std::cout << "CLANG_ONLY" << std::endl;
-        #endif
-
-        #ifdef MSVC_ONLY
-        std::cout << "MSVC_ONLY" << std::endl;
-        #endif
-    }
+ 
 }

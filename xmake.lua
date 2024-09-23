@@ -20,5 +20,6 @@ target("cpie-test")
         "test/typelistT.cpp",
         "test/for_shape_iT.cpp",
         "test/shape_viewT.cpp",
-        "test/vecT.cpp"
+        "test/vecT.cpp",
+        "test/compiler_macroT.cpp"
         )

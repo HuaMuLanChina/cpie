@@ -30,7 +30,7 @@ fashion的numpy配fashion的模板元functional,view等
 
 #### 使用说明
 
-1.  个人使用vscode开发xmake作为编译工具
+1.  gcc14 clang18(std::format support version) 
 2.  没有文档具体使用参见pie_test测试项目
 3.  所有数据都是栈分配，没有规划堆，大型数据考虑分块处理
 4.  个人项目，本作测试的力度不强

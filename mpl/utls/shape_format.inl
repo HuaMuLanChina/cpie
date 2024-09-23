@@ -4,14 +4,12 @@
 #include "mpl/mpl_common_defines.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
-#include "mpl/algorithm/accumulate.hxx"
+#include "mpl/algorithm/accumulate.hpp"
 // #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
 #include "for_range_i.hpp"
 
-#ifdef MSVC_ONLY
 #include <format>
-#endif//MSVC_ONLY
 
 namespace cpie
 {
@@ -62,19 +60,11 @@ namespace cpie
                             {
                                 if constexpr (i == Last - 1)
                                 {
-                                    #ifdef MSVC_ONLY
                                     empty += std::format("{:{}}", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
-                                    #else
-                                    empty += std::to_string(get<shape_idx::push_back_t<_Tselect, i>>(v));
-                                    #endif//MSVC_ONLY
                                 }
                                 else
                                 {
-                                    #ifdef MSVC_ONLY
                                     empty += std::format("{:{}},", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
-                                    #else
-                                    empty += std::to_string(get<shape_idx::push_back_t<_Tselect, i>>(v));
-                                    #endif//MSVC_ONLY
                                 }
                             });
                         return empty;
@@ -113,11 +103,9 @@ namespace cpie
             template <typename _T>
             constexpr std::string shape_format(const _T &v)
             {
-                // auto max = cpie::mpl::alg::accumulate<functional::binary::acc_max_format_str_len>(v);
-                // std::size_t max_len = std::format("{}", max).length();
-                // std::size_t max_len = std::to_string(max).length();
-                // return details::_shape_fomat(v, max_len);
-                return details::_shape_fomat(v, 7);
+                auto max = cpie::mpl::alg::accumulate<functional::binary::acc_max_format_str_len>(v);
+                std::size_t max_len = std::format("{}", max).length();
+                return details::_shape_fomat(v, max_len);
             }
         } // namespace utls
     } // namespace mpl

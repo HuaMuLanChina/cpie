@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cassert>
 #include <string>
-// #include <format>
+#include <format>
 #include <stdio.h>
 #include "tensorT.hpp"
 #include "mpl/math.hpp"
@@ -114,7 +114,7 @@ static void s_b_o_213f_213f()
         T213 add1(da1);
         alg::inplace_shape_broadcasting_op<std::plus>(add0, add1);
         // concepts::Dimensional<T213>;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", (type_name<T213>).c_str(), (type_name<T213>).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", (type_name<T213>), (type_name<T213>)) << std::endl;
 
         assert(add0.get<i0>() == add[0]);
         assert(add0.get<i1>() == add[1]);
@@ -133,7 +133,7 @@ static void s_b_o_213f_1f()
         T1 scalar2({i5});
         alg::inplace_shape_broadcasting_op<std::plus>(bro2, scalar2);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", type_name<T213>.c_str(), type_name<T1>.c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, type_name<T1>) << std::endl;
 
         assert(bro2.get<i0>() == (da0[0] + i5));
         assert(bro2.get<i1>() == (da0[1] + i5));
@@ -151,7 +151,7 @@ static void s_b_o_213f_scalar()
         T213 bro2(da0);
         alg::inplace_shape_broadcasting_op<std::plus>(bro2, i5);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", type_name<T213>.c_str(), get_type_name(i5).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, get_type_name(i5)) << std::endl;
 
         assert(bro2.get<i0>() == (da0[0] + i5));
         assert(bro2.get<i1>() == (da0[1] + i5));
@@ -170,7 +170,7 @@ static void s_b_o_213f_3f_Point3f()
         cpie::mpl::vec3f v1(vv0);
         alg::inplace_shape_broadcasting_op<std::plus>(bro1, v1);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", type_name<T213>.c_str(), get_type_name(v1).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, get_type_name(v1)) << std::endl;
 
         assert(bro1.get<i0>() == (da0[0] + i0));
         assert(bro1.get<i1>() == (da0[1] + i1));
@@ -189,7 +189,7 @@ static void s_b_o_213f_3f()
         T3 v0(vv0);
         alg::inplace_shape_broadcasting_op<std::plus>(bro0, v0);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(bro0).c_str(), get_type_name(v0).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro0), get_type_name(v0)) << std::endl;
 
         assert(bro0.get<i0>() == (da0[0] + i0));
         assert(bro0.get<i1>() == (da0[1] + i1));
@@ -208,7 +208,7 @@ static void s_b_o_1f_1f()
         T1 scalar1({i5});
         alg::inplace_shape_broadcasting_op<std::plus>(scalar0, scalar1);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(scalar0).c_str(), get_type_name(scalar1).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar0), get_type_name(scalar1)) << std::endl;
         assert((scalar0.get<i0>()) == (i5 + i5));
     }
 }
@@ -221,7 +221,7 @@ static void s_b_o_1f_1d()
         TD1 scalar4({i5});
         alg::inplace_shape_broadcasting_op<std::plus>(scalar3, scalar4);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(scalar3).c_str(), get_type_name(scalar4).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(scalar4)) << std::endl;
         assert((scalar3.get<i0>()) == (i5 + i5));
     }
 }
@@ -233,7 +233,7 @@ static void s_b_o_1f_scalar()
         T1 scalar3({i5});
         alg::inplace_shape_broadcasting_op<std::plus>(scalar3, i5);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(scalar3).c_str(), get_type_name(i5).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(i5)) << std::endl;
         assert((scalar3.get<i0>()) == (i5 + i5));
     }
 }
@@ -246,7 +246,7 @@ static void i_e_w_o_213f_213f()
         T213 add1(da1);
         alg::inplace_element_wise_op<std::plus>(add0, add1);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(add0).c_str(), get_type_name(add1).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(add0), get_type_name(add1)) << std::endl;
 
         assert(add0.get<i0>() == add[0]);
         assert(add0.get<i1>() == add[1]);
@@ -265,7 +265,7 @@ static void i_e_w_o_1f_1f()
         T1 scalar1({i5});
         alg::inplace_element_wise_op<std::plus>(scalar0, scalar1);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(scalar0).c_str(), get_type_name(scalar1).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(scalar0), get_type_name(scalar1)) << std::endl;
         assert((scalar0.get<i0>()) == (i5 + i5));
     }
 }
@@ -277,7 +277,7 @@ static void i_e_w_o_213f_scalar()
         T213 bro(da0);
         alg::inplace_element_wise_op<std::plus>(bro, 2);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(bro).c_str(), get_type_name(2).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(bro), get_type_name(2)) << std::endl;
 
         assert(bro.get<i0>() == (da0[0] + 2));
         assert(bro.get<i1>() == (da0[1] + 2));
@@ -296,7 +296,7 @@ static void s_b_o_213f_1d()
         TD1 scalar4({i2});
         alg::inplace_shape_broadcasting_op<std::plus>(bro, scalar4);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_shape_broadcasting_op<std::plus>(%s, %s)", get_type_name(bro).c_str(), get_type_name(scalar4).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro), get_type_name(scalar4)) << std::endl;
 
         assert(bro.get<i0>() == (da0[0] + 2));
         assert(bro.get<i1>() == (da0[1] + 2));
@@ -315,7 +315,7 @@ static void i_e_w_o_1f_1d()
         TD1 scalar4({i5});
         alg::inplace_element_wise_op<std::plus>(scalar3, scalar4);
         std::cout << std::endl;
-        std::cout << printf("alg::inplace_element_wise_op<std::plus>(%s, %s)", get_type_name(scalar3).c_str(), get_type_name(scalar4).c_str()) << std::endl;
+        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(scalar4)) << std::endl;
         assert((scalar3.get<i0>()) == (i5 + i5));
     }
 }
@@ -326,7 +326,7 @@ static void i_e_w_o_neg()
     T213 bro(da0);
     alg::inplace_element_wise_op<std::negate>(bro);
     std::cout << std::endl;
-    std::cout << printf("alg::inplace_element_wise_op<std::negate>(%s)", get_type_name(bro).c_str()) << std::endl;
+    std::cout << std::format("alg::inplace_element_wise_op<std::negate>({})", get_type_name(bro)) << std::endl;
     assert(bro.get<i0>() == (-da0[0]));
     assert(bro.get<i1>() == (-da0[1]));
     assert(bro.get<i2>() == (-da0[2]));

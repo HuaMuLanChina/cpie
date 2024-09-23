@@ -1,0 +1,1 @@
+void test_compiler_macro();

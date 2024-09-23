@@ -9,6 +9,7 @@
 #include "accumulateT.hpp"
 #include "for_shape_iT.hpp"
 #include "shape_viewT.hpp"
+#include "compiler_macroT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -23,4 +24,5 @@ int main(int argc, char *arg[])
     test_shape_view();
     test_for_shape_i();
     test_vec();
+    test_compiler_macro();
 }
