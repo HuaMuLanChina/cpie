@@ -10,17 +10,17 @@
 #include "for_shape_iT.hpp"
 #include "shape_viewT.hpp"
 
-int main()
+int main(int argc, char *arg[])
 {
     test_tensor();
     test_shape();
     test_Idx();
     test_matrix();
-    test_vec();
     test_array();
     test_accumulate();
     test_slice();
     test_point();
     test_shape_view();
     test_for_shape_i();
+    test_vec();
 }

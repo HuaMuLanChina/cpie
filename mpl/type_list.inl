@@ -111,7 +111,7 @@ namespace cpie
                     using type = I;
                 };
 
-                template<typename T>
+                template <typename T>
                 struct accumulate_funcT
                 {
                     template <typename X, typename Y>
@@ -120,10 +120,10 @@ namespace cpie
                         using type = std::false_type;
                     };
 
-                    template <>
-                    struct all<std::true_type, T>
+                    template <typename S>
+                    struct all<std::true_type, S>
                     {
-                        using type = std::true_type;
+                        using type = std::is_same<S, T>::type;
                     };
 
                     using Iall = std::true_type;
@@ -148,6 +148,19 @@ namespace cpie
 
                     using Iany = std::false_type;
                 };
+
+                // template <typename T>
+                // template<typename X, typename Y>
+                // struct accumulate_funcT<T>::all
+                // {
+                //     using type = std::false_type;
+                // };
+
+                // template <typename T>
+                // struct accumulate_funcT<T>::all<std::true_type, T>
+                // {
+                //     using type = std::true_type;
+                // };
 
             } // namespace details
         } // namespace TypeList

@@ -8,6 +8,16 @@
 #define MSVC_ONLY
 #endif
 
+#ifdef __clang__
+#define CLANG_ONLY
+#endif
+
+#ifdef __GNUC__
+#ifndef __clang__
+#define GCC_ONLY
+#endif
+#endif
+
 //long name wish no confliction
 #define PIE_GEOMETRY_MPL_NO_INIT(T) static_assert(sizeof(T)==0);
 #define _NODISCARD [[nodiscard]]

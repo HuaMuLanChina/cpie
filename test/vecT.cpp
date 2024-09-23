@@ -1,6 +1,7 @@
-#include <cassert>
-
 #include "vecT.hpp"
+#include <iostream>
+// #include <format>
+#include <cassert>
 #include "mpl/vec.hpp"
 #include "mpl/math.hpp"
 #include "mpl/utls/for_range_i.hpp"
@@ -17,10 +18,9 @@ namespace data_vec
 } // namespace data_vec
 void test_vec()
 {
-
     using TF = std::integral_constant<float, 1.0f>;
     auto zero = TF{};
-    std::cout << "zero:" << float() << std::endl;
+    // std::cout << std::format("zero:{}", float()) << std::endl;
 
     {
         using namespace data_vec;
@@ -42,5 +42,18 @@ void test_vec()
         auto c2 = math::cross(aaa, bbb);
         std::cout << get_type_name(c2) << std::endl;
         assert(c2 == a2corssb2);
+    }
+    {
+        #ifdef GCC_ONLY
+        std::cout << "GCC_ONLY" << std::endl;
+        #endif
+
+        #ifdef CLANG_ONLY
+        std::cout << "CLANG_ONLY" << std::endl;
+        #endif
+
+        #ifdef MSVC_ONLY
+        std::cout << "MSVC_ONLY" << std::endl;
+        #endif
     }
 }
