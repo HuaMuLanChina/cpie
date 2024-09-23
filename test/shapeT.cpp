@@ -52,9 +52,9 @@ void test_shape()
                 static_assert(!all_v<shape<1,0,3>, shape<0,0,0>, std::not_equal_to>);
                 static_assert(is_valid_shape_v<shape<1,23>>);
                 static_assert(!is_valid_shape_v<shape<1,0>>);
-                static_assert(is_valid_select_v<shape<3,4,5>,cpie::mpl::shape_idx::select<1,2,3>>);
-                static_assert(is_valid_select_v<shape<3,4,5>,cpie::mpl::shape_idx::select<0,2,3>>);
-                static_assert(!is_valid_select_v<shape<3,4,5>,cpie::mpl::shape_idx::select<3,2,3>>);
+                static_assert(is_valid_select_v<cpie::mpl::shape_idx::select<1,2,3>,shape<3,4,5>>);
+                static_assert(is_valid_select_v<cpie::mpl::shape_idx::select<0,2,3>,shape<3,4,5>>);
+                static_assert(!is_valid_select_v<cpie::mpl::shape_idx::select<3,2,3>,shape<3,4,5>>);
                 // static_assert(!is_valid_select_v<shape<3,4,5>,cpie::mpl::shape_idx::select<-1,2,3>>);
 
 

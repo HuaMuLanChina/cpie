@@ -11,8 +11,11 @@ namespace cpie
         {
             template <concepts::PieShape S, typename F>
             constexpr inline void for_shape_i(F f);
+
+            template <concepts::PieShape S, concepts::PieSelect<S> From, concepts::PieSelect<S> To, typename F>
+            constexpr inline void for_shape_i(F f);
         } // namespace utls
     } // namespace mpl
 } // namespace cpie
 
-#endif//CPIE_MPL_UTLS_FOR_SHAPE_I_HXX
+#endif // CPIE_MPL_UTLS_FOR_SHAPE_I_HXX

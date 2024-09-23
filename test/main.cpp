@@ -17,10 +17,10 @@ int main()
     test_Idx();
     test_matrix();
     test_vec();
-    test_for_shape_i();
     test_array();
     test_accumulate();
     test_slice();
     test_point();
     test_shape_view();
+    test_for_shape_i();
 }

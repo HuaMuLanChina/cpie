@@ -165,7 +165,7 @@ namespace cpie
             constexpr bool is_valid_shape_v = all_v<_Tshape, repeat_t<t_dimension,0, _Tshape::size()>, std::not_equal_to> && (!is_empty_v<_Tshape>);
 
             /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空
-            template <typename _Tshape, typename _Tselect>
+            template <typename _Tselect, typename _Tshape>
             constexpr bool is_valid_select_v = is_valid_shape_v<_Tshape> &&
                                                all_v<_Tselect, repeat_t<t_dimension,0, _Tselect::size()>, std::greater_equal> &&
                                                all_v<_Tselect, _Tshape, std::less>;

@@ -1,6 +1,5 @@
 // #ifdef MSVC_ONLY
 
-
 #include <cassert>
 
 #include "for_shape_iT.hpp"
@@ -18,18 +17,28 @@ namespace for_shape_i_test_data
 
 void test_for_shape_i()
 {
-    using namespace for_shape_i_test_data;
-    T t(row_major);
+    {
+        using namespace for_shape_i_test_data;
+        T t(row_major);
 
-    std::cout<< "}---------test_for_shape_i---------{"  << std::endl;
-    utls::for_shape_i<dimension_t<T>>(
-        [&](auto... i)
-        {
-            assert((get<i...>(t) == row_major[shape_idx::map_indices_2_linear_v<dimension_t<T>,i...>]));
-            std::cout << get<i...>(t) << ":" ;
-        }
-    );
-    std::cout  << std::endl;
+        std::cout << "}---------test_for_shape_i---------{" << std::endl;
+        utls::for_shape_i<dimension_t<T>>(
+            [&](auto... i)
+            {
+                assert((get<i...>(t) == row_major[shape_idx::map_indices_2_linear_v<dimension_t<T>, i...>]));
+                std::cout << get<i...>(t) << ":";
+            });
+        std::cout << std::endl;
+    }
+
+    {
+        utls::for_shape_i<shape_idx::shape<3, 3, 3>, shape_idx::select<0, 0, 1>, shape_idx::select<1, 2, 1>>(
+            [&](auto... i)
+            {
+                ((std::cout << i << ' '), ...);
+                std::cout << std::endl;
+            });
+    }
 }
 
 // #endif// MSVC_ONLY

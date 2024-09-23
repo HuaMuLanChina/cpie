@@ -15,6 +15,10 @@ namespace cpie
         {
             template <typename T>
             concept PieShape = idx_seq::is_valid_shape_v<T> && idx_seq::is_idx_sequence_v<T>;
+
+            template<typename _Tselect, typename _Tshape>
+            concept PieSelect = idx_seq::is_valid_select_v<_Tselect, _Tshape>;
+
         } // namespace concepts
 
         namespace shape_idx
@@ -113,8 +117,7 @@ namespace cpie
             /// @brief use _Tselet as indices to select Base in form of 1 dimensional point indix as output;
             /// @tparam _Tselet idx_sequence type  select indices
             /// @tparam _Tshape Base shape type
-            template <concepts::PieShape _Tshape, typename _Tselet>
-                requires(is_valid_select_v<_Tshape,_Tselet>)
+            template <concepts::PieShape _Tshape, concepts::PieSelect<_Tshape> _Tselet>
             constexpr t_dimension map_select_2_linear_v = details::map_select_2_linearT<_Tshape, _Tselet>::value;
 
             /// @brief use _Tselet as indices to select Base in form of 1 dimensional point indix as output;
@@ -126,6 +129,8 @@ namespace cpie
             template <concepts::PieShape _Tshape, t_dimension K>
             using map_linear_2_select_t = details::map_linear_2_selectT<_Tshape, K>::type;
 
+            /// @brief shape<M,N,P> to select<M-1,N-1,P-1>  zero based selection range
+            /// @tparam _Tshape shape
             template <concepts::PieShape _Tshape>
             using to_max_selection_idx = details::to_max_selection_idxT<_Tshape>::type;
 
