@@ -110,6 +110,14 @@ void test_shape()
                 static_assert(equal_v<map_linear_2_select_t<shp, map_select_2_linear_v<shp, shape<0, 1, 3>>>, shape<0, 1, 3>>);
                 static_assert(equal_v<map_linear_2_select_t<shp, map_select_2_linear_v<shp, shape<0, 0, 0>>>, shape<0, 0, 0>>);
 
+                static_assert(is_covered_v<shape<3,4,5>,shape<1,2,3>>);
+                static_assert(!is_covered_v<shape<3,4,5>,shape<4,2,3>>);
+                //shape<3,4,1,2,4> with shape<5,2,1> broadcast into shape<3,4,5,2,4> use select<1,2,3,0,3> to select shape<3,4,1,2,4>/shape<5,2,1>
+                static_assert(equal_v<map_back_broadcasting_select_t<shape<3,4,5,2,4>, cpie::mpl::shape_idx::select<1,2,3,0,3>, shape<3,4,1,2,4>>, cpie::mpl::shape_idx::select<1,2,0,0,3>>);
+                static_assert(equal_v<map_back_broadcasting_select_t<shape<3,4,5,2,4>, cpie::mpl::shape_idx::select<1,2,3,0,3>, shape<5,2,1>>, cpie::mpl::shape_idx::select<3,0,0>>);
+                static_assert(equal_v<broadcasting_shape_t<shape<3,1,3,4,1,5>,shape<3,3,1,4,1,5>>, shape<3,3,3,4,1,5>>);
+                static_assert(equal_v<broadcasting_shape_t<shape<3,1,3,4,1,5>,shape<4,1,5>>, shape<3,1,3,4,1,5>>);
+                static_assert(equal_v<broadcasting_shape_t<shape<3,1,3,4,1,5>,shape<2,3,4,1,5>>, shape<3,2,3,4,1,5>>);
                 static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);
                 static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);
                 static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);

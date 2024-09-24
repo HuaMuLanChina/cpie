@@ -6,7 +6,6 @@
 #include "utls/to_string.hpp"
 #include "mpl/virtual_primary_template/type_name.hpp"
 
-
 namespace cpie
 {
     namespace mpl
@@ -16,7 +15,7 @@ namespace cpie
             template <typename T>
             concept PieShape = idx_seq::is_valid_shape_v<T> && idx_seq::is_idx_sequence_v<T>;
 
-            template<typename _Tselect, typename _Tshape>
+            template <typename _Tselect, typename _Tshape>
             concept PieSelect = idx_seq::is_valid_select_v<_Tselect, _Tshape>;
 
         } // namespace concepts
@@ -24,6 +23,7 @@ namespace cpie
         namespace shape_idx
         {
             // using namespace idx_seq;
+            using idx_seq::all_t;
             using idx_seq::all_v;
             using idx_seq::back_t;
             using idx_seq::concatenate_t;
@@ -34,6 +34,8 @@ namespace cpie
             using idx_seq::idx_sequence;
             using idx_seq::is_all_zeros_v;
             using idx_seq::is_empty_v;
+            using idx_seq::is_valid_select_v;
+            using idx_seq::is_valid_shape_v;
             using idx_seq::nback_t;
             using idx_seq::nfront_t;
             using idx_seq::nth_t;
@@ -45,8 +47,6 @@ namespace cpie
             using idx_seq::push_front_t;
             using idx_seq::remove_nth_t;
             using idx_seq::reverse_t;
-            using idx_seq::is_valid_shape_v;
-            using idx_seq::is_valid_select_v;
 
             template <t_dimension I, size_t Repeat>
             using repeat_t = idx_seq::repeat_t<t_dimension, I, Repeat>;
@@ -78,22 +78,31 @@ namespace cpie
                 template <concepts::PieShape _Tshape, t_dimension I>
                 struct map_linear_2_selectT;
 
-                /// @brief test shape1 can brodcast into shape0
+                template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+                struct is_coveredT;
+
+                template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+                struct broadcasting_shapeT;
+
+                template <concepts::PieShape _Tb_shape, concepts::PieSelect<_Tb_shape> _Tb_select, concepts::PieShape _Tshape>
+                struct map_back_broadcasting_selectT;
+
+                /// @brief test shape1 can brodcast into shape0 <N,P> into <M,N,P> no <M,1,P> into<M,N,P> broadcasting currently
                 /// @tparam S0 shape0
                 /// @tparam S1 shape1
                 template <concepts::PieShape S0, concepts::PieShape S1>
                 struct is_shape_broadcastingT;
             } // namespace details
-            
+
             /// @brief shape use indices to represent a numpy like shape;
             /// @tparam _Tindices indices at least have one index  empty indices makes no sense but have zero length idx_sequence
             template <t_dimension... _Tindices>
-                requires (!details::is_empty_indicesT<_Tindices...>::value)
+                requires(!details::is_empty_indicesT<_Tindices...>::value)
             using shape = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
             /// @brief 对shape进行选择时的索引数组,类型和shape一样用于代码中语义区分
             template <t_dimension... _Tindices>
-                requires (!details::is_empty_indicesT<_Tindices...>::value)
+                requires(!details::is_empty_indicesT<_Tindices...>::value)
             using select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
             template <t_dimension... _Tindices>
@@ -113,6 +122,28 @@ namespace cpie
 
             template <concepts::PieShape _Tshape>
             inline constexpr bool is_shape_1_v = details::is_shape_1_T<_Tshape>::value;
+
+            template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+            using is_covered_t = typename details::is_coveredT<_Tshape0, _Tshape1>::type;
+
+            /// @brief _Tshape0 > _Tshape1
+            /// @tparam _Tshape0
+            /// @tparam _Tshape1
+            template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+            constexpr bool is_covered_v = is_covered_t<_Tshape0, _Tshape1>::value;
+
+            /// @brief calc broadcasting shape for _Tshape0 with _Tshape1
+            /// @tparam _Tshape0
+            /// @tparam _Tshape1
+            template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+            using broadcasting_shape_t = details::broadcasting_shapeT<_Tshape0, _Tshape1>::type;
+
+            /// @brief map _Tb_select to selection within _Tshape
+            /// @tparam _Tb_shape broadcasting_shape
+            /// @tparam _Tb_select selection within _Tb_shape
+            /// @tparam _Tshape one of shape produce _Tb_shape
+            template <concepts::PieShape _Tb_shape, concepts::PieSelect<_Tb_shape> _Tb_select, concepts::PieShape _Tshape>
+            using map_back_broadcasting_select_t = typename details::map_back_broadcasting_selectT<_Tb_shape, _Tb_select, _Tshape>::type;
 
             /// @brief use _Tselet as indices to select Base in form of 1 dimensional point indix as output;
             /// @tparam _Tselet idx_sequence type  select indices

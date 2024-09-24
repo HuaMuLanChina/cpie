@@ -13,9 +13,6 @@ namespace cpie
 
         namespace idx_seq
         {
-            /*
-            TO DO: may impliment one lighter class list only with idx...
-             */
             template <concepts::Integral T, T... Idx>
             using idx_sequence = std::integer_sequence<T, Idx...>;
 
@@ -152,7 +149,14 @@ namespace cpie
             /// @tparam List1 idx_sequence type
             /// @tparam BinaryPred Pred function
             template <typename List0, typename List1, template <typename> class BinaryPred>
-            inline constexpr bool all_v = details::AllT<List0, List1, BinaryPred>::type::value;
+            using all_t = details::AllT<List0, List1, BinaryPred>::type;
+
+            /// @brief BinaryPred each of List0,List1 pair if all fullfill BinaryPred 比较空序列总是返回true
+            /// @tparam List0 idx_sequence type
+            /// @tparam List1 idx_sequence type
+            /// @tparam BinaryPred Pred function
+            template <typename List0, typename List1, template <typename> class BinaryPred>
+            inline constexpr bool all_v = all_t<List0, List1, BinaryPred>::value;
 
             template <typename T>
             constexpr bool is_idx_sequence_v = false;

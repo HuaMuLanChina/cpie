@@ -112,11 +112,53 @@ namespace cpie
                     using type = shape<I>;
                 };
 
-                /// @brief test shape1 can brodcast into shape0
-                /// @tparam S0 shape0
-                /// @tparam S1 shape1
-                template <concepts::PieShape S0, concepts::PieShape S1>
-                struct is_shape_broadcastingT;
+                template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+                struct is_coveredT
+                {
+                    using type = all_t<_Tshape0, _Tshape1, std::greater_equal>;
+                };
+
+                template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+                struct broadcasting_shapeT
+                {
+                    using _back0 = back_t<_Tshape0>;
+                    using _back1 = back_t<_Tshape1>;
+                    using _broadcasting_d = std::conditional_t<_back0::value != 1, _back0, _back1>;
+                    using type = push_back_t<typename broadcasting_shapeT<pop_back_t<_Tshape0>, pop_back_t<_Tshape1>>::type, _broadcasting_d::value>;
+                };
+
+                template <t_dimension Idx0, t_dimension Idx1>
+                struct broadcasting_shapeT<shape<Idx0>, shape<Idx1>>
+                {
+                    using type = std::conditional_t<Idx0 != 1, shape<Idx0>, shape<Idx1>>;
+                };
+
+                template <t_dimension... Heads0, t_dimension Idx1>
+                struct broadcasting_shapeT<shape<Heads0...>, shape<Idx1>>
+                {
+                    using type = std::conditional_t<Idx1 == 1, shape<Heads0...>, push_back_t<pop_back_t<shape<Heads0...>>, Idx1>>;
+                };
+
+                template <t_dimension Idx0, t_dimension... Heads1>
+                struct broadcasting_shapeT<shape<Idx0>, shape<Heads1...>>
+                {
+                    using type = std::conditional_t<Idx0 == 1, shape<Heads1...>, push_back_t<pop_back_t<shape<Heads1...>>, Idx0>>;
+                };
+
+                template <concepts::PieShape _Tb_shape, concepts::PieSelect<_Tb_shape> _Tb_select, concepts::PieShape _Tshape>
+                struct map_back_broadcasting_selectT
+                {
+                    using _b_sel_back = back_t<_Tb_select>;
+                    using _back = back_t<_Tshape>;
+                    using _D = std::conditional_t<_back::value == 1, std::integral_constant<t_dimension, 0>, _b_sel_back>;
+                    using type = push_back_t<typename map_back_broadcasting_selectT<pop_back_t<_Tb_shape>, pop_back_t<_Tb_select>, pop_back_t<_Tshape>>::type, _D::value>;
+                };
+
+                template <concepts::PieShape _Tb_shape, t_dimension... _Ib_Idxs, t_dimension Idx>
+                struct map_back_broadcasting_selectT<_Tb_shape, select<_Ib_Idxs...>, shape<Idx>>
+                {
+                    using type = std::conditional_t<Idx == 1, select<0>, select<back_t<select<_Ib_Idxs...>>::value>>;
+                };
 
                 template <concepts::PieShape S0, concepts::PieShape S1>
                 struct is_shape_broadcastingT

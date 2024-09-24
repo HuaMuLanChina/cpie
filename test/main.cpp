@@ -10,6 +10,7 @@
 #include "for_shape_iT.hpp"
 #include "shape_viewT.hpp"
 #include "compiler_macroT.hpp"
+#include "for_broadcasting_iT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -25,4 +26,5 @@ int main(int argc, char *arg[])
     test_for_shape_i();
     test_vec();
     test_compiler_macro();
+    test_for_broadcasting_i();
 }
