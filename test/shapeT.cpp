@@ -30,13 +30,13 @@ void test_shape()
                 static_assert(equal_v<idx_seq::details::ReverseT<T>::type, shape<i3, i2, i1, i0>>);
                 static_assert(equal_v<reverse_t<T>, shape<i3, i2, i1, i0>>);
                 static_assert(back_t<T>::value == i3);
-                static_assert(shape_equivalent_v<shape<i2,i1, i2, i3>, shape<i2, i2, i3>>);
+                static_assert(shape_equivalent_v<shape<i2, i1, i2, i3>, shape<i2, i2, i3>>);
                 static_assert(shape_equivalent_v<shape<1>, shape<1>>);
                 static_assert(shape_equivalent_v<shape<1, 1, 1, 1>, shape<1>>);
                 static_assert(!is_empty_v<T>);
 
-                static_assert(equal_v<dec_t<shape<1,2,3>, shape<0,1,2>>,shape<0,1,1>>);
-                static_assert(equal_v<inc_t<shape<1,2,3>, shape<0,1,0>>,shape<0,1,1>>);
+                static_assert(equal_v<dec_t<shape<1, 2, 3>, shape<0, 1, 2>>, shape<0, 1, 1>>);
+                static_assert(equal_v<inc_t<shape<1, 2, 3>, shape<0, 1, 0>>, shape<0, 1, 1>>);
 
                 static_assert(std::equality_comparable_with<T::value_type, TR::value_type>);
 
@@ -47,17 +47,15 @@ void test_shape()
                 static_assert(all_v<T, TR, std::less_equal>);
                 static_assert(!all_v<T, TR, std::greater>);
                 static_assert(all_v<T, TR, std::greater_equal>);
-                static_assert(equal_v<to_max_selection_idx<shape<1,2,3>>, shape<0,1,2>>);
-                static_assert(all_v<shape<1,2,3>, shape<0,0,0>, std::not_equal_to>);
-                static_assert(!all_v<shape<1,0,3>, shape<0,0,0>, std::not_equal_to>);
-                static_assert(is_valid_shape_v<shape<1,23>>);
-                static_assert(!is_valid_shape_v<shape<1,0>>);
-                static_assert(is_valid_select_v<cpie::mpl::shape_idx::select<1,2,3>,shape<3,4,5>>);
-                static_assert(is_valid_select_v<cpie::mpl::shape_idx::select<0,2,3>,shape<3,4,5>>);
-                static_assert(!is_valid_select_v<cpie::mpl::shape_idx::select<3,2,3>,shape<3,4,5>>);
+                static_assert(equal_v<to_max_selection_idx<shape<1, 2, 3>>, shape<0, 1, 2>>);
+                static_assert(all_v<shape<1, 2, 3>, shape<0, 0, 0>, std::not_equal_to>);
+                static_assert(!all_v<shape<1, 0, 3>, shape<0, 0, 0>, std::not_equal_to>);
+                static_assert(is_valid_shape_v<shape<1, 23>>);
+                static_assert(!is_valid_shape_v<shape<1, 0>>);
+                static_assert(is_valid_select_v<cpie::mpl::shape_idx::select<1, 2, 3>, shape<3, 4, 5>>);
+                static_assert(is_valid_select_v<cpie::mpl::shape_idx::select<0, 2, 3>, shape<3, 4, 5>>);
+                static_assert(!is_valid_select_v<cpie::mpl::shape_idx::select<3, 2, 3>, shape<3, 4, 5>>);
                 // static_assert(!is_valid_select_v<shape<3,4,5>,cpie::mpl::shape_idx::select<-1,2,3>>);
-
-
 
                 // 2*3*4
                 /*
@@ -103,21 +101,27 @@ void test_shape()
                 static_assert(map_select_2_linear_v<shp, sel> == linear);
                 static_assert(map_select_2_linear_v<shp, sel> == linear);
                 static_assert(map_indices_2_linear_v<shp, 1, 1, 2> == linear);
-                static_assert(map_indices_2_linear_v<shp, 0,0,1> == 1);
+                static_assert(map_indices_2_linear_v<shp, 0, 0, 1> == 1);
                 static_assert(equal_v<map_linear_2_select_t<shp, map_select_2_linear_v<shp, sel>>, sel>);
                 static_assert(equal_v<map_linear_2_select_t<shp, map_select_2_linear_v<shp, shape<1, 2, 3>>>, shape<1, 2, 3>>);
                 static_assert(equal_v<map_linear_2_select_t<shp, map_select_2_linear_v<shp, shape<0, 2, 3>>>, shape<0, 2, 3>>);
                 static_assert(equal_v<map_linear_2_select_t<shp, map_select_2_linear_v<shp, shape<0, 1, 3>>>, shape<0, 1, 3>>);
                 static_assert(equal_v<map_linear_2_select_t<shp, map_select_2_linear_v<shp, shape<0, 0, 0>>>, shape<0, 0, 0>>);
 
-                static_assert(is_covered_v<shape<3,4,5>,shape<1,2,3>>);
-                static_assert(!is_covered_v<shape<3,4,5>,shape<4,2,3>>);
-                //shape<3,4,1,2,4> with shape<5,2,1> broadcast into shape<3,4,5,2,4> use select<1,2,3,0,3> to select shape<3,4,1,2,4>/shape<5,2,1>
-                static_assert(equal_v<map_back_broadcasting_select_t<shape<3,4,5,2,4>, cpie::mpl::shape_idx::select<1,2,3,0,3>, shape<3,4,1,2,4>>, cpie::mpl::shape_idx::select<1,2,0,0,3>>);
-                static_assert(equal_v<map_back_broadcasting_select_t<shape<3,4,5,2,4>, cpie::mpl::shape_idx::select<1,2,3,0,3>, shape<5,2,1>>, cpie::mpl::shape_idx::select<3,0,0>>);
-                static_assert(equal_v<broadcasting_shape_t<shape<3,1,3,4,1,5>,shape<3,3,1,4,1,5>>, shape<3,3,3,4,1,5>>);
-                static_assert(equal_v<broadcasting_shape_t<shape<3,1,3,4,1,5>,shape<4,1,5>>, shape<3,1,3,4,1,5>>);
-                static_assert(equal_v<broadcasting_shape_t<shape<3,1,3,4,1,5>,shape<2,3,4,1,5>>, shape<3,2,3,4,1,5>>);
+                static_assert(is_covered_v<shape<2, 1, 3>, shape<3>>);
+                static_assert(is_covered_v<shape<3, 4, 5>, shape<1, 2, 3>>);
+                static_assert(!is_covered_v<shape<3, 4, 5>, shape<4, 2, 3>>);
+                // shape<3,4,1,2,4> with shape<5,2,1> broadcast into shape<3,4,5,2,4> use select<1,2,3,0,3> to select shape<3,4,1,2,4>/shape<5,2,1>
+                static_assert(equal_v<map_back_broadcasting_select_t<shape<3, 4, 5, 2, 4>, cpie::mpl::shape_idx::select<1, 2, 3, 0, 3>, shape<3, 4, 1, 2, 4>>, cpie::mpl::shape_idx::select<1, 2, 0, 0, 3>>);
+                static_assert(equal_v<map_back_broadcasting_select_t<shape<3, 4, 5, 2, 4>, cpie::mpl::shape_idx::select<1, 2, 3, 0, 3>, shape<5, 2, 1>>, cpie::mpl::shape_idx::select<3, 0, 0>>);
+                static_assert(equal_v<broadcasting_shape_t<shape<3, 1, 3, 4, 1, 5>, shape<3, 3, 1, 4, 1, 5>>, shape<3, 3, 3, 4, 1, 5>>);
+                static_assert(equal_v<broadcasting_shape_t<shape<3, 1, 3, 4, 1, 5>, shape<4, 1, 5>>, shape<3, 1, 3, 4, 1, 5>>);
+                static_assert(equal_v<broadcasting_shape_t<shape<3, 1, 3, 4, 1, 5>, shape<2, 3, 4, 1, 5>>, shape<3, 2, 3, 4, 1, 5>>);
+                static_assert(is_shape_broadcasting_v<shape<1>, shape<1>>);
+                static_assert(is_shape_broadcasting_v<shape<6>, shape<6>>);
+                static_assert(is_shape_broadcasting_v<shape<5, 6>, shape<5, 6>>);
+                static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<4, 1, 6>>);
+                static_assert(is_shape_broadcasting_v<shape<3, 1, 5, 6>, shape<3, 4, 1, 6>>);
                 static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);
                 static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);
                 static_assert(is_shape_broadcasting_v<shape<3, 4, 5, 6>, shape<5, 6>>);

@@ -14,7 +14,6 @@
 
 int main(int argc, char *arg[])
 {
-    test_tensor();
     test_shape();
     test_Idx();
     test_matrix();
@@ -27,4 +26,5 @@ int main(int argc, char *arg[])
     test_vec();
     test_compiler_macro();
     test_for_broadcasting_i();
+    test_tensor();
 }

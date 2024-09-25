@@ -87,7 +87,7 @@ namespace cpie
                 template <concepts::PieShape _Tb_shape, concepts::PieSelect<_Tb_shape> _Tb_select, concepts::PieShape _Tshape>
                 struct map_back_broadcasting_selectT;
 
-                /// @brief test shape1 can brodcast into shape0 <N,P> into <M,N,P> no <M,1,P> into<M,N,P> broadcasting currently
+                /// @brief S0 can broadcasting with S1 ?
                 /// @tparam S0 shape0
                 /// @tparam S1 shape1
                 template <concepts::PieShape S0, concepts::PieShape S1>
@@ -109,7 +109,10 @@ namespace cpie
             inline constexpr bool is_empty_indices = details::is_empty_indicesT<_Tindices...>::value;
 
             template <concepts::PieShape S0, concepts::PieShape S1>
-            inline constexpr bool is_shape_broadcasting_v = details::is_shape_broadcastingT<S0, S1>::value;
+            using is_shape_broadcasting_t = details::is_shape_broadcastingT<S0, S1>::type;
+
+            template <concepts::PieShape S0, concepts::PieShape S1>
+            inline constexpr bool is_shape_broadcasting_v = is_shape_broadcasting_t<S0, S1>::value;
 
             template <concepts::PieShape _Tshape>
             using decay_t = typename details::decayT<_Tshape>::type;

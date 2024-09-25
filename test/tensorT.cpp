@@ -24,7 +24,10 @@ namespace tensorT_test_data
     static const float sub[6] = {-i0, -i1, -i2, -i3, -i4, -i5};
     static const float div[6] = {0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f};
     static const float vv0[3] = {i0, i1, i2};
+    static const float t2223addt213[24] = {0,   2,   4,   3,  11,  13,  15,  17,  25,  24,  26,  28, 100,
+       102, 104, 103, 111, 113, 115, 117, 125, 124, 126, 128};
 
+    using T2223 = tensor<float, shape_idx::shape<2, 2, 2, 3>>;
     using T213 = tensor<float, shape_idx::shape<2, 1, 3>>;
     using T3 = tensor<float, shape_idx::shape<3>>;
     using T1 = tensor<float, shape_idx::shape<1>>;
@@ -47,14 +50,14 @@ static void test_repr()
     {
         using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 2, 2>>;
         T t0(row_major);
-        alg::inplace_element_wise_op<std::divides>(t0,5);
+        alg::inplace_element_wise_op<std::divides>(t0, 5);
         repr(t0);
     }
 
     {
         using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 1, 2, 2>>;
         T t0(row_major);
-        alg::inplace_element_wise_op<std::divides>(t0,3);
+        alg::inplace_element_wise_op<std::divides>(t0, 3);
         repr(t0);
     }
 
@@ -104,6 +107,23 @@ static void test_name()
     std::cout << type_name<T3> << std::endl;
     std::cout << type_name<T213> << std::endl;
     std::cout << type_name<shape_idx::shape<3, 4, 5>> << std::endl;
+}
+
+static void s_b_o_2223f_213f()
+{
+    using namespace tensorT_test_data;
+    {
+        T2223 op0(row_major);
+        T213 add0(da0);
+        alg::inplace_shape_broadcasting_op<std::plus>(op0, add0);
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", (type_name<T2223>), (type_name<T213>)) << std::endl;
+        utls::for_range_i<24>(
+            [&](auto i)
+            {
+                assert(get<i>(op0) == t2223addt213[i]);
+            }
+        );
+    }
 }
 
 static void s_b_o_213f_213f()
@@ -353,6 +373,7 @@ static void shape_broadcasting_op()
 {
     std::cout << std::endl;
     std::cout << "}----broadcasting_op-----{" << std::endl;
+    s_b_o_2223f_213f();
     s_b_o_213f_213f();
     s_b_o_213f_3f();
     s_b_o_213f_3f_Point3f();
@@ -413,7 +434,7 @@ void test_tensor()
             assert((traits::access<T, 18>::get(t0)) == 99.0f);
             assert((traits::access<T, 17>::get(t0)) == 111.0f);
 
-            //numeric_scalar_value
+            // numeric_scalar_value
             assert((traits::access<float, 0>::get(5)) == 5);
             assert((traits::access<float, 1>::get(5)) == 5);
             assert((get<2>(5)) == 5);

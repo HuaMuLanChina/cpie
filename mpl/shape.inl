@@ -115,7 +115,8 @@ namespace cpie
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
                 struct is_coveredT
                 {
-                    using type = all_t<_Tshape0, _Tshape1, std::greater_equal>;
+
+                    using type = std::bool_constant<((_Tshape0::size() >= _Tshape1::size()) && all_v<pop_nfront_t<_Tshape0, _Tshape0::size() - _Tshape1::size()>, _Tshape1, std::greater_equal>)>;
                 };
 
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
@@ -163,30 +164,27 @@ namespace cpie
                 template <concepts::PieShape S0, concepts::PieShape S1>
                 struct is_shape_broadcastingT
                 {
-                    using _front = front_t<S0>;
-                    using _remove_front = pop_front_t<S0>;
-                    static constexpr bool value = is_shape_broadcastingT<_remove_front, S1>::value;
+                    using back0 = back_t<S0>;
+                    using back1 = back_t<S1>;
+                    using type = std::bool_constant<(back0::value == 1 || back1::value == 1 || back0::value == back1::value) && is_shape_broadcastingT<pop_back_t<S0>, pop_back_t<S1>>::type::value>;
                 };
 
-                /// @brief 匹配
-                template <concepts::PieShape S>
-                struct is_shape_broadcastingT<S, S>
+                template <t_dimension... Heads0, t_dimension Idx1>
+                struct is_shape_broadcastingT<shape<Heads0...>, shape<Idx1>>
                 {
-                    static constexpr bool value = true;
+                    using type = std::bool_constant<back_t<shape<Heads0...>>::value == 1 || Idx1 == 1 || back_t<shape<Heads0...>>::value == Idx1>;
                 };
 
-                /// @brief 没有找到匹配
-                template <concepts::PieShape S1>
-                struct is_shape_broadcastingT<idx_seq::idx_sequence<t_dimension>, S1>
+                template <t_dimension Idx0, t_dimension... Heads1>
+                struct is_shape_broadcastingT<shape<Idx0>, shape<Heads1...>>
                 {
-                    static constexpr bool value = false;
+                    using type = std::bool_constant<Idx0 == 1 || back_t<shape<Heads1...>>::value == 1 || Idx0 == back_t<shape<Heads1...>>::value>;
                 };
 
-                /// @brief shape<1> 都能匹配
-                template <concepts::PieShape S0>
-                struct is_shape_broadcastingT<S0, shape<1>>
+                template <t_dimension Idx0, t_dimension Idx1>
+                struct is_shape_broadcastingT<shape<Idx0>, shape<Idx1>>
                 {
-                    static constexpr bool value = true;
+                    using type = std::bool_constant<Idx0 == 1 || Idx1 == 1 || Idx0 == Idx1>;
                 };
 
             } // namespace details
