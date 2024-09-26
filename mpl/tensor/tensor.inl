@@ -10,6 +10,7 @@ namespace cpie
 {
     namespace mpl
     {
+        // using foward declaration for class functions?
         template <typename Coords_Type, typename Coords_Sys, mem_order Order, t_dimension... Dim>
         class tensor<Coords_Type, shape_idx::shape<Dim...>, Coords_Sys, Order>
         {
@@ -94,11 +95,10 @@ namespace cpie
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
             }
 
-            constexpr views::trange<tensor> trange()
-            {
-                return views::trange<tensor>(_value);
-            }
-
+            // constexpr views::trange<tensor> trange()
+            // {
+            //     return views::trange<tensor>(_value);
+            // }
         private:
             Coords_Type _value[(... * Dim)];
         };
@@ -151,11 +151,10 @@ namespace cpie
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
             }
 
-            constexpr views::trange<Tensor> trange()
-            {
-                return views::trange<Tensor>(_value);
-            }
-
+            // constexpr views::trange<Tensor> trange()
+            // {
+            //     return views::trange<Tensor>(_value);
+            // }
         private:
             Coords_Type *_value;
         };

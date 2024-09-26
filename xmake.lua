@@ -22,5 +22,6 @@ target("cpie-test")
         "test/shape_viewT.cpp",
         "test/vecT.cpp",
         "test/compiler_macroT.cpp",
-        "test/for_broadcasting_iT.cpp"
+        "test/for_broadcasting_iT.cpp",
+        "test/transformationT.cpp"
         )

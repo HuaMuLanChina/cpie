@@ -65,6 +65,8 @@ namespace cpie
     } // namespace details
 } // namespace cpie
 
+#undef TRAITS_DECLARE0
+#undef TRAITS_DECLARE1
 #undef TRAITS_DECLARE
 
 #endif // CPIE_MLP_TENSOR_ARRAY_HXX

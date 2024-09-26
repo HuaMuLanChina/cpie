@@ -54,32 +54,32 @@ void test_slice()
     using namespace sliceT_test_data;
     using namespace views;
     // view range
-    {
-        T213 a(da0);
-        auto v = a.trange();
-        std::cout << type_name<decltype(v)::value_type> << std::endl;
-        // decltype(v)::pointer;
-        // decltype(v)::reference;
-        decltype(v)::reference t0 = *v.begin();
-        std::cout << typeid(t0).name() << std::endl;
-        std::cout << t0.get<0>() << t0.get<1>() << t0.get<2>() << std::endl;
-        assert(t0.get<0>() == i0);
-        assert(t0.get<1>() == i1);
-        assert(t0.get<2>() == i2);
+    // {
+    //     T213 a(da0);
+    //     auto v = a.trange();
+    //     std::cout << type_name<decltype(v)::value_type> << std::endl;
+    //     // decltype(v)::pointer;
+    //     // decltype(v)::reference;
+    //     decltype(v)::reference t0 = *v.begin();
+    //     std::cout << typeid(t0).name() << std::endl;
+    //     std::cout << t0.get<0>() << t0.get<1>() << t0.get<2>() << std::endl;
+    //     assert(t0.get<0>() == i0);
+    //     assert(t0.get<1>() == i1);
+    //     assert(t0.get<2>() == i2);
 
-        auto &t1 = *(v.begin() += 1);
-        std::cout << typeid(t1).name() << std::endl;
-        assert(t1.get<0>() == i3);
-        assert(t1.get<1>() == i4);
-        assert(t1.get<2>() == i5);
+    //     auto &t1 = *(v.begin() += 1);
+    //     std::cout << typeid(t1).name() << std::endl;
+    //     assert(t1.get<0>() == i3);
+    //     assert(t1.get<1>() == i4);
+    //     assert(t1.get<2>() == i5);
 
-        t0.set<1>(add[3]);
-        t1.set<1>(add[3]);
-        assert(t0.get<1>() == add[3]);
-        assert(t1.get<1>() == add[3]);
-        assert(&(t0.get<0>()) == &(a.get<0>()));
-        assert(&(t1.get<0>()) == &(a.get<3>()));
-    }
+    //     t0.set<1>(add[3]);
+    //     t1.set<1>(add[3]);
+    //     assert(t0.get<1>() == add[3]);
+    //     assert(t1.get<1>() == add[3]);
+    //     assert(&(t0.get<0>()) == &(a.get<0>()));
+    //     assert(&(t1.get<0>()) == &(a.get<3>()));
+    // }
     // contiguous
     {
         using namespace shape_slc;

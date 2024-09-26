@@ -11,6 +11,7 @@
 #include "shape_viewT.hpp"
 #include "compiler_macroT.hpp"
 #include "for_broadcasting_iT.hpp"
+#include "transformationT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -27,4 +28,5 @@ int main(int argc, char *arg[])
     test_tensor();
     test_array();
     test_shape_view();
+    test_transformation();
 }
