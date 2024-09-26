@@ -8,11 +8,11 @@ namespace cpie
         namespace traits
         {
             template <typename T>
-            struct contiguous;
+            struct is_contiguous;
         }
 
         template<typename T>
-        bool constexpr is_contiguous_v = traits::contiguous<T>::value;
+        bool constexpr is_contiguous_v = traits::is_contiguous<T>::value;
 
     } /*end mpl*/
 } /*end cpie*/

@@ -3,9 +3,11 @@
 
 #define TRAITS_DECLARE(X)       \
     template <>                 \
-    struct view<X>;             \
+    struct is_const<X>;         \
     template <>                 \
-    struct const_view<X>;       \
+    struct is_view<X>;          \
+    template <>                 \
+    struct is_const_view<X>;    \
     template <>                 \
     struct dimension<X>;        \
     template <t_dimension... K> \

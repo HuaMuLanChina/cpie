@@ -95,32 +95,42 @@ namespace cpie
             using namespace views;
 
             template <typename T, typename Tshape>
-            struct contiguous<shape_view<T, Tshape>> : contiguous<T>
+            struct is_const<shape_view<T, Tshape>> : std::false_type
             {
             };
 
             template <typename T, typename Tshape>
-            struct contiguous<const_shape_view<T, Tshape>> : contiguous<T>
+            struct is_const<const_shape_view<T, Tshape>> : std::true_type
             {
             };
 
             template <typename T, typename Tshape>
-            struct view<shape_view<T, Tshape>> : std::true_type
+            struct is_contiguous<shape_view<T, Tshape>> : is_contiguous<T>
             {
             };
 
             template <typename T, typename Tshape>
-            struct view<const_shape_view<T, Tshape>> : std::true_type
+            struct is_contiguous<const_shape_view<T, Tshape>> : is_contiguous<T>
             {
             };
 
             template <typename T, typename Tshape>
-            struct const_view<shape_view<T, Tshape>> : std::false_type
+            struct is_view<shape_view<T, Tshape>> : std::true_type
             {
             };
 
             template <typename T, typename Tshape>
-            struct const_view<const_shape_view<T, Tshape>> : std::true_type
+            struct is_view<const_shape_view<T, Tshape>> : std::true_type
+            {
+            };
+
+            template <typename T, typename Tshape>
+            struct is_const_view<shape_view<T, Tshape>> : std::false_type
+            {
+            };
+
+            template <typename T, typename Tshape>
+            struct is_const_view<const_shape_view<T, Tshape>> : std::true_type
             {
             };
 

@@ -55,9 +55,10 @@ namespace cpie
 
         namespace traits
         {
-            TRAITS_DECLARE(contiguous)
-            TRAITS_DECLARE(view)
-            TRAITS_DECLARE(const_view)
+            TRAITS_DECLARE(is_const)
+            TRAITS_DECLARE(is_contiguous)
+            TRAITS_DECLARE(is_view)
+            TRAITS_DECLARE(is_const_view)
             TRAITS_DECLARE(dimension)
             TRAITS_DECLARE(tag)
             TRAITS_DECLARE(data_type)

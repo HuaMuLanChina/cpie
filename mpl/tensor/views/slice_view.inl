@@ -106,32 +106,42 @@ namespace cpie
             using namespace views;
 
             template <typename T, typename Tslices>
-            struct contiguous<slice_view<T, Tslices>> : std::bool_constant<contiguous<T>::value && shape_slc::is_contiguous<Tslices>::value>
+            struct is_const<slice_view<T, Tslices>> : std::false_type
             {
             };
 
             template <typename T, typename Tslices>
-            struct contiguous<const_slice_view<T, Tslices>> : std::bool_constant<contiguous<T>::value && shape_slc::is_contiguous<Tslices>::value>
+            struct is_const<const_slice_view<T, Tslices>> : std::true_type
             {
             };
 
             template <typename T, typename Tslices>
-            struct view<slice_view<T, Tslices>> : std::true_type
+            struct is_contiguous<slice_view<T, Tslices>> : std::bool_constant<is_contiguous<T>::value && shape_slc::is_contiguous<Tslices>::value>
             {
             };
 
             template <typename T, typename Tslices>
-            struct view<const_slice_view<T, Tslices>> : std::true_type
+            struct is_contiguous<const_slice_view<T, Tslices>> : std::bool_constant<is_contiguous<T>::value && shape_slc::is_contiguous<Tslices>::value>
             {
             };
 
             template <typename T, typename Tslices>
-            struct const_view<slice_view<T, Tslices>> : std::false_type
+            struct is_view<slice_view<T, Tslices>> : std::true_type
             {
             };
 
             template <typename T, typename Tslices>
-            struct const_view<const_slice_view<T, Tslices>> : std::true_type
+            struct is_view<const_slice_view<T, Tslices>> : std::true_type
+            {
+            };
+
+            template <typename T, typename Tslices>
+            struct is_const_view<slice_view<T, Tslices>> : std::false_type
+            {
+            };
+
+            template <typename T, typename Tslices>
+            struct is_const_view<const_slice_view<T, Tslices>> : std::true_type
             {
             };
 

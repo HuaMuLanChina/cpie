@@ -163,17 +163,22 @@ namespace cpie
         namespace traits
         {
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct contiguous<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::true_type
+            struct is_const<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
             {
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct view<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
+            struct is_contiguous<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::true_type
             {
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct const_view<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
+            struct is_view<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
+            {
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct is_const_view<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
             {
             };
 
@@ -246,17 +251,22 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct contiguous<Tensor<Coords_Type, Shape, Coords_Sys, order>> : std::true_type
+            struct is_const<Tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
             {
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct view<Tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
+            struct is_contiguous<Tensor<Coords_Type, Shape, Coords_Sys, order>> : std::true_type
             {
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct const_view<Tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
+            struct is_view<Tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
+            {
+            };
+
+            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
+            struct is_const_view<Tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
             {
             };
 

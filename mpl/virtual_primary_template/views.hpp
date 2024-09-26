@@ -8,17 +8,17 @@ namespace cpie
         namespace traits
         {
             template <typename T>
-            struct view;
+            struct is_view;
 
             template <typename T>
-            struct const_view;
+            struct is_const_view;
         }
 
         template <typename T>
-        bool constexpr is_view_v = traits::view<T>::value;
+        bool constexpr is_view_v = traits::is_view<T>::value;
 
         template <typename T>
-        bool constexpr is_const_view_v = traits::const_view<T>::value;
+        bool constexpr is_const_view_v = traits::is_const_view<T>::value;
     } /*end mpl*/
 } /*end cpie*/
 

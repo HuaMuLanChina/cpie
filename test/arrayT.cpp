@@ -8,6 +8,8 @@
 #include "mpl/math.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
+#define CDA0 {i0, i1, i2, i3, i4, i5}
+#define CDA1 {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2}
 #define DA0 {da0[0], da0[1], da0[2], da0[3], da0[4], da0[5]}
 #define DA1 {da1[0], da1[1], da1[2], da1[3], da1[4], da1[5]}
 #define VV0 {i0, i1, i2}
@@ -28,13 +30,25 @@ namespace arrayT_test_data
     static const float div[6] = {0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f};
     static const float vv0[3] = {i0, i1, i2};
 
+    using CT23 = const float[2][3];
     using T234 = float[2][3][4];
     using T213 = float[2][1][3];
     using T3 = float[3];
     using T1 = float[1];
     using TD1 = double[1];
 
+    static_assert(std::is_same_v<coords_type_t<CT23>, float>);
+    static_assert(std::is_same_v<coords_type_t<TD1>, double>);
 } // namespace tensorT_test_data
+
+static void test_const()
+{
+    using namespace arrayT_test_data;
+    CT23 da0 = CDA0;
+    using shape = dimension_t<CT23>;
+    std::cout << type_name<CT23> << std::endl;
+    std::cout << type_name<float> << std::endl;
+}
 
 static void test_repr()
 {
@@ -391,4 +405,5 @@ void test_array()
     test_name();
     test_math();
     test_repr();
+    test_const();
 }

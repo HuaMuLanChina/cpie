@@ -1,10 +1,14 @@
 #define TRAITS_DEFINE(X)                      \
     template <>                               \
-    struct view<X> : std::false_type          \
+    struct is_const<X> : std::true_type       \
     {                                         \
     };                                        \
     template <>                               \
-    struct const_view<X> : std::false_type    \
+    struct is_view<X> : std::false_type       \
+    {                                         \
+    };                                        \
+    template <>                               \
+    struct is_const_view<X> : std::false_type \
     {                                         \
     };                                        \
     template <>                               \
