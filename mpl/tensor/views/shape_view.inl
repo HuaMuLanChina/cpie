@@ -237,7 +237,7 @@ namespace cpie
                 {
                     const std::string a = type_name<Tshape>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
-                    const std::string c = "reshape:" + b;
+                    const std::string c = "creshape:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }

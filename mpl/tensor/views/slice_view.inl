@@ -254,7 +254,7 @@ namespace cpie
                 {
                     const std::string a = type_name<typename const_slice_view<T, Tslices>::shape>::name();
                     const std::string b = a + type_name<coords_type_t<T>>::name();
-                    const std::string c = "slice:" + b;
+                    const std::string c = "cslice:" + b;
                     // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }

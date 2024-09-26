@@ -20,11 +20,11 @@ int main(int argc, char *arg[])
     test_accumulate();
     test_slice();
     test_point();
-    test_shape_view();
     test_for_shape_i();
     test_vec();
     test_compiler_macro();
     test_for_broadcasting_i();
     test_tensor();
     test_array();
+    test_shape_view();
 }
