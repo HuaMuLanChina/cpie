@@ -84,6 +84,9 @@ namespace cpie
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
                 struct broadcasting_shapeT;
 
+                template <typename _Tm_shape, typename _Tselect>
+                struct mask_correspondenceT;
+
                 template <concepts::PieShape _Tb_shape, concepts::PieSelect<_Tb_shape> _Tb_select, concepts::PieShape _Tshape>
                 struct map_back_broadcasting_selectT;
 
@@ -141,6 +144,9 @@ namespace cpie
             template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
             using broadcasting_shape_t = details::broadcasting_shapeT<_Tshape0, _Tshape1>::type;
 
+            template <concepts::PieShape _Tm_shape, concepts::PieShape _Tshape, concepts::PieSelect<_Tshape> _Tselect>
+            using mask_correspondence_t = details::mask_correspondenceT<_Tm_shape, _Tselect>::type;
+
             /// @brief map _Tb_select to selection within _Tshape
             /// @tparam _Tb_shape broadcasting_shape
             /// @tparam _Tb_select selection within _Tb_shape
@@ -160,6 +166,9 @@ namespace cpie
             template <concepts::PieShape _Tshape, t_dimension... _Tindices>
             constexpr t_dimension map_indices_2_linear_v = map_select_2_linear_v<_Tshape, select<_Tindices...>>;
 
+            /// @brief map linear indice K to select type
+            /// @tparam _Tshape Base shape type
+            /// @tparam K linear indice
             template <concepts::PieShape _Tshape, t_dimension K>
             using map_linear_2_select_t = details::map_linear_2_selectT<_Tshape, K>::type;
 

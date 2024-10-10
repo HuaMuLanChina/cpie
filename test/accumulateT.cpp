@@ -5,6 +5,7 @@
 #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
 #include "malloc.h"
+#include "mpl/tensor/views/expressions/transformation.hpp"
 
 using namespace cpie::mpl;
 
@@ -12,8 +13,18 @@ namespace accumulateT_test_data
 {
     // static only-in-this-file data for testing
     static const float row_major[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
+    static const float row_mask[24] = {0, 1, 2, 3, 0, 11, 12, 0, 20, 21, 0, 23, 0, 101, 0, 103, 0, 111, 0, 113, 0, 121, 0, 123};
     static const float max_len[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 1133, 120, 121, 122, 12347};
     static const float sum = 1476;
+
+    /* python:
+    a = [0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123]
+    m = [0, 1, 2, 3, 0, 11, 12, 0, 20, 21, 0, 23, 0, 101, 0, 103, 0, 111, 0, 113, 0, 121, 0, 123]
+    sum([a[i] for i in np.arange(len(a)) if m[i] > 0])
+    */
+    static const float msum = 765;
+    static const bool bmask[4] = {true, false, false, false};
+    static const float bmsum = 360;
 
     using T2134 = tensor<float, shape_idx::shape<2, 1, 3, 4>>;
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
@@ -31,6 +42,28 @@ void test_accumulate()
 
     {
         T2134 t2134(row_major);
+        T2134 m2134(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        views::transformation<T2134, decltype(f)> m(m2134);
+        auto sum = alg::accumulate_m<std::plus>(t2134, m);
+        std::cout << "----accumulate with mask----" << std::endl;
+        repr(m);
+        assert(sum == msum);
+    }
+
+    {
+        T2134 t2134(row_major);
+        auto sum = alg::accumulate_m<std::plus>(t2134, bmask);
+        std::cout << "----accumulate with mask brodcasting ----" << std::endl;
+        repr(bmask);
+        assert(sum == bmsum);
+    }
+
+    {
+        T2134 t2134(row_major);
         auto sum = alg::accumulate<std::plus>(t2134, 6);
         assert(sum == 1476 + 6);
     }
@@ -41,7 +74,7 @@ void test_accumulate()
         assert(sum == max_len[23]);
     }
 
-    //accumulate along axis
+    // accumulate along axis
     {
         T234 t234(row_major);
         auto sum = alg::accumulate<std::plus, 1>(t234);
@@ -50,26 +83,26 @@ void test_accumulate()
         repr(sum);
     }
 
-    //accumulate along axis no return
+    // accumulate along axis no return
     {
         T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234,1>;
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = tensor<coords_type_t<T234>, result_shape, coords_sys_t<T234>>;
         result_type r;
-        alg::Accumulate<std::plus, 1>(t234,r);
+        alg::Accumulate<std::plus, 1>(t234, r);
         std::cout << "----accumulate along axis no return----" << std::endl;
         repr(t234);
         repr(r);
     }
 
-    //accumulate along axis use heap Tensor no return
+    // accumulate along axis use heap Tensor no return
     {
         T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234,1>;
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = Tensor<coords_type_t<T234>, result_shape, coords_sys_t<T234>>;
-        float *p = (float*)malloc(sizeof(float)* shape_idx::prod_v<result_shape>);
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Accumulate<std::plus, 1>(t234,r);
+        alg::Accumulate<std::plus, 1>(t234, r);
         std::cout << "----accumulate along axis use heap Tensor no return----" << std::endl;
         repr(t234);
         repr(r);

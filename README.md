@@ -2,14 +2,16 @@
 
 #### 介绍
 1.  c++ header only 
-2.  numpy like 
+2.  numpy like functional/vectoric computation
 3.  graphic
 
 #### 概念说明
-核心数据结构tesnor相当于numpy的数组
+核心数据结构tensor相当于numpy的数组
 shape概念一致
+一致的brodcasting机制
 只有2个轴的定义为matrix
 只有1个轴的定义为vec
+轴作为参数时暂时还没哟至此负数，比如最后一维时-1
 
 #### 软件架构
 fashion的numpy配fashion的模板元functional,view等
@@ -22,11 +24,13 @@ fashion的numpy配fashion的模板元functional,view等
 有操作。但是会完成shape类型解析和一些最基础的操作，所以照葫芦画瓢
 扩展应该不难.
 
-3.  设计追求精简，没打算写文档，代码中关键部分有注释，各个部分应该很容易理解。
+3.  设计追求精简，还没有精力写文档，代码中关键部分有注释，使用参考test目录下使用测试。
 
 4.  对数据类型进行定义解析，易于扩展是本作的设计目标之一。
 
-5.  精力有限应该不会做并行。
+5.  向量化计算的formulation，但精力有限应该不会做细致的并行优化，
+设计上可以通过for_loop委托的lamda的index参数将计算分配到
+并行计算单元来简单的进行一致性优化。
 
 #### 使用说明
 

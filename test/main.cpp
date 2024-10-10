@@ -15,10 +15,8 @@
 
 int main(int argc, char *arg[])
 {
-    test_shape();
     test_Idx();
     test_matrix();
-    test_accumulate();
     test_slice();
     test_point();
     test_for_shape_i();
@@ -29,4 +27,6 @@ int main(int argc, char *arg[])
     test_array();
     test_shape_view();
     test_transformation();
+    test_shape();
+    test_accumulate();
 }

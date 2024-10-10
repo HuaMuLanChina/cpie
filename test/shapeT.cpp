@@ -1,5 +1,6 @@
 #include "shapeT.hpp"
 #include "mpl/shape.hpp"
+// #include <iostream>
 
 void test_shape()
 {
@@ -111,6 +112,7 @@ void test_shape()
                 static_assert(is_covered_v<shape<2, 1, 3>, shape<3>>);
                 static_assert(is_covered_v<shape<3, 4, 5>, shape<1, 2, 3>>);
                 static_assert(!is_covered_v<shape<3, 4, 5>, shape<4, 2, 3>>);
+                static_assert(equal_v<mask_correspondence_t<shape<2,1,3>, shape<3,2,4,3>, cpie::mpl::shape_idx::select<1,1,3,1>>, select<1,0,1>>);
                 // shape<3,4,1,2,4> with shape<5,2,1> broadcast into shape<3,4,5,2,4> use select<1,2,3,0,3> to select shape<3,4,1,2,4>/shape<5,2,1>
                 static_assert(equal_v<map_back_broadcasting_select_t<shape<3, 4, 5, 2, 4>, cpie::mpl::shape_idx::select<1, 2, 3, 0, 3>, shape<3, 4, 1, 2, 4>>, cpie::mpl::shape_idx::select<1, 2, 0, 0, 3>>);
                 static_assert(equal_v<map_back_broadcasting_select_t<shape<3, 4, 5, 2, 4>, cpie::mpl::shape_idx::select<1, 2, 3, 0, 3>, shape<5, 2, 1>>, cpie::mpl::shape_idx::select<3, 0, 0>>);

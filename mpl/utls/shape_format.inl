@@ -72,6 +72,30 @@ namespace cpie
                 };
 
                 template <typename _T>
+                constexpr std::string _shape_fomat1d(const _T &v, size_t max_len)
+                {
+                    std::string empty;
+                    using shape = dimension_t<_T>;
+                    using front = shape_idx::front_t<shape>;
+
+                    empty += "[";
+                    utls::for_range_i<front::value>(
+                        [&](auto i)
+                        {
+                            if constexpr (i == front::value - 1)
+                            {
+                                empty += std::format("{:{}}", get<i>(v), max_len);
+                            }
+                            else
+                            {
+                                empty += std::format("{:{}},", get<i>(v), max_len);
+                            }
+                        });
+                    empty += "]";
+                    return empty;
+                };
+
+                template <typename _T>
                 constexpr std::string _shape_fomat(const _T &v, size_t max_len)
                 {
                     std::string empty;
@@ -103,9 +127,17 @@ namespace cpie
             template <typename _T>
             constexpr std::string shape_format(const _T &v)
             {
+                using shape = dimension_t<_T>;
                 auto max = cpie::mpl::alg::accumulate<functional::binary::acc_max_format_str_len>(v);
                 std::size_t max_len = std::format("{}", max).length();
-                return details::_shape_fomat(v, max_len);
+                if constexpr (shape::size() > 1)
+                {
+                    return details::_shape_fomat(v, max_len);
+                }
+                else
+                {
+                    return details::_shape_fomat1d(v, max_len);
+                }
             }
         } // namespace utls
     } // namespace mpl
