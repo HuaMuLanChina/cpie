@@ -132,7 +132,7 @@ namespace cpie
             template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
             using is_covered_t = typename details::is_coveredT<_Tshape0, _Tshape1>::type;
 
-            /// @brief _Tshape0 > _Tshape1
+            /// @brief _Tshape0 > _Tshape1 in all dimension
             /// @tparam _Tshape0
             /// @tparam _Tshape1
             template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>

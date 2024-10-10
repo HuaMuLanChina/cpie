@@ -127,6 +127,12 @@ namespace cpie
                 template <typename Tselect>
                 using _lranges_of_range1_from_select = typename details::select_2_slicesT<Tselect>::type;
 
+                /*!
+                \brief shape<x,y,z> I:X,Y lranges<lrange1<X>, lrange1<Y>, lrange0>
+                \details slicing from inidces
+                \tparam Tshape
+                \tparam I
+                */
                 template <typename Tshape, t_dimension... I>
                 using lranges_from_idx = typename details::slice_selectT<Tshape, I...>::type;
             }

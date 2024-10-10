@@ -22,28 +22,8 @@ namespace cpie
                     using type = shape_idx::remove_nth_t<dimension_t<T>, axis>;
                 };
 
-                template <typename T, typename BinaryOp, t_dimension Idx>
-                struct accumulateT
-                {
-                    using shape = dimension_t<T>;
-                    inline static constexpr auto result(const T &v, const coords_type_t<T> &initial)
-                    {
-                        return BinaryOp{}(get<Idx>(v), accumulateT<T, BinaryOp, Idx - 1>::result(v, initial));
-                    }
-                };
-
-                template <typename T, typename BinaryOp>
-                struct accumulateT<T, BinaryOp, 0>
-                {
-                    using shape = dimension_t<T>;
-                    inline static constexpr auto result(const T &v, const coords_type_t<T> &initial)
-                    {
-                        return BinaryOp{}(get<0>(v), initial);
-                    }
-                };
-
                 template <typename T, typename BinaryOp, typename Tmask, t_dimension Idx>
-                struct accumulate_mT
+                struct accumulateT
                 {
                     using shape = dimension_t<T>;
                     using mask_shape = dimension_t<Tmask>;
@@ -52,12 +32,12 @@ namespace cpie
                     using msel = shape_idx::mask_correspondence_t<mask_shape, shape, sel>;
                     inline static constexpr auto result(const T &v, const Tmask &mask, const coords_type_t<T> &initial)
                     {
-                        return get<msel>(mask) ? BinaryOp{}(get<Idx>(v), accumulate_mT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial)) : accumulate_mT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial);
+                        return get<msel>(mask) ? BinaryOp{}(get<Idx>(v), accumulateT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial)) : accumulateT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial);
                     }
                 };
 
                 template <typename T, typename BinaryOp, typename Tmask>
-                struct accumulate_mT<T, BinaryOp, Tmask, 0>
+                struct accumulateT<T, BinaryOp, Tmask, 0>
                 {
                     using shape = dimension_t<T>;
                     inline static constexpr auto result(const T &v, const Tmask &mask, const coords_type_t<T> &initial)
@@ -66,13 +46,13 @@ namespace cpie
                     }
                 };
 
-                template <typename T, typename I, typename R, template <typename> class BinaryOp, size_t axis>
+                template <typename T, typename I, typename R, template <typename> class BinaryOp, typename Tmask, size_t axis>
                 struct accumulate_along_axisT
                 {
                     using shape = dimension_t<T>;
                     using result_shape = dimension_t<R>;
                     using for_shape = std::conditional_t<axis == 0, shape_idx::shape<1>, shape_idx::nfront_t<shape, axis>>;
-                    inline static constexpr void apply(const T &v, R &r, const I &initial)
+                    inline static constexpr void apply(const T &v, const Tmask &mask, R &r, const I &initial)
                     {
                         inplace_element_wise_op<functional::binary::assign>(r, initial);
                         utls::for_shape_i<for_shape>(
@@ -97,7 +77,7 @@ namespace cpie
             {
                 using Op = BinaryOp<coords_type_t<T>>;
                 using shape = dimension_t<T>;
-                return details::accumulateT<T, Op, shape_idx::prod_v<shape> - 1>::result(v, initial);
+                return details::accumulateT<T, Op, bool, shape_idx::prod_v<shape> - 1>::result(v, true, initial);
             }
 
             template <template <typename> class BinaryOp, size_t axis, typename T, typename I>
@@ -106,7 +86,7 @@ namespace cpie
                 using result_shape = accumulate_result_shape_t<T, axis>;
                 using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
                 result_type r;
-                details::accumulate_along_axisT<T, I, result_type, BinaryOp, axis>::apply(v, r, initial);
+                details::accumulate_along_axisT<T, I, result_type, BinaryOp, bool, axis>::apply(v, true, r, initial);
                 return result_type{r};
             }
 
@@ -115,31 +95,38 @@ namespace cpie
             inline constexpr void Accumulate(const T &v, Result &r, const I &initial)
             {
                 using result_shape = accumulate_result_shape_t<T, axis>;
-                details::accumulate_along_axisT<T, I, Result, BinaryOp, axis>::apply(v, r, initial);
+                details::accumulate_along_axisT<T, I, Result, BinaryOp, bool, axis>::apply(v, true, r, initial);
             }
 
             template <template <typename> class BinaryOp, typename T, typename Tmask>
+                requires(shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> && shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr auto accumulate_m(const T &v, const Tmask &mask, coords_type_t<T> initial)
             {
                 using Op = BinaryOp<coords_type_t<T>>;
                 using shape = dimension_t<T>;
-                return details::accumulate_mT<T, Op, Tmask, shape_idx::prod_v<shape> - 1>::result(v, mask, initial);
+                return details::accumulateT<T, Op, Tmask, shape_idx::prod_v<shape> - 1>::result(v, mask, initial);
             }
 
             template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename I>
+                requires(shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> &&
+                         shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr auto accumulate_m(const T &v, const Tmask &mask, const I &initial)
             {
-                // using result_shape = accumulate_result_shape_t<T, axis>;
-                // using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
-                // result_type r;
-                // details::accumulate_along_axisT<T, I, result_type, BinaryOp, axis>::apply(v, r, initial);
-                // return result_type{r};
+                using result_shape = accumulate_result_shape_t<T, axis>;
+                using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
+                result_type r;
+                details::accumulate_along_axisT<T, I, result_type, BinaryOp, Tmask, axis>::apply(v, mask, r, initial);
+                return result_type{r};
             }
 
-            template <template <typename> class BinaryOp, size_t axis, typename T, typename Result, typename I, typename Tmask>
-                requires(std::is_same_v<accumulate_result_shape_t<T, axis>, dimension_t<Result>>)
+            template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename Result, typename I>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis>, dimension_t<Result>> &&
+                         shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> &&
+                         shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr void Accumulate_m(const T &v, const Tmask &mask, Result &r, const I &initial)
             {
+                using result_shape = accumulate_result_shape_t<T, axis>;
+                details::accumulate_along_axisT<T, I, Result, BinaryOp, Tmask, axis>::apply(v, mask, r, initial);
             }
         }
     }

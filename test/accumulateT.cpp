@@ -23,6 +23,12 @@ namespace accumulateT_test_data
     sum([a[i] for i in np.arange(len(a)) if m[i] > 0])
     */
     static const float msum = 765;
+    /* python:
+    aa = a.reshape(2,1,3,4)
+    bm = np.array([True,False,False,False])
+    np.sum(aa,where=bm)
+    #np.int64(360)
+    */
     static const bool bmask[4] = {true, false, false, false};
     static const float bmsum = 360;
 
@@ -61,13 +67,14 @@ void test_accumulate()
         repr(bmask);
         assert(sum == bmsum);
     }
-
+    // accumulate with initial value
     {
         T2134 t2134(row_major);
         auto sum = alg::accumulate<std::plus>(t2134, 6);
         assert(sum == 1476 + 6);
     }
 
+    // find max string length when converting to string use std::format
     {
         T2134 t2134(max_len);
         auto sum = alg::accumulate<functional::binary::acc_max_format_str_len>(t2134);
@@ -79,6 +86,15 @@ void test_accumulate()
         T234 t234(row_major);
         auto sum = alg::accumulate<std::plus, 1>(t234);
         std::cout << "----accumulate along axis with return----" << std::endl;
+        repr(t234);
+        repr(sum);
+    }
+
+    // accumulate along axis using mask
+    {
+        T234 t234(row_major);
+        auto sum = alg::accumulate<std::plus, 1>(t234);
+        std::cout << "----accumulate along axis using mask with return----" << std::endl;
         repr(t234);
         repr(sum);
     }

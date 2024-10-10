@@ -50,7 +50,7 @@ namespace cpie
                 
             } // namespace details
             
-            template <template <typename> class BinaryPred, typename T0, typename T1>
+            template <template <typename> class BinaryOp, typename T0, typename T1>
                 requires (shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> 
                 || std::is_arithmetic_v<T1>)
             inline constexpr void inplace_element_wise_op(T0 &p, const T1 &v)
@@ -59,17 +59,17 @@ namespace cpie
                 using d0 = shape_idx::decay_t<typename dimension<T0>::type>;
                 using d1 = shape_idx::decay_t<typename dimension<T1>::type>;
                 using compute_type = std::common_type_t<coords_type_t<T0>, coords_type_t<T1>>;
-                using pred = BinaryPred<compute_type>;
-                details::_element_wise_loopT<shape_idx::prod_v<d0>-1>::template apply<pred>(p,v);
+                using op = BinaryOp<compute_type>;
+                details::_element_wise_loopT<shape_idx::prod_v<d0>-1>::template apply<op>(p,v);
             }
 
-            template <template <typename> class UnaryPred, typename T0>
+            template <template <typename> class UnaryOp, typename T0>
             inline constexpr void inplace_element_wise_op(T0 &p)
             {
                 using d0 = dimension<T0>::type;
                 using compute_type = coords_type_t<T0>;
-                using pred = UnaryPred<compute_type>;
-                details::_element_wise_loopT<shape_idx::prod_v<d0>-1>::template apply<pred>(p);
+                using op = UnaryOp<compute_type>;
+                details::_element_wise_loopT<shape_idx::prod_v<d0>-1>::template apply<op>(p);
             }
         } // namespace math
     } /*end mpl*/
