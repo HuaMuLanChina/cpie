@@ -7,6 +7,18 @@ namespace cpie
     {
         namespace views
         {
+            /*
+            TO DO   shape need review
+            >>> b.shape
+(           2, 3, 4)
+            >>> b[1,2,:].shape
+            (4,)
+            >>> b[0:1,1:2,:].shape
+            (1, 1, 4)
+            >>> b[0:1,2,:].shape
+            (1, 4)
+            >>> b[0:1,1:2,:].shape
+            */
             template <typename T, typename... _Tslices>
             class slice_view<T, type_list::typelist<_Tslices...>>
             {

@@ -139,12 +139,15 @@ namespace cpie
             inline constexpr bool is_shape_1_v = details::is_shape_1_T<_Tshape>::value;
 
             template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+                requires(_TshapeRef::size() < _Tshape::size())
             using alignl_crop_t = typename details::alignl_cropT<_TshapeRef, _Tshape>::type;
 
             template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+                requires(_TshapeRef::size() < _Tshape::size())
             using alignr_crop_t = typename details::alignr_cropT<_TshapeRef, _Tshape>::type;
-
+            
             template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+                requires(_TshapeRef::size() > _Tshape::size())
             using alignr_padding_t = typename details::alignr_paddingT<_TshapeRef, _Tshape>::type;
 
             template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
@@ -163,8 +166,8 @@ namespace cpie
             using broadcasting_shape_t = details::broadcasting_shapeT<_Tshape0, _Tshape1>::type;
 
             /// @brief corresponding selection of _TshapeRef to _Tselect when broadcasting _TshapeRef and _Tshape
-            /// @tparam _TshapeRef 
-            /// @tparam _Tshape  
+            /// @tparam _TshapeRef
+            /// @tparam _Tshape
             /// @tparam _Tselect selection in _Tshape tensor
             template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape, concepts::PieSelect<_Tshape> _Tselect>
             using broadcasting_correspondence_t = details::broadcasting_correspondenceT<_TshapeRef, _Tselect>::type;

@@ -93,8 +93,9 @@ void test_accumulate()
     // accumulate along axis using mask
     {
         T234 t234(row_major);
-        auto sum = alg::accumulate<std::plus, 1>(t234);
+        auto sum = alg::accumulate_m<std::plus, 1>(t234, bmask);
         std::cout << "----accumulate along axis using mask with return----" << std::endl;
+        repr(bmask);
         repr(t234);
         repr(sum);
     }
@@ -107,6 +108,25 @@ void test_accumulate()
         result_type r;
         alg::Accumulate<std::plus, 1>(t234, r);
         std::cout << "----accumulate along axis no return----" << std::endl;
+        repr(t234);
+        repr(r);
+    }
+
+    // accumulate along axis using mask no return
+    {
+        T234 t234(row_major);
+        T234 m234(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        views::transformation<T234, decltype(f)> m(m234);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_type = tensor<coords_type_t<T234>, result_shape, coords_sys_t<T234>>;
+        result_type r;
+        alg::Accumulate_m<std::plus, 1>(t234, r, m);
+        std::cout << "----accumulate along axis using mask no return----" << std::endl;
+        repr(m);
         repr(t234);
         repr(r);
     }

@@ -11,6 +11,7 @@ namespace cpie
     {
         namespace alg
         {
+            // TODO:: any all sum....
             namespace details
             {
                 template <typename T, size_t axis>
@@ -41,7 +42,7 @@ namespace cpie
             template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename Result, typename I = float>
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis>, dimension_t<Result>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
-            inline constexpr void Accumulate_m(const T &v, const Tmask &mask, Result &r, const I &initial = I{});
+            inline constexpr void Accumulate_m(const T &v, Result &r, const Tmask &mask, const I &initial = I{});
         }
     }
 }

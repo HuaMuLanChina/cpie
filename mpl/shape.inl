@@ -165,13 +165,13 @@ namespace cpie
                     using type = std::conditional_t<Idx0 == 1, shape<Heads1...>, push_back_t<pop_back_t<shape<Heads1...>>, Idx0>>;
                 };
 
-                template <typename _Tm_shape, typename _Tselect>
+                template <typename _TshapeRef, typename _Tselect>
                 struct broadcasting_correspondenceT
                 {
-                    using mback = back_t<_Tm_shape>;
+                    using mback = back_t<_TshapeRef>;
                     using back = back_t<_Tselect>;
                     using ele = std::conditional_t<mback::value == 1, std::integral_constant<t_dimension, 0>, back>;
-                    using type = push_back_t<typename broadcasting_correspondenceT<pop_back_t<_Tm_shape>, pop_back_t<_Tselect>>::type, ele::value>;
+                    using type = push_back_t<typename broadcasting_correspondenceT<pop_back_t<_TshapeRef>, pop_back_t<_Tselect>>::type, ele::value>;
                 };
 
                 template <t_dimension Head, t_dimension... selIndices>

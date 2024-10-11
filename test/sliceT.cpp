@@ -47,6 +47,7 @@ static void test_static()
     static_assert(std::is_same_v<_lranges_of_range1_from_idx<0, 2, 3>, typelist<lrange1<0>, lrange1<2>, lrange1<3>>>);
     static_assert(std::is_same_v<_lranges_of_range1_from_select<shape_idx::shape<0, 2, 3>>, typelist<lrange1<0>, lrange1<2>, lrange1<3>>>);
     static_assert(std::is_same_v<lranges_from_idx<shape_idx::shape<3, 4, 5, 6>, 1, 2>, typelist<lrange1<1>, lrange1<2>, lrange0, lrange0>>);
+    static_assert(std::is_same_v<lranges_from_select<shape_idx::shape<3, 4, 5, 6>, shape_idx::select<1, 2>>, typelist<lrange1<1>, lrange1<2>, lrange0, lrange0>>);
 }
 
 void test_slice()

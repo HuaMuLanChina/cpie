@@ -28,8 +28,11 @@ namespace cpie
                     template <typename Ishape>
                     struct select_2_slicesT;
 
-                    template <typename Tshape, t_dimension... Iselect>
+                    template <typename Tshape, typename Tselect>
                     struct slice_selectT;
+
+                    template <typename Tshape, t_dimension... Iselect>
+                    struct slice_idxT;
 
                     template <typename Tshape, typename _Tslices>
                     struct slice_shapeT;
@@ -134,7 +137,10 @@ namespace cpie
                 \tparam I
                 */
                 template <typename Tshape, t_dimension... I>
-                using lranges_from_idx = typename details::slice_selectT<Tshape, I...>::type;
+                using lranges_from_idx = typename details::slice_idxT<Tshape, I...>::type;
+
+                template <typename Tshape, typename Tselect>
+                using lranges_from_select = typename details::slice_selectT<Tshape, Tselect>::type;
             }
         } // namespace views
     } // namespace mpl
