@@ -173,7 +173,7 @@ namespace cpie
             constexpr bool is_valid_select_v = is_valid_shape_v<_Tshape> &&
                                                all_v<_Tselect, repeat_t<t_dimension,0, _Tselect::size()>, std::greater_equal> &&
                                                all_v<_Tselect, _Tshape, std::less>;
-        } // namespace idx_sequence
+        } // namespace idx_seq
     } // namespace mpl
 } // namespace cpie
 

@@ -76,6 +76,12 @@ namespace cpie
                     using type = idx_sequence<T, _I>;
                 };
 
+                template <concepts::Integral T>
+                struct ReverseT<idx_sequence<T>>
+                {
+                    using type = idx_sequence<T>;
+                };
+
                 template <typename List>
                 struct BackT;
 

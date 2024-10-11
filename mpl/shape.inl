@@ -112,6 +112,25 @@ namespace cpie
                     using type = shape<I>;
                 };
 
+                template <typename _TshapeRef, typename _Tshape>
+                struct alignl_cropT
+                {
+                    using type = pop_nback_t<_Tshape, _Tshape::size() - _TshapeRef::size()>;
+                };
+
+                template <typename _TshapeRef, typename _Tshape>
+                struct alignr_cropT
+                {
+                    using type = pop_nfront_t<_Tshape, _Tshape::size() - _TshapeRef::size()>;
+                };
+
+                template <typename _TshapeRef, typename _Tshape>
+                struct alignr_paddingT
+                {
+                    using fronts = repeat_t<1, _TshapeRef::size() - _Tshape::size()>;
+                    using type = concatenate_t<fronts, _Tshape>;
+                };
+
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
                 struct is_coveredT
                 {
@@ -147,19 +166,25 @@ namespace cpie
                 };
 
                 template <typename _Tm_shape, typename _Tselect>
-                struct mask_correspondenceT
+                struct broadcasting_correspondenceT
                 {
                     using mback = back_t<_Tm_shape>;
                     using back = back_t<_Tselect>;
-                    using ele = std::conditional_t<mback::value==1, std::integral_constant<t_dimension,0>, back>;
-                    using type = push_back_t<typename mask_correspondenceT<pop_back_t<_Tm_shape>, pop_back_t<_Tselect>>::type, ele::value>;
+                    using ele = std::conditional_t<mback::value == 1, std::integral_constant<t_dimension, 0>, back>;
+                    using type = push_back_t<typename broadcasting_correspondenceT<pop_back_t<_Tm_shape>, pop_back_t<_Tselect>>::type, ele::value>;
                 };
 
-                template <t_dimension Head, typename _Tselect>
-                struct mask_correspondenceT<shape<Head>, _Tselect>
+                template <t_dimension Head, t_dimension... selIndices>
+                struct broadcasting_correspondenceT<shape<Head>, select<selIndices...>>
                 {
-                    using back = back_t<_Tselect>;
+                    using back = back_t<select<selIndices...>>;
                     using type = std::conditional_t<Head == 1, select<0>, select<back::value>>;
+                };
+
+                template <t_dimension... mIndices>
+                struct broadcasting_correspondenceT<shape<mIndices...>, idx_seq::idx_sequence<t_dimension>>
+                {
+                    using type = repeat_t<0, sizeof...(mIndices)>;
                 };
 
                 template <concepts::PieShape _Tb_shape, concepts::PieSelect<_Tb_shape> _Tb_select, concepts::PieShape _Tshape>

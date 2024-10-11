@@ -31,17 +31,15 @@ namespace cpie
             inline constexpr void Accumulate(const T &v, Result &r, const I &initial = I{});
 
             template <template <typename> class BinaryOp, typename T, typename Tmask>
-                requires(shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> && shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             _NODISCARD inline constexpr auto accumulate_m(const T &v, const Tmask &mask, coords_type_t<T> initial = 0);
 
             template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename I = float>
-                requires(shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> &&
-                         shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             _NODISCARD inline constexpr auto accumulate_m(const T &v, const Tmask &mask, const I &initial = I{});
 
             template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename Result, typename I = float>
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis>, dimension_t<Result>> &&
-                         shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr void Accumulate_m(const T &v, const Tmask &mask, Result &r, const I &initial = I{});
         }

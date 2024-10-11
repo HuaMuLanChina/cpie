@@ -29,7 +29,7 @@ namespace cpie
                     using mask_shape = dimension_t<Tmask>;
                     using broad_casting_shape = shape_idx::broadcasting_shape_t<shape, mask_shape>;
                     using sel = shape_idx::map_linear_2_select_t<shape, Idx>;
-                    using msel = shape_idx::mask_correspondence_t<mask_shape, shape, sel>;
+                    using msel = shape_idx::broadcasting_correspondence_t<mask_shape, shape, sel>;
                     inline static constexpr auto result(const T &v, const Tmask &mask, const coords_type_t<T> &initial)
                     {
                         return get<msel>(mask) ? BinaryOp{}(get<Idx>(v), accumulateT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial)) : accumulateT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial);
@@ -55,19 +55,39 @@ namespace cpie
                     inline static constexpr void apply(const T &v, const Tmask &mask, R &r, const I &initial)
                     {
                         inplace_element_wise_op<functional::binary::assign>(r, initial);
-                        utls::for_shape_i<for_shape>(
-                            [&](auto... i)
-                            {
-                                utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
-                                    [&](auto j)
+                        if constexpr (std::is_same_v<Tmask, bool>)
+                        {
+                            if (mask)
+                                utls::for_shape_i<for_shape>(
+                                    [&](auto... i)
                                     {
-                                        using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
-                                        using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
-                                        auto cview_slc = cslice<slices>(v);
-                                        auto result_slc = slice<rslices>(r);
-                                        inplace_element_wise_op<BinaryOp>(result_slc, cview_slc);
+                                        utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
+                                            [&](auto j)
+                                            {
+                                                using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
+                                                using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
+                                                auto cview_slc = cslice<slices>(v);
+                                                auto result_slc = slice<rslices>(r);
+                                                inplace_element_wise_op<BinaryOp>(result_slc, cview_slc);
+                                            });
                                     });
-                            });
+                        }
+                        else
+                        {
+                            utls::for_shape_i<for_shape>(
+                                [&](auto... i)
+                                {
+                                    utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
+                                        [&](auto j)
+                                        {
+                                            using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
+                                            using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
+                                            auto cview_slc = cslice<slices>(v);
+                                            auto result_slc = slice<rslices>(r);
+                                            inplace_element_wise_op<BinaryOp>(result_slc, cview_slc);
+                                        });
+                                });
+                        }
                     }
                 };
             } // namespace details
@@ -99,7 +119,7 @@ namespace cpie
             }
 
             template <template <typename> class BinaryOp, typename T, typename Tmask>
-                requires(shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> && shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr auto accumulate_m(const T &v, const Tmask &mask, coords_type_t<T> initial)
             {
                 using Op = BinaryOp<coords_type_t<T>>;
@@ -108,8 +128,7 @@ namespace cpie
             }
 
             template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename I>
-                requires(shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> &&
-                         shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr auto accumulate_m(const T &v, const Tmask &mask, const I &initial)
             {
                 using result_shape = accumulate_result_shape_t<T, axis>;
@@ -121,7 +140,6 @@ namespace cpie
 
             template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename Result, typename I>
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis>, dimension_t<Result>> &&
-                         shape_idx::is_covered_v<dimension_t<T>, dimension_t<Tmask>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr void Accumulate_m(const T &v, const Tmask &mask, Result &r, const I &initial)
             {

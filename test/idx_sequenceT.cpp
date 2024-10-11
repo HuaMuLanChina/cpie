@@ -46,6 +46,8 @@ void test_Idx()
             static_assert(front_t<T>::type::value == i0);
             static_assert(equal_v<push_front_t<T, 4>, idx_sequence<t_dimension,4,i0,i1,i2,i3>>);
             static_assert(equal_v<pop_front_t<T>, idx_sequence<t_dimension,i1,i2,i3>>);
+            static_assert(equal_v<pop_back_t<T>, idx_sequence<t_dimension,i0,i1,i2>>);
+            static_assert(equal_v<pop_back_t<idx_sequence<t_dimension,i0>>, idx_sequence<t_dimension>>);
             using NPopFront2 = idx_sequence<t_dimension,2,3>;
             static_assert(equal_v<details::NPopFrontT<T,2>::type,NPopFront2>);
             static_assert(equal_v<pop_nfront_t<T,2>,NPopFront2>);

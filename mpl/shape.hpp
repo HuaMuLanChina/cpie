@@ -78,6 +78,15 @@ namespace cpie
                 template <concepts::PieShape _Tshape, t_dimension I>
                 struct map_linear_2_selectT;
 
+                template <typename _TshapeRef, typename _Tshape>
+                struct alignl_cropT;
+
+                template <typename _TshapeRef, typename _Tshape>
+                struct alignr_cropT;
+
+                template <typename _TshapeRef, typename _Tshape>
+                struct alignr_paddingT;
+
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
                 struct is_coveredT;
 
@@ -85,7 +94,7 @@ namespace cpie
                 struct broadcasting_shapeT;
 
                 template <typename _Tm_shape, typename _Tselect>
-                struct mask_correspondenceT;
+                struct broadcasting_correspondenceT;
 
                 template <concepts::PieShape _Tb_shape, concepts::PieSelect<_Tb_shape> _Tb_select, concepts::PieShape _Tshape>
                 struct map_back_broadcasting_selectT;
@@ -129,6 +138,15 @@ namespace cpie
             template <concepts::PieShape _Tshape>
             inline constexpr bool is_shape_1_v = details::is_shape_1_T<_Tshape>::value;
 
+            template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+            using alignl_crop_t = typename details::alignl_cropT<_TshapeRef, _Tshape>::type;
+
+            template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+            using alignr_crop_t = typename details::alignr_cropT<_TshapeRef, _Tshape>::type;
+
+            template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+            using alignr_padding_t = typename details::alignr_paddingT<_TshapeRef, _Tshape>::type;
+
             template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
             using is_covered_t = typename details::is_coveredT<_Tshape0, _Tshape1>::type;
 
@@ -144,8 +162,12 @@ namespace cpie
             template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
             using broadcasting_shape_t = details::broadcasting_shapeT<_Tshape0, _Tshape1>::type;
 
-            template <concepts::PieShape _Tm_shape, concepts::PieShape _Tshape, concepts::PieSelect<_Tshape> _Tselect>
-            using mask_correspondence_t = details::mask_correspondenceT<_Tm_shape, _Tselect>::type;
+            /// @brief corresponding selection of _TshapeRef to _Tselect when broadcasting _TshapeRef and _Tshape
+            /// @tparam _TshapeRef 
+            /// @tparam _Tshape  
+            /// @tparam _Tselect selection in _Tshape tensor
+            template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape, concepts::PieSelect<_Tshape> _Tselect>
+            using broadcasting_correspondence_t = details::broadcasting_correspondenceT<_TshapeRef, _Tselect>::type;
 
             /// @brief map _Tb_select to selection within _Tshape
             /// @tparam _Tb_shape broadcasting_shape
