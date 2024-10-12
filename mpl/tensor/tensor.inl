@@ -1,7 +1,6 @@
 #include <initializer_list>
 #include <algorithm>
 #include "views/slice_view.hpp"
-#include "to_range.hpp"
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/utls/shape_format.hpp"
 #include "mpl/virtual_primary_template.hpp"
@@ -95,10 +94,6 @@ namespace cpie
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
             }
 
-            // constexpr views::trange<tensor> trange()
-            // {
-            //     return views::trange<tensor>(_value);
-            // }
         private:
             Coords_Type _value[(... * Dim)];
         };
@@ -151,10 +146,6 @@ namespace cpie
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
             }
 
-            // constexpr views::trange<Tensor> trange()
-            // {
-            //     return views::trange<Tensor>(_value);
-            // }
         private:
             Coords_Type *_value;
         };
@@ -177,20 +168,9 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct is_const_view<tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
-            {
-            };
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct dimension<tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
                 using type = Shape;
-            };
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
-            struct shape_replacement<tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>
-            {
-                using type = tensor<Coords_Type, NewShape, Coords_Sys, order>;
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, t_dimension... K>
@@ -265,20 +245,9 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
-            struct is_const_view<Tensor<Coords_Type, Shape, Coords_Sys, order>> : std::false_type
-            {
-            };
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order>
             struct dimension<Tensor<Coords_Type, Shape, Coords_Sys, order>>
             {
                 using type = Shape;
-            };
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
-            struct shape_replacement<Tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>
-            {
-                using type = Tensor<Coords_Type, NewShape, Coords_Sys, order>;
             };
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, t_dimension... K>

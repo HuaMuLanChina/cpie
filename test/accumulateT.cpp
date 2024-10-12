@@ -123,7 +123,7 @@ void test_accumulate()
         views::transformation<T234, decltype(f)> m(m234);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = tensor<coords_type_t<T234>, result_shape, coords_sys_t<T234>>;
-        result_type r;
+        result_type r{};
         alg::Accumulate_m<std::plus, 1>(t234, r, m);
         std::cout << "----accumulate along axis using mask no return----" << std::endl;
         repr(m);

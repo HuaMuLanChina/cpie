@@ -70,7 +70,7 @@ namespace cpie
                 /// @tparam K  to get
                 /// @return the data at K
                 template <t_dimension K>
-                constexpr Coords_Type const &get() const
+                constexpr decltype(auto) get() const
                 {
                     return cpie::mpl::get<K>(_value);
                 }
@@ -80,7 +80,7 @@ namespace cpie
                 /// @return the data at K
                 template <t_dimension... K>
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                constexpr Coords_Type const &get() const
+                constexpr decltype(auto) get() const
                 {
                     return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
                 }
@@ -121,16 +121,6 @@ namespace cpie
 
             template <typename T, typename Tshape>
             struct is_view<const_shape_view<T, Tshape>> : std::true_type
-            {
-            };
-
-            template <typename T, typename Tshape>
-            struct is_const_view<shape_view<T, Tshape>> : std::false_type
-            {
-            };
-
-            template <typename T, typename Tshape>
-            struct is_const_view<const_shape_view<T, Tshape>> : std::true_type
             {
             };
 

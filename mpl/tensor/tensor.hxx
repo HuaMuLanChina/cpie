@@ -58,7 +58,6 @@ namespace cpie
             TRAITS_DECLARE(is_const)
             TRAITS_DECLARE(is_contiguous)
             TRAITS_DECLARE(is_view)
-            TRAITS_DECLARE(is_const_view)
             TRAITS_DECLARE(dimension)
             TRAITS_DECLARE(tag)
             TRAITS_DECLARE(data_type)
@@ -66,12 +65,6 @@ namespace cpie
             TRAITS_DECLARE(coords_sys)
             TRAITS_DECLARE(type_name)
             TRAITS_DECLARE(repr)
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
-            struct shape_replacement<tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>;
-
-            template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, typename NewShape>
-            struct shape_replacement<Tensor<Coords_Type, Shape, Coords_Sys, order>, NewShape>;
 
             template <typename Coords_Type, typename Shape, typename Coords_Sys, mem_order order, t_dimension... K>
             struct access<tensor<Coords_Type, Shape, Coords_Sys, order>, K...>;

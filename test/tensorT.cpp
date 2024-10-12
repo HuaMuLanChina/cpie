@@ -34,7 +34,7 @@ namespace tensorT_test_data
     using TD1 = tensor<double, shape_idx::shape<1>>;
 
     static_assert(!is_view_v<T213>);
-    static_assert(!is_const_view_v<T213>);
+    static_assert(!is_const_v<T213>);
     static_assert(is_contiguous_v<T213>);
 } // namespace tensorT_test_data
 
@@ -453,7 +453,6 @@ void test_tensor()
     {
         static_assert(shape_idx::equal_v<shape, shape>);
         static_assert(shape_idx::prod_v<shape> == 6);
-        static_assert(shape_idx::equal_v<dimension_t<shape_replacement_t<T213, shape_idx::shape<2, 3>>>, shape_idx::shape<2, 3>>);
         T213 add0(da0);
         T213 add1(da1);
         assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));

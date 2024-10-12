@@ -8,10 +8,6 @@
     {                                         \
     };                                        \
     template <>                               \
-    struct is_const_view<X> : std::false_type \
-    {                                         \
-    };                                        \
-    template <>                               \
     struct dimension<X>                       \
     {                                         \
         using type = shape_idx::shape<1>;     \

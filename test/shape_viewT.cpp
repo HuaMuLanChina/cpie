@@ -43,8 +43,8 @@ void test_shape_view()
 
         static_assert(!is_contiguous_v<decltype(reshape_view_slice)>);
         static_assert(is_view_v<decltype(reshape_view_slice)>);
-        static_assert(!is_const_view_v<decltype(reshape_view_slice)>);
-        static_assert(is_const_view_v<decltype(creshape_view_slice)>);
+        static_assert(!is_const_v<decltype(reshape_view_slice)>);
+        static_assert(is_const_v<decltype(creshape_view_slice)>);
     }
     // contiguous slice after reshape
     {
@@ -56,8 +56,8 @@ void test_shape_view()
 
         static_assert(is_contiguous_v<decltype(reshape_view_slice)>);
         static_assert(is_view_v<decltype(reshape_view_slice)>);
-        static_assert(!is_const_view_v<decltype(reshape_view_slice)>);
-        static_assert(is_const_view_v<decltype(creshape_view_slice)>);
+        static_assert(!is_const_v<decltype(reshape_view_slice)>);
+        static_assert(is_const_v<decltype(creshape_view_slice)>);
     }
     // reshape after slice after reshape
     {
@@ -73,7 +73,7 @@ void test_shape_view()
 
         static_assert(is_contiguous_v<decltype(r_c_r223)>);
         static_assert(is_view_v<decltype(r_c_r223)>);
-        static_assert(!is_const_view_v<decltype(r_c_r223)>);
+        static_assert(!is_const_v<decltype(r_c_r223)>);
     }
     // array reshape slice
     {
@@ -86,12 +86,12 @@ void test_shape_view()
         repr(sl);
         static_assert(is_contiguous_v<decltype(sl)>);
         static_assert(is_view_v<decltype(sl)>);
-        static_assert(!is_const_view_v<decltype(sl)>);
+        static_assert(!is_const_v<decltype(sl)>);
         auto r32 = reshape<shape_idx::shape<3,2>>(sl);
         repr(r32);
         static_assert(is_contiguous_v<decltype(r32)>);
         static_assert(is_view_v<decltype(r32)>);
-        static_assert(!is_const_view_v<decltype(r32)>);
+        static_assert(!is_const_v<decltype(r32)>);
         auto s2 = slice<lranges<lrange1<1>,lrange0>>(r32);
         repr(s2);
     }

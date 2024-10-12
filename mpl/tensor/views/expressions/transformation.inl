@@ -58,11 +58,6 @@ namespace cpie::mpl
         };
 
         template <typename T, typename F>
-        struct is_const_view<transformation<T, F>> : std::false_type
-        {
-        };
-
-        template <typename T, typename F>
         struct dimension<transformation<T, F>>
         {
             using type = transformation<T, F>::shape;

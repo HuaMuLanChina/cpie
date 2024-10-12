@@ -7,8 +7,6 @@
     template <>                 \
     struct is_view<X>;          \
     template <>                 \
-    struct is_const_view<X>;    \
-    template <>                 \
     struct dimension<X>;        \
     template <t_dimension... K> \
     struct access<X, K...>;     \

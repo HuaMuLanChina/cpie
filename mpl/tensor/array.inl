@@ -99,16 +99,6 @@ namespace cpie
             };
 
             template <typename _Arr, size_t N>
-            struct is_const_view<_Arr[N]> : std::false_type
-            {
-            };
-
-            template <typename _Arr, size_t N>
-            struct is_const_view<const _Arr[N]> : std::false_type
-            {
-            };
-
-            template <typename _Arr, size_t N>
             struct dimension<_Arr[N]>
             {
                 using type = shape_idx::shape_from_array<_Arr[N]>;

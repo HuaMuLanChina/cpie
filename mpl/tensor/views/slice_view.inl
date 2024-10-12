@@ -91,7 +91,7 @@ namespace cpie
                 /// @tparam K coordinate to get
                 /// @return the coordinate
                 template <t_dimension K>
-                constexpr Coords_Type const &get() const
+                constexpr decltype(auto) get() const
                 {
                     // shape_idx::map_linear_2_select_t<shape, K> linear index K to select within shape
                     // map_slice_i_2_base_i_t transform to original select within _base_shape;
@@ -103,7 +103,7 @@ namespace cpie
                 /// @return the coordinate
                 template <t_dimension... K>
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                constexpr Coords_Type const &get() const
+                constexpr decltype(auto) get() const
                 {
                     return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
                 }
@@ -144,16 +144,6 @@ namespace cpie
 
             template <typename T, typename Tslices>
             struct is_view<const_slice_view<T, Tslices>> : std::true_type
-            {
-            };
-
-            template <typename T, typename Tslices>
-            struct is_const_view<slice_view<T, Tslices>> : std::false_type
-            {
-            };
-
-            template <typename T, typename Tslices>
-            struct is_const_view<const_slice_view<T, Tslices>> : std::true_type
             {
             };
 
