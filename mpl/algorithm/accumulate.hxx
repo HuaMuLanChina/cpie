@@ -22,7 +22,7 @@ namespace cpie
             using accumulate_result_shape_t = details::accumulate_result_shapeT<T, axis>::type;
 
             template <template <typename> class BinaryOp, typename T>
-            _NODISCARD inline constexpr auto accumulate(const T &v, data_type_t<T> initial = 0);
+            _NODISCARD inline constexpr auto accumulate(const T &v, value_type_t<T> initial = 0);
 
             template <template <typename> class BinaryOp, size_t axis, typename T, typename I = float>
             _NODISCARD inline constexpr auto accumulate(const T &v, const I &initial = I{});
@@ -33,7 +33,7 @@ namespace cpie
 
             template <template <typename> class BinaryOp, typename T, typename Tmask>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
-            _NODISCARD inline constexpr auto accumulate_m(const T &v, const Tmask &mask, data_type_t<T> initial = 0);
+            _NODISCARD inline constexpr auto accumulate_m(const T &v, const Tmask &mask, value_type_t<T> initial = 0);
 
             template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename I = float>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)

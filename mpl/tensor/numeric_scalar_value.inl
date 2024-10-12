@@ -26,7 +26,7 @@
         using type = X;                       \
     };                                        \
     template <>                               \
-    struct data_type<X>                     \
+    struct value_type<X>                     \
     {                                         \
         using type = X;                       \
     };                                        \
@@ -93,7 +93,7 @@ namespace cpie
             // };
 
             // template <>
-            // struct data_type<float>
+            // struct value_type<float>
             // {
             //     using type = float;
             // };

@@ -46,7 +46,7 @@ namespace cpie
                     template<concepts::Arr T0, typename T1>
                     inline static constexpr auto result(const T0 &t0, const T1 &t1)
                     {
-                        using compute_type = std::common_type_t<data_type_t<T0>, data_type_t<T1>>;
+                        using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
                         using result_type = vec3<compute_type>;
                         return result_type({get<1>(t0) * get<2>(t1) - get<2>(t0) * get<1>(t1),
                         get<2>(t0) * get<0>(t1) - get<0>(t0) * get<2>(t1),
@@ -69,7 +69,7 @@ namespace cpie
             template <concepts::PieVec T0, concepts::PieVec T1>
             auto dot(const T0 &t0, const T1 &t1)
             {
-                return details::_dot_product<data_type_t<T0>, data_type_t<T1>,shape_idx::front_t<dimension_t<T0>>::value-1>::result(t0, t1);
+                return details::_dot_product<value_type_t<T0>, value_type_t<T1>,shape_idx::front_t<dimension_t<T0>>::value-1>::result(t0, t1);
             }
 
             template <concepts::PieVec T0, concepts::PieVec T1>

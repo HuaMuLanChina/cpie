@@ -26,7 +26,7 @@ namespace cpie
                 using _base_shape = dimension_t<T>;
 
             public:
-                using Data_Type = data_type_t<T>;
+                using Data_Type = value_type_t<T>;
                 using shape = shape_slc::slice_shape_t<_base_shape, slices>;
                 constexpr explicit slice_view(T &v) : _value{v}
                 {
@@ -81,7 +81,7 @@ namespace cpie
                 using _base_shape = dimension_t<T>;
 
             public:
-                using Data_Type = data_type_t<T>;
+                using Data_Type = value_type_t<T>;
                 using shape = shape_slc::slice_shape_t<_base_shape, slices>;
                 constexpr explicit const_slice_view(const T &v) : _value{v}
                 {
@@ -167,7 +167,7 @@ namespace cpie
                     return p.template get<K...>();
                 }
 
-                static void set(slice_view<T, Tslices> &p, const data_type_t<T> &v)
+                static void set(slice_view<T, Tslices> &p, const value_type_t<T> &v)
                 {
                     p.template set<K...>(v);
                 }
@@ -195,15 +195,15 @@ namespace cpie
             };
 
             template <typename T, typename Tslices>
-            struct data_type<slice_view<T, Tslices>>
+            struct value_type<slice_view<T, Tslices>>
             {
-                using type = data_type_t<T>;
+                using type = value_type_t<T>;
             };
 
             template <typename T, typename Tslices>
-            struct data_type<const_slice_view<T, Tslices>>
+            struct value_type<const_slice_view<T, Tslices>>
             {
-                using type = data_type_t<T>;
+                using type = value_type_t<T>;
             };
 
             template <typename T, typename Tslices>
@@ -212,7 +212,7 @@ namespace cpie
                 inline constexpr static const std::string name()
                 {
                     const std::string a = type_name<typename slice_view<T, Tslices>::shape>::name();
-                    const std::string b = a + type_name<data_type_t<T>>::name();
+                    const std::string b = a + type_name<value_type_t<T>>::name();
                     const std::string c = "slice:" + b;
                     // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
@@ -225,7 +225,7 @@ namespace cpie
                 inline constexpr static const std::string name()
                 {
                     const std::string a = type_name<typename const_slice_view<T, Tslices>::shape>::name();
-                    const std::string b = a + type_name<data_type_t<T>>::name();
+                    const std::string b = a + type_name<value_type_t<T>>::name();
                     const std::string c = "cslice:" + b;
                     // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;

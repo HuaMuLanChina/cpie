@@ -67,7 +67,7 @@ namespace cpie
                 {
                     using type = detail::L2Distance<P0, P1, Dim>;
                     using return_type = cartesian_distance<std::common_type_t<
-                        data_type_t<P0>, data_type_t<P1>>>;
+                        value_type_t<P0>, value_type_t<P1>>>;
                 };
 
                 template <typename P0, typename P1>

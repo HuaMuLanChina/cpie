@@ -191,7 +191,7 @@ namespace cpie
             };
 
             template <typename Data_Type, t_dimension Dimension>
-            struct data_type<point<Data_Type, Dimension>>
+            struct value_type<point<Data_Type, Dimension>>
             {
                 using type = Data_Type;
             };

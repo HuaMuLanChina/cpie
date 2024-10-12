@@ -236,7 +236,7 @@ void test_slice()
         assert((traits::access<T, 0>::get(view) == tf));
         static_assert(std::is_same_v<traits::my_type<T>::type, T>);
         static_assert(std::is_same_v<my_type_t<T>, T>);
-        static_assert(std::is_same_v<data_type_t<T>, float>);
+        static_assert(std::is_same_v<value_type_t<T>, float>);
     }
     // slice view
     {

@@ -9,7 +9,7 @@ namespace cpie
             class shape_view
             {
             public:
-                using Data_Type = data_type_t<T>;
+                using Data_Type = value_type_t<T>;
                 using shape = Tshape;
                 constexpr explicit shape_view(T &v) : _value{v}
                 {
@@ -60,7 +60,7 @@ namespace cpie
             class const_shape_view
             {
             public:
-                using Data_Type = data_type_t<T>;
+                using Data_Type = value_type_t<T>;
                 using shape = Tshape;
                 constexpr explicit const_shape_view(const T &v) : _value{v}
                 {
@@ -144,7 +144,7 @@ namespace cpie
                     return p.template get<K...>();
                 }
 
-                static void set(shape_view<T, Tshape> &p, const data_type_t<T> &v)
+                static void set(shape_view<T, Tshape> &p, const value_type_t<T> &v)
                 {
                     p.template set<K...>(v);
                 }
@@ -172,15 +172,15 @@ namespace cpie
             };
 
             template <typename T, typename Tshape>
-            struct data_type<shape_view<T, Tshape>>
+            struct value_type<shape_view<T, Tshape>>
             {
-                using type = data_type_t<T>;
+                using type = value_type_t<T>;
             };
 
             template <typename T, typename Tshape>
-            struct data_type<const_shape_view<T, Tshape>>
+            struct value_type<const_shape_view<T, Tshape>>
             {
-                using type = data_type_t<T>;
+                using type = value_type_t<T>;
             };
 
             template <typename T, typename Tshape>
@@ -189,7 +189,7 @@ namespace cpie
                 inline constexpr static const std::string name()
                 {
                     const std::string a = type_name<Tshape>::name();
-                    const std::string b = a + type_name<data_type_t<T>>::name();
+                    const std::string b = a + type_name<value_type_t<T>>::name();
                     const std::string c = "reshape:" + b;
                     // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
@@ -202,7 +202,7 @@ namespace cpie
                 inline constexpr static const std::string name()
                 {
                     const std::string a = type_name<Tshape>::name();
-                    const std::string b = a + type_name<data_type_t<T>>::name();
+                    const std::string b = a + type_name<value_type_t<T>>::name();
                     const std::string c = "creshape:" + b;
                     // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;

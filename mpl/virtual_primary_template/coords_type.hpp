@@ -13,21 +13,21 @@ namespace cpie
                 data type for point
             */
             template <typename T>
-            struct data_type
+            struct value_type
             {
                 PIE_GEOMETRY_MPL_NO_INIT(T)
             };
         }
 
         template <typename T>
-        struct data_type
+        struct value_type
         {
             using _T = std::remove_cvref_t<T>;
-            using type = typename traits::data_type<_T>::type;
+            using type = typename traits::value_type<_T>::type;
         };
 
         template <typename T>
-        using data_type_t = data_type<T>::type;
+        using value_type_t = value_type<T>::type;
     } /*end mpl*/
 } /*end cpie*/
 #endif

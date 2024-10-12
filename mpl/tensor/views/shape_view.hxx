@@ -55,7 +55,7 @@ namespace cpie
             TRAITS_DECLARE(is_view)
             TRAITS_DECLARE(dimension)
             TRAITS_DECLARE(my_type)
-            TRAITS_DECLARE(data_type)
+            TRAITS_DECLARE(value_type)
             TRAITS_DECLARE(type_name)
             TRAITS_DECLARE(repr)
 

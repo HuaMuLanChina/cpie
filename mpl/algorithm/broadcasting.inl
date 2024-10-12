@@ -14,7 +14,7 @@ namespace cpie
                 requires(shape_idx::is_covered_v<dimension_t<T0>, dimension_t<T1>> && shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<T1>>)
             inline constexpr void inplace_shape_broadcasting_op(T0 &p, const T1 &v)
             {
-                using compute_type = std::common_type_t<data_type_t<T0>, data_type_t<T1>>;
+                using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
                 using op = BinaryOp<compute_type>;
                 utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>>(
                     [&](auto... i)
