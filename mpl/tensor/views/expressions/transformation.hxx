@@ -30,7 +30,6 @@ namespace cpie
             TRAITS_DECLARE(tag)
             TRAITS_DECLARE(data_type)
             TRAITS_DECLARE(coords_type)
-            TRAITS_DECLARE(coords_sys)
             TRAITS_DECLARE(type_name)
             TRAITS_DECLARE(repr)
 

@@ -8,25 +8,25 @@ namespace cpie
 {
     namespace mpl
     {
-        template <typename Coords_Type, t_dimension D, typename Coords_Sys = cs::cartesian>
-        using vec = tensor<Coords_Type, shape_idx::shape<D>, Coords_Sys>;
+        template <typename Coords_Type, t_dimension D>
+        using vec = tensor<Coords_Type, shape_idx::shape<D>>;
 
-        template <typename Coords_Type, typename Coords_Sys = cs::cartesian>
-        using vec4 = vec<Coords_Type, 4, Coords_Sys>;
+        template <typename Coords_Type>
+        using vec4 = vec<Coords_Type, 4>;
 
         using vec4f = vec4<float>;
         using vec4d = vec4<double>;
         using vec4i = vec4<int>;
 
-        template <typename Coords_Type, typename Coords_Sys = cs::cartesian>
-        using vec3 = vec<Coords_Type, 3, Coords_Sys>;
+        template <typename Coords_Type>
+        using vec3 = vec<Coords_Type, 3>;
 
         using vec3f = vec3<float>;
         using vec3d = vec3<double>;
         using vec3i = vec3<int>;
 
-        template <typename Coords_Type, typename Coords_Sys = cs::cartesian>
-        using vec2 = vec<Coords_Type, 2, Coords_Sys>;
+        template <typename Coords_Type>
+        using vec2 = vec<Coords_Type, 2>;
 
         using vec2f = vec2<float>;
         using vec2d = vec2<double>;

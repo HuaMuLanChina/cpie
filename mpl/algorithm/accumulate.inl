@@ -115,7 +115,7 @@ namespace cpie
             _NODISCARD inline constexpr auto accumulate(const T &v, const I &initial)
             {
                 using result_shape = accumulate_result_shape_t<T, axis>;
-                using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
+                using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape>;
                 result_type r;
                 details::accumulate_along_axisT<T, I, result_type, BinaryOp, bool, axis>::apply(v, true, r, initial);
                 return result_type{r};
@@ -143,7 +143,7 @@ namespace cpie
             inline constexpr auto accumulate_m(const T &v, const Tmask &mask, const I &initial)
             {
                 using result_shape = accumulate_result_shape_t<T, axis>;
-                using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape, coords_sys_t<T>>;
+                using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape>;
                 result_type r;
                 details::accumulate_along_axisT<T, I, result_type, BinaryOp, Tmask, axis>::apply(v, mask, r, initial);
                 return result_type{r};

@@ -13,7 +13,7 @@ namespace cpie
         \tparam Coords_Type 数据类型
         \tparam Coords_Sys 坐标类型 example cs::cartesian
         */
-        template <t_dimension D, t_dimension rank = 2, typename Coords_Type, typename Coords_Sys = cs::cartesian>
+        template <t_dimension D, t_dimension rank = 2, typename Coords_Type>
         constexpr auto identity(Coords_Type value = 1.0f);
     }
 }

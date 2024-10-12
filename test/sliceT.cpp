@@ -238,7 +238,6 @@ void test_slice()
         static_assert(std::is_same_v<traits::data_type<T>::type, T>);
         static_assert(std::is_same_v<data_type_t<T>, T>);
         static_assert(std::is_same_v<coords_type_t<T>, float>);
-        static_assert(std::is_same_v<coords_sys_t<T>, cs::cartesian>);
     }
     // slice view
     {

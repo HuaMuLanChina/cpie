@@ -159,12 +159,6 @@ namespace cpie
                 using type = slice_view<T, Tslices>::shape;
             };
 
-            // template <typename T, typename Tslices, typename NewShape>
-            // struct reshape<slice_view<T, Tslices>, NewShape>
-            // {
-            //     using type = slice_view<typename reshape<T,NewShape>::type, Tslices>;
-            // };
-
             template <typename T, typename Tslices, t_dimension... K>
             struct access<slice_view<T, Tslices>, K...>
             {
@@ -222,18 +216,6 @@ namespace cpie
             struct coords_type<const_slice_view<T, Tslices>>
             {
                 using type = coords_type_t<T>;
-            };
-
-            template <typename T, typename Tslices>
-            struct coords_sys<slice_view<T, Tslices>>
-            {
-                using type = coords_sys_t<T>;
-            };
-
-            template <typename T, typename Tslices>
-            struct coords_sys<const_slice_view<T, Tslices>>
-            {
-                using type = coords_sys_t<T>;
             };
 
             template <typename T, typename Tslices>

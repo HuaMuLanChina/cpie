@@ -53,7 +53,7 @@ namespace cpie::mpl
         };
 
         template <typename T, typename F>
-        struct is_view<transformation<T, F>> : std::false_type
+        struct is_view<transformation<T, F>> : std::true_type
         {
         };
 

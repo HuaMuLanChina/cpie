@@ -196,18 +196,6 @@ namespace cpie
             };
 
             template <typename T, typename Tshape>
-            struct coords_sys<shape_view<T, Tshape>>
-            {
-                using type = coords_sys_t<T>;
-            };
-
-            template <typename T, typename Tshape>
-            struct coords_sys<const_shape_view<T, Tshape>>
-            {
-                using type = coords_sys_t<T>;
-            };
-
-            template <typename T, typename Tshape>
             struct type_name<shape_view<T, Tshape>>
             {
                 inline constexpr static const std::string name()

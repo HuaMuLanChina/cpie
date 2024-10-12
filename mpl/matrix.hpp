@@ -9,7 +9,7 @@ namespace cpie
     namespace mpl
     {
         template <typename Coords_Type, t_dimension D0, t_dimension D1, mem_order Order = mem_order::col_major>
-        using matrix = tensor<Coords_Type, shape_idx::shape<D0, D1>, cs::cartesian, Order>;
+        using matrix = tensor<Coords_Type, shape_idx::shape<D0, D1>, Order>;
 
         template <typename Coords_Type, mem_order Order = mem_order::col_major>
         using mat4x4 = matrix<Coords_Type, 4, 4, Order>;

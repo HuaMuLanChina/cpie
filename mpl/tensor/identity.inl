@@ -9,10 +9,10 @@ namespace cpie
     {
         namespace details
         {
-            template <typename Coords_Type, t_dimension D, t_dimension rank, typename Coords_Sys>
+            template <typename Coords_Type, t_dimension D, t_dimension rank>
             struct _identity
             {
-                using type = cpie::mpl::tensor<Coords_Type, shape_idx::repeat_t<D, rank>, Coords_Sys>;
+                using type = cpie::mpl::tensor<Coords_Type, shape_idx::repeat_t<D, rank>>;
 
                 inline static constexpr type get(Coords_Type &v)
                 {
@@ -36,10 +36,10 @@ namespace cpie
         \tparam Coords_Type 数据类型
         \tparam Coords_Sys 坐标类型 example cs::cartesian
         */
-        template <t_dimension D, t_dimension rank , typename Coords_Type, typename Coords_Sys>
+        template <t_dimension D, t_dimension rank , typename Coords_Type>
         constexpr auto identity(Coords_Type value)
         {
-            return details::_identity<Coords_Type, D, rank, Coords_Sys>::get(value);
+            return details::_identity<Coords_Type, D, rank>::get(value);
         }
     }
 }

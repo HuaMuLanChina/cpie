@@ -67,15 +67,8 @@ namespace cpie
                     }
                 };
 
-                template <typename CS0, typename CS1, typename P0, typename P1, t_dimension Dim>
-                struct strategy_distance
-                {
-                    // using type = void;
-                    // using return_type = double;
-                };
-
                 template <typename P0, typename P1, t_dimension Dim>
-                struct strategy_distance<cs::cartesian, cs::cartesian, P0, P1, Dim>
+                struct strategy_distance
                 {
                     using type = detail::L2Distance<P0, P1, Dim>;
                     using return_type = cartesian_distance<std::common_type_t<
@@ -85,8 +78,6 @@ namespace cpie
                 template <typename P0, typename P1>
                 struct default_strategy_distance
                     : strategy_distance<
-                          coords_sys_t<P0>,
-                          coords_sys_t<P1>,
                           data_type_t<P0>,
                           data_type_t<P1>,
                           shape_idx::front_t<dimension_t<P0>>::value

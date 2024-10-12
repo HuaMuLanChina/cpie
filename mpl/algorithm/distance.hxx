@@ -25,11 +25,8 @@ namespace cpie
                 template <typename T>
                 struct cartesian_distance;;
 
-                template <typename CS0, typename CS1, typename P0, typename P1, t_dimension Dim>
-                struct strategy_distance;
-
                 template <typename P0, typename P1, t_dimension Dim>
-                struct strategy_distance<cs::cartesian, cs::cartesian, P0, P1, Dim>;
+                struct strategy_distance;
 
                 template <typename P0, typename P1>
                 struct default_strategy_distance;

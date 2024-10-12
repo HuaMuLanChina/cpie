@@ -204,12 +204,6 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
-            struct coords_sys<point<Coords_Type, Coords_Sys, Dimension>>
-            {
-                using type = Coords_Sys;
-            };
-
-            template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
             struct type_name<point<Coords_Type, Coords_Sys, Dimension>>
             {
                 inline constexpr static const std::string name()
