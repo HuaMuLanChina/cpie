@@ -24,25 +24,25 @@ namespace cpie
         \tparam Dimension 坐标数据维度
         \tparam Coords_Sys 坐标类型 example cs::cartesian
         */
-        template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
+        template <typename Coords_Type, t_dimension Dimension>
         class point;
 
         namespace traits
         {
-            template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
-            struct dimension<point<Coords_Type, Coords_Sys, Dimension>>;
+            template <typename Coords_Type, t_dimension Dimension>
+            struct dimension<point<Coords_Type, Dimension>>;
 
-            template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension, t_dimension K>
-            struct access<point<Coords_Type, Coords_Sys, Dimension>, K>;
+            template <typename Coords_Type, t_dimension Dimension, t_dimension K>
+            struct access<point<Coords_Type, Dimension>, K>;
 
-            template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
-            struct my_type<point<Coords_Type, Coords_Sys, Dimension>>;
+            template <typename Coords_Type, t_dimension Dimension>
+            struct my_type<point<Coords_Type, Dimension>>;
 
-            template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
-            struct data_type<point<Coords_Type, Coords_Sys, Dimension>>;
+            template <typename Coords_Type, t_dimension Dimension>
+            struct data_type<point<Coords_Type, Dimension>>;
 
-            template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
-            struct type_name<point<Coords_Type, Coords_Sys, Dimension>>;
+            template <typename Coords_Type, t_dimension Dimension>
+            struct type_name<point<Coords_Type, Dimension>>;
         } /*end traits*/
     } /*end mpl*/
 } /*end cpie*/

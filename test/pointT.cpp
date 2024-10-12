@@ -182,8 +182,8 @@ void test_point5f()
 
     std::cout << std::endl;
     /*constructor*/
-    cpie::mpl::point<float, cpie::mpl::cs::cartesian, 5> tp0{}; // zero initialization
-    cpie::mpl::point<float, cpie::mpl::cs::cartesian, 5> tp1({x0, 3.1f, 4.1f, 0.5f, 3.0f});
+    cpie::mpl::point<float, 5> tp0{}; // zero initialization
+    cpie::mpl::point<float, 5> tp1({x0, 3.1f, 4.1f, 0.5f, 3.0f});
     std::cout << std::format("----{}----", typeid(tp0).name()) << std::endl;
     assert(tp0.get<0>() == 0);
     assert(tp0.get<1>() == 0);
