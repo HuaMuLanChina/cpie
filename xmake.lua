@@ -23,5 +23,6 @@ target("cpie-test")
         "test/vecT.cpp",
         "test/compiler_macroT.cpp",
         "test/for_broadcasting_iT.cpp",
-        "test/transformationT.cpp"
+        "test/transformationT.cpp",
+        "test/exp_binaryT.cpp"
         )

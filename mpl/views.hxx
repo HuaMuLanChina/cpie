@@ -10,33 +10,42 @@ namespace cpie
     {
         namespace views
         {
-            template <typename _T>
-            struct make_slice_view
+            struct make_slice
             {
-                template <typename _TslicesList>
-                constexpr static auto make_view(_T &v);
+                template <typename _TslicesList, typename _TensorLike>
+                constexpr static auto make_view(_TensorLike &t);
             };
 
-            template <typename _T>
-            struct make_const_slice_view
+            struct make_const_slice
             {
-                template <typename _TslicesList>
-                constexpr static auto make_view(const _T &v);
+                template <typename _TslicesList, typename _TensorLike>
+                constexpr static auto make_view(const _TensorLike &t);
             };
 
-            template <typename _T>
-            struct make_reshape_view
+            struct make_reshape
             {
-                template <typename _TShape>
-                constexpr static auto make_view(_T &v);
+                template <typename _TShape, typename _TensorLike>
+                constexpr static auto make_view(_TensorLike &v);
             };
 
-            template <typename _T>
-            struct make_const_reshape_view
+            struct make_const_reshape
             {
-                template <typename _TShape>
-                constexpr static auto make_view(const _T &v);
+                template <typename _TShape, typename _TensorLike>
+                constexpr static auto make_view(const _TensorLike &v);
             };
+
+            struct make_exp_transformation
+            {
+                template <typename F, typename _TensorLike>
+                constexpr static auto make_view(const _TensorLike &t);
+            };
+
+            struct make_exp_binary
+            {
+                template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
+                constexpr static auto make_view(const _TensorLike0 &t0, const _TensorLike1 &t1);
+            };
+
         } /*end views*/
 
         template <typename _TslicesList, typename _T>
@@ -50,6 +59,12 @@ namespace cpie
 
         template <typename _TShape, typename _T>
         constexpr auto creshape(const _T &v);
+
+        template <typename F, typename _TensorLike>
+        constexpr auto transform(const _TensorLike &t);
+
+        template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
+        constexpr auto binary_op(const _TensorLike0 &t0, const _TensorLike1 &t1);
     } /*end mpl*/
 } /*end cpie*/
 

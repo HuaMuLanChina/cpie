@@ -9,7 +9,7 @@ namespace cpie::mpl
         public:
             using result_type = decltype(F{}(std::declval<value_type_t<T>>()));
             using shape = dimension_t<T>;
-            constexpr explicit transformation(T &v) : _value{v}
+            constexpr explicit transformation(const T &v) : _value{v}
             {
             }
 
@@ -34,7 +34,7 @@ namespace cpie::mpl
 
         private:
             F f{};
-            T &_value;
+            const T &_value;
         };
     }
 

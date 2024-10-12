@@ -1,5 +1,4 @@
-#include "mpl/tensor/views/slice_view.hpp"
-#include "mpl/tensor/views/shape_view.hpp"
+#include "mpl/tensor/views.hxx"
 
 namespace cpie
 {
@@ -7,55 +6,78 @@ namespace cpie
     {
         namespace views
         {
-            template <typename _T>
-            template <typename _TslicesList>
-            constexpr auto make_slice_view<_T>::make_view(_T &v)
+            template <typename _TslicesList, typename _TensorLike>
+            constexpr auto make_slice::make_view(_TensorLike &t)
             {
-                return slice_view<_T, _TslicesList>(v);
+                return slice_view<_TensorLike, _TslicesList>(t);
             };
 
-            template <typename _T>
-            template <typename _TslicesList>
-            constexpr auto make_const_slice_view<_T>::make_view(const _T &v)
+            template <typename _TslicesList, typename _TensorLike>
+            constexpr auto make_const_slice::make_view(const _TensorLike &v)
             {
-                return const_slice_view<_T, _TslicesList>(v);
+                return const_slice_view<_TensorLike, _TslicesList>(v);
             };
 
-            template <typename _T>
-            template <typename _TShape>
-            constexpr auto make_reshape_view<_T>::make_view(_T &v) {
-                return shape_view<_T, _TShape>(v);
+            template <typename _TShape, typename _TensorLike>
+            constexpr auto make_reshape::make_view(_TensorLike &v)
+            {
+                return shape_view<_TensorLike, _TShape>(v);
             };
 
-            template <typename _T>
-            template <typename _TShape>
-            constexpr auto make_const_reshape_view<_T>::make_view(const _T &v) {
-                return const_shape_view<_T, _TShape>(v);
+            template <typename _TShape, typename _TensorLike>
+            constexpr auto make_const_reshape::make_view(const _TensorLike &v)
+            {
+                return const_shape_view<_TensorLike, _TShape>(v);
             };
+
+            template <typename F, typename _TensorLike>
+            constexpr auto make_exp_transformation::make_view(const _TensorLike &t)
+            {
+                return transformation<_TensorLike, F>(t);
+            };
+
+            template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
+            constexpr auto make_exp_binary::make_view(const _TensorLike0 &t0, const _TensorLike1 &t1)
+            {
+                return binary<_TensorLike0, _TensorLike1, _BinaryOp>(t0, t1);
+            }
+
         } /*end views*/
 
-        template <typename _TslicesList, typename _T>
-        constexpr auto slice(_T &v)
+        template <typename _TslicesList, typename _TensorLike>
+        constexpr auto slice(_TensorLike &v)
         {
-            return views::make_slice_view<_T>::template make_view<_TslicesList>(v);
+            return views::make_slice::template make_view<_TslicesList>(v);
         }
 
-        template <typename _TslicesList, typename _T>
-        constexpr auto cslice(const _T &v)
+        template <typename _TslicesList, typename _TensorLike>
+        constexpr auto cslice(const _TensorLike &v)
         {
-            return views::make_const_slice_view<_T>::template make_view<_TslicesList>(v);
+            return views::make_const_slice::template make_view<_TslicesList>(v);
         }
 
-        template <typename _TShape, typename _T>
-        constexpr auto reshape(_T &v)
+        template <typename _TShape, typename _TensorLike>
+        constexpr auto reshape(_TensorLike &v)
         {
-            return views::make_reshape_view<_T>::template make_view<_TShape>(v);
+            return views::make_reshape::template make_view<_TShape>(v);
         }
 
-        template <typename _TShape, typename _T>
-        constexpr auto creshape(const _T &v)
+        template <typename _TShape, typename _TensorLike>
+        constexpr auto creshape(const _TensorLike &v)
         {
-            return views::make_const_reshape_view<_T>::template make_view<_TShape>(v);
+            return views::make_const_reshape::template make_view<_TShape>(v);
+        }
+
+        template <typename F, typename _TensorLike>
+        constexpr auto transform(const _TensorLike &t)
+        {
+            return views::make_exp_transformation::template make_view<F>(t);
+        }
+
+        template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
+        constexpr auto binary_op(const _TensorLike0 &t0, const _TensorLike1 &t1)
+        {
+            return views::make_exp_binary::template make_view<_BinaryOp>(t0, t1);
         }
     } /*end mpl*/
 } /*end cpie*/

@@ -12,6 +12,7 @@
 #include "compiler_macroT.hpp"
 #include "for_broadcasting_iT.hpp"
 #include "transformationT.hpp"
+#include "exp_binaryT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -29,4 +30,5 @@ int main(int argc, char *arg[])
     test_transformation();
     test_shape();
     test_accumulate();
+    test_exp_binary();
 }

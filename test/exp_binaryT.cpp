@@ -1,0 +1,37 @@
+#include "exp_binaryT.hpp"
+#include <cassert>
+
+#include "mpl/tensor.hpp"
+#include "mpl/utls/for_range_i.hpp"
+
+using namespace cpie::mpl;
+
+namespace exp_binaryT_test_data
+{
+    // static only-in-this-file data for testing
+    static const float row_major[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
+
+    static const int i0 = 0, i1 = 1, i2 = 2, i3 = 3, i4 = 4, i5 = 5;
+    static const float da0[6] = {i0, i1, i2, i3, i4, i5};
+    static const float da1[6] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
+    static const float add[6] = {i0 * 3, i1 * 3, i2 * 3, i3 * 3, i4 * 3, i5 * 3};
+    static const float sub[6] = {-i0, -i1, -i2, -i3, -i4, -i5};
+    static const float div[6] = {0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f};
+    static const float vv0[3] = {i0, i1, i2};
+
+} // namespace exp_binaryT_test_data
+
+void test_exp_binary()
+{
+    using namespace exp_binaryT_test_data;
+    std::cout << "}---------test_exp_binary---------{" << std::endl;
+
+    // views::binary<decltype(da0), decltype(da1), std::plus<float>> add(da0, da1);
+    auto bin = binary_op<std::plus<float>>(da0,da1);
+    utls::for_range_i<6>(
+        [&](auto i)
+        {
+            assert(get<i>(bin) == add[i]);
+        }
+    );
+}

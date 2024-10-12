@@ -22,7 +22,7 @@ void test_transformation()
         return i+2;
     };
     // std::cout << decltype(f){}(4) << std::endl;
-    views::transformation<T423, decltype(f)> trans(t);
+    auto trans = transform<decltype(f)>(t);
     static_assert(is_expression_v<decltype(trans)>);
     static_assert(is_const_v<decltype(trans)>);
     static_assert(is_view_v<decltype(trans)>);
