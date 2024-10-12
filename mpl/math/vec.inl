@@ -7,21 +7,21 @@ namespace cpie
         {
             namespace details
             {
-                template <typename Coords_Type0, typename Coords_Type1, std::size_t N>
+                template <typename Data_Type0, typename Data_Type1, std::size_t N>
                 struct _dot_product
                 {
-                    using result_type = std::common_type_t<Coords_Type0, Coords_Type1>;
+                    using result_type = std::common_type_t<Data_Type0, Data_Type1>;
                     template<typename T0, typename T1>
                     inline static constexpr result_type result(const T0 &t0, const T1 &t1)
                     {
-                        return get<N>(t0) * get<N>(t1) + _dot_product<Coords_Type0, Coords_Type1, N - 1>::result(t0, t1);
+                        return get<N>(t0) * get<N>(t1) + _dot_product<Data_Type0, Data_Type1, N - 1>::result(t0, t1);
                     }
                 };
 
-                template <typename Coords_Type0, typename Coords_Type1>
-                struct _dot_product<Coords_Type0, Coords_Type1, 0>
+                template <typename Data_Type0, typename Data_Type1>
+                struct _dot_product<Data_Type0, Data_Type1, 0>
                 {
-                    using result_type = std::common_type_t<Coords_Type0, Coords_Type1>;
+                    using result_type = std::common_type_t<Data_Type0, Data_Type1>;
                     template<typename T0, typename T1>
                     inline static constexpr result_type result(const T0 &t0, const T1 &t1)
                     {

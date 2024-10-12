@@ -87,9 +87,9 @@ namespace cpie
             inline constexpr auto translate(const _T4x4 &m, const _T4 &t)
             {
                 using namespace views::shape_slc;
-                using Coords_Type_mat = value_type_t<_T4x4>;
-                using Coords_Type_vec = value_type_t<_T4>;
-                using compute_type = std::common_type_t<Coords_Type_mat, Coords_Type_vec>;
+                using Data_Type_mat = value_type_t<_T4x4>;
+                using Data_Type_vec = value_type_t<_T4>;
+                using compute_type = std::common_type_t<Data_Type_mat, Data_Type_vec>;
                 using result_type = mat4x4<compute_type>;
                 result_type result{m};
                 auto rcol3 = slice<lranges<lrange1<3>, lrange2<0, 4>>>(result);
@@ -110,11 +110,11 @@ namespace cpie
             inline constexpr auto translate(const _T4x4 &m, const _T3 &v3)
             {
                 using namespace views::shape_slc;
-                using Coords_Type_mat = value_type_t<_T4x4>;
-                using Coords_Type_vec = value_type_t<_T3>;
-                using compute_type = std::common_type_t<Coords_Type_mat, Coords_Type_vec>;
+                using Data_Type_mat = value_type_t<_T4x4>;
+                using Data_Type_vec = value_type_t<_T3>;
+                using compute_type = std::common_type_t<Data_Type_mat, Data_Type_vec>;
                 using result_type = mat4x4<compute_type>;
-                vec<Coords_Type_vec, 4> v4({get<0>(v3), get<1>(v3), get<2>(v3), 1});
+                vec<Data_Type_vec, 4> v4({get<0>(v3), get<1>(v3), get<2>(v3), 1});
                 return translate(m,v4);
             }
 
@@ -138,11 +138,11 @@ namespace cpie
             template <concepts::PieVec3 _Tv3, concepts::Arithmetic _T>
             inline constexpr auto rotation_from_axis(const _Tv3 &axis, const _T &radian)
             {
-                using Coords_Type = std::common_type_t<value_type_t<_Tv3>, _T>;
-                using result_type = mat3x3<Coords_Type>;
-                Coords_Type s = sin(radian);
-                Coords_Type c = cos(radian);
-                Coords_Type l_c = 1 - c;
+                using Data_Type = std::common_type_t<value_type_t<_Tv3>, _T>;
+                using result_type = mat3x3<Data_Type>;
+                Data_Type s = sin(radian);
+                Data_Type c = cos(radian);
+                Data_Type l_c = 1 - c;
                 result_type result = identity<3>(1.0f);
                 set<0, 0>(result, c + l_c * (get<0>(axis) * get<0>(axis)));
                 set<0, 1>(result,l_c * get<0>(axis) * get<1>(axis) - s * get<2>(axis));
