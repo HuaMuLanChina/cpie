@@ -183,18 +183,6 @@ namespace cpie
             };
 
             template <typename T, typename Tslices>
-            struct tag<slice_view<T, Tslices>>
-            {
-                using type = tensor_tag;
-            };
-
-            template <typename T, typename Tslices>
-            struct tag<const_slice_view<T, Tslices>>
-            {
-                using type = tensor_tag;
-            };
-
-            template <typename T, typename Tslices>
             struct my_type<slice_view<T, Tslices>>
             {
                 using type = slice_view<T, Tslices>;

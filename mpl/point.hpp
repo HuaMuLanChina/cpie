@@ -36,9 +36,6 @@ namespace cpie
             struct access<point<Coords_Type, Coords_Sys, Dimension>, K>;
 
             template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
-            struct tag<point<Coords_Type, Coords_Sys, Dimension>>;
-
-            template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
             struct my_type<point<Coords_Type, Coords_Sys, Dimension>>;
 
             template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>

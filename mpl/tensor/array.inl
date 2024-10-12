@@ -180,18 +180,6 @@ namespace cpie
             };
 
             template <typename _Arr, size_t N>
-            struct tag<_Arr[N]>
-            {
-                using type = tensor_tag;
-            };
-
-            template <typename _Arr, size_t N>
-            struct tag<const _Arr[N]>
-            {
-                using type = typename tag<_Arr[N]>::type;
-            };
-
-            template <typename _Arr, size_t N>
             struct my_type<_Arr[N]>
             {
                 using type = _Arr[N];

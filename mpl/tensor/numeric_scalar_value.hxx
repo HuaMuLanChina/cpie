@@ -11,8 +11,6 @@
     template <t_dimension... K> \
     struct access<X, K...>;     \
     template <>                 \
-    struct tag<X>;              \
-    template <>                 \
     struct my_type<X>;        \
     template <>                 \
     struct data_type<X>;      \

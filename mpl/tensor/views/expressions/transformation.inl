@@ -73,12 +73,6 @@ namespace cpie::mpl
         };
 
         template <typename T, typename F>
-        struct tag<transformation<T, F>>
-        {
-            using type = tensor_tag;
-        };
-
-        template <typename T, typename F>
         struct my_type<transformation<T, F>>
         {
             using type = transformation<T, F>;

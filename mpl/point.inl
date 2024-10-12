@@ -186,12 +186,6 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
-            struct tag<point<Coords_Type, Coords_Sys, Dimension>>
-            {
-                using type = point_tag;
-            };
-
-            template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
             struct my_type<point<Coords_Type, Coords_Sys, Dimension>>
             {
                 using type = point<Coords_Type, Coords_Sys, Dimension>;

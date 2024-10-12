@@ -16,7 +16,7 @@ namespace cpie
         {
             namespace dispatch
             {
-                template <typename Tag0, typename Tag1, typename P0, typename P1, typename S>
+                template <typename P0, typename P1, typename S>
                 struct distance;
             }
 

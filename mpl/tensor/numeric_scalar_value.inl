@@ -21,11 +21,6 @@
         }                                     \
     };                                        \
     template <>                               \
-    struct tag<X>                             \
-    {                                         \
-        using type = tensor_tag;              \
-    };                                        \
-    template <>                               \
     struct my_type<X>                       \
     {                                         \
         using type = X;                       \

@@ -234,7 +234,6 @@ void test_slice()
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices>>);
         traits::access<T, 0>::set(view, tf);
         assert((traits::access<T, 0>::get(view) == tf));
-        static_assert(std::is_same_v<tag_t<T>, traits::tensor_tag>);
         static_assert(std::is_same_v<traits::my_type<T>::type, T>);
         static_assert(std::is_same_v<my_type_t<T>, T>);
         static_assert(std::is_same_v<data_type_t<T>, float>);

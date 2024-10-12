@@ -160,18 +160,6 @@ namespace cpie
             };
 
             template <typename T, typename Tshape>
-            struct tag<shape_view<T, Tshape>>
-            {
-                using type = tensor_tag;
-            };
-
-            template <typename T, typename Tshape>
-            struct tag<const_shape_view<T, Tshape>>
-            {
-                using type = tensor_tag;
-            };
-
-            template <typename T, typename Tshape>
             struct my_type<shape_view<T, Tshape>>
             {
                 using type = shape_view<T, Tshape>;

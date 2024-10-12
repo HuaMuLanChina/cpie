@@ -38,13 +38,8 @@ namespace cpie
 
             namespace dispatch
             {
-                template <typename Tag0, typename Tag1, typename P0, typename P1, typename S>
-                struct distance
-                {
-                };
-
                 template <typename P0, typename P1, typename S>
-                struct distance<traits::point_tag, traits::point_tag, P0, P1, S>
+                struct distance
                 {
                     // inline static auto apply = L2Distance<P0,P1,traits::Dimension<P1>::value>::apply;
                     static auto apply(const P0 &p0, const P1 &p1, S s)
@@ -91,8 +86,6 @@ namespace cpie
             auto distance(const P0 &p0, const P1 &p1)
             {
                 return dispatch::distance<
-                    typename traits::tag<P0>::type,
-                    typename traits::tag<P1>::type,
                     P0,
                     P1,
                     strategy::default_strategy_distance<P0, P1>>::apply(p0, p1, strategy::default_strategy_distance<P0, P1>());
