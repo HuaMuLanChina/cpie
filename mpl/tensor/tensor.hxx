@@ -42,7 +42,6 @@ namespace cpie
         \details 多维表示.
         \ingroup tensor
         \tparam Data_Type 数据类型
-        \tparam Coords_Sys 坐标类型 example cs::cartesian
         \tparam Shape 数据维度
         \tparam mem_order row_major or col_major(opengl)
         */

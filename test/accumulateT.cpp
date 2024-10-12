@@ -34,6 +34,8 @@ namespace accumulateT_test_data
 
     using T2134 = tensor<float, shape_idx::shape<2, 1, 3, 4>>;
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
+    using T324 = tensor<float, shape_idx::shape<3, 2, 4>>;
+    using T24 = tensor<float, shape_idx::shape<2,4>>;
 } // namespace accumulateT_test_data
 
 void test_accumulate()
@@ -123,11 +125,31 @@ void test_accumulate()
         views::transformation<T234, decltype(f)> m(m234);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
-        result_type r{};
+        result_type r;
         alg::Accumulate_m<std::plus, 1>(t234, r, m);
         std::cout << "----accumulate along axis using mask no return----" << std::endl;
         repr(m);
         repr(t234);
+        repr(r);
+    }
+
+    // accumulate along axis using mask no return
+    {
+        T24 t24({1,2,3,4,1,2,3,4});
+        T324 m324(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        views::transformation<T324, decltype(f)> m(m324);
+        using result_shape = alg::accumulate_result_shape_t<T24, 1>;
+        std::cout << type_name<result_shape> << std::endl;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_m<std::plus, 1>(t24, r, m);
+        std::cout << "----accumulate along axis using big mask no return----" << std::endl;
+        repr(m);
+        repr(t24);
         repr(r);
     }
 

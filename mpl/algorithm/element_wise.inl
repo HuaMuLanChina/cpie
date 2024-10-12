@@ -18,23 +18,55 @@ namespace cpie
                     template <typename _Op, typename T0, typename T1, typename Tmask>
                     inline static constexpr void apply(T0 &p, const T1 &v, const Tmask &mask)
                     {
-                        utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
-                            [&](auto i)
-                            {
-                                if (get<i>(mask))
-                                    set<i>(p, _Op{}(get<i>(p), get<i>(v)));
-                            });
+                        if constexpr (std::is_same_v<Tmask, bool>)
+                        {
+                            if (mask)
+                                utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
+                                    [&](auto i)
+                                    {
+                                        set<i>(p, _Op{}(get<i>(p), get<i>(v)));
+                                    });
+                        }
+                        else
+                        {
+                            using shape = dimension_t<T0>;
+                            using mask_shape = dimension_t<Tmask>;
+                            utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
+                                [&](auto i)
+                                {
+                                    using sel = shape_idx::map_linear_2_select_t<shape, i>;
+                                    using msel = shape_idx::broadcasting_correspondence_t<mask_shape, shape, sel>;
+                                    if (get<msel>(mask))
+                                        set<i>(p, _Op{}(get<i>(p), get<i>(v)));
+                                });
+                        }
                     }
 
                     template <typename _Op, typename T0, typename Tmask>
                     inline static constexpr void apply(T0 &p, const Tmask &mask)
                     {
-                        utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
-                            [&](auto i)
-                            {
-                                if (get<i>(mask))
-                                    set<i>(p, _Op{}(get<i>(p)));
-                            });
+                        if constexpr (std::is_same_v<Tmask, bool>)
+                        {
+                            if (mask)
+                                utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
+                                    [&](auto i)
+                                    {
+                                        set<i>(p, _Op{}(get<i>(p)));
+                                    });
+                        }
+                        else
+                        {
+                            using shape = dimension_t<T0>;
+                            using mask_shape = dimension_t<Tmask>;
+                            utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
+                                [&](auto i)
+                                {
+                                    using sel = shape_idx::map_linear_2_select_t<shape, i>;
+                                    using msel = shape_idx::broadcasting_correspondence_t<mask_shape, shape, sel>;
+                                    if (get<msel>(mask))
+                                        set<i>(p, _Op{}(get<i>(p)));
+                                });
+                        }
                     }
                 };
             } // end details
