@@ -135,6 +135,7 @@ static void s_b_o_213f_213f()
         T213 add1(da1);
         alg::inplace_shape_broadcasting_op<std::plus>(add0, add1);
         // concepts::Dimensional<T213>;
+        std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", (type_name<T213>), (type_name<T213>)) << std::endl;
 
         assert(add0.get<i0>() == add[0]);
