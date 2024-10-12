@@ -23,7 +23,7 @@ void test_for_broadcasting_i()
         cpie::mpl::utls::for_broadcasting_i<T0, T1>(
             [&](auto... i)
             {
-                return [&](auto... j)
+                return [=](auto... j)
                 {
                     ((std::cout << i << ' '), ...);
                     std::cout << ":";
@@ -33,6 +33,7 @@ void test_for_broadcasting_i()
             });
     }
 
+
     {
         using T0 = shape_idx::shape<3, 4, 5, 2>;
         using T1 = shape_idx::shape<3, 1, 1, 2>;
@@ -40,7 +41,7 @@ void test_for_broadcasting_i()
         cpie::mpl::utls::for_broadcasting_i<T0, T1>(
             [&](auto... i)
             {
-                return [&](auto... j)
+                return [=](auto... j)
                 {
                     ((std::cout << i << ' '), ...);
                     std::cout << ":";
