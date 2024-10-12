@@ -7,10 +7,9 @@
 #include "shape.hpp"
 #include "utls/to_string.hpp"
 
-/*
-    Refer:
-    https://www.boost.org/doc/libs/1_85_0/libs/geometry/doc/html/geometry/reference/models/model_point.html
-*/
+#define TRAITS_DECLARE(X)                                \
+    template <typename Data_Type, t_dimension Dimension> \
+    struct X<point<Data_Type, Dimension>>;
 
 namespace cpie
 {
@@ -20,32 +19,29 @@ namespace cpie
         \brief 点
         \details 几何表示点.
         \ingroup geometry
-        \tparam Coords_Type 坐标数据类型
+        \tparam Data_Type 坐标数据类型
         \tparam Dimension 坐标数据维度
-        \tparam Coords_Sys 坐标类型 example cs::cartesian
         */
-        template <typename Coords_Type, t_dimension Dimension>
+        template <typename Data_Type, t_dimension Dimension>
         class point;
 
         namespace traits
         {
-            template <typename Coords_Type, t_dimension Dimension>
-            struct dimension<point<Coords_Type, Dimension>>;
+            TRAITS_DECLARE(is_const)
+            TRAITS_DECLARE(is_contiguous)
+            TRAITS_DECLARE(is_view)
+            TRAITS_DECLARE(dimension)
+            TRAITS_DECLARE(value_type)
+            TRAITS_DECLARE(type_name)
+            TRAITS_DECLARE(repr)
 
-            template <typename Coords_Type, t_dimension Dimension, t_dimension K>
-            struct access<point<Coords_Type, Dimension>, K>;
-
-            template <typename Coords_Type, t_dimension Dimension>
-            struct my_type<point<Coords_Type, Dimension>>;
-
-            template <typename Coords_Type, t_dimension Dimension>
-            struct value_type<point<Coords_Type, Dimension>>;
-
-            template <typename Coords_Type, t_dimension Dimension>
-            struct type_name<point<Coords_Type, Dimension>>;
+            template <typename Data_Type, t_dimension Dimension, t_dimension K>
+            struct access<point<Data_Type, Dimension>, K>;
         } /*end traits*/
     } /*end mpl*/
 } /*end cpie*/
+
+#undef TRAITS_DECLARE
 
 #include "point.inl"
 

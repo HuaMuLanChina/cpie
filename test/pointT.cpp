@@ -22,6 +22,7 @@ void test_point2f()
     /*constructor*/
     cpie::mpl::point2f tp0;
     cpie::mpl::point2f tp1({.1f, 3.2f});
+    static_assert(!cpie::mpl::is_expression_v<decltype(tp1)>);
     std::cout << std::format("----{}----", typeid(tp0).name()) << std::endl;
     assert(tp1.x() == .1f);
     assert(tp1.y() == 3.2f);

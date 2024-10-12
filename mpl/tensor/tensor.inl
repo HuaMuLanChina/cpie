@@ -187,12 +187,6 @@ namespace cpie
             };
 
             template <typename Data_Type, typename Shape, mem_order order>
-            struct my_type<tensor<Data_Type, Shape, order>>
-            {
-                using type = tensor<Data_Type, Shape, order>;
-            };
-
-            template <typename Data_Type, typename Shape, mem_order order>
             struct value_type<tensor<Data_Type, Shape, order>>
             {
                 using type = Data_Type;
@@ -249,12 +243,6 @@ namespace cpie
                 {
                     p.template set<K...>(v);
                 }
-            };
-
-            template <typename Data_Type, typename Shape, mem_order order>
-            struct my_type<Tensor<Data_Type, Shape, order>>
-            {
-                using type = Tensor<Data_Type, Shape, order>;
             };
 
             template <typename Data_Type, typename Shape, mem_order order>

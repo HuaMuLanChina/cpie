@@ -36,6 +36,7 @@ namespace tensorT_test_data
     static_assert(!is_view_v<T213>);
     static_assert(!is_const_v<T213>);
     static_assert(is_contiguous_v<T213>);
+    static_assert(!is_expression_v<T213>);
 } // namespace tensorT_test_data
 
 static void test_repr()

@@ -180,18 +180,6 @@ namespace cpie
             };
 
             template <typename _Arr, size_t N>
-            struct my_type<_Arr[N]>
-            {
-                using type = _Arr[N];
-            };
-
-            template <typename _Arr, size_t N>
-            struct my_type<const _Arr[N]>
-            {
-                using type = typename my_type<_Arr[N]>::type;
-            };
-
-            template <typename _Arr, size_t N>
             struct value_type<_Arr[N]>
             {
                 using type = std::remove_all_extents_t<_Arr[N]>;

@@ -92,6 +92,7 @@ void test_shape_view()
         static_assert(is_contiguous_v<decltype(r32)>);
         static_assert(is_view_v<decltype(r32)>);
         static_assert(!is_const_v<decltype(r32)>);
+            static_assert(!is_expression_v<decltype(r32)>);
         auto s2 = slice<lranges<lrange1<1>,lrange0>>(r32);
         repr(s2);
     }

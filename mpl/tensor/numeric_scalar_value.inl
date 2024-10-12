@@ -21,12 +21,7 @@
         }                                     \
     };                                        \
     template <>                               \
-    struct my_type<X>                       \
-    {                                         \
-        using type = X;                       \
-    };                                        \
-    template <>                               \
-    struct value_type<X>                     \
+    struct value_type<X>                      \
     {                                         \
         using type = X;                       \
     };                                        \

@@ -174,6 +174,7 @@ void test_slice()
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, slices, slectI>;
             assert((get<slectI>(sview)) == (get<mapI>(s423)));
             auto to_v = slice<slices>(s423);
+            static_assert(!is_expression_v<decltype(to_v)>);
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));
         }
 
@@ -234,8 +235,6 @@ void test_slice()
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices>>);
         traits::access<T, 0>::set(view, tf);
         assert((traits::access<T, 0>::get(view) == tf));
-        static_assert(std::is_same_v<traits::my_type<T>::type, T>);
-        static_assert(std::is_same_v<my_type_t<T>, T>);
         static_assert(std::is_same_v<value_type_t<T>, float>);
     }
     // slice view

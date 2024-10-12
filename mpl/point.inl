@@ -38,7 +38,6 @@ namespace cpie
                 static const bool value = (Dim == N);
             };
 
-            
         } /// details
 
         /*!
@@ -165,6 +164,21 @@ namespace cpie
         namespace traits
         {
             template <typename Data_Type, t_dimension Dimension>
+            struct is_const<point<Data_Type, Dimension>> : std::false_type
+            {
+            };
+
+            template <typename Data_Type, t_dimension Dimension>
+            struct is_contiguous<point<Data_Type, Dimension>> : std::true_type
+            {
+            };
+
+            template <typename Data_Type, t_dimension Dimension>
+            struct is_view<point<Data_Type, Dimension>> : std::false_type
+            {
+            };
+
+            template <typename Data_Type, t_dimension Dimension>
             struct dimension<point<Data_Type, Dimension>>
             {
                 using type = shape_idx::shape<Dimension>;
@@ -182,12 +196,6 @@ namespace cpie
                 {
                     p.template set<K>(v);
                 }
-            };
-
-            template <typename Data_Type, t_dimension Dimension>
-            struct my_type<point<Data_Type, Dimension>>
-            {
-                using type = point<Data_Type, Dimension>;
             };
 
             template <typename Data_Type, t_dimension Dimension>

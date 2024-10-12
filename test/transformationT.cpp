@@ -23,5 +23,8 @@ void test_transformation()
     };
     // std::cout << decltype(f){}(4) << std::endl;
     views::transformation<T423, decltype(f)> trans(t);
+    static_assert(is_expression_v<decltype(trans)>);
+    static_assert(is_const_v<decltype(trans)>);
+    static_assert(is_view_v<decltype(trans)>);
     repr(trans);
 }

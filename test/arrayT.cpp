@@ -39,6 +39,10 @@ namespace arrayT_test_data
 
     static_assert(std::is_same_v<value_type_t<CT23>, float>);
     static_assert(std::is_same_v<value_type_t<TD1>, double>);
+    static_assert(is_const_v<CT23>);
+    static_assert(!is_expression_v<CT23>);
+    static_assert(!is_expression_v<T234>);
+    static_assert(!is_view_v<T234>);
 } // namespace tensorT_test_data
 
 static void test_const()

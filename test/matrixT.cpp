@@ -24,6 +24,8 @@ namespace matrixT_test_data
     using m33 = cpie::mpl::matrix<float, 3, 3>;
     using m44 = cpie::mpl::matrix<float, 4, 4>;
     using v2 = cpie::mpl::vec2<float>;
+    static_assert(!is_expression_v<m34>);
+    static_assert(!is_view_v<m34>);
 } // namespace matrixT_test_data
 
 static void test_static()

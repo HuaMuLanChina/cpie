@@ -73,12 +73,6 @@ namespace cpie::mpl
         };
 
         template <typename T, typename F>
-        struct my_type<transformation<T, F>>
-        {
-            using type = transformation<T, F>;
-        };
-
-        template <typename T, typename F>
         struct value_type<transformation<T, F>>
         {
             using type = transformation<T, F>::result_type;

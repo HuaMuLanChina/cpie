@@ -11,9 +11,7 @@
     template <t_dimension... K> \
     struct access<X, K...>;     \
     template <>                 \
-    struct my_type<X>;        \
-    template <>                 \
-    struct value_type<X>;      \
+    struct value_type<X>;       \
     template <>                 \
     struct repr<X>;
 
