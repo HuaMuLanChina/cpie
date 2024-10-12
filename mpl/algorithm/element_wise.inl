@@ -93,7 +93,8 @@ namespace cpie
             }
 
             template <template <typename> class BinaryOp, typename T0, typename T1, typename Tmask>
-                requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> || std::is_arithmetic_v<T1>)
+                requires((shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> || std::is_arithmetic_v<T1>) &&
+                         shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
             inline constexpr void inplace_element_wise_mop(T0 &p, const T1 &v, const Tmask &mask)
             {
                 // 现在访问内部元素用的是shape展开flatten之后的线性索引，索引没有轴数必须和tensor的shape的axis相等的约束所以现在可以这样实现
@@ -105,6 +106,7 @@ namespace cpie
             }
 
             template <template <typename> class UnaryOp, typename T0, typename Tmask>
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
             inline constexpr void inplace_element_wise_mop(T0 &p, const Tmask &mask)
             {
                 using d0 = dimension<T0>::type;
