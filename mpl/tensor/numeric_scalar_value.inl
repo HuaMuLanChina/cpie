@@ -31,7 +31,7 @@
         using type = X;                       \
     };                                        \
     template <>                               \
-    struct coords_type<X>                     \
+    struct data_type<X>                     \
     {                                         \
         using type = X;                       \
     };                                        \
@@ -98,7 +98,7 @@ namespace cpie
             // };
 
             // template <>
-            // struct coords_type<float>
+            // struct data_type<float>
             // {
             //     using type = float;
             // };

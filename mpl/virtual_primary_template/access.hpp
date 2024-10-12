@@ -49,13 +49,13 @@ namespace cpie
         }
 
         template <t_dimension... K, typename T>
-        void set(T &p, const coords_type_t<T> &v)
+        void set(T &p, const data_type_t<T> &v)
         {
             return traits::access<T, K...>::set(p, v);
         }
 
         template <typename IdxSeq, typename T>
-        void set(T &p, const coords_type_t<T> &v)
+        void set(T &p, const data_type_t<T> &v)
         {
             return traits::access_by_seq<T, IdxSeq>::set(p, v);
         }

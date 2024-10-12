@@ -10,8 +10,8 @@ namespace cpie
     namespace mpl
     {
         // using foward declaration for class functions?
-        template <typename Coords_Type, mem_order Order, t_dimension... Dim>
-        class tensor<Coords_Type, shape_idx::shape<Dim...>, Order>
+        template <typename Data_Type, mem_order Order, t_dimension... Dim>
+        class tensor<Data_Type, shape_idx::shape<Dim...>, Order>
         {
         public:
             // using type = tensor;
@@ -22,14 +22,14 @@ namespace cpie
 
             template <typename>
                 requires(!shape_idx::is_shape_1_v<shape>)
-            constexpr explicit tensor(const Coords_Type &v)
+            constexpr explicit tensor(const Data_Type &v)
             {
                 std::fill(_value, _value + (... * Dim), v);
             }
 
             constexpr explicit tensor(const tensor &v) = default;
 
-            constexpr explicit tensor(const Coords_Type (&arr)[(... * Dim)])
+            constexpr explicit tensor(const Data_Type (&arr)[(... * Dim)])
             {
                 std::copy(arr, arr + (... * Dim), _value);
             }
@@ -61,7 +61,7 @@ namespace cpie
             /// @return the data at K
             template <t_dimension K>
                 requires((shape_idx::prod_v<shape>) > K)
-            constexpr Coords_Type const &get() const
+            constexpr Data_Type const &get() const
             {
                 return _value[K];
             }
@@ -71,7 +71,7 @@ namespace cpie
             /// @return the data at K
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1) && (sizeof...(K) > 1)
-            constexpr Coords_Type const &get() const
+            constexpr Data_Type const &get() const
             {
                 return _value[shape_idx::map_indices_2_linear_v<shape, K...>];
             }
@@ -80,7 +80,7 @@ namespace cpie
             /// @tparam K linear address
             template <t_dimension K>
             // requires dimension_requires::gt_than<Dim, k>::value
-            void set(const Coords_Type &v)
+            void set(const Data_Type &v)
             {
                 _value[K] = v;
             }
@@ -89,22 +89,22 @@ namespace cpie
             /// @tparam K indices
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            void set(const Coords_Type &v)
+            void set(const Data_Type &v)
             {
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
             }
 
         private:
-            Coords_Type _value[(... * Dim)];
+            Data_Type _value[(... * Dim)];
         };
 
-        template <typename Coords_Type, mem_order Order, t_dimension... Dim>
-        class Tensor<Coords_Type, shape_idx::shape<Dim...>, Order>
+        template <typename Data_Type, mem_order Order, t_dimension... Dim>
+        class Tensor<Data_Type, shape_idx::shape<Dim...>, Order>
         {
         public:
             using shape = shape_idx::shape<Dim...>;
 
-            constexpr explicit Tensor(Coords_Type *v) : _value{v}
+            constexpr explicit Tensor(Data_Type *v) : _value{v}
             {
             }
 
@@ -113,7 +113,7 @@ namespace cpie
             /// @return the data at K
             template <t_dimension K>
                 requires((shape_idx::prod_v<shape>) > K)
-            constexpr Coords_Type const &get() const
+            constexpr Data_Type const &get() const
             {
                 return _value[K];
             }
@@ -123,7 +123,7 @@ namespace cpie
             /// @return the data at K
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1) && (sizeof...(K) > 1)
-            constexpr Coords_Type const &get() const
+            constexpr Data_Type const &get() const
             {
                 return _value[shape_idx::map_indices_2_linear_v<shape, K...>];
             }
@@ -132,7 +132,7 @@ namespace cpie
             /// @tparam K linear address
             template <t_dimension K>
             // requires dimension_requires::gt_than<Dim, k>::value
-            void set(const Coords_Type &v)
+            void set(const Data_Type &v)
             {
                 _value[K] = v;
             }
@@ -141,154 +141,154 @@ namespace cpie
             /// @tparam K indices
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            void set(const Coords_Type &v)
+            void set(const Data_Type &v)
             {
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
             }
 
         private:
-            Coords_Type *_value;
+            Data_Type *_value;
         };
 
         namespace traits
         {
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct is_const<tensor<Coords_Type, Shape, order>> : std::false_type
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct is_const<tensor<Data_Type, Shape, order>> : std::false_type
             {
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct is_contiguous<tensor<Coords_Type, Shape, order>> : std::true_type
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct is_contiguous<tensor<Data_Type, Shape, order>> : std::true_type
             {
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct is_view<tensor<Coords_Type, Shape, order>> : std::false_type
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct is_view<tensor<Data_Type, Shape, order>> : std::false_type
             {
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct dimension<tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct dimension<tensor<Data_Type, Shape, order>>
             {
                 using type = Shape;
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order, t_dimension... K>
-            struct access<tensor<Coords_Type, Shape, order>, K...>
+            template <typename Data_Type, typename Shape, mem_order order, t_dimension... K>
+            struct access<tensor<Data_Type, Shape, order>, K...>
             {
-                static constexpr decltype(auto) get(const tensor<Coords_Type, Shape, order> &p)
+                static constexpr decltype(auto) get(const tensor<Data_Type, Shape, order> &p)
                 {
                     return p.template get<K...>();
                 }
-                static void set(tensor<Coords_Type, Shape, order> &p, const Coords_Type &v)
+                static void set(tensor<Data_Type, Shape, order> &p, const Data_Type &v)
                 {
                     p.template set<K...>(v);
                 }
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct tag<tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct tag<tensor<Data_Type, Shape, order>>
             {
                 using type = tensor_tag;
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct my_type<tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct my_type<tensor<Data_Type, Shape, order>>
             {
-                using type = tensor<Coords_Type, Shape, order>;
+                using type = tensor<Data_Type, Shape, order>;
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct coords_type<tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct data_type<tensor<Data_Type, Shape, order>>
             {
-                using type = Coords_Type;
+                using type = Data_Type;
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct type_name<tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct type_name<tensor<Data_Type, Shape, order>>
             {
                 inline constexpr static const std::string name()
                 {
-                    // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
-                    return ("tensor:" + type_name<Shape>::name() + type_name<Coords_Type>::name());
+                    // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    return ("tensor:" + type_name<Shape>::name() + type_name<Data_Type>::name());
                 }
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct repr<tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct repr<tensor<Data_Type, Shape, order>>
             {
-                constexpr static std::string str(const tensor<Coords_Type, Shape, order> &v)
+                constexpr static std::string str(const tensor<Data_Type, Shape, order> &v)
                 {
                     return utls::shape_format(v);
                 }
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct is_const<Tensor<Coords_Type, Shape, order>> : std::false_type
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct is_const<Tensor<Data_Type, Shape, order>> : std::false_type
             {
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct is_contiguous<Tensor<Coords_Type, Shape, order>> : std::true_type
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct is_contiguous<Tensor<Data_Type, Shape, order>> : std::true_type
             {
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct is_view<Tensor<Coords_Type, Shape, order>> : std::false_type
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct is_view<Tensor<Data_Type, Shape, order>> : std::false_type
             {
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct dimension<Tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct dimension<Tensor<Data_Type, Shape, order>>
             {
                 using type = Shape;
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order, t_dimension... K>
-            struct access<Tensor<Coords_Type, Shape, order>, K...>
+            template <typename Data_Type, typename Shape, mem_order order, t_dimension... K>
+            struct access<Tensor<Data_Type, Shape, order>, K...>
             {
-                static constexpr decltype(auto) get(const Tensor<Coords_Type, Shape, order> &p)
+                static constexpr decltype(auto) get(const Tensor<Data_Type, Shape, order> &p)
                 {
                     return p.template get<K...>();
                 }
-                static void set(Tensor<Coords_Type, Shape, order> &p, const Coords_Type &v)
+                static void set(Tensor<Data_Type, Shape, order> &p, const Data_Type &v)
                 {
                     p.template set<K...>(v);
                 }
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct tag<Tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct tag<Tensor<Data_Type, Shape, order>>
             {
                 using type = tensor_tag;
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct my_type<Tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct my_type<Tensor<Data_Type, Shape, order>>
             {
-                using type = Tensor<Coords_Type, Shape, order>;
+                using type = Tensor<Data_Type, Shape, order>;
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct coords_type<Tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct data_type<Tensor<Data_Type, Shape, order>>
             {
-                using type = Coords_Type;
+                using type = Data_Type;
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct type_name<Tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct type_name<Tensor<Data_Type, Shape, order>>
             {
                 inline constexpr static const std::string name()
                 {
-                    // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
-                    return ("Tensor:" + type_name<Shape>::name() + type_name<Coords_Type>::name());
+                    // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    return ("Tensor:" + type_name<Shape>::name() + type_name<Data_Type>::name());
                 }
             };
 
-            template <typename Coords_Type, typename Shape, mem_order order>
-            struct repr<Tensor<Coords_Type, Shape, order>>
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct repr<Tensor<Data_Type, Shape, order>>
             {
-                constexpr static std::string str(const Tensor<Coords_Type, Shape, order> &v)
+                constexpr static std::string str(const Tensor<Data_Type, Shape, order> &v)
                 {
                     return utls::shape_format(v);
                 }

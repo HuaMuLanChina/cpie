@@ -46,7 +46,7 @@ namespace cpie
                 // 现在访问内部元素用的是shape展开flatten之后的线性索引，索引没有轴数必须和tensor的shape的axis相等的约束所以现在可以这样实现
                 using d0 = shape_idx::decay_t<typename dimension<T0>::type>;
                 using d1 = shape_idx::decay_t<typename dimension<T1>::type>;
-                using compute_type = std::common_type_t<coords_type_t<T0>, coords_type_t<T1>>;
+                using compute_type = std::common_type_t<data_type_t<T0>, data_type_t<T1>>;
                 using op = BinaryOp<compute_type>;
                 details::element_wise::apply<op>(p, v, true);
             }
@@ -55,7 +55,7 @@ namespace cpie
             inline constexpr void inplace_element_wise_op(T0 &p)
             {
                 using d0 = dimension<T0>::type;
-                using compute_type = coords_type_t<T0>;
+                using compute_type = data_type_t<T0>;
                 using op = UnaryOp<compute_type>;
                 details::element_wise::apply<op>(p, true);
             }
@@ -67,7 +67,7 @@ namespace cpie
                 // 现在访问内部元素用的是shape展开flatten之后的线性索引，索引没有轴数必须和tensor的shape的axis相等的约束所以现在可以这样实现
                 using d0 = shape_idx::decay_t<typename dimension<T0>::type>;
                 using d1 = shape_idx::decay_t<typename dimension<T1>::type>;
-                using compute_type = std::common_type_t<coords_type_t<T0>, coords_type_t<T1>>;
+                using compute_type = std::common_type_t<data_type_t<T0>, data_type_t<T1>>;
                 using op = BinaryOp<compute_type>;
                 details::element_wise::apply<op>(p, v, mask);
             }
@@ -76,7 +76,7 @@ namespace cpie
             inline constexpr void inplace_element_wise_mop(T0 &p, const Tmask &mask)
             {
                 using d0 = dimension<T0>::type;
-                using compute_type = coords_type_t<T0>;
+                using compute_type = data_type_t<T0>;
                 using op = UnaryOp<compute_type>;
                 details::element_wise::apply<op>(p, mask);
             }

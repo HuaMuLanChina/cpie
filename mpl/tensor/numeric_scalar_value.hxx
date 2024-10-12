@@ -15,7 +15,7 @@
     template <>                 \
     struct my_type<X>;        \
     template <>                 \
-    struct coords_type<X>;      \
+    struct data_type<X>;      \
     template <>                 \
     struct repr<X>;
 
@@ -58,7 +58,7 @@ namespace cpie
             // struct my_type<float>;
 
             // template <>
-            // struct coords_type<float>;
+            // struct data_type<float>;
 
             // template <>
             // struct repr<float>;

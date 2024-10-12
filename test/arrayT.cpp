@@ -37,8 +37,8 @@ namespace arrayT_test_data
     using T1 = float[1];
     using TD1 = double[1];
 
-    static_assert(std::is_same_v<coords_type_t<CT23>, float>);
-    static_assert(std::is_same_v<coords_type_t<TD1>, double>);
+    static_assert(std::is_same_v<data_type_t<CT23>, float>);
+    static_assert(std::is_same_v<data_type_t<TD1>, double>);
 } // namespace tensorT_test_data
 
 static void test_const()

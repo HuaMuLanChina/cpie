@@ -9,12 +9,12 @@ namespace cpie
     {
         namespace details
         {
-            template <typename Coords_Type, t_dimension D, t_dimension rank>
+            template <typename Data_Type, t_dimension D, t_dimension rank>
             struct _identity
             {
-                using type = cpie::mpl::tensor<Coords_Type, shape_idx::repeat_t<D, rank>>;
+                using type = cpie::mpl::tensor<Data_Type, shape_idx::repeat_t<D, rank>>;
 
-                inline static constexpr type get(Coords_Type &v)
+                inline static constexpr type get(Data_Type &v)
                 {
                     type result{};
                     utls::for_range_i<D>(
@@ -33,13 +33,13 @@ namespace cpie
         \ingroup geometry
         \tparam D 维数
         \tparam rank=2 默认2轴为矩阵 identity矩阵
-        \tparam Coords_Type 数据类型
+        \tparam Data_Type 数据类型
         \tparam Coords_Sys 坐标类型 example cs::cartesian
         */
-        template <t_dimension D, t_dimension rank , typename Coords_Type>
-        constexpr auto identity(Coords_Type value)
+        template <t_dimension D, t_dimension rank , typename Data_Type>
+        constexpr auto identity(Data_Type value)
         {
-            return details::_identity<Coords_Type, D, rank>::get(value);
+            return details::_identity<Data_Type, D, rank>::get(value);
         }
     }
 }

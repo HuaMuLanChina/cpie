@@ -26,7 +26,7 @@ namespace cpie
                 using _base_shape = dimension_t<T>;
 
             public:
-                using Coords_Type = coords_type_t<T>;
+                using Data_Type = data_type_t<T>;
                 using shape = shape_slc::slice_shape_t<_base_shape, slices>;
                 constexpr explicit slice_view(T &v) : _value{v}
                 {
@@ -36,7 +36,7 @@ namespace cpie
                 /// @tparam K coordinate to get
                 /// @return the coordinate
                 template <t_dimension K>
-                constexpr Coords_Type const &get() const
+                constexpr Data_Type const &get() const
                 {
                     // shape_idx::map_linear_2_select_t<shape, K> linear index K to select index shape(idx_sequence) within shape
                     // map_slice_i_2_base_i_t transform to original select index shape(idx_sequence) within _base_shape;
@@ -48,7 +48,7 @@ namespace cpie
                 /// @return the coordinate
                 template <t_dimension... K>
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                constexpr Coords_Type const &get() const
+                constexpr Data_Type const &get() const
                 {
                     return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
                 }
@@ -56,7 +56,7 @@ namespace cpie
                 /// @brief Set a coordinate
                 /// @tparam K coordinate to set
                 template <t_dimension K>
-                void set(const Coords_Type &v)
+                void set(const Data_Type &v)
                 {
                     cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value, v);
                 }
@@ -65,7 +65,7 @@ namespace cpie
                 /// @tparam K coordinate to set
                 template <t_dimension... K>
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                void set(const Coords_Type &v)
+                void set(const Data_Type &v)
                 {
                     cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value, v);
                 }
@@ -81,7 +81,7 @@ namespace cpie
                 using _base_shape = dimension_t<T>;
 
             public:
-                using Coords_Type = coords_type_t<T>;
+                using Data_Type = data_type_t<T>;
                 using shape = shape_slc::slice_shape_t<_base_shape, slices>;
                 constexpr explicit const_slice_view(const T &v) : _value{v}
                 {
@@ -167,7 +167,7 @@ namespace cpie
                     return p.template get<K...>();
                 }
 
-                static void set(slice_view<T, Tslices> &p, const coords_type_t<T> &v)
+                static void set(slice_view<T, Tslices> &p, const data_type_t<T> &v)
                 {
                     p.template set<K...>(v);
                 }
@@ -207,15 +207,15 @@ namespace cpie
             };
 
             template <typename T, typename Tslices>
-            struct coords_type<slice_view<T, Tslices>>
+            struct data_type<slice_view<T, Tslices>>
             {
-                using type = coords_type_t<T>;
+                using type = data_type_t<T>;
             };
 
             template <typename T, typename Tslices>
-            struct coords_type<const_slice_view<T, Tslices>>
+            struct data_type<const_slice_view<T, Tslices>>
             {
-                using type = coords_type_t<T>;
+                using type = data_type_t<T>;
             };
 
             template <typename T, typename Tslices>
@@ -224,9 +224,9 @@ namespace cpie
                 inline constexpr static const std::string name()
                 {
                     const std::string a = type_name<typename slice_view<T, Tslices>::shape>::name();
-                    const std::string b = a + type_name<coords_type_t<T>>::name();
+                    const std::string b = a + type_name<data_type_t<T>>::name();
                     const std::string c = "slice:" + b;
-                    // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }
             };
@@ -237,9 +237,9 @@ namespace cpie
                 inline constexpr static const std::string name()
                 {
                     const std::string a = type_name<typename const_slice_view<T, Tslices>::shape>::name();
-                    const std::string b = a + type_name<coords_type_t<T>>::name();
+                    const std::string b = a + type_name<data_type_t<T>>::name();
                     const std::string c = "cslice:" + b;
-                    // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }
             };

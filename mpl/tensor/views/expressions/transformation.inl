@@ -7,7 +7,7 @@ namespace cpie::mpl
         class transformation
         {
         public:
-            using result_type = decltype(F{}(std::declval<coords_type_t<T>>()));
+            using result_type = decltype(F{}(std::declval<data_type_t<T>>()));
             using shape = dimension_t<T>;
             constexpr explicit transformation(T &v) : _value{v}
             {
@@ -85,7 +85,7 @@ namespace cpie::mpl
         };
 
         template <typename T, typename F>
-        struct coords_type<transformation<T, F>>
+        struct data_type<transformation<T, F>>
         {
             using type = transformation<T, F>::result_type;
         };
@@ -96,9 +96,8 @@ namespace cpie::mpl
             inline constexpr static const std::string name()
             {
                 const std::string a = type_name<typename transformation<T, F>::shape>::name();
-                const std::string b = a + type_name<coords_type_t<T>>::name();
+                const std::string b = a + type_name<data_type_t<T>>::name();
                 const std::string c = "transformation:" + b;
-                // type_name<Coords_Type>::name() 必须返回const 否则会“堆分配的内存”
                 return c;
             }
         };

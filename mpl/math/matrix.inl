@@ -20,7 +20,7 @@ namespace cpie
                     using dim_l = dimension_t<_Tl>;
                     using dim_r = dimension_t<_Tr>;
                     using result_shape = shape_idx::result_shape_of_matrix_multiply<dim_l, dim_r>;
-                    using compute_type = std::common_type_t<coords_type_t<_Tl>, coords_type_t<_Tr>>;
+                    using compute_type = std::common_type_t<data_type_t<_Tl>, data_type_t<_Tr>>;
                     using result_type = tensor<compute_type, result_shape>;
 
                     template<concepts::PieMatrix _TmatMxN, concepts::PieVec _TvecN>
@@ -87,8 +87,8 @@ namespace cpie
             inline constexpr auto translate(const _T4x4 &m, const _T4 &t)
             {
                 using namespace views::shape_slc;
-                using Coords_Type_mat = coords_type_t<_T4x4>;
-                using Coords_Type_vec = coords_type_t<_T4>;
+                using Coords_Type_mat = data_type_t<_T4x4>;
+                using Coords_Type_vec = data_type_t<_T4>;
                 using compute_type = std::common_type_t<Coords_Type_mat, Coords_Type_vec>;
                 using result_type = mat4x4<compute_type>;
                 result_type result{m};
@@ -110,8 +110,8 @@ namespace cpie
             inline constexpr auto translate(const _T4x4 &m, const _T3 &v3)
             {
                 using namespace views::shape_slc;
-                using Coords_Type_mat = coords_type_t<_T4x4>;
-                using Coords_Type_vec = coords_type_t<_T3>;
+                using Coords_Type_mat = data_type_t<_T4x4>;
+                using Coords_Type_vec = data_type_t<_T3>;
                 using compute_type = std::common_type_t<Coords_Type_mat, Coords_Type_vec>;
                 using result_type = mat4x4<compute_type>;
                 vec<Coords_Type_vec, 4> v4({get<0>(v3), get<1>(v3), get<2>(v3), 1});
@@ -138,7 +138,7 @@ namespace cpie
             template <concepts::PieVec3 _Tv3, concepts::Arithmetic _T>
             inline constexpr auto rotation_from_axis(const _Tv3 &axis, const _T &radian)
             {
-                using Coords_Type = std::common_type_t<coords_type_t<_Tv3>, _T>;
+                using Coords_Type = std::common_type_t<data_type_t<_Tv3>, _T>;
                 using result_type = mat3x3<Coords_Type>;
                 Coords_Type s = sin(radian);
                 Coords_Type c = cos(radian);

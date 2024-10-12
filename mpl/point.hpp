@@ -42,7 +42,7 @@ namespace cpie
             struct my_type<point<Coords_Type, Coords_Sys, Dimension>>;
 
             template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
-            struct coords_type<point<Coords_Type, Coords_Sys, Dimension>>;
+            struct data_type<point<Coords_Type, Coords_Sys, Dimension>>;
 
             template <typename Coords_Type, typename Coords_Sys, t_dimension Dimension>
             struct type_name<point<Coords_Type, Coords_Sys, Dimension>>;

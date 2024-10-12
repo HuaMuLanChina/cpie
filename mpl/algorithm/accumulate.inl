@@ -30,7 +30,7 @@ namespace cpie
                     using broad_casting_shape = shape_idx::broadcasting_shape_t<shape, mask_shape>;
                     using sel = shape_idx::map_linear_2_select_t<shape, Idx>;
                     using msel = shape_idx::broadcasting_correspondence_t<mask_shape, shape, sel>;
-                    inline static constexpr auto result(const T &v, const Tmask &mask, const coords_type_t<T> &initial)
+                    inline static constexpr auto result(const T &v, const Tmask &mask, const data_type_t<T> &initial)
                     {
                         return get<msel>(mask) ? BinaryOp{}(get<Idx>(v), accumulateT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial)) : accumulateT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial);
                     }
@@ -40,7 +40,7 @@ namespace cpie
                 struct accumulateT<T, BinaryOp, Tmask, 0>
                 {
                     using shape = dimension_t<T>;
-                    inline static constexpr auto result(const T &v, const Tmask &mask, const coords_type_t<T> &initial)
+                    inline static constexpr auto result(const T &v, const Tmask &mask, const data_type_t<T> &initial)
                     {
                         return get<0>(mask) ? BinaryOp{}(get<0>(v), initial) : initial;
                     }
@@ -104,9 +104,9 @@ namespace cpie
             } // namespace details
 
             template <template <typename> class BinaryOp, typename T>
-            _NODISCARD inline constexpr auto accumulate(const T &v, coords_type_t<T> initial)
+            _NODISCARD inline constexpr auto accumulate(const T &v, data_type_t<T> initial)
             {
-                using Op = BinaryOp<coords_type_t<T>>;
+                using Op = BinaryOp<data_type_t<T>>;
                 using shape = dimension_t<T>;
                 return details::accumulateT<T, Op, bool, shape_idx::prod_v<shape> - 1>::result(v, true, initial);
             }
@@ -115,7 +115,7 @@ namespace cpie
             _NODISCARD inline constexpr auto accumulate(const T &v, const I &initial)
             {
                 using result_shape = accumulate_result_shape_t<T, axis>;
-                using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape>;
+                using result_type = cpie::mpl::tensor<data_type_t<T>, result_shape>;
                 result_type r;
                 details::accumulate_along_axisT<T, I, result_type, BinaryOp, bool, axis>::apply(v, true, r, initial);
                 return result_type{r};
@@ -131,9 +131,9 @@ namespace cpie
 
             template <template <typename> class BinaryOp, typename T, typename Tmask>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
-            inline constexpr auto accumulate_m(const T &v, const Tmask &mask, coords_type_t<T> initial)
+            inline constexpr auto accumulate_m(const T &v, const Tmask &mask, data_type_t<T> initial)
             {
-                using Op = BinaryOp<coords_type_t<T>>;
+                using Op = BinaryOp<data_type_t<T>>;
                 using shape = dimension_t<T>;
                 return details::accumulateT<T, Op, Tmask, shape_idx::prod_v<shape> - 1>::result(v, mask, initial);
             }
@@ -143,7 +143,7 @@ namespace cpie
             inline constexpr auto accumulate_m(const T &v, const Tmask &mask, const I &initial)
             {
                 using result_shape = accumulate_result_shape_t<T, axis>;
-                using result_type = cpie::mpl::tensor<coords_type_t<T>, result_shape>;
+                using result_type = cpie::mpl::tensor<data_type_t<T>, result_shape>;
                 result_type r;
                 details::accumulate_along_axisT<T, I, result_type, BinaryOp, Tmask, axis>::apply(v, mask, r, initial);
                 return result_type{r};

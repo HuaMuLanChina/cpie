@@ -115,7 +115,7 @@ namespace cpie
             struct access<_Arr[N], K...>
             {
                 using _T = _Arr[N];
-                using value_type = typename coords_type<_T>::type;
+                using value_type = typename data_type<_T>::type;
 
                 static constexpr decltype(auto) get(const _T &p)
                 {
@@ -133,7 +133,7 @@ namespace cpie
             struct access<const _Arr[N], K...>
             {
                 using _T = _Arr[N];
-                using value_type = typename coords_type<_T>::type;
+                using value_type = typename data_type<_T>::type;
 
                 static constexpr decltype(auto) get(const _T &p)
                 {
@@ -146,7 +146,7 @@ namespace cpie
             struct access<_Arr[N], K>
             {
                 using _T = _Arr[N];
-                using value_type = typename coords_type<_T>::type;
+                using value_type = typename data_type<_T>::type;
                 using pointer = std::add_pointer_t<value_type>;
                 using const_pointer = std::add_pointer_t<std::add_const_t<value_type>>;
 
@@ -168,7 +168,7 @@ namespace cpie
             struct access<const _Arr[N], K>
             {
                 using _T = _Arr[N];
-                using value_type = typename coords_type<_T>::type;
+                using value_type = typename data_type<_T>::type;
                 using pointer = std::add_pointer_t<value_type>;
                 using const_pointer = std::add_pointer_t<std::add_const_t<value_type>>;
 
@@ -204,15 +204,15 @@ namespace cpie
             };
 
             template <typename _Arr, size_t N>
-            struct coords_type<_Arr[N]>
+            struct data_type<_Arr[N]>
             {
                 using type = std::remove_all_extents_t<_Arr[N]>;
             };
 
             template <typename _Arr, size_t N>
-            struct coords_type<const _Arr[N]>
+            struct data_type<const _Arr[N]>
             {
-                using type = typename coords_type<_Arr[N]>::type;
+                using type = typename data_type<_Arr[N]>::type;
             };
 
             template <typename _Arr, size_t N>
@@ -221,7 +221,7 @@ namespace cpie
                 inline constexpr static const std::string name()
                 {
                     // return "Array" + type_name<dimension_t<_T>>;
-                    return "array" + type_name<typename coords_type<_Arr[N]>::type>::name() + type_name<dimension_t<_Arr[N]>>::name();
+                    return "array" + type_name<typename data_type<_Arr[N]>::type>::name() + type_name<dimension_t<_Arr[N]>>::name();
                 }
             };
 
