@@ -13,7 +13,7 @@
     template <>                 \
     struct tag<X>;              \
     template <>                 \
-    struct data_type<X>;        \
+    struct my_type<X>;        \
     template <>                 \
     struct coords_type<X>;      \
     template <>                 \
@@ -55,7 +55,7 @@ namespace cpie
             // struct tag<float>;
 
             // template <>
-            // struct data_type<float>;
+            // struct my_type<float>;
 
             // template <>
             // struct coords_type<float>;

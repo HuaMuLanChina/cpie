@@ -26,7 +26,7 @@
         using type = tensor_tag;              \
     };                                        \
     template <>                               \
-    struct data_type<X>                       \
+    struct my_type<X>                       \
     {                                         \
         using type = X;                       \
     };                                        \
@@ -92,7 +92,7 @@ namespace cpie
             // };
 
             // template <>
-            // struct data_type<float>
+            // struct my_type<float>
             // {
             //     using type = float;
             // };

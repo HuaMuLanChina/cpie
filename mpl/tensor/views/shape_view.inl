@@ -172,13 +172,13 @@ namespace cpie
             };
 
             template <typename T, typename Tshape>
-            struct data_type<shape_view<T, Tshape>>
+            struct my_type<shape_view<T, Tshape>>
             {
                 using type = shape_view<T, Tshape>;
             };
 
             template <typename T, typename Tshape>
-            struct data_type<const_shape_view<T, Tshape>>
+            struct my_type<const_shape_view<T, Tshape>>
             {
                 using type = const_shape_view<T, Tshape>;
             };

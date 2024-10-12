@@ -195,13 +195,13 @@ namespace cpie
             };
 
             template <typename T, typename Tslices>
-            struct data_type<slice_view<T, Tslices>>
+            struct my_type<slice_view<T, Tslices>>
             {
                 using type = slice_view<T, Tslices>;
             };
 
             template <typename T, typename Tslices>
-            struct data_type<const_slice_view<T, Tslices>>
+            struct my_type<const_slice_view<T, Tslices>>
             {
                 using type = const_slice_view<T, Tslices>;
             };

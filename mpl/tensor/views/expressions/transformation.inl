@@ -79,7 +79,7 @@ namespace cpie::mpl
         };
 
         template <typename T, typename F>
-        struct data_type<transformation<T, F>>
+        struct my_type<transformation<T, F>>
         {
             using type = transformation<T, F>;
         };

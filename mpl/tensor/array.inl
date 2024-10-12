@@ -192,15 +192,15 @@ namespace cpie
             };
 
             template <typename _Arr, size_t N>
-            struct data_type<_Arr[N]>
+            struct my_type<_Arr[N]>
             {
                 using type = _Arr[N];
             };
 
             template <typename _Arr, size_t N>
-            struct data_type<const _Arr[N]>
+            struct my_type<const _Arr[N]>
             {
-                using type = typename data_type<_Arr[N]>::type;
+                using type = typename my_type<_Arr[N]>::type;
             };
 
             template <typename _Arr, size_t N>

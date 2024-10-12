@@ -1,7 +1,7 @@
 #include "virtual_primary_template/access.hpp"
 #include "virtual_primary_template/coords_sys.hpp"
 #include "virtual_primary_template/coords_type.hpp"
-#include "virtual_primary_template/data_type.hpp"
+#include "virtual_primary_template/my_type.hpp"
 #include "virtual_primary_template/dimension.hpp"
 #include "virtual_primary_template/shape_replace.hpp"
 #include "virtual_primary_template/tag.hpp"

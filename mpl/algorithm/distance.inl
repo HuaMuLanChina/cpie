@@ -78,8 +78,8 @@ namespace cpie
                 template <typename P0, typename P1>
                 struct default_strategy_distance
                     : strategy_distance<
-                          data_type_t<P0>,
-                          data_type_t<P1>,
+                          my_type_t<P0>,
+                          my_type_t<P1>,
                           shape_idx::front_t<dimension_t<P0>>::value
                           >
                 {

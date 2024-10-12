@@ -410,7 +410,7 @@ namespace cpie
         //     template <typename tag, typename T>
         //     struct iterator
         //     {
-        //         using _pointT = data_type<Tag, T>::type;
+        //         using _pointT = my_type<Tag, T>::type;
         //         using type = iterator<traits::point_tag, _pointT>::type;
         //     };
 

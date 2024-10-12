@@ -193,7 +193,7 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Shape, mem_order order>
-            struct data_type<tensor<Coords_Type, Shape, order>>
+            struct my_type<tensor<Coords_Type, Shape, order>>
             {
                 using type = tensor<Coords_Type, Shape, order>;
             };
@@ -264,7 +264,7 @@ namespace cpie
             };
 
             template <typename Coords_Type, typename Shape, mem_order order>
-            struct data_type<Tensor<Coords_Type, Shape, order>>
+            struct my_type<Tensor<Coords_Type, Shape, order>>
             {
                 using type = Tensor<Coords_Type, Shape, order>;
             };
