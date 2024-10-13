@@ -13,6 +13,7 @@
 #include "for_broadcasting_iT.hpp"
 #include "transformationT.hpp"
 #include "exp_binaryT.hpp"
+#include "exp_unaryT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -31,4 +32,5 @@ int main(int argc, char *arg[])
     test_shape();
     test_accumulate();
     test_exp_binary();
+    test_exp_unary();
 }
