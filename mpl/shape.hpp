@@ -47,6 +47,7 @@ namespace cpie
             using idx_seq::push_front_t;
             using idx_seq::remove_nth_t;
             using idx_seq::reverse_t;
+            using idx_seq::set_nth_t;
 
             template <t_dimension I, size_t Repeat>
             using repeat_t = idx_seq::repeat_t<t_dimension, I, Repeat>;

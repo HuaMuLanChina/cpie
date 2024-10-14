@@ -14,33 +14,33 @@ namespace cpie
             // TODO:: any all sum....
             namespace details
             {
-                template <typename T, size_t axis>
+                template <typename T, size_t axis, bool keepdims = false>
                 struct accumulate_result_shapeT;
             } // namespace details
 
-            template <typename T, size_t axis>
-            using accumulate_result_shape_t = details::accumulate_result_shapeT<T, axis>::type;
+            template <typename T, size_t axis, bool keepdims = false>
+            using accumulate_result_shape_t = details::accumulate_result_shapeT<T, axis, keepdims>::type;
 
             template <template <typename> class BinaryOp, typename T>
             _NODISCARD inline constexpr auto accumulate(const T &v, value_type_t<T> initial = 0);
 
-            template <template <typename> class BinaryOp, size_t axis, typename T, typename I = float>
+            template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename I = float>
             _NODISCARD inline constexpr auto accumulate(const T &v, const I &initial = I{});
 
-            template <template <typename> class BinaryOp, size_t axis, typename T, typename Result, typename I = float>
-                requires(std::is_same_v<accumulate_result_shape_t<T, axis>, dimension_t<Result>>)
+            template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename Result, typename I = float>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
             inline constexpr void Accumulate(const T &v, Result &r, const I &initial = I{});
 
             template <template <typename> class BinaryOp, typename T, typename Tmask>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             _NODISCARD inline constexpr auto accumulate_m(const T &v, const Tmask &mask, value_type_t<T> initial = 0);
 
-            template <template <typename> class BinaryOp, size_t axis, typename T, typename Tmask, typename I = float>
+            template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename Tmask, typename I = float>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             _NODISCARD inline constexpr auto accumulate_m(const T &v, const Tmask &mask, const I &initial = I{});
 
-            template <template <typename> class BinaryOp, size_t axis, typename T, typename Result, typename Tmask, typename I = float>
-                requires(std::is_same_v<accumulate_result_shape_t<T, axis>, dimension_t<Result>> &&
+            template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename Result, typename Tmask, typename I = float>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr void Accumulate_m(const T &v, Result &r, const Tmask &mask, const I &initial = I{});
         }

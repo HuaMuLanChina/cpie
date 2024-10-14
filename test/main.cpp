@@ -30,9 +30,9 @@ int main(int argc, char *arg[])
     test_shape_view();
     test_transformation();
     test_shape();
-    test_accumulate();
     test_exp_binary();
     test_exp_unary();
     test_exp_transpose();
+    test_accumulate();
     test_compiler_macro();
 }

@@ -187,6 +187,14 @@ namespace cpie
                     using type = idx_sequence<T>;
                 };
 
+                template <typename List, size_t N, typename List::value_type Val>
+                struct SetNth
+                {
+                    using _fronts = typename PushBackT<typename NFrontT<List, N>::type, Val>::type;
+                    using _backs = typename NBackT<List, List::size() - N - 1>::type;
+                    using type = typename concatenateT<_fronts, _backs>::type;
+                };
+
                 template <typename List, size_t N>
                 struct RemoveNth
                 {

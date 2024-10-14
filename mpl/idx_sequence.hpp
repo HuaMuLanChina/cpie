@@ -63,6 +63,9 @@ namespace cpie
                 template <typename List, size_t N>
                 struct NBackT;
 
+                template <typename List, size_t N, typename List::value_type Val>
+                struct SetNth;
+
                 template <typename List, size_t N>
                 struct RemoveNth;
 
@@ -101,6 +104,9 @@ namespace cpie
             template <typename List, int N>
             using nth_t = typename details::NthT<List, N>::type;
 
+            template <typename List, size_t N, typename List::value_type Val>
+            using set_nth_t = typename details::SetNth<List, N, Val>::type;
+
             /// @brief zero based remove Nth element in List
             /// @tparam List idx_sequence type
             /// @tparam N
@@ -129,8 +135,8 @@ namespace cpie
             template <concepts::Integral T, T _Tcompared_to_value>
             using filter_x_compare_to = details::filter_x_compare_toT<T, _Tcompared_to_value>;
 
-            template<typename List>
-            constexpr bool is_all_zeros_v = std::is_same_v<typename details::repeatT<typename List::value_type,0,List::size()>::type,List>;
+            template <typename List>
+            constexpr bool is_all_zeros_v = std::is_same_v<typename details::repeatT<typename List::value_type, 0, List::size()>::type, List>;
 
             template <typename List>
             constexpr bool is_empty_v = details::IsEmptyT<List>::value;
@@ -166,12 +172,12 @@ namespace cpie
 
             /// @brief 合法的shape每个索引不等于0,索引不能为空
             template <typename _Tshape>
-            constexpr bool is_valid_shape_v = all_v<_Tshape, repeat_t<t_dimension,0, _Tshape::size()>, std::not_equal_to> && (!is_empty_v<_Tshape>);
+            constexpr bool is_valid_shape_v = all_v<_Tshape, repeat_t<t_dimension, 0, _Tshape::size()>, std::not_equal_to> && (!is_empty_v<_Tshape>);
 
             /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空
             template <typename _Tselect, typename _Tshape>
             constexpr bool is_valid_select_v = is_valid_shape_v<_Tshape> &&
-                                               all_v<_Tselect, repeat_t<t_dimension,0, _Tselect::size()>, std::greater_equal> &&
+                                               all_v<_Tselect, repeat_t<t_dimension, 0, _Tselect::size()>, std::greater_equal> &&
                                                all_v<_Tselect, _Tshape, std::less>;
         } // namespace idx_seq
     } // namespace mpl
