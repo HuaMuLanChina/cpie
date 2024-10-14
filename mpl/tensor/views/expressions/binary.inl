@@ -12,7 +12,7 @@ namespace cpie::mpl
             using shape1 = dimension_t<_TensorLike1>;
 
         public:
-            using result_type = decltype(std::declval<_BinaryOp>()(std::declval<value_type_t<_TensorLike0>>(), std::declval<value_type_t<_TensorLike1>>()));
+            using value_type = decltype(std::declval<_BinaryOp>()(std::declval<value_type_t<_TensorLike0>>(), std::declval<value_type_t<_TensorLike1>>()));
             using shape = shape_idx::broadcasting_shape_t<shape0, shape1>;
 
             constexpr explicit binary(const _TensorLike0 &t0, const _TensorLike1 &t1) : _oprand0{t0}, _oprand1{t1}
@@ -23,7 +23,7 @@ namespace cpie::mpl
             /// @tparam K coordinate to get
             /// @return the coordinate
             template <t_dimension K>
-            constexpr result_type get() const
+            constexpr value_type get() const
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using sel0 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape0>;
@@ -36,7 +36,7 @@ namespace cpie::mpl
             /// @return the coordinate
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            constexpr result_type get() const
+            constexpr value_type get() const
             {
                 using sel = shape_idx::select<K...>;
                 using sel0 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape0>;
@@ -89,7 +89,7 @@ namespace cpie::mpl
         template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
         struct value_type<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
         {
-            using type = binary<_TensorLike0, _TensorLike1, _BinaryOp>::result_type;
+            using type = binary<_TensorLike0, _TensorLike1, _BinaryOp>::value_type;
         };
 
         template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
@@ -98,7 +98,7 @@ namespace cpie::mpl
             inline constexpr static const std::string name()
             {
                 const std::string a = type_name<typename binary<_TensorLike0, _TensorLike1, _BinaryOp>::shape>::name();
-                const std::string b = a + type_name<typename binary<_TensorLike0, _TensorLike1, _BinaryOp>::result_type>::name();
+                const std::string b = a + type_name<typename binary<_TensorLike0, _TensorLike1, _BinaryOp>::value_type>::name();
                 const std::string c = "binary:" + b;
                 return c;
             }

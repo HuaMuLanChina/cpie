@@ -26,7 +26,7 @@ namespace cpie
                 using _base_shape = dimension_t<T>;
 
             public:
-                using Data_Type = value_type_t<T>;
+                using value_type = value_type_t<T>;
                 using shape = shape_slc::slice_shape_t<_base_shape, slices>;
                 constexpr explicit slice_view(T &v) : _value{v}
                 {
@@ -56,7 +56,7 @@ namespace cpie
                 /// @brief Set a coordinate
                 /// @tparam K coordinate to set
                 template <t_dimension K>
-                void set(const Data_Type &v)
+                void set(const value_type &v)
                 {
                     cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value, v);
                 }
@@ -65,7 +65,7 @@ namespace cpie
                 /// @tparam K coordinate to set
                 template <t_dimension... K>
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                void set(const Data_Type &v)
+                void set(const value_type &v)
                 {
                     cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value, v);
                 }
@@ -81,7 +81,7 @@ namespace cpie
                 using _base_shape = dimension_t<T>;
 
             public:
-                using Data_Type = value_type_t<T>;
+                using value_type = value_type_t<T>;
                 using shape = shape_slc::slice_shape_t<_base_shape, slices>;
                 constexpr explicit const_slice_view(const T &v) : _value{v}
                 {
@@ -226,7 +226,7 @@ namespace cpie
                     const std::string a = type_name<typename slice_view<T, Tslices>::shape>::name();
                     const std::string b = a + type_name<value_type_t<T>>::name();
                     const std::string c = "slice:" + b;
-                    // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    // type_name<value_type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }
             };
@@ -239,7 +239,7 @@ namespace cpie
                     const std::string a = type_name<typename const_slice_view<T, Tslices>::shape>::name();
                     const std::string b = a + type_name<value_type_t<T>>::name();
                     const std::string c = "cslice:" + b;
-                    // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    // type_name<value_type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }
             };

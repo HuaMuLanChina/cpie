@@ -9,7 +9,7 @@ namespace cpie::mpl
         class unary
         {
         public:
-            using result_type = decltype(std::declval<_UnaryOp>()(std::declval<value_type_t<_TensorLike>>()));
+            using value_type = decltype(std::declval<_UnaryOp>()(std::declval<value_type_t<_TensorLike>>()));
             using shape = dimension_t<_TensorLike>;
 
             constexpr explicit unary(const _TensorLike &t) : _oprand{t}
@@ -20,7 +20,7 @@ namespace cpie::mpl
             /// @tparam K coordinate to get
             /// @return the coordinate
             template <t_dimension K>
-            constexpr result_type get() const
+            constexpr value_type get() const
             {
                 return _op(cpie::mpl::get<K>(_oprand));
             }
@@ -30,7 +30,7 @@ namespace cpie::mpl
             /// @return the coordinate
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            constexpr result_type get() const
+            constexpr value_type get() const
             {
                 return _op(cpie::mpl::get<K...>(_oprand));
             }
@@ -79,7 +79,7 @@ namespace cpie::mpl
         template <typename _TensorLike, typename _UnaryOp>
         struct value_type<unary<_TensorLike, _UnaryOp>>
         {
-            using type = unary<_TensorLike, _UnaryOp>::result_type;
+            using type = unary<_TensorLike, _UnaryOp>::value_type;
         };
 
         template <typename _TensorLike, typename _UnaryOp>
@@ -88,7 +88,7 @@ namespace cpie::mpl
             inline constexpr static const std::string name()
             {
                 const std::string a = type_name<typename unary<_TensorLike, _UnaryOp>::shape>::name();
-                const std::string b = a + type_name<typename unary<_TensorLike, _UnaryOp>::result_type>::name();
+                const std::string b = a + type_name<typename unary<_TensorLike, _UnaryOp>::value_type>::name();
                 const std::string c = "unary:" + b;
                 return c;
             }

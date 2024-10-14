@@ -7,7 +7,7 @@ namespace cpie::mpl
         class transformation
         {
         public:
-            using result_type = decltype(F{}(std::declval<value_type_t<T>>()));
+            using value_type = decltype(F{}(std::declval<value_type_t<T>>()));
             using shape = dimension_t<T>;
             constexpr explicit transformation(const T &v) : _value{v}
             {
@@ -17,7 +17,7 @@ namespace cpie::mpl
             /// @tparam K coordinate to get
             /// @return the coordinate
             template <t_dimension K>
-            constexpr result_type get() const
+            constexpr value_type get() const
             {
                 return f(cpie::mpl::get<K>(_value));
             }
@@ -27,7 +27,7 @@ namespace cpie::mpl
             /// @return the coordinate
             template <t_dimension... K>
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            constexpr result_type get() const
+            constexpr value_type get() const
             {
                 return f(cpie::mpl::get<K...>(_value));
             }
@@ -87,7 +87,7 @@ namespace cpie::mpl
         template <typename T, typename F>
         struct value_type<transformation<T, F>>
         {
-            using type = transformation<T, F>::result_type;
+            using type = transformation<T, F>::value_type;
         };
 
         template <typename T, typename F>

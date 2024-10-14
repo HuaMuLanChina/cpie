@@ -1,6 +1,5 @@
 #include <initializer_list>
 #include <algorithm>
-#include "views/slice_view.hpp"
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/utls/shape_format.hpp"
 #include "mpl/virtual_primary_template.hpp"
@@ -14,9 +13,8 @@ namespace cpie
         class tensor<Data_Type, shape_idx::shape<Dim...>, Order>
         {
         public:
-            // using type = tensor;
+            using value_type = Data_Type;
             using shape = shape_idx::shape<Dim...>;
-            // using AXIS_TRANSPOE = shape_idx::reverse_t<AXIS>;
 
             constexpr tensor() = default;
 
@@ -32,28 +30,6 @@ namespace cpie
             constexpr explicit tensor(const Data_Type (&arr)[(... * Dim)])
             {
                 std::copy(arr, arr + (... * Dim), _value);
-            }
-
-            template <typename T, typename slices>
-                requires(shape_idx::shape_equivalent_v<shape, dimension_t<views::slice_view<T, slices>>>)
-            constexpr explicit tensor(const views::slice_view<T, slices> &v)
-            {
-                utls::for_range_i<(... * Dim)>(
-                    [&](auto i)
-                    {
-                        _value[i] = v.template get<i>();
-                    });
-            }
-
-            template <typename T, typename slices>
-                requires(shape_idx::shape_equivalent_v<shape, dimension_t<views::const_slice_view<T, slices>>>)
-            constexpr explicit tensor(const views::const_slice_view<T, slices> &v)
-            {
-                utls::for_range_i<(... * Dim)>(
-                    [&](auto i)
-                    {
-                        _value[i] = v.template get<i>();
-                    });
             }
 
             /// @brief Get use a flattened linear address K

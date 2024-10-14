@@ -9,7 +9,7 @@ namespace cpie
             class shape_view
             {
             public:
-                using Data_Type = value_type_t<T>;
+                using value_type = value_type_t<T>;
                 using shape = Tshape;
                 constexpr explicit shape_view(T &v) : _value{v}
                 {
@@ -37,7 +37,7 @@ namespace cpie
                 /// @brief Set use a flattened linear address K
                 /// @tparam K  to get
                 template <t_dimension K>
-                void set(const Data_Type &v)
+                void set(const value_type &v)
                 {
                     cpie::mpl::set<K>(_value, v);
                 }
@@ -46,7 +46,7 @@ namespace cpie
                 /// @tparam K indices
                 template <t_dimension... K>
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                void set(const Data_Type &v)
+                void set(const value_type &v)
                 {
                     cpie::mpl::set<shape_idx::map_indices_2_linear_v<shape, K...>>(_value, v);
                 }
@@ -60,7 +60,7 @@ namespace cpie
             class const_shape_view
             {
             public:
-                using Data_Type = value_type_t<T>;
+                using value_type = value_type_t<T>;
                 using shape = Tshape;
                 constexpr explicit const_shape_view(const T &v) : _value{v}
                 {
@@ -203,7 +203,7 @@ namespace cpie
                     const std::string a = type_name<Tshape>::name();
                     const std::string b = a + type_name<value_type_t<T>>::name();
                     const std::string c = "reshape:" + b;
-                    // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    // type_name<value_type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }
             };
@@ -216,7 +216,7 @@ namespace cpie
                     const std::string a = type_name<Tshape>::name();
                     const std::string b = a + type_name<value_type_t<T>>::name();
                     const std::string c = "creshape:" + b;
-                    // type_name<Data_Type>::name() 必须返回const 否则会“堆分配的内存”
+                    // type_name<value_type>::name() 必须返回const 否则会“堆分配的内存”
                     return c;
                 }
             };
