@@ -14,6 +14,7 @@
 #include "transformationT.hpp"
 #include "exp_binaryT.hpp"
 #include "exp_unaryT.hpp"
+#include "exp_transposeT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -33,4 +34,5 @@ int main(int argc, char *arg[])
     test_accumulate();
     test_exp_binary();
     test_exp_unary();
+    test_exp_transpose();
 }

@@ -27,7 +27,7 @@ void test_exp_binary()
     std::cout << "}---------test_exp_binary---------{" << std::endl;
 
     // views::binary<decltype(da0), decltype(da1), std::plus<float>> add(da0, da1);
-    auto bin = binary_op<std::plus<float>>(da0,da1);
+    auto bin = bop<std::plus<float>>(da0,da1);
     utls::for_range_i<6>(
         [&](auto i)
         {

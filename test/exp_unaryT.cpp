@@ -24,7 +24,7 @@ void test_exp_unary()
     using namespace exp_unaryT_test_data;
     std::cout << "}---------test_exp_unary---------{" << std::endl;
     
-    views::unary<decltype(da0),std::negate<float>> n(da0);
+    auto n = uop<std::negate<float>>(da0);
     utls::for_range_i<6>(
         [&](auto i)
         {

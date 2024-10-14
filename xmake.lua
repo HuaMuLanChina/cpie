@@ -25,5 +25,6 @@ target("cpie-test")
         "test/for_broadcasting_iT.cpp",
         "test/transformationT.cpp",
         "test/exp_binaryT.cpp",
-        "test/exp_unaryT.cpp"
+        "test/exp_unaryT.cpp",
+        "test/exp_transposeT.cpp"
         )

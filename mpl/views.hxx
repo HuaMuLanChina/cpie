@@ -46,6 +46,11 @@ namespace cpie
                 constexpr static auto make_view(const _TensorLike0 &t0, const _TensorLike1 &t1);
             };
 
+            struct make_exp_unary
+            {
+                template <typename _UnaryOp, typename _TensorLike>
+                constexpr static auto make_view(const _TensorLike &t);
+            };
         } /*end views*/
 
         template <typename _TslicesList, typename _T>
@@ -64,7 +69,10 @@ namespace cpie
         constexpr auto transform(const _TensorLike &t);
 
         template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
-        constexpr auto binary_op(const _TensorLike0 &t0, const _TensorLike1 &t1);
+        constexpr auto bop(const _TensorLike0 &t0, const _TensorLike1 &t1);
+
+        template <typename _UnaryOp, typename _TensorLike>
+        constexpr auto uop(const _TensorLike &t);
     } /*end mpl*/
 } /*end cpie*/
 

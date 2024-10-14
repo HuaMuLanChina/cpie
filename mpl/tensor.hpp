@@ -7,3 +7,4 @@
 #include "mpl/tensor/views/expressions/binary.hpp"
 #include "mpl/tensor/views/expressions/unary.hpp"
 #include "mpl/tensor/views/expressions/transformation.hpp"
+#include "mpl/tensor/views/expressions/transpose.hpp"
