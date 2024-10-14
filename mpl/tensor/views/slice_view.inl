@@ -36,7 +36,7 @@ namespace cpie
                 /// @tparam K coordinate to get
                 /// @return the coordinate
                 template <t_dimension K>
-                constexpr Data_Type const &get() const
+                constexpr decltype(auto) get() const
                 {
                     // shape_idx::map_linear_2_select_t<shape, K> linear index K to select index shape(idx_sequence) within shape
                     // map_slice_i_2_base_i_t transform to original select index shape(idx_sequence) within _base_shape;
@@ -48,7 +48,7 @@ namespace cpie
                 /// @return the coordinate
                 template <t_dimension... K>
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                constexpr Data_Type const &get() const
+                constexpr decltype(auto) get() const
                 {
                     return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
                 }

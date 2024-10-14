@@ -19,7 +19,7 @@ namespace cpie
                 /// @tparam K  to get
                 /// @return the data at K
                 template <t_dimension K>
-                constexpr Data_Type const &get() const
+                constexpr decltype(auto) get() const
                 {
                     return cpie::mpl::get<K>(_value);
                 }
@@ -29,7 +29,7 @@ namespace cpie
                 /// @return the data at K
                 template <t_dimension... K>
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                constexpr Data_Type const &get() const
+                constexpr decltype(auto) get() const
                 {
                     return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
                 }
