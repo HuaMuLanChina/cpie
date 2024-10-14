@@ -54,6 +54,9 @@ namespace cpie
             */
             template <size_t S, size_t E, typename _BinaryOp, typename _TensorLikeResult, typename _TensorLike0, typename _TensorLike1, typename Tmask>
             constexpr inline void for_range_ib(_TensorLikeResult &R, const _TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask);
+
+            template <size_t S, size_t E, typename _BinaryOp, typename _TensorLikeResult, typename _TensorLike, typename Tmask>
+            constexpr inline void for_range_iu(_TensorLikeResult &R, const _TensorLike &oprand, const Tmask &mask);
         } // namespace utls
     } // namespace mpl
 } // namespace cpie

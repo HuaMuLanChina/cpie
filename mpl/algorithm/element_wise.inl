@@ -77,7 +77,6 @@ namespace cpie
             {
                 using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
                 using op = BinaryOp<compute_type>;
-                // details::element_wise::apply<op>(p, v, true);
                 utls::for_range_ib<shape_idx::prod_v<dimension_t<T0>>, op>(p, p, v, true);
             }
 
@@ -87,7 +86,7 @@ namespace cpie
                 using d0 = dimension<T0>::type;
                 using compute_type = value_type_t<T0>;
                 using op = UnaryOp<compute_type>;
-                details::element_wise::apply<op>(p, true);
+                utls::for_range_iu<shape_idx::prod_v<dimension_t<T0>>, op>(p, p, true);
             }
 
             template <template <typename> class BinaryOp, typename T0, typename T1, typename Tmask>
@@ -100,7 +99,6 @@ namespace cpie
                 using d1 = shape_idx::decay_t<typename dimension<T1>::type>;
                 using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
                 using op = BinaryOp<compute_type>;
-                // details::element_wise::apply<op>(p, v, mask);
                 utls::for_range_ib<shape_idx::prod_v<dimension_t<T0>>, op>(p, p, v, mask);
             }
 
@@ -112,6 +110,7 @@ namespace cpie
                 using compute_type = value_type_t<T0>;
                 using op = UnaryOp<compute_type>;
                 details::element_wise::apply<op>(p, mask);
+                utls::for_range_iu<shape_idx::prod_v<dimension_t<T0>>, op>(p, p, mask);
             }
         } // namespace math
     } /*end mpl*/
