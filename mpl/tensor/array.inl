@@ -197,7 +197,7 @@ namespace cpie
                 inline constexpr static const std::string name()
                 {
                     // return "Array" + type_name<dimension_t<_T>>;
-                    return "array" + type_name<typename value_type<_Arr[N]>::type>::name() + type_name<dimension_t<_Arr[N]>>::name();
+                    return "array" + type_name<dimension_t<_Arr[N]>>::name() + type_name<typename value_type<_Arr[N]>::type>::name();
                 }
             };
 
