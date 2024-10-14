@@ -123,29 +123,53 @@ namespace cpie
                 }
             }
 
+            template <size_t S, size_t E, typename _BinaryOp, typename _TensorLike0, typename _TensorLike1, typename Tmask>
+            constexpr inline void for_range_ib_inplace(_TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask)
+            {
+                for_range_ib<S, E, _BinaryOp, _TensorLike0, _TensorLike0, _TensorLike1, Tmask>(oprand0, oprand0, oprand1, mask);
+            }
+
             template <size_t I, typename _BinaryOp, typename _TensorLikeResult, typename _TensorLike0, typename _TensorLike1, typename Tmask>
             constexpr inline void for_range_ib(_TensorLikeResult &R, const _TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask)
             {
                 for_range_ib<0, I, _BinaryOp>(R, oprand0, oprand1, mask);
             }
 
-            template <size_t S, size_t E, typename _BinaryOp, typename _TensorLikeResult, typename _TensorLike, typename Tmask>
+            template <size_t I, typename _BinaryOp, typename _TensorLike0, typename _TensorLike1, typename Tmask>
+            constexpr void for_range_ib_inplace(_TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask)
+            {
+                for_range_ib<I, _BinaryOp, _TensorLike0, _TensorLike0, _TensorLike1, Tmask>(oprand0, oprand0, oprand1, mask);
+            }
+
+            template <size_t S, size_t E, typename _UnaryOp, typename _TensorLikeResult, typename _TensorLike, typename Tmask>
             constexpr inline void for_range_iu(_TensorLikeResult &R, const _TensorLike &oprand, const Tmask &mask)
             {
                 if constexpr (std::is_same_v<Tmask, bool>)
                 {
-                    details::for_range_iu<S, E, _BinaryOp>::template apply(R, oprand);
+                    details::for_range_iu<S, E, _UnaryOp>::template apply(R, oprand);
                 }
                 else
                 {
-                    details::for_range_iu<S, E, _BinaryOp>::template apply(R, oprand, mask);
+                    details::for_range_iu<S, E, _UnaryOp>::template apply(R, oprand, mask);
                 }
             }
 
-            template <size_t I, typename _BinaryOp, typename _TensorLikeResult, typename _TensorLike, typename Tmask>
+            template <size_t S, size_t E, typename _UnaryOp, typename _TensorLike, typename Tmask>
+            constexpr inline void for_range_iu_inplace(_TensorLike &oprand, const Tmask &mask)
+            {
+                for_range_iu<S, E, _UnaryOp, _TensorLike, _TensorLike, Tmask>(oprand, oprand, mask);
+            }
+
+            template <size_t I, typename _UnaryOp, typename _TensorLikeResult, typename _TensorLike, typename Tmask>
             constexpr inline void for_range_iu(_TensorLikeResult &R, const _TensorLike &oprand, const Tmask &mask)
             {
-                for_range_iu<0, I, _BinaryOp>(R, oprand, mask);
+                for_range_iu<0, I, _UnaryOp>(R, oprand, mask);
+            }
+
+            template <size_t I, typename _UnaryOp, typename _TensorLike, typename Tmask>
+            constexpr inline void for_range_iu_inplace(_TensorLike &oprand, const Tmask &mask)
+            {
+                for_range_iu<I, _UnaryOp, _TensorLike, _TensorLike, Tmask>(oprand, oprand, mask);
             }
         } // namespace utls
     } // namespace mpl
