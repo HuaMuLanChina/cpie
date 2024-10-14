@@ -44,7 +44,25 @@ namespace cpie
             template <typename T, typename Tshape>
                 requires(shape_idx::prod_v<dimension_t<T>> == shape_idx::prod_v<Tshape>)
             class const_shape_view;
+
+            struct make_reshape
+            {
+                template <typename _TShape, typename _TensorLike>
+                constexpr static auto make_view(_TensorLike &v);
+            };
+
+            struct make_const_reshape
+            {
+                template <typename _TShape, typename _TensorLike>
+                constexpr static auto make_view(const _TensorLike &v);
+            };
         } // namespace views
+
+        template <typename _TShape, typename _T>
+        constexpr auto reshape(_T &v);
+
+        template <typename _TShape, typename _T>
+        constexpr auto creshape(const _T &v);
 
         namespace traits
         {

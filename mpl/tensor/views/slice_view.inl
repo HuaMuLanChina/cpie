@@ -111,7 +111,31 @@ namespace cpie
             private:
                 const T &_value;
             };
+
+            template <typename _TslicesList, typename _TensorLike>
+            constexpr auto make_slice::make_view(_TensorLike &t)
+            {
+                return slice_view<_TensorLike, _TslicesList>(t);
+            };
+
+            template <typename _TslicesList, typename _TensorLike>
+            constexpr auto make_const_slice::make_view(const _TensorLike &v)
+            {
+                return const_slice_view<_TensorLike, _TslicesList>(v);
+            };
         } // namespace views
+
+        template <typename _TslicesList, typename _TensorLike>
+        constexpr auto slice(_TensorLike &v)
+        {
+            return views::make_slice::template make_view<_TslicesList>(v);
+        }
+
+        template <typename _TslicesList, typename _TensorLike>
+        constexpr auto cslice(const _TensorLike &v)
+        {
+            return views::make_const_slice::template make_view<_TslicesList>(v);
+        }
 
         namespace traits
         {

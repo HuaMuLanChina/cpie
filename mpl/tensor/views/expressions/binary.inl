@@ -49,7 +49,19 @@ namespace cpie::mpl
             const _TensorLike0 &_oprand0;
             const _TensorLike1 &_oprand1;
         };
+
+        template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
+        constexpr auto make_exp_binary::make_view(const _TensorLike0 &t0, const _TensorLike1 &t1)
+        {
+            return binary<_TensorLike0, _TensorLike1, _BinaryOp>(t0, t1);
+        }
     } // namespace views
+
+    template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
+    constexpr auto bop(const _TensorLike0 &t0, const _TensorLike1 &t1)
+    {
+        return views::make_exp_binary::template make_view<_BinaryOp>(t0, t1);
+    }
 
     namespace traits
     {

@@ -36,6 +36,18 @@ namespace cpie::mpl
             F f{};
             const T &_value;
         };
+
+        template <typename F, typename _TensorLike>
+        constexpr auto make_exp_transformation::make_view(const _TensorLike &t)
+        {
+            return transformation<_TensorLike, F>(t);
+        };
+    }
+
+    template <typename F, typename _TensorLike>
+    constexpr auto transform(const _TensorLike &t)
+    {
+        return views::make_exp_transformation::template make_view<F>(t);
     }
 
     namespace traits

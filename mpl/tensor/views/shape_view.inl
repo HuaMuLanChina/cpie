@@ -88,7 +88,31 @@ namespace cpie
             private:
                 const T &_value;
             };
+
+            template <typename _TShape, typename _TensorLike>
+            constexpr auto make_reshape::make_view(_TensorLike &v)
+            {
+                return shape_view<_TensorLike, _TShape>(v);
+            };
+
+            template <typename _TShape, typename _TensorLike>
+            constexpr auto make_const_reshape::make_view(const _TensorLike &v)
+            {
+                return const_shape_view<_TensorLike, _TShape>(v);
+            };
         } // namespace views
+
+        template <typename _TShape, typename _TensorLike>
+        constexpr auto reshape(_TensorLike &v)
+        {
+            return views::make_reshape::template make_view<_TShape>(v);
+        }
+
+        template <typename _TShape, typename _TensorLike>
+        constexpr auto creshape(const _TensorLike &v)
+        {
+            return views::make_const_reshape::template make_view<_TShape>(v);
+        }
 
         namespace traits
         {

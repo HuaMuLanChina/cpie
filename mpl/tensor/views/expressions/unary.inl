@@ -39,7 +39,19 @@ namespace cpie::mpl
             _UnaryOp _op{};
             const _TensorLike &_oprand;
         };
+
+        template <typename _UnaryOp, typename _TensorLike>
+        constexpr auto make_exp_unary::make_view(const _TensorLike &t)
+        {
+            return unary<_TensorLike, _UnaryOp>(t);
+        }
     } // namespace views
+
+    template <typename _UnaryOp, typename _TensorLike>
+    constexpr auto uop(const _TensorLike &t)
+    {
+        return views::make_exp_unary::template make_view<_UnaryOp>(t);
+    }
 
     namespace traits
     {

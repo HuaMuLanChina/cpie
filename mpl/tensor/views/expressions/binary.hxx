@@ -13,7 +13,16 @@ namespace cpie::mpl
     {
         template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
         class binary;
+
+        struct make_exp_binary
+        {
+            template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
+            constexpr static auto make_view(const _TensorLike0 &t0, const _TensorLike1 &t1);
+        };
     } // namespace views
+
+    template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
+    constexpr auto bop(const _TensorLike0 &t0, const _TensorLike1 &t1);
 
     namespace traits
     {

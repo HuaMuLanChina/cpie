@@ -30,7 +30,25 @@ namespace cpie
             template <typename T, typename Tslices>
                 requires(dimension_t<T>::size() == Tslices::size())
             class const_slice_view;
+
+            struct make_slice
+            {
+                template <typename _TslicesList, typename _TensorLike>
+                constexpr static auto make_view(_TensorLike &t);
+            };
+
+            struct make_const_slice
+            {
+                template <typename _TslicesList, typename _TensorLike>
+                constexpr static auto make_view(const _TensorLike &t);
+            };
         } // namespace views
+
+        template <typename _TslicesList, typename _T>
+        constexpr auto slice(_T &v);
+
+        template <typename _TslicesList, typename _T>
+        constexpr auto cslice(const _T &v);
 
         namespace traits
         {

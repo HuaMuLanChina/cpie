@@ -1,12 +1,12 @@
 #include "mpl/mpl_common_defines.hpp"
 #include "mpl/tensor/tensor.hxx"
+#include "mpl/tensor/views.hxx"
 #include "mpl/shape.hpp"
 #include "mpl/utls/for_range_i.hxx"
 #include "mpl/utls/for_shape_i.hpp"
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/functional/binary/functional_op.hpp"
 #include "mpl/slice.hpp"
-#include "mpl/views.hpp"
 
 namespace cpie
 {

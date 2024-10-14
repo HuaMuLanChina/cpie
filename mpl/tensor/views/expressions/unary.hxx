@@ -13,7 +13,16 @@ namespace cpie::mpl
     {
         template <typename _TensorLike, typename _UnaryOp>
         class unary;
+
+        struct make_exp_unary
+        {
+            template <typename _UnaryOp, typename _TensorLike>
+            constexpr static auto make_view(const _TensorLike &t);
+        };
     } // namespace views
+
+    template <typename _UnaryOp, typename _TensorLike>
+    constexpr auto uop(const _TensorLike &t);
 
     namespace traits
     {

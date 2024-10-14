@@ -24,7 +24,6 @@ int main(int argc, char *arg[])
     test_point();
     test_for_shape_i();
     test_vec();
-    test_compiler_macro();
     test_for_broadcasting_i();
     test_tensor();
     test_array();
@@ -35,4 +34,5 @@ int main(int argc, char *arg[])
     test_exp_binary();
     test_exp_unary();
     test_exp_transpose();
+    test_compiler_macro();
 }
