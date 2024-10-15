@@ -107,6 +107,12 @@ void test_accumulate()
 
     {
         T2134 t2134(row_major);
+        auto sum = alg::sum(t2134);
+        assert(sum == 1476);
+    }
+
+    {
+        T2134 t2134(row_major);
         T2134 m2134(row_mask);
         auto f = [](auto i)
         {
@@ -131,6 +137,12 @@ void test_accumulate()
         assert(sum == 1476 + 6);
     }
 
+    {
+        T2134 t2134(row_major);
+        auto sum = alg::sum(t2134, 6);
+        assert(sum == 1476 + 6);
+    }
+
     // find max string length when converting to string use std::format
     {
         T2134 t2134(max_len);
@@ -150,11 +162,35 @@ void test_accumulate()
             });
     }
 
+    // accumulate along axis
+    {
+        T234 t234(row_major);
+        auto sum = alg::sum<1>(t234);
+        std::cout << "----sum,axis----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis1[i]);
+            });
+    }
+
     // accumulate along axis keepdims
     {
         std::cout << "----accumulate along axis keepdims----" << std::endl;
         T234 t234(row_major);
         auto sum = alg::accumulate<1, std::plus, true>(t234);
+        static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis1[i]);
+            });
+    }
+
+    {
+        std::cout << "----sum , axis, keepdims----" << std::endl;
+        T234 t234(row_major);
+        auto sum = alg::sum<1, true>(t234);
         static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -190,6 +226,20 @@ void test_accumulate()
             });
     }
 
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Sum<1>(t234, r);
+        std::cout << "----Sum , axis ,no return----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis1[i]);
+            });
+    }
+
     // accumulate along axis no return
     {
         std::cout << "----accumulate along axis, no return, keepdims----" << std::endl;
@@ -198,6 +248,21 @@ void test_accumulate()
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
         alg::Accumulate<1, std::plus, true>(t234, r);
+        static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis1[i]);
+            });
+    }
+
+    {
+        std::cout << "----Sum , axis, no return, keepdims----" << std::endl;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Sum<1, true>(t234, r);
         static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -288,6 +353,22 @@ void test_accumulate()
         delete p;
     }
 
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_type = Tensor<value_type_t<T234>, result_shape>;
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
+        result_type r(p);
+        alg::Sum<1>(t234, r);
+        std::cout << "----Sum , axis , heap Tensor, no return----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis1[i]);
+            });
+        delete p;
+    }
+
     // any
     {
         std::cout << "----any----" << std::endl;
@@ -309,7 +390,7 @@ void test_accumulate()
         auto all = alg::all(bmask);
         assert(all == false);
 
-        bool t0[4] = {true,true,true,true};
+        bool t0[4] = {true, true, true, true};
         auto all0 = alg::all(t0);
         assert(all0 == true);
     }

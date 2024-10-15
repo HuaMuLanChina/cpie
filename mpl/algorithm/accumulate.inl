@@ -113,7 +113,7 @@ namespace cpie
                     }
                 };
             } // namespace details
-
+#pragma region accumulate
             // template <template <typename> class BinaryOp, typename T>
             template <template <typename> class BinaryOp, typename T>
             _NODISCARD inline constexpr auto accumulate(const T &v, value_type_t<T> initial)
@@ -170,7 +170,8 @@ namespace cpie
                 using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
                 details::accumulate_along_axisT<T, I, Result, BinaryOp, Tmask, axis>::apply(v, mask, r, initial);
             }
-
+#pragma endregion // accumulate
+#pragma region any
             template <typename T>
             inline constexpr bool any(const T &v)
             {
@@ -208,7 +209,8 @@ namespace cpie
             {
                 return Accumulate_m<axis, std::logical_or, keepdims>(v, r, mask, false);
             }
-
+#pragma endregion // any
+#pragma region all
             template <typename T>
             _NODISCARD inline constexpr bool all(const T &v)
             {
@@ -246,6 +248,49 @@ namespace cpie
             {
                 return Accumulate_m<axis, std::logical_and, keepdims>(v, r, mask, true);
             }
-        }
-    }
-}
+#pragma endregion // all
+#pragma region sum
+            template <typename T>
+            _NODISCARD inline constexpr auto sum(const T &v, value_type_t<T> initial)
+            {
+                return accumulate<std::plus>(v, initial);
+            }
+
+            template <size_t axis, bool keepdims, typename T, typename I>
+            _NODISCARD inline constexpr auto sum(const T &v, const I &initial)
+            {
+                return accumulate<axis, std::plus, keepdims>(v, initial);
+            }
+
+            template <size_t axis, bool keepdims, typename T, typename Result, typename I>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+            inline constexpr void Sum(const T &v, Result &r, const I &initial)
+            {
+                return Accumulate<axis, std::plus, keepdims>(v, r, initial);
+            }
+
+            template <typename T, typename Tmask>
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+            _NODISCARD inline constexpr auto sum_m(const T &v, const Tmask &mask, value_type_t<T> initial)
+            {
+                return accumulate<std::plus>(v, mask, initial);
+            }
+
+            template <size_t axis, bool keepdims, typename T, typename Tmask, typename I>
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+            _NODISCARD inline constexpr auto sum_m(const T &v, const Tmask &mask, const I &initial)
+            {
+                return accumulate<axis, std::plus, keepdims>(v, mask, initial);
+            }
+
+            template <size_t axis, bool keepdims, typename T, typename Result, typename Tmask, typename I>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
+                         shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+            inline constexpr void Sum_m(const T &v, Result &r, const Tmask &mask, const I &initial)
+            {
+                return Accumulate<axis, std::plus, keepdims>(v, r, mask, initial);
+            }
+#pragma endregion // sum
+        } // namespace alg
+    } // namespace mpl
+} // namespace cpie
