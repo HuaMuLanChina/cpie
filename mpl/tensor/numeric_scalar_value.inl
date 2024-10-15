@@ -4,6 +4,10 @@
     {                                         \
     };                                        \
     template <>                               \
+    struct is_contiguous<X> : std::false_type \
+    {                                         \
+    };                                        \
+    template <>                               \
     struct is_view<X> : std::false_type       \
     {                                         \
     };                                        \
@@ -30,7 +34,7 @@
     {                                         \
         static std::string str(const X &v)    \
         {                                     \
-            return std::to_string(v);         \
+            return std::format("{}",v);         \
         }                                     \
     };
 

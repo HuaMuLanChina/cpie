@@ -5,7 +5,7 @@
 #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
 #include "malloc.h"
-#include "mpl/tensor/views/expressions/transformation.hpp"
+#include "mpl/utls/for_range_i.hpp"
 
 using namespace cpie::mpl;
 
@@ -16,6 +16,13 @@ namespace accumulateT_test_data
     static const float row_mask[24] = {0, 1, 2, 3, 0, 11, 12, 0, 20, 21, 0, 23, 0, 101, 0, 103, 0, 111, 0, 113, 0, 121, 0, 123};
     static const float max_len[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 1133, 120, 121, 122, 12347};
     static const float sum = 1476;
+
+    /* python:
+    row_major = row_major.reshape(2,3,4)
+    np.sum(row_major,axis=1).flatten()
+    #array([ 30,  33,  36,  39, 330, 333, 336, 339])
+    */
+    static const float sum234_axis1[8] = {30,  33,  36,  39, 330, 333, 336, 339};
 
     /* python:
     a = [0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123]
@@ -31,6 +38,14 @@ namespace accumulateT_test_data
     */
     static const bool bmask[4] = {true, false, false, false};
     static const float bmsum = 360;
+
+    /* python:
+    Booleans = (row_mask>0).reshape(2,3,4)
+    np.any(Booleans,axis=1)
+    #array([[ True,  True,  True,  True],
+    #       [False,  True, False,  True]])
+    */
+    static const  bool any234_axis1[8] = {true,  true,  true,  true, false,  true, false,  true};
 
     using T2134 = tensor<float, shape_idx::shape<2, 1, 3, 4>>;
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
@@ -203,8 +218,36 @@ void test_accumulate()
         result_type r(p);
         alg::Accumulate<1, std::plus>(t234, r);
         std::cout << "----accumulate along axis , heap Tensor, no return----" << std::endl;
-        repr(t234);
-        repr(r);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis1[i]);
+            }
+        );
         delete p;
+    }
+
+    // any
+    {
+        std::cout << "----any----" << std::endl;
+        auto any = alg::any(bmask);
+        assert(any==true);
+    }
+
+    {
+        std::cout << "----any,aixs----" << std::endl;
+        T234 m234(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        views::transformation<T234, decltype(f)> Booleans(m234);
+        auto any = alg::any<1>(Booleans);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(any) == any234_axis1[i]);
+            }
+        );
     }
 }

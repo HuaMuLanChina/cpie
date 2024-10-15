@@ -170,6 +170,18 @@ namespace cpie
                 using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
                 details::accumulate_along_axisT<T, I, Result, BinaryOp, Tmask, axis>::apply(v, mask, r, initial);
             }
+
+            template <typename T>
+            inline constexpr bool any(const T &v)
+            {
+                return accumulate<std::logical_or>(v, false);
+            };
+
+            template <size_t axis, bool keepdims, typename T>
+            _NODISCARD inline constexpr auto any(const T &v)
+            {
+                return accumulate<axis, std::logical_or>(v, false);
+            };
         }
     }
 }

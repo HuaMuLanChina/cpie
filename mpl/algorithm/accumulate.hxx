@@ -43,6 +43,26 @@ namespace cpie
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr void Accumulate_m(const T &v, Result &r, const Tmask &mask, const I &initial = I{});
+
+            template <typename T>
+            _NODISCARD inline constexpr bool any(const T &v);
+
+            template <size_t axis, bool keepdims = false, typename T>
+            _NODISCARD inline constexpr auto any(const T &v);
+
+            template <size_t axis, bool keepdims = false, typename T, typename Result>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+            inline constexpr void any(const T &v, Result &r);
+
+            template <typename T, typename Tmask>
+            _NODISCARD inline constexpr auto any(const T &v, const Tmask &mask);
+
+            template <size_t axis, bool keepdims = false, typename T, typename Tmask>
+            _NODISCARD inline constexpr auto any(const T &v, const Tmask &mask);
+
+            template <size_t axis, bool keepdims = false, typename T, typename Result, typename Tmask>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+            inline constexpr void any(const T &v, Result &r, const Tmask &mask);
         }
     }
 }

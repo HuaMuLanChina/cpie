@@ -5,6 +5,8 @@
     template <>                 \
     struct is_const<X>;         \
     template <>                 \
+    struct is_contiguous<X>;    \
+    template <>                 \
     struct is_view<X>;          \
     template <>                 \
     struct dimension<X>;        \
