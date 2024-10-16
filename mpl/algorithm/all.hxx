@@ -1,0 +1,33 @@
+#ifndef CPIE_MPL_ALGORITHM_ALL_HXX
+#define CPIE_MPL_ALGORITHM_ALL_HXX
+
+#include "mpl/mpl_common_defines.hpp"
+#include "mpl/virtual_primary_template.hpp"
+#include "accumulate.hpp"
+#include "mpl/shape.hpp"
+
+namespace cpie::mpl::alg
+{
+    template <typename T>
+    _NODISCARD inline constexpr bool all(const T &v);
+
+    template <size_t axis, bool keepdims = false, typename T>
+    _NODISCARD inline constexpr auto all(const T &v);
+
+    template <size_t axis, bool keepdims = false, typename T, typename Result>
+        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+    inline constexpr void All(const T &v, Result &r);
+
+    template <typename T, typename Tmask>
+    _NODISCARD inline constexpr auto all_m(const T &v, const Tmask &mask);
+
+    template <size_t axis, bool keepdims = false, typename T, typename Tmask>
+    _NODISCARD inline constexpr auto all_m(const T &v, const Tmask &mask);
+
+    template <size_t axis, bool keepdims = false, typename T, typename Result, typename Tmask>
+        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+    inline constexpr void All_m(const T &v, Result &r, const Tmask &mask);
+
+} // namespace cpie::mpl::alg
+
+#endif

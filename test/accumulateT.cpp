@@ -107,12 +107,6 @@ void test_accumulate()
 
     {
         T2134 t2134(row_major);
-        auto sum = alg::sum(t2134);
-        assert(sum == 1476);
-    }
-
-    {
-        T2134 t2134(row_major);
         T2134 m2134(row_mask);
         auto f = [](auto i)
         {
@@ -137,12 +131,6 @@ void test_accumulate()
         assert(sum == 1476 + 6);
     }
 
-    {
-        T2134 t2134(row_major);
-        auto sum = alg::sum(t2134, 6);
-        assert(sum == 1476 + 6);
-    }
-
     // find max string length when converting to string use std::format
     {
         T2134 t2134(max_len);
@@ -162,35 +150,11 @@ void test_accumulate()
             });
     }
 
-    // accumulate along axis
-    {
-        T234 t234(row_major);
-        auto sum = alg::sum<1>(t234);
-        std::cout << "----sum,axis----" << std::endl;
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(sum) == sum234_axis1[i]);
-            });
-    }
-
     // accumulate along axis keepdims
     {
         std::cout << "----accumulate along axis keepdims----" << std::endl;
         T234 t234(row_major);
         auto sum = alg::accumulate<1, std::plus, true>(t234);
-        static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(sum) == sum234_axis1[i]);
-            });
-    }
-
-    {
-        std::cout << "----sum , axis, keepdims----" << std::endl;
-        T234 t234(row_major);
-        auto sum = alg::sum<1, true>(t234);
         static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -226,20 +190,6 @@ void test_accumulate()
             });
     }
 
-    {
-        T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-        using result_type = tensor<value_type_t<T234>, result_shape>;
-        result_type r;
-        alg::Sum<1>(t234, r);
-        std::cout << "----Sum , axis ,no return----" << std::endl;
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(r) == sum234_axis1[i]);
-            });
-    }
-
     // accumulate along axis no return
     {
         std::cout << "----accumulate along axis, no return, keepdims----" << std::endl;
@@ -248,21 +198,6 @@ void test_accumulate()
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
         alg::Accumulate<1, std::plus, true>(t234, r);
-        static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(r) == sum234_axis1[i]);
-            });
-    }
-
-    {
-        std::cout << "----Sum , axis, no return, keepdims----" << std::endl;
-        T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
-        using result_type = tensor<value_type_t<T234>, result_shape>;
-        result_type r;
-        alg::Sum<1, true>(t234, r);
         static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -349,270 +284,6 @@ void test_accumulate()
             [&](auto i)
             {
                 assert(get<i>(r) == sum234_axis1[i]);
-            });
-        delete p;
-    }
-
-    {
-        T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-        using result_type = Tensor<value_type_t<T234>, result_shape>;
-        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
-        result_type r(p);
-        alg::Sum<1>(t234, r);
-        std::cout << "----Sum , axis , heap Tensor, no return----" << std::endl;
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(r) == sum234_axis1[i]);
-            });
-        delete p;
-    }
-
-    // any
-    {
-        std::cout << "----any----" << std::endl;
-        auto any = alg::any(bmask);
-        assert(any == true);
-    }
-
-    // any_m
-    {
-        std::cout << "----any_m----" << std::endl;
-        float t[4] = {false, true, true, true};
-        auto any = alg::any_m(t, bmask);
-        assert(any == false);
-    }
-
-    // all
-    {
-        std::cout << "----all----" << std::endl;
-        auto all = alg::all(bmask);
-        assert(all == false);
-
-        bool t0[4] = {true, true, true, true};
-        auto all0 = alg::all(t0);
-        assert(all0 == true);
-    }
-
-    {
-        std::cout << "----any,aixs----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        auto any = alg::any<1>(Booleans);
-        static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(any) == any234_axis1[i]);
-            });
-    }
-
-    {
-        std::cout << "----all,aixs----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        auto all = alg::all<1>(Booleans);
-        static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(all) == all234_axis1[i]);
-            });
-    }
-
-    {
-        std::cout << "----any_m,aixs----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        auto any = alg::any_m<1>(Booleans, bmask);
-        static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(any) == any234_axis1_mask4[i]);
-            });
-    }
-
-    {
-        std::cout << "----all_m,aixs----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        auto all = alg::all_m<1>(Booleans, bmask);
-        static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(all) == all234_axis1_mask4[i]);
-            });
-    }
-
-    {
-        std::cout << "----any,aixs,keepdims----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        auto any = alg::any<1, true>(Booleans);
-        static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 1, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(any) == any234_axis1[i]);
-            });
-    }
-
-    {
-        std::cout << "----all,aixs,keepdims----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        auto all = alg::all<1, true>(Booleans);
-        static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 1, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(all) == all234_axis1[i]);
-            });
-    }
-
-    {
-        std::cout << "----any_m,aixs,keepdims----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        auto any = alg::any_m<1, true>(Booleans, bmask);
-        static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 1, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(any) == any234_axis1_mask4[i]);
-            });
-    }
-
-    {
-        std::cout << "----all_m,aixs,keepdims----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        auto all = alg::all_m<1, true>(Booleans, bmask);
-        static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 1, 4>>);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(all) == all234_axis1_mask4[i]);
-            });
-    }
-
-    // accumulate along axis use heap Tensor no return
-    {
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-        using result_type = Tensor<bool, result_shape>;
-        bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
-        result_type r(p);
-        alg::Any<1>(Booleans, r);
-        std::cout << "----Any, axis , heap Tensor, no return----" << std::endl;
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(r) == any234_axis1[i]);
-            });
-        delete p;
-    }
-
-    {
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-        using result_type = Tensor<bool, result_shape>;
-        bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
-        result_type r(p);
-        alg::All<1>(Booleans, r);
-        std::cout << "----All, axis , heap Tensor, no return----" << std::endl;
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(r) == all234_axis1[i]);
-            });
-        delete p;
-    }
-
-    // accumulate along axis use heap Tensor no return
-    {
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-        using result_type = Tensor<bool, result_shape>;
-        bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
-        result_type r(p);
-        alg::Any_m<1>(Booleans, r, bmask);
-        std::cout << "----Any_m, axis , heap Tensor, no return----" << std::endl;
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(r) == any234_axis1_mask4[i]);
-            });
-        delete p;
-    }
-
-    {
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        views::transformation<T234, decltype(f)> Booleans(m234);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-        using result_type = Tensor<bool, result_shape>;
-        bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
-        result_type r(p);
-        alg::All_m<1>(Booleans, r, bmask);
-        std::cout << "----All_m, axis , heap Tensor, no return----" << std::endl;
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(get<i>(r) == all234_axis1_mask4[i]);
             });
         delete p;
     }

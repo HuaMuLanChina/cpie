@@ -15,6 +15,9 @@
 #include "exp_binaryT.hpp"
 #include "exp_unaryT.hpp"
 #include "exp_transposeT.hpp"
+#include "anyT.hpp"
+#include "allT.hpp"
+#include "sumT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -34,5 +37,8 @@ int main(int argc, char *arg[])
     test_exp_unary();
     test_exp_transpose();
     test_accumulate();
+    test_any();
+    test_all();
+    test_sum();
     test_compiler_macro();
 }

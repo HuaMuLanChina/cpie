@@ -1,4 +1,7 @@
 #include "algorithm/accumulate.hpp"
+#include "algorithm/any.hpp"
+#include "algorithm/all.hpp"
+#include "algorithm/sum.hpp"
 #include "algorithm/broadcasting.hpp"
 #include "algorithm/element_wise.hpp"
 #include "algorithm/distance.hpp"
