@@ -1,3 +1,5 @@
+#include "view_macros.hpp"
+
 namespace cpie
 {
     namespace mpl
@@ -103,6 +105,7 @@ namespace cpie
         } // namespace views
 
         template <typename _TShape, typename _TensorLike>
+            requires(!is_const_v<_TensorLike>)
         constexpr auto reshape(_TensorLike &v)
         {
             return views::make_reshape::template make_view<_TShape>(v);
@@ -127,6 +130,10 @@ namespace cpie
             struct is_const<const_shape_view<T, Tshape>> : std::true_type
             {
             };
+            
+            // CPIE_VIEW_TRAITS_DEFINE((shape_view<_TensorLike, Tshape>), (typename _TensorLike, typename Tshape))
+            // CPIE_VIEW_TRAITS_DEFINE_TYPE_NAME((shape_view<_TensorLike, Tshape>), (typename _TensorLike, typename Tshape), flatten)
+            // CPIE_VIEW_TRAITS_DEFINE_ACCESS_K((shape_view<_TensorLike, Tshape>), (typename _TensorLike, typename Tshape))
 
             template <typename T, typename Tshape>
             struct is_contiguous<shape_view<T, Tshape>> : is_contiguous<T>

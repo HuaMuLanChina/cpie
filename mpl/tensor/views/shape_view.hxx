@@ -58,11 +58,12 @@ namespace cpie
             };
         } // namespace views
 
-        template <typename _TShape, typename _T>
-        constexpr auto reshape(_T &v);
+        template <typename _TShape, typename _TensorLike>
+            requires(!is_const_v<_TensorLike>)
+        constexpr auto reshape(_TensorLike &v);
 
-        template <typename _TShape, typename _T>
-        constexpr auto creshape(const _T &v);
+        template <typename _TShape, typename _TensorLike>
+        constexpr auto creshape(const _TensorLike &v);
 
         namespace traits
         {
@@ -82,7 +83,6 @@ namespace cpie
             template <typename T, typename Tshape, t_dimension... K>
             struct access<const_shape_view<T, Tshape>, K...>;
 
-            
         } // namespace traits
     }
 }

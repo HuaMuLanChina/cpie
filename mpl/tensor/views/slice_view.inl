@@ -126,6 +126,7 @@ namespace cpie
         } // namespace views
 
         template <typename _TslicesList, typename _TensorLike>
+            requires(!is_const_v<_TensorLike>)
         constexpr auto slice(_TensorLike &v)
         {
             return views::make_slice::template make_view<_TslicesList>(v);

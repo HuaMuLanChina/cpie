@@ -4,6 +4,7 @@
 #include "mpl/tensor/identity.hpp"
 #include "mpl/tensor/views/slice_view.hpp"
 #include "mpl/tensor/views/shape_view.hpp"
+#include "mpl/tensor/views/flatten.hpp"
 #include "mpl/tensor/views/expressions/binary.hpp"
 #include "mpl/tensor/views/expressions/unary.hpp"
 #include "mpl/tensor/views/expressions/transformation.hpp"

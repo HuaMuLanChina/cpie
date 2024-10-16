@@ -5,11 +5,11 @@
 #include "mpl/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
 
-#define TRAITS_DECLARE0(X)                 \
+#define TRAITS_DECLARE0(X)                  \
     template <typename T, typename Tslices> \
     struct X<slice_view<T, Tslices>>;
 
-#define TRAITS_DECLARE1(X)                 \
+#define TRAITS_DECLARE1(X)                  \
     template <typename T, typename Tslices> \
     struct X<const_slice_view<T, Tslices>>;
 
@@ -44,11 +44,12 @@ namespace cpie
             };
         } // namespace views
 
-        template <typename _TslicesList, typename _T>
-        constexpr auto slice(_T &v);
+        template <typename _TslicesList, typename _TensorLike>
+            requires(!is_const_v<_TensorLike>)
+        constexpr auto slice(_TensorLike &v);
 
-        template <typename _TslicesList, typename _T>
-        constexpr auto cslice(const _T &v);
+        template <typename _TslicesList, typename _TensorLike>
+        constexpr auto cslice(const _TensorLike &v);
 
         namespace traits
         {
@@ -67,7 +68,7 @@ namespace cpie
 
             template <typename T, typename Tslices, t_dimension... K>
             struct access<const_slice_view<T, Tslices>, K...>;
-            
+
         } // namespace traits
     }
 }
@@ -76,4 +77,4 @@ namespace cpie
 #undef TRAITS_DECLARE1
 #undef TRAITS_DECLARE
 
-#endif//CPIE_MPL_TENSOR_VIEWS_SLICE_VIEW_HXX
+#endif // CPIE_MPL_TENSOR_VIEWS_SLICE_VIEW_HXX
