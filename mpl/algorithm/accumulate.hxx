@@ -43,8 +43,7 @@ namespace cpie
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
             inline constexpr void Accumulate_m(const T &v, Result &r, const Tmask &mask, const I &initial = I{});
-            
-            
+
         }
     }
 }

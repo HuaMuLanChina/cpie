@@ -111,6 +111,7 @@ namespace cpie
             /// @tparam List idx_sequence type
             /// @tparam N
             template <typename List, int N>
+                requires(List::size() > N)
             using remove_nth_t = typename details::RemoveNth<List, N>::type;
 
             template <typename List>

@@ -2,6 +2,8 @@
 #include "algorithm/any.hpp"
 #include "algorithm/all.hpp"
 #include "algorithm/sum.hpp"
+#include "algorithm/max.hpp"
+#include "algorithm/min.hpp"
 #include "algorithm/broadcasting.hpp"
 #include "algorithm/element_wise.hpp"
 #include "algorithm/distance.hpp"

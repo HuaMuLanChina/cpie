@@ -97,7 +97,8 @@ namespace allT_test_data
 void test_all()
 {
     using namespace allT_test_data;
-
+    std::cout << "}-----test_all-----{" << std::endl;
+    
     // all
     {
         std::cout << "----all----" << std::endl;

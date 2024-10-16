@@ -29,5 +29,7 @@ target("cpie-test")
         "test/exp_transposeT.cpp",
         "test/anyT.cpp",
         "test/allT.cpp",
-        "test/sumT.cpp"
+        "test/sumT.cpp",
+        "test/maxT.cpp",
+        "test/minT.cpp"
         )

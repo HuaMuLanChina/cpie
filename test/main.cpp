@@ -18,6 +18,8 @@
 #include "anyT.hpp"
 #include "allT.hpp"
 #include "sumT.hpp"
+#include "maxT.hpp"
+#include "minT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -40,5 +42,7 @@ int main(int argc, char *arg[])
     test_any();
     test_all();
     test_sum();
+    test_max();
+    test_min();
     test_compiler_macro();
 }

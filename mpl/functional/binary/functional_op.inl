@@ -21,6 +21,24 @@ namespace cpie
                 };
 
                 template <typename _Ty>
+                struct max
+                {
+                    _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+                    {
+                        return _Left > _Right ? _Left : _Right;
+                    }
+                };
+
+                template <typename _Ty>
+                struct min
+                {
+                    _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+                    {
+                        return _Left > _Right ? _Right : _Left;
+                    }
+                };
+
+                template <typename _Ty>
                 struct acc_max_format_str_len
                 {
                     _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const

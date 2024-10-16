@@ -99,6 +99,7 @@ void test_accumulate()
 {
     using namespace accumulateT_test_data;
 
+    std::cout << "}-----test_accumulate-----{" << std::endl;
     {
         T2134 t2134(row_major);
         auto sum = alg::accumulate<std::plus>(t2134);

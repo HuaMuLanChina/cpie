@@ -3,23 +3,20 @@
 
 #include "mpl/mpl_common_defines.hpp"
 
-namespace cpie
+namespace cpie::mpl::functional::binary
 {
-    namespace mpl
-    {
-        namespace functional
-        {
-            namespace binary
-            {
-                template <typename _Ty>
-                struct assign;
+    template <typename _Ty>
+    struct assign;
 
-                template <typename _Ty>
-                struct acc_max_format_str_len;
+    template <typename _Ty>
+    struct max;
 
-            } // namespace binary
-        } // namespace functional
-    } // namespace mpl
-} // namespacegeo
+    template <typename _Ty>
+    struct min;
 
-#endif//CPIE_MPL_FUNCTIONAL_BINARY_HXX
+    template <typename _Ty>
+    struct acc_max_format_str_len;
+
+} // namespace cpie::mpl::functional::binary
+
+#endif // CPIE_MPL_FUNCTIONAL_BINARY_HXX

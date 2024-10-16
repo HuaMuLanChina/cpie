@@ -1,0 +1,49 @@
+#include "mpl/functional.hpp"
+
+namespace cpie::mpl::alg
+{
+#pragma region max
+    using namespace cpie::mpl::functional;
+
+    template <typename T>
+    _NODISCARD inline constexpr auto max(const T &v, value_type_t<T> initial)
+    {
+        return accumulate<binary::max>(v, initial);
+    }
+
+    template <size_t axis, bool keepdims, typename T, typename I>
+    _NODISCARD inline constexpr auto max(const T &v, const I &initial)
+    {
+        return accumulate<axis, binary::max, keepdims>(v, initial);
+    }
+
+    template <size_t axis, bool keepdims, typename T, typename Result, typename I>
+        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+    inline constexpr void Max(const T &v, Result &r, const I &initial)
+    {
+        return Accumulate<axis, binary::max, keepdims>(v, r, initial);
+    }
+
+    template <typename T, typename Tmask>
+        requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+    _NODISCARD inline constexpr auto max_m(const T &v, const Tmask &mask, value_type_t<T> initial)
+    {
+        return accumulate_m<binary::max>(v, mask, initial);
+    }
+
+    template <size_t axis, bool keepdims, typename T, typename Tmask, typename I>
+        requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+    _NODISCARD inline constexpr auto max_m(const T &v, const Tmask &mask, const I &initial)
+    {
+        return accumulate_m<axis, binary::max, keepdims>(v, mask, initial);
+    }
+
+    template <size_t axis, bool keepdims, typename T, typename Result, typename Tmask, typename I>
+        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
+                 shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+    inline constexpr void Max_m(const T &v, Result &r, const Tmask &mask, const I &initial)
+    {
+        return Accumulate_m<axis, binary::max, keepdims>(v, r, mask, initial);
+    }
+#pragma endregion // max
+} // namespace cpie::mpl::alg

@@ -29,7 +29,7 @@ namespace cpie::mpl::alg
             using type = shape_idx::set_nth_t<dimension_t<T>, axis, 1>;
         };
 
-        template <typename T, typename BinaryOp, typename Tmask, t_dimension Idx>
+        template <typename T, typename BinaryOpF, typename Tmask, t_dimension Idx>
         struct accumulateT
         {
             using shape = dimension_t<T>;
@@ -37,19 +37,29 @@ namespace cpie::mpl::alg
             using broad_casting_shape = shape_idx::broadcasting_shape_t<shape, mask_shape>;
             using sel = shape_idx::map_linear_2_select_t<shape, Idx>;
             using msel = shape_idx::broadcasting_correspondence_t<mask_shape, shape, sel>;
-            inline static constexpr auto result(const T &v, const Tmask &mask, const value_type_t<T> &initial)
+            inline static constexpr auto result(const T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
-                return get<msel>(mask) ? BinaryOp{}(get<Idx>(v), accumulateT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial)) : accumulateT<T, BinaryOp, Tmask, Idx - 1>::result(v, mask, initial);
+                return get<msel>(mask) ? op(get<Idx>(v), accumulateT<T, BinaryOpF, Tmask, Idx - 1>::result(v, op, mask, initial)) : accumulateT<T, BinaryOpF, Tmask, Idx - 1>::result(v, op, mask, initial);
+            }
+
+            inline static constexpr auto result(const T &v, BinaryOpF op, const value_type_t<T> &initial)
+            {
+                return op(get<Idx>(v), accumulateT<T, BinaryOpF, Tmask, Idx - 1>::result(v, op, initial));
             }
         };
 
-        template <typename T, typename BinaryOp, typename Tmask>
-        struct accumulateT<T, BinaryOp, Tmask, 0>
+        template <typename T, typename BinaryOpF, typename Tmask>
+        struct accumulateT<T, BinaryOpF, Tmask, 0>
         {
             using shape = dimension_t<T>;
-            inline static constexpr auto result(const T &v, const Tmask &mask, const value_type_t<T> &initial)
+            inline static constexpr auto result(const T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
-                return get<0>(mask) ? BinaryOp{}(get<0>(v), initial) : initial;
+                return get<0>(mask) ? op(get<0>(v), initial) : initial;
+            }
+
+            inline static constexpr auto result(const T &v, BinaryOpF op, const value_type_t<T> &initial)
+            {
+                return op(get<0>(v), initial);
             }
         };
 
@@ -65,58 +75,69 @@ namespace cpie::mpl::alg
                 if constexpr (std::is_same_v<Tmask, bool>)
                 {
                     if (mask)
-                        utls::for_shape_i<for_shape>(
-                            [&](auto... i)
-                            {
-                                utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
-                                    [&](auto j)
-                                    {
-                                        using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
-                                        using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
-                                        auto cview_slc = cslice<slices>(v);
-                                        auto result_slc = slice<rslices>(r);
-                                        inplace_element_wise_op<BinaryOp>(result_slc, cview_slc);
-                                    });
-                            });
+                        _apply(v, r, initial);
                 }
                 else
                 {
-                    utls::for_shape_i<for_shape>(
-                        [&](auto... i)
-                        {
-                            utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
-                                [&](auto j)
-                                {
-                                    using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
-                                    using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - sizeof...(i) - 1>;
-
-                                    using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
-
-                                    using mask_shape = dimension_t<Tmask>;
-                                    using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
-                                    using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - sizeof...(i) - 1>;
-                                    using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i..., j>>;
-                                    using mask_slice = views::shape_slc::lranges_from_select<padding_mask_shape, mask_select>;
-                                    // std::cout << type_name<mapping_shape> << type_name<shape_idx::select<i..., j>>  << type_name<padding_mask_shape> << type_name<mapping_mask_shape> << type_name<mask_select> << std::endl;
-                                    auto cview_slc = cslice<slices>(v);
-                                    auto padding_mask = creshape<padding_mask_shape>(mask);
-                                    auto mask_slc = cslice<mask_slice>(padding_mask);
-                                    auto result_slc = slice<rslices>(r);
-                                    inplace_element_wise_mop<BinaryOp>(result_slc, cview_slc, mask_slc);
-                                });
-                        });
+                    _apply(v, mask, r, initial);
                 }
+            }
+
+            inline static constexpr void _apply(const T &v, const Tmask &mask, R &r, const I &initial)
+            {
+                utls::for_shape_i<for_shape>(
+                    [&](auto... i)
+                    {
+                        utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
+                            [&](auto j)
+                            {
+                                using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
+                                using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - sizeof...(i) - 1>;
+
+                                using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
+
+                                using mask_shape = dimension_t<Tmask>;
+                                using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
+                                using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - sizeof...(i) - 1>;
+                                using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i..., j>>;
+                                using mask_slice = views::shape_slc::lranges_from_select<padding_mask_shape, mask_select>;
+                                // std::cout << type_name<mapping_shape> << type_name<shape_idx::select<i..., j>>  << type_name<padding_mask_shape> << type_name<mapping_mask_shape> << type_name<mask_select> << std::endl;
+                                auto cview_slc = cslice<slices>(v);
+                                auto padding_mask = creshape<padding_mask_shape>(mask);
+                                auto mask_slc = cslice<mask_slice>(padding_mask);
+                                auto result_slc = slice<rslices>(r);
+                                inplace_element_wise_mop<BinaryOp>(result_slc, cview_slc, mask_slc);
+                            });
+                    });
+            }
+
+            inline static constexpr void _apply(const T &v, R &r, const I &initial)
+            {
+                utls::for_shape_i<for_shape>(
+                    [&](auto... i)
+                    {
+                        utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
+                            [&](auto j)
+                            {
+                                using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
+                                using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
+                                auto cview_slc = cslice<slices>(v);
+                                auto result_slc = slice<rslices>(r);
+                                inplace_element_wise_op<BinaryOp>(result_slc, cview_slc);
+                            });
+                    });
             }
         };
     } // namespace details
 #pragma region accumulate
+
     // template <template <typename> class BinaryOp, typename T>
     template <template <typename> class BinaryOp, typename T>
     _NODISCARD inline constexpr auto accumulate(const T &v, value_type_t<T> initial)
     {
         using Op = BinaryOp<value_type_t<T>>;
         using shape = dimension_t<T>;
-        return details::accumulateT<T, Op, bool, shape_idx::prod_v<shape> - 1>::result(v, true, initial);
+        return details::accumulateT<T, Op, bool, shape_idx::prod_v<shape> - 1>::result(v, Op{}, true, initial);
     }
 
     // template <template <typename> class BinaryOp, size_t axis, typename T, typename I>
@@ -144,7 +165,7 @@ namespace cpie::mpl::alg
     {
         using Op = BinaryOp<value_type_t<T>>;
         using shape = dimension_t<T>;
-        return details::accumulateT<T, Op, Tmask, shape_idx::prod_v<shape> - 1>::result(v, mask, initial);
+        return details::accumulateT<T, Op, Tmask, shape_idx::prod_v<shape> - 1>::result(v, Op{}, mask, initial);
     }
 
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename Tmask, typename I>

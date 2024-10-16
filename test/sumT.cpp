@@ -98,6 +98,8 @@ void test_sum()
 {
     using namespace sumT_test_data;
     
+    std::cout << "}-----test_sum-----{" << std::endl;
+    
     {
         T2134 t2134(row_major);
         auto sum = alg::sum(t2134);
@@ -175,6 +177,61 @@ void test_sum()
             [&](auto i)
             {
                 assert(get<i>(r) == sum234_axis1[i]);
+            });
+        delete p;
+    }
+
+    {
+        std::cout << "----sum_m----" << std::endl;
+        float test[4] = {2,13,4,6};
+        bool mask[4] = {true,false,true,true};
+        auto sum = alg::sum_m(test, mask);
+        assert(sum == 2+4+6);
+    }
+
+    {
+        std::cout << "----sum_m, initial----" << std::endl;
+        float test[4] = {2,13,4,6};
+        bool mask[4] = {true,false,true,true};
+        auto sum = alg::sum_m(test, mask, 8);
+        assert(sum == 2+4+6+8);
+    }
+
+    {
+        std::cout << "----sum_m,aixs----" << std::endl;
+        T234 t234(row_major);
+        auto sum = alg::sum_m<1>(t234, bmask);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis1_mask4[i]);
+            });
+    }
+
+    {
+        std::cout << "----sum_m,aixs,keepdims----" << std::endl;
+        T234 t234(row_major);
+        auto sum = alg::sum_m<1, true>(t234, bmask);
+        static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis1_mask4[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_type = Tensor<float, result_shape>;
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
+        result_type r(p);
+        alg::Sum_m<1>(t234, r, bmask);
+        std::cout << "----Sum_m, axis , heap Tensor, no return----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis1_mask4[i]);
             });
         delete p;
     }

@@ -97,6 +97,7 @@ namespace anyT_test_data
 void test_any()
 {
     using namespace anyT_test_data;
+    std::cout << "}-----test_any-----{" << std::endl;
 
     // any
     {
