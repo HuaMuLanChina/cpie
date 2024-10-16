@@ -24,14 +24,14 @@ namespace minT_test_data
     #array([ 0,  1,  2,  3, 55, 55, 55, 55])
     */
     static const float min234_axis1[8] = {0, 1, 2, 3, 100, 101, 102, 103};
-    static const float min234_axis1_initial55[8] = {0,  1,  2,  3, 55, 55, 55, 55};
+    static const float min234_axis1_initial55[8] = {0, 1, 2, 3, 55, 55, 55, 55};
 
     /*
     np.min initial is scalar
     tensor not support by numpy
     */
-    static const float initial_vars[4] = {100,99,120,88};
-    static const float min234_axis1_initial_vars[8] = {0,  1,  2,  3, 100, 99, 102, 88};
+    static const float initial_vars[4] = {100, 99, 120, 88};
+    static const float min234_axis1_initial_vars[8] = {0, 1, 2, 3, 100, 99, 102, 88};
 
     static const bool bmask[4] = {true, false, false, false};
 
@@ -41,7 +41,7 @@ namespace minT_test_data
     np.min(row_major,axis=1,where=bmask,initial=100).flatten()
     #array([   0, 100, 100, 100, 100, 100, 100, 100])
     */
-    static const float min234_axis1_mask4[8] = {0, 100, 100, 100, 100, 100, 100, 100};
+    static const float min234_axis1_mask4_initial100[8] = {0, 100, 100, 100, 100, 100, 100, 100};
 
     using T2134 = tensor<float, shape_idx::shape<2, 1, 3, 4>>;
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
@@ -99,115 +99,115 @@ void test_min()
             });
     }
 
-    // {
-    //     std::cout << "----min , axis, keepdims----" << std::endl;
-    //     T234 t234(row_major);
-    //     auto min = alg::min<1, true>(t234);
-    //     static_assert(std::is_same_v<dimension_t<decltype(min)>, shape_idx::shape<2, 1, 4>>);
-    //     utls::for_range_i<8>(
-    //         [&](auto i)
-    //         {
-    //             assert(get<i>(min) == min234_axis1[i]);
-    //         });
-    // }
+    {
+        std::cout << "----min , axis, keepdims----" << std::endl;
+        T234 t234(row_major);
+        auto min = alg::min<1, true>(t234, 999);
+        static_assert(std::is_same_v<dimension_t<decltype(min)>, shape_idx::shape<2, 1, 4>>);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(min) == min234_axis1[i]);
+            });
+    }
 
-    // {
-    //     T234 t234(row_major);
-    //     using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-    //     using result_type = tensor<value_type_t<T234>, result_shape>;
-    //     result_type r;
-    //     alg::Min<1>(t234, r);
-    //     std::cout << "----Min , axis ,no return----" << std::endl;
-    //     utls::for_range_i<8>(
-    //         [&](auto i)
-    //         {
-    //             assert(get<i>(r) == min234_axis1[i]);
-    //         });
-    // }
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Min<1>(t234, r, 999);
+        std::cout << "----Min , axis ,no return----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == min234_axis1[i]);
+            });
+    }
 
-    // {
-    //     std::cout << "----Min , axis, no return, keepdims----" << std::endl;
-    //     T234 t234(row_major);
-    //     using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
-    //     using result_type = tensor<value_type_t<T234>, result_shape>;
-    //     result_type r;
-    //     alg::Min<1, true>(t234, r);
-    //     static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
-    //     utls::for_range_i<8>(
-    //         [&](auto i)
-    //         {
-    //             assert(get<i>(r) == min234_axis1[i]);
-    //         });
-    // }
+    {
+        std::cout << "----Min , axis, no return, keepdims----" << std::endl;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Min<1, true>(t234, r, 999);
+        static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == min234_axis1[i]);
+            });
+    }
 
-    // {
-    //     T234 t234(row_major);
-    //     using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-    //     using result_type = Tensor<value_type_t<T234>, result_shape>;
-    //     float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
-    //     result_type r(p);
-    //     alg::Min<1>(t234, r);
-    //     std::cout << "----Min , axis , heap Tensor, no return----" << std::endl;
-    //     utls::for_range_i<8>(
-    //         [&](auto i)
-    //         {
-    //             assert(get<i>(r) == min234_axis1[i]);
-    //         });
-    //     delete p;
-    // }
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_type = Tensor<value_type_t<T234>, result_shape>;
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
+        result_type r(p);
+        alg::Min<1>(t234, r, 999);
+        std::cout << "----Min , axis , heap Tensor, no return----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == min234_axis1[i]);
+            });
+        delete p;
+    }
 
-    // {
-    //     std::cout << "----min_m----" << std::endl;
-    //     float test[4] = {2,13,4,6};
-    //     bool mask[4] = {true,false,true,true};
-    //     auto min = alg::min_m(test, mask);
-    //     assert(min == 6);
-    // }
+    {
+        std::cout << "----min_m----" << std::endl;
+        float test[4] = {2, 13, 4, 6};
+        bool mask[4] = {true, false, true, true};
+        auto min = alg::min_m(test, mask, 9);
+        assert(min == 2);
+    }
 
-    // {
-    //     std::cout << "----min_m, initial----" << std::endl;
-    //     float test[4] = {2,13,4,6};
-    //     bool mask[4] = {true,false,true,true};
-    //     auto min = alg::min_m(test, mask, 8);
-    //     assert(min == 8);
-    // }
+    {
+        std::cout << "----min_m, initial----" << std::endl;
+        float test[4] = {2, 13, 4, 6};
+        bool mask[4] = {false, true, false, false};
+        auto min = alg::min_m(test, mask, 8);
+        assert(min == 8);
+    }
 
-    // {
-    //     std::cout << "----min_m,aixs----" << std::endl;
-    //     T234 t234(row_major);
-    //     auto min = alg::min_m<1>(t234, bmask);
-    //     utls::for_range_i<8>(
-    //         [&](auto i)
-    //         {
-    //             assert(get<i>(min) == min234_axis1_mask4[i]);
-    //         });
-    // }
+    {
+        std::cout << "----min_m,aixs----" << std::endl;
+        T234 t234(row_major);
+        auto min = alg::min_m<1>(t234, bmask, 100);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(min) == min234_axis1_mask4_initial100[i]);
+            });
+    }
 
-    // {
-    //     std::cout << "----min_m,aixs,keepdims----" << std::endl;
-    //     T234 t234(row_major);
-    //     auto min = alg::min_m<1, true>(t234, bmask);
-    //     static_assert(std::is_same_v<dimension_t<decltype(min)>, shape_idx::shape<2, 1, 4>>);
-    //     utls::for_range_i<8>(
-    //         [&](auto i)
-    //         {
-    //             assert(get<i>(min) == min234_axis1_mask4[i]);
-    //         });
-    // }
+    {
+        std::cout << "----min_m,aixs,keepdims----" << std::endl;
+        T234 t234(row_major);
+        auto min = alg::min_m<1, true>(t234, bmask, 100);
+        static_assert(std::is_same_v<dimension_t<decltype(min)>, shape_idx::shape<2, 1, 4>>);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(min) == min234_axis1_mask4_initial100[i]);
+            });
+    }
 
-    // {
-    //     T234 t234(row_major);
-    //     using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-    //     using result_type = Tensor<float, result_shape>;
-    //     float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
-    //     result_type r(p);
-    //     alg::Min_m<1>(t234, r, bmask);
-    //     std::cout << "----Min_m, axis , heap Tensor, no return----" << std::endl;
-    //     utls::for_range_i<8>(
-    //         [&](auto i)
-    //         {
-    //             assert(get<i>(r) == min234_axis1_mask4[i]);
-    //         });
-    //     delete p;
-    // }
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_type = Tensor<float, result_shape>;
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
+        result_type r(p);
+        alg::Min_m<1>(t234, r, bmask, 100);
+        std::cout << "----Min_m, axis , heap Tensor, no return----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == min234_axis1_mask4_initial100[i]);
+            });
+        delete p;
+    }
 }
