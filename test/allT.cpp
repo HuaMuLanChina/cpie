@@ -104,7 +104,9 @@ void test_all()
         std::cout << "----all----" << std::endl;
         auto all = alg::all(bmask);
         assert(all == false);
+    }
 
+    {
         bool t0[4] = {true, true, true, true};
         auto all0 = alg::all(t0);
         assert(all0 == true);

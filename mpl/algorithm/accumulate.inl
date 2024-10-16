@@ -5,6 +5,7 @@
 #include "mpl/utls/for_range_i.hxx"
 #include "mpl/utls/for_shape_i.hpp"
 #include "mpl/algorithm/element_wise.hpp"
+#include "mpl/algorithm/broadcasting.hpp"
 #include "mpl/functional/binary/functional_op.hpp"
 #include "mpl/slice.hpp"
 
@@ -71,7 +72,7 @@ namespace cpie::mpl::alg
             using for_shape = std::conditional_t<axis == 0, shape_idx::shape<1>, shape_idx::nfront_t<shape, axis>>;
             inline static constexpr void apply(const T &v, const Tmask &mask, R &r, const I &initial)
             {
-                inplace_element_wise_op<functional::binary::assign>(r, initial);
+                inplace_shape_broadcasting_op<functional::binary::assign>(r, initial);
                 if constexpr (std::is_same_v<Tmask, bool>)
                 {
                     if (mask)
@@ -142,6 +143,7 @@ namespace cpie::mpl::alg
 
     // template <template <typename> class BinaryOp, size_t axis, typename T, typename I>
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename I>
+        requires(shape_idx::is_shape_broadcasting_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>>)
     _NODISCARD inline constexpr auto accumulate(const T &v, const I &initial)
     {
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
@@ -152,7 +154,8 @@ namespace cpie::mpl::alg
     }
 
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename Result, typename I>
-        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
+                 shape_idx::is_shape_broadcasting_v<dimension_t<Result>, dimension_t<I>>)
     inline constexpr void Accumulate(const T &v, Result &r, const I &initial)
     {
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
@@ -169,7 +172,8 @@ namespace cpie::mpl::alg
     }
 
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename Tmask, typename I>
-        requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+        requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>> &&
+                 shape_idx::is_shape_broadcasting_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>>)
     inline constexpr auto accumulate_m(const T &v, const Tmask &mask, const I &initial)
     {
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
@@ -181,7 +185,8 @@ namespace cpie::mpl::alg
 
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename Result, typename Tmask, typename I>
         requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
-                 shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+                 shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>> &&
+                 shape_idx::is_shape_broadcasting_v<dimension_t<Result>, dimension_t<I>>)
     inline constexpr void Accumulate_m(const T &v, Result &r, const Tmask &mask, const I &initial)
     {
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;

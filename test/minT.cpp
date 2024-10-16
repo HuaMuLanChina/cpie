@@ -18,11 +18,21 @@ namespace minT_test_data
 
     /* python:
     row_major = row_major.reshape(2,3,4)
-    np.min(row_major,axis=1).flatten()
+    np.min(row_major,axis=1,initial=999).flatten()
     #array([ 0,   1,   2,   3, 100, 101, 102, 103])
+    np.min(row_major,axis=1,initial=55).flatten()
+    #array([ 0,  1,  2,  3, 55, 55, 55, 55])
     */
-    static const float min234_axis1[8] = {0,   1,   2,   3, 100, 101, 102, 103};
-    
+    static const float min234_axis1[8] = {0, 1, 2, 3, 100, 101, 102, 103};
+    static const float min234_axis1_initial55[8] = {0,  1,  2,  3, 55, 55, 55, 55};
+
+    /*
+    np.min initial is scalar
+    tensor not support by numpy
+    */
+    static const float initial_vars[4] = {100,99,120,88};
+    static const float min234_axis1_initial_vars[8] = {0,  1,  2,  3, 100, 99, 102, 88};
+
     static const bool bmask[4] = {true, false, false, false};
 
     /* python:
@@ -31,7 +41,7 @@ namespace minT_test_data
     np.min(row_major,axis=1,where=bmask,initial=100).flatten()
     #array([   0, 100, 100, 100, 100, 100, 100, 100])
     */
-    static const float min234_axis1_mask4[8] = {  0, 100, 100, 100, 100, 100, 100, 100};
+    static const float min234_axis1_mask4[8] = {0, 100, 100, 100, 100, 100, 100, 100};
 
     using T2134 = tensor<float, shape_idx::shape<2, 1, 3, 4>>;
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
@@ -41,32 +51,53 @@ namespace minT_test_data
 void test_min()
 {
     using namespace minT_test_data;
-    
+
     std::cout << "}-----test_min-----{" << std::endl;
     {
         T2134 t2134(row_major);
-        auto min_ = alg::min(t2134);
+        auto min_ = alg::min(t2134, 999);
         assert(min_ == 0);
     }
 
-    // {
-    //     std::cout << "----min----" << std::endl;
-    //     float test[4] = {2,13,4,6};
-    //     auto min = alg::min(test);
-    //     assert(min == 13);
-    // }
+    {
+        std::cout << "----min----" << std::endl;
+        float test[4] = {2, 13, 4, 6};
+        auto min = alg::min(test, 999);
+        assert(min == 2);
+    }
 
-    // // accumulate along axis
-    // {
-    //     T234 t234(row_major);
-    //     auto min = alg::min<1>(t234);
-    //     std::cout << "----min,axis----" << std::endl;
-    //     utls::for_range_i<8>(
-    //         [&](auto i)
-    //         {
-    //             assert(get<i>(min) == min234_axis1[i]);
-    //         });
-    // }
+    {
+        T234 t234(row_major);
+        auto min = alg::min<1>(t234, 999);
+        std::cout << "----min,axis----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(min) == min234_axis1[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto min = alg::min<1>(t234, 55);
+        std::cout << "----min,axis,initial55----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(min) == min234_axis1_initial55[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto min = alg::min<1>(t234, initial_vars);
+        std::cout << "----min,axis,initial vars----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(min) == min234_axis1_initial_vars[i]);
+            });
+    }
 
     // {
     //     std::cout << "----min , axis, keepdims----" << std::endl;
