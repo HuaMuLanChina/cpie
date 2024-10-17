@@ -1,4 +1,5 @@
 #include "mpl/utls/shape_format.hpp"
+#include "../view_macros.hpp"
 namespace cpie::mpl
 {
     namespace views
@@ -54,61 +55,63 @@ namespace cpie::mpl
     {
         using namespace views;
 
-        template <typename T, typename F>
-        struct is_const<transformation<T, F>> : std::true_type
+        template <typename _TensorLike, typename F>
+        struct is_contiguous<transformation<_TensorLike, F>> : std::false_type
         {
         };
 
-        template <typename T, typename F>
-        struct is_contiguous<transformation<T, F>> : std::false_type
-        {
-        };
+        CPIE_EXP_TRAITS_DEFINE_KS_T2(transformation, _TensorLike, F, transformation)
 
-        template <typename T, typename F>
-        struct is_view<transformation<T, F>> : std::true_type
-        {
-        };
+        // template <typename T, typename F>
+        // struct is_const<transformation<T, F>> : std::true_type
+        // {
+        // };
 
-        template <typename T, typename F>
-        struct dimension<transformation<T, F>>
-        {
-            using type = transformation<T, F>::shape;
-        };
+        // template <typename T, typename F>
+        // struct is_view<transformation<T, F>> : std::true_type
+        // {
+        // };
 
-        template <typename T, typename F, t_dimension... K>
-        struct access<transformation<T, F>, K...>
-        {
-            static constexpr decltype(auto) get(const transformation<T, F> &p)
-            {
-                return p.template get<K...>();
-            }
-        };
+        // template <typename T, typename F>
+        // struct dimension<transformation<T, F>>
+        // {
+        //     using type = transformation<T, F>::shape;
+        // };
 
-        template <typename T, typename F>
-        struct value_type<transformation<T, F>>
-        {
-            using type = transformation<T, F>::value_type;
-        };
+        // template <typename T, typename F, t_dimension... K>
+        // struct access<transformation<T, F>, K...>
+        // {
+        //     static constexpr decltype(auto) get(const transformation<T, F> &p)
+        //     {
+        //         return p.template get<K...>();
+        //     }
+        // };
 
-        template <typename T, typename F>
-        struct type_name<transformation<T, F>>
-        {
-            inline constexpr static const std::string name()
-            {
-                const std::string a = type_name<typename transformation<T, F>::shape>::name();
-                const std::string b = a + type_name<value_type_t<T>>::name();
-                const std::string c = "transformation:" + b;
-                return c;
-            }
-        };
+        // template <typename T, typename F>
+        // struct value_type<transformation<T, F>>
+        // {
+        //     using type = transformation<T, F>::value_type;
+        // };
 
-        template <typename T, typename F>
-        struct repr<transformation<T, F>>
-        {
-            constexpr static std::string str(const transformation<T, F> &v)
-            {
-                return utls::shape_format(v);
-            }
-        };
+        // template <typename T, typename F>
+        // struct type_name<transformation<T, F>>
+        // {
+        //     inline constexpr static const std::string name()
+        //     {
+        //         const std::string a = type_name<typename transformation<T, F>::shape>::name();
+        //         const std::string b = a + type_name<value_type_t<T>>::name();
+        //         const std::string c = "transformation:" + b;
+        //         return c;
+        //     }
+        // };
+
+        // template <typename T, typename F>
+        // struct repr<transformation<T, F>>
+        // {
+        //     constexpr static std::string str(const transformation<T, F> &v)
+        //     {
+        //         return utls::shape_format(v);
+        //     }
+        // };
     }
 } // namespace cpie::mpl

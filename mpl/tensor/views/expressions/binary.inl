@@ -1,5 +1,6 @@
 #include "mpl/shape.hpp"
 #include "mpl/utls/shape_format.hpp"
+#include "../view_macros.hpp"
 
 namespace cpie::mpl
 {
@@ -66,60 +67,62 @@ namespace cpie::mpl
     namespace traits
     {
         template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        struct is_const<binary<_TensorLike0, _TensorLike1, _BinaryOp>> : std::true_type
-        {
-        };
-
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
         struct is_contiguous<binary<_TensorLike0, _TensorLike1, _BinaryOp>> : std::false_type
         {
         };
 
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        struct is_view<binary<_TensorLike0, _TensorLike1, _BinaryOp>> : std::true_type
-        {
-        };
+        CPIE_EXP_TRAITS_DEFINE_KS_T3(binary, _TensorLike0, _TensorLike1, _BinaryOp, binary)
 
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        struct dimension<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
-        {
-            using type = binary<_TensorLike0, _TensorLike1, _BinaryOp>::shape;
-        };
+        // template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        // struct is_const<binary<_TensorLike0, _TensorLike1, _BinaryOp>> : std::true_type
+        // {
+        // };
 
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        struct value_type<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
-        {
-            using type = binary<_TensorLike0, _TensorLike1, _BinaryOp>::value_type;
-        };
+        // template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        // struct is_view<binary<_TensorLike0, _TensorLike1, _BinaryOp>> : std::true_type
+        // {
+        // };
 
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        struct type_name<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
-        {
-            inline constexpr static const std::string name()
-            {
-                const std::string a = type_name<typename binary<_TensorLike0, _TensorLike1, _BinaryOp>::shape>::name();
-                const std::string b = a + type_name<typename binary<_TensorLike0, _TensorLike1, _BinaryOp>::value_type>::name();
-                const std::string c = "binary:" + b;
-                return c;
-            }
-        };
+        // template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        // struct dimension<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
+        // {
+        //     using type = binary<_TensorLike0, _TensorLike1, _BinaryOp>::shape;
+        // };
 
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        struct repr<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
-        {
-            constexpr static std::string str(const binary<_TensorLike0, _TensorLike1, _BinaryOp> &v)
-            {
-                return utls::shape_format(v);
-            }
-        };
+        // template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        // struct value_type<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
+        // {
+        //     using type = binary<_TensorLike0, _TensorLike1, _BinaryOp>::value_type;
+        // };
 
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp, t_dimension... K>
-        struct access<binary<_TensorLike0, _TensorLike1, _BinaryOp>, K...>
-        {
-            static constexpr decltype(auto) get(const binary<_TensorLike0, _TensorLike1, _BinaryOp> &p)
-            {
-                return p.template get<K...>();
-            }
-        };
+        // template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        // struct type_name<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
+        // {
+        //     inline constexpr static const std::string name()
+        //     {
+        //         const std::string a = type_name<typename binary<_TensorLike0, _TensorLike1, _BinaryOp>::shape>::name();
+        //         const std::string b = a + type_name<typename binary<_TensorLike0, _TensorLike1, _BinaryOp>::value_type>::name();
+        //         const std::string c = "binary:" + b;
+        //         return c;
+        //     }
+        // };
+
+        // template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        // struct repr<binary<_TensorLike0, _TensorLike1, _BinaryOp>>
+        // {
+        //     constexpr static std::string str(const binary<_TensorLike0, _TensorLike1, _BinaryOp> &v)
+        //     {
+        //         return utls::shape_format(v);
+        //     }
+        // };
+
+        // template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp, t_dimension... K>
+        // struct access<binary<_TensorLike0, _TensorLike1, _BinaryOp>, K...>
+        // {
+        //     static constexpr decltype(auto) get(const binary<_TensorLike0, _TensorLike1, _BinaryOp> &p)
+        //     {
+        //         return p.template get<K...>();
+        //     }
+        // };
     } // namespace traits
 } // namespace cpie::mpl

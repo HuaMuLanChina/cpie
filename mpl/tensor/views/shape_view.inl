@@ -121,130 +121,128 @@ namespace cpie
         {
             using namespace views;
 
-            template <typename T, typename Tshape>
-            struct is_const<shape_view<T, Tshape>> : std::false_type
-            {
-            };
+            // template <typename T, typename Tshape>
+            // struct is_const<shape_view<T, Tshape>> : std::false_type
+            // {
+            // };
 
-            template <typename T, typename Tshape>
-            struct is_const<const_shape_view<T, Tshape>> : std::true_type
-            {
-            };
+            // template <typename T, typename Tshape>
+            // struct is_const<const_shape_view<T, Tshape>> : std::true_type
+            // {
+            // };
             
-            // CPIE_VIEW_TRAITS_DEFINE((shape_view<_TensorLike, Tshape>), (typename _TensorLike, typename Tshape))
-            // CPIE_VIEW_TRAITS_DEFINE_TYPE_NAME((shape_view<_TensorLike, Tshape>), (typename _TensorLike, typename Tshape), flatten)
-            // CPIE_VIEW_TRAITS_DEFINE_ACCESS_K((shape_view<_TensorLike, Tshape>), (typename _TensorLike, typename Tshape))
-
-            template <typename T, typename Tshape>
-            struct is_contiguous<shape_view<T, Tshape>> : is_contiguous<T>
+            template <typename _TensorLike, typename Tshape>
+            struct is_contiguous<shape_view<_TensorLike, Tshape>> : is_contiguous<_TensorLike>
             {
             };
 
-            template <typename T, typename Tshape>
-            struct is_contiguous<const_shape_view<T, Tshape>> : is_contiguous<T>
+            template <typename _TensorLike, typename Tshape>
+            struct is_contiguous<const_shape_view<_TensorLike, Tshape>> : is_contiguous<_TensorLike>
             {
             };
 
-            template <typename T, typename Tshape>
-            struct is_view<shape_view<T, Tshape>> : std::true_type
-            {
-            };
+            CPIE_VIEW_TRAITS_DEFINE_KS_T2(shape_view, _TensorLike, Tshape, reshape)
 
-            template <typename T, typename Tshape>
-            struct is_view<const_shape_view<T, Tshape>> : std::true_type
-            {
-            };
+            // template <typename T, typename Tshape>
+            // struct is_view<shape_view<T, Tshape>> : std::true_type
+            // {
+            // };
 
-            template <typename T, typename Tshape>
-            struct dimension<shape_view<T, Tshape>>
-            {
-                using type = Tshape;
-            };
+            // template <typename T, typename Tshape>
+            // struct is_view<const_shape_view<T, Tshape>> : std::true_type
+            // {
+            // };
 
-            template <typename T, typename Tshape>
-            struct dimension<const_shape_view<T, Tshape>>
-            {
-                using type = Tshape;
-            };
+            // template <typename T, typename Tshape>
+            // struct dimension<shape_view<T, Tshape>>
+            // {
+            //     using type = Tshape;
+            // };
 
-            template <typename T, typename Tshape, t_dimension... K>
-            struct access<shape_view<T, Tshape>, K...>
-            {
-                static constexpr decltype(auto) get(const shape_view<T, Tshape> &p)
-                {
-                    return p.template get<K...>();
-                }
+            // template <typename T, typename Tshape>
+            // struct dimension<const_shape_view<T, Tshape>>
+            // {
+            //     using type = Tshape;
+            // };
 
-                static void set(shape_view<T, Tshape> &p, const value_type_t<T> &v)
-                {
-                    p.template set<K...>(v);
-                }
-            };
+            // template <typename T, typename Tshape, t_dimension... K>
+            // struct access<shape_view<T, Tshape>, K...>
+            // {
+            //     static constexpr decltype(auto) get(const shape_view<T, Tshape> &p)
+            //     {
+            //         return p.template get<K...>();
+            //     }
 
-            template <typename T, typename Tshape, t_dimension... K>
-            struct access<const_shape_view<T, Tshape>, K...>
-            {
-                static constexpr decltype(auto) get(const const_shape_view<T, Tshape> &p)
-                {
-                    return p.template get<K...>();
-                }
-            };
+            //     static void set(shape_view<T, Tshape> &p, const value_type_t<T> &v)
+            //     {
+            //         p.template set<K...>(v);
+            //     }
+            // };
 
-            template <typename T, typename Tshape>
-            struct value_type<shape_view<T, Tshape>>
-            {
-                using type = value_type_t<T>;
-            };
+            // template <typename T, typename Tshape, t_dimension... K>
+            // struct access<const_shape_view<T, Tshape>, K...>
+            // {
+            //     static constexpr decltype(auto) get(const const_shape_view<T, Tshape> &p)
+            //     {
+            //         return p.template get<K...>();
+            //     }
+            // };
 
-            template <typename T, typename Tshape>
-            struct value_type<const_shape_view<T, Tshape>>
-            {
-                using type = value_type_t<T>;
-            };
+            // template <typename T, typename Tshape>
+            // struct value_type<shape_view<T, Tshape>>
+            // {
+            //     using type = value_type_t<T>;
+            // };
 
-            template <typename T, typename Tshape>
-            struct type_name<shape_view<T, Tshape>>
-            {
-                inline constexpr static const std::string name()
-                {
-                    const std::string a = type_name<Tshape>::name();
-                    const std::string b = a + type_name<value_type_t<T>>::name();
-                    const std::string c = "reshape:" + b;
-                    // type_name<value_type>::name() 必须返回const 否则会“堆分配的内存”
-                    return c;
-                }
-            };
+            // template <typename T, typename Tshape>
+            // struct value_type<const_shape_view<T, Tshape>>
+            // {
+            //     using type = value_type_t<T>;
+            // };
 
-            template <typename T, typename Tshape>
-            struct type_name<const_shape_view<T, Tshape>>
-            {
-                inline constexpr static const std::string name()
-                {
-                    const std::string a = type_name<Tshape>::name();
-                    const std::string b = a + type_name<value_type_t<T>>::name();
-                    const std::string c = "creshape:" + b;
-                    // type_name<value_type>::name() 必须返回const 否则会“堆分配的内存”
-                    return c;
-                }
-            };
+            // template <typename T, typename Tshape>
+            // struct type_name<shape_view<T, Tshape>>
+            // {
+            //     inline constexpr static const std::string name()
+            //     {
+            //         const std::string a = type_name<Tshape>::name();
+            //         const std::string b = a + type_name<value_type_t<T>>::name();
+            //         const std::string c = "reshape:" + b;
+            //         // type_name<value_type>::name() 必须返回const 否则会“堆分配的内存”
+            //         return c;
+            //     }
+            // };
 
-            template <typename T, typename Tshape>
-            struct repr<shape_view<T, Tshape>>
-            {
-                constexpr static std::string str(const shape_view<T, Tshape> &v)
-                {
-                    return utls::shape_format(v);
-                }
-            };
+            // template <typename T, typename Tshape>
+            // struct type_name<const_shape_view<T, Tshape>>
+            // {
+            //     inline constexpr static const std::string name()
+            //     {
+            //         const std::string a = type_name<Tshape>::name();
+            //         const std::string b = a + type_name<value_type_t<T>>::name();
+            //         const std::string c = "creshape:" + b;
+            //         // type_name<value_type>::name() 必须返回const 否则会“堆分配的内存”
+            //         return c;
+            //     }
+            // };
 
-            template <typename T, typename Tshape>
-            struct repr<const_shape_view<T, Tshape>>
-            {
-                constexpr static std::string str(const const_shape_view<T, Tshape> &v)
-                {
-                    return utls::shape_format(v);
-                }
-            };
+            // template <typename T, typename Tshape>
+            // struct repr<shape_view<T, Tshape>>
+            // {
+            //     constexpr static std::string str(const shape_view<T, Tshape> &v)
+            //     {
+            //         return utls::shape_format(v);
+            //     }
+            // };
+
+            // template <typename T, typename Tshape>
+            // struct repr<const_shape_view<T, Tshape>>
+            // {
+            //     constexpr static std::string str(const const_shape_view<T, Tshape> &v)
+            //     {
+            //         return utls::shape_format(v);
+            //     }
+            // };
         } // namespace traits
     }
 }

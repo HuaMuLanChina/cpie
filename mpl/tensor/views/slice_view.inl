@@ -163,7 +163,7 @@ namespace cpie
             {
             };
 
-            CPIE_TEMPLATE_DEFINE_KS_2(slice_view, T, Tslices, slice)
+            CPIE_VIEW_TRAITS_DEFINE_KS_T2(slice_view, _TensorLike, Tslices, slice)
 
             // template <typename T, typename Tslices>
             // struct is_view<slice_view<T, Tslices>> : std::true_type
