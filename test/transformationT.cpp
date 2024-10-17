@@ -18,10 +18,10 @@ void test_transformation()
     T423 t(row_major);
     auto f = [](auto i)
     {
-        return i+2;
+        return i + 2;
     };
     // std::cout << decltype(f){}(4) << std::endl;
-    auto trans = transform<decltype(f)>(t);
+    auto trans = transform(t, f);
     static_assert(is_expression_v<decltype(trans)>);
     static_assert(is_const_v<decltype(trans)>);
     static_assert(is_view_v<decltype(trans)>);

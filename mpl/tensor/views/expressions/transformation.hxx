@@ -20,13 +20,13 @@ namespace cpie
 
             struct make_exp_transformation
             {
-                template <typename F, typename _TensorLike>
-                constexpr static auto make_view(const _TensorLike &t);
+                template <typename _TensorLike, typename F>
+                constexpr static auto make_view(const _TensorLike &t, F f);
             };
         } // namespace views
 
-        template <typename F, typename _TensorLike>
-        constexpr auto transform(const _TensorLike &t);
+        template <typename _TensorLike, typename F>
+        constexpr auto transform(const _TensorLike &t, F f);
 
         namespace traits
         {

@@ -109,7 +109,7 @@ void test_any()
     // any_m
     {
         std::cout << "----any_m----" << std::endl;
-        float t[4] = {false, true, true, true};
+        bool t[4] = {false, true, true, true};
         auto any = alg::any_m(t, bmask);
         assert(any == false);
     }
@@ -121,7 +121,7 @@ void test_any()
         {
             return i > 0;
         };
-        views::transformation<T234, decltype(f)> Booleans(m234);
+        auto Booleans = transform(m234, f);
         auto any = alg::any<1>(Booleans);
         static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 4>>);
         utls::for_range_i<8>(
@@ -138,7 +138,7 @@ void test_any()
         {
             return i > 0;
         };
-        views::transformation<T234, decltype(f)> Booleans(m234);
+        auto Booleans = transform(m234, f);
         auto any = alg::any_m<1>(Booleans, bmask);
         static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 4>>);
         utls::for_range_i<8>(
@@ -155,7 +155,7 @@ void test_any()
         {
             return i > 0;
         };
-        views::transformation<T234, decltype(f)> Booleans(m234);
+        auto Booleans = transform(m234, f);
         auto any = alg::any<1, true>(Booleans);
         static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
@@ -172,7 +172,7 @@ void test_any()
         {
             return i > 0;
         };
-        views::transformation<T234, decltype(f)> Booleans(m234);
+        auto Booleans = transform(m234, f);
         auto any = alg::any_m<1, true>(Booleans, bmask);
         static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
@@ -189,7 +189,7 @@ void test_any()
         {
             return i > 0;
         };
-        views::transformation<T234, decltype(f)> Booleans(m234);
+        auto Booleans = transform(m234, f);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = Tensor<bool, result_shape>;
         bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
@@ -211,7 +211,7 @@ void test_any()
         {
             return i > 0;
         };
-        views::transformation<T234, decltype(f)> Booleans(m234);
+        auto Booleans = transform(m234, f);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = Tensor<bool, result_shape>;
         bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
@@ -226,4 +226,3 @@ void test_any()
         delete p;
     }
 }
-

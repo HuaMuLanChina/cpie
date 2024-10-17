@@ -10,7 +10,7 @@ namespace cpie::mpl
         public:
             using value_type = decltype(F{}(std::declval<value_type_t<T>>()));
             using shape = dimension_t<T>;
-            constexpr explicit transformation(const T &v) : _value{v}
+            constexpr explicit transformation(const T &v, F f) : _value{v}, _f{f}
             {
             }
 
@@ -20,7 +20,7 @@ namespace cpie::mpl
             template <t_dimension K>
             constexpr value_type get() const
             {
-                return f(cpie::mpl::get<K>(_value));
+                return _f(cpie::mpl::get<K>(_value));
             }
 
             /// @brief Get a coordinate
@@ -30,25 +30,25 @@ namespace cpie::mpl
                 requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
             constexpr value_type get() const
             {
-                return f(cpie::mpl::get<K...>(_value));
+                return _f(cpie::mpl::get<K...>(_value));
             }
 
         private:
-            F f{};
+            F _f;
             const T &_value;
         };
 
-        template <typename F, typename _TensorLike>
-        constexpr auto make_exp_transformation::make_view(const _TensorLike &t)
+        template <typename _TensorLike, typename F>
+        constexpr auto make_exp_transformation::make_view(const _TensorLike &t, F f)
         {
-            return transformation<_TensorLike, F>(t);
+            return transformation<_TensorLike, F>(t, f);
         };
     }
 
-    template <typename F, typename _TensorLike>
-    constexpr auto transform(const _TensorLike &t)
+    template <typename _TensorLike, typename F>
+    constexpr auto transform(const _TensorLike &t, F f)
     {
-        return views::make_exp_transformation::template make_view<F>(t);
+        return views::make_exp_transformation::template make_view(t, f);
     }
 
     namespace traits
