@@ -61,57 +61,8 @@ namespace cpie::mpl
         struct is_contiguous<unary<_TensorLike, _UnaryOp>> : std::false_type
         {
         };
+
         CPIE_EXP_TRAITS_DEFINE_KS_T2(unary, _TensorLike, _UnaryOp, unary)
-        // template <typename _TensorLike, typename _UnaryOp>
-        // struct is_const<unary<_TensorLike, _UnaryOp>> : std::true_type
-        // {
-        // };
-
-        // template <typename _TensorLike, typename _UnaryOp>
-        // struct is_view<unary<_TensorLike, _UnaryOp>> : std::true_type
-        // {
-        // };
-
-        // template <typename _TensorLike, typename _UnaryOp>
-        // struct dimension<unary<_TensorLike, _UnaryOp>>
-        // {
-        //     using type = unary<_TensorLike, _UnaryOp>::shape;
-        // };
-
-        // template <typename _TensorLike, typename _UnaryOp>
-        // struct value_type<unary<_TensorLike, _UnaryOp>>
-        // {
-        //     using type = unary<_TensorLike, _UnaryOp>::value_type;
-        // };
-
-        // template <typename _TensorLike, typename _UnaryOp>
-        // struct type_name<unary<_TensorLike, _UnaryOp>>
-        // {
-        //     inline constexpr static const std::string name()
-        //     {
-        //         const std::string a = type_name<typename unary<_TensorLike, _UnaryOp>::shape>::name();
-        //         const std::string b = a + type_name<typename unary<_TensorLike, _UnaryOp>::value_type>::name();
-        //         const std::string c = "unary:" + b;
-        //         return c;
-        //     }
-        // };
-
-        // template <typename _TensorLike, typename _UnaryOp>
-        // struct repr<unary<_TensorLike, _UnaryOp>>
-        // {
-        //     constexpr static std::string str(const unary<_TensorLike, _UnaryOp> &v)
-        //     {
-        //         return utls::shape_format(v);
-        //     }
-        // };
-
-        // template <typename _TensorLike, typename _UnaryOp, t_dimension... K>
-        // struct access<unary<_TensorLike, _UnaryOp>, K...>
-        // {
-        //     static constexpr decltype(auto) get(const unary<_TensorLike, _UnaryOp> &p)
-        //     {
-        //         return p.template get<K...>();
-        //     }
-        // };
+        
     } // namespace traits
 } // namespace cpie::mpl
