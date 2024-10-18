@@ -4,19 +4,7 @@
 #include "mpl/shape.hpp"
 #include "mpl/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
-#include "mpl/tensor/TENSOR_DECLARE.hxx"
-
-// #define TRAITS_DECLARE0(X)                 \
-//     template <typename T, typename Tshape> \
-//     struct X<shape_view<T, Tshape>>;
-
-// #define TRAITS_DECLARE1(X)                 \
-//     template <typename T, typename Tshape> \
-//     struct X<const_shape_view<T, Tshape>>;
-
-// #define TRAITS_DECLARE(X) \
-//     TRAITS_DECLARE0(X)    \
-//     TRAITS_DECLARE1(X)
+#include "mpl/tensor/TENSOR_DECLARE.HXX"
 
 namespace cpie
 {
@@ -71,26 +59,9 @@ namespace cpie
             using namespace views;
 
             CPIE_VIEW_TRAITS_DECLARE_KS_T2(shape_view,_TensorLike,_Tshape)
-            // TRAITS_DECLARE(is_const)
-            // TRAITS_DECLARE(is_contiguous)
-            // TRAITS_DECLARE(is_view)
-            // TRAITS_DECLARE(dimension)
-            // TRAITS_DECLARE(value_type)
-            // TRAITS_DECLARE(type_name)
-            // TRAITS_DECLARE(repr)
-
-            // template <typename T, typename Tshape, t_dimension... K>
-            // struct access<shape_view<T, Tshape>, K...>;
-
-            // template <typename T, typename Tshape, t_dimension... K>
-            // struct access<const_shape_view<T, Tshape>, K...>;
 
         } // namespace traits
     }
 }
-
-// #undef TRAITS_DECLARE0
-// #undef TRAITS_DECLARE1
-// #undef TRAITS_DECLARE
 
 #endif // CPIE_MPL_TENSOR_VIEWS_SHAPE_VIEW_HXX

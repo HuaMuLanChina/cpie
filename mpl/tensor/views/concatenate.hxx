@@ -2,18 +2,7 @@
 #define CPIE_MPL_TENSOR_VIEWS_CONCATENATE_HXX
 
 #include "mpl/virtual_primary_template.hpp"
-
-#define TRAITS_DECLARE0(X)                                  \
-    template <typename _TensorLike0, typename _TensorLike1> \
-    struct X<concatenate<_TensorLike0, _TensorLike1>>;
-
-#define TRAITS_DECLARE1(X)                                  \
-    template <typename _TensorLike0, typename _TensorLike1> \
-    struct X<const_concatenate<_TensorLike0, _TensorLike1>>;
-
-#define TRAITS_DECLARE(X) \
-    TRAITS_DECLARE0(X)    \
-    TRAITS_DECLARE1(X)
+#include "mpl/tensor/TENSOR_DECLARE.HXX"
 
 namespace cpie::mpl
 {
@@ -49,24 +38,9 @@ namespace cpie::mpl
     {
         using namespace views;
 
-        TRAITS_DECLARE(is_const)
-        TRAITS_DECLARE(is_contiguous)
-        TRAITS_DECLARE(is_view)
-        TRAITS_DECLARE(dimension)
-        TRAITS_DECLARE(value_type)
-        TRAITS_DECLARE(type_name)
-        TRAITS_DECLARE(repr)
+        CPIE_VIEW_TRAITS_DECLARE_KS_T2(concatenate, _TensorLike0, _TensorLike1)
 
-        template <typename _TensorLike0, typename _TensorLike1, t_dimension... K>
-        struct access<concatenate<_TensorLike0, _TensorLike1>, K...>;
-
-        template <typename _TensorLike0, typename _TensorLike1, t_dimension... K>
-        struct access<const_concatenate<_TensorLike0, _TensorLike1>, K...>;
     } // namespace traits
 } // namespace cpie::mpl
-
-#undef TRAITS_DECLARE0
-#undef TRAITS_DECLARE1
-#undef TRAITS_DECLARE
 
 #endif

@@ -2,10 +2,7 @@
 #define CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_UNARY_HXX
 
 #include "mpl/virtual_primary_template.hpp"
-
-#define TRAITS_DECLARE(X)                              \
-    template <typename _TensorLike, typename _UnaryOp> \
-    struct X<unary<_TensorLike, _UnaryOp>>;
+#include "mpl/tensor/TENSOR_DECLARE.HXX"
 
 namespace cpie::mpl
 {
@@ -28,20 +25,10 @@ namespace cpie::mpl
     {
         using namespace views;
 
-        TRAITS_DECLARE(is_const)
-        TRAITS_DECLARE(is_contiguous)
-        TRAITS_DECLARE(is_view)
-        TRAITS_DECLARE(dimension)
-        TRAITS_DECLARE(value_type)
-        TRAITS_DECLARE(type_name)
-        TRAITS_DECLARE(repr)
+        CPIE_EXP_TRAITS_DECLARE_KS_T2(unary, _TensorLike, _UnaryOp)
 
-        template <typename _TensorLike, typename _UnaryOp, t_dimension... K>
-        struct access<unary<_TensorLike, _UnaryOp>, K...>;
     } // namespace traits
 
 } // namespace cpie::mpl
-
-#undef TRAITS_DECLARE
 
 #endif // CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_UNARY_HXX

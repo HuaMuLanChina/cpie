@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_TENSOR_VIEWS_VIEW_MACROS_HPP
 #define CPIE_MPL_TENSOR_VIEWS_VIEW_MACROS_HPP
 
-#include "mpl/MACRO.hxx"
+#include "mpl/MACRO.HXX"
 
 #pragma region views defination codes macros
 /*-----------------VIEWS DEFINATION TEMPLATE MACROS-----------------*/

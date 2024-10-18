@@ -4,18 +4,7 @@
 #include "mpl/shape.hpp"
 #include "mpl/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
-
-#define TRAITS_DECLARE0(X)          \
-    template <typename _TensorLike> \
-    struct X<flatten_view<_TensorLike>>;
-
-#define TRAITS_DECLARE1(X)          \
-    template <typename _TensorLike> \
-    struct X<const_flatten_view<_TensorLike>>;
-
-#define TRAITS_DECLARE(X) \
-    TRAITS_DECLARE0(X)    \
-    TRAITS_DECLARE1(X)
+#include "mpl/tensor/TENSOR_DECLARE.HXX"
 
 namespace cpie::mpl
 {
@@ -62,26 +51,9 @@ namespace cpie::mpl
     namespace traits
     {
         using namespace views;
-
-        TRAITS_DECLARE(is_const)
-        TRAITS_DECLARE(is_contiguous)
-        TRAITS_DECLARE(is_view)
-        TRAITS_DECLARE(dimension)
-        TRAITS_DECLARE(value_type)
-        TRAITS_DECLARE(type_name)
-        TRAITS_DECLARE(repr)
-
-        template <typename T, t_dimension K>
-        struct access<flatten_view<T>, K>;
-
-        template <typename T, t_dimension K>
-        struct access<const_flatten_view<T>, K>;
+        CPIE_VIEW_TRAITS_DECLARE_KS_T1(flatten_view, _TensorLike)
 
     } // namespace traits
 }
-
-#undef TRAITS_DECLARE0
-#undef TRAITS_DECLARE1
-#undef TRAITS_DECLARE
 
 #endif // CPIE_MPL_TENSOR_VIEWS_FLATTEN_HXX

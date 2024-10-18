@@ -4,10 +4,7 @@
 #include "mpl/shape.hpp"
 #include "mpl/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
-
-#define TRAITS_DECLARE(X)             \
-    template <typename T, typename F> \
-    struct X<transformation<T, F>>;
+#include "mpl/tensor/TENSOR_DECLARE.HXX"
 
 namespace cpie
 {
@@ -32,20 +29,10 @@ namespace cpie
         {
             using namespace views;
 
-            TRAITS_DECLARE(is_const)
-            TRAITS_DECLARE(is_contiguous)
-            TRAITS_DECLARE(is_view)
-            TRAITS_DECLARE(dimension)
-            TRAITS_DECLARE(value_type)
-            TRAITS_DECLARE(type_name)
-            TRAITS_DECLARE(repr)
-
-            template <typename T, typename F, t_dimension... K>
-            struct access<transformation<T, F>, K...>;
+            CPIE_EXP_TRAITS_DECLARE_KS_T2(transformation, _TensorLike, F)
+            
         } // namespace traits
     }
 }
-
-#undef TRAITS_DECLARE
 
 #endif // CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_TRANSFORMATION_HXX

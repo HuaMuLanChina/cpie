@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_TENSOR_DECLARE_HXX
 #define CPIE_MPL_TENSOR_DECLARE_HXX
 
-#include "mpl/MACRO.hxx"
+#include "mpl/MACRO.HXX"
 
 #pragma region veiws decaration codes macros
 /*-----------------VIEWS DECLARATION TEMPLATE MACROS-----------------*/

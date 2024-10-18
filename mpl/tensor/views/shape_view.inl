@@ -1,4 +1,4 @@
-#include "VIEW_DEFINATION.hxx"
+#include "VIEW_DEFINATION.HXX"
 
 namespace cpie
 {
