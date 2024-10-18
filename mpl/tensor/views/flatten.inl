@@ -1,4 +1,5 @@
-#include "view_macros.hpp"
+#include "VIEW_DEFINATION.hxx"
+
 
 namespace cpie::mpl
 {
@@ -111,115 +112,6 @@ namespace cpie::mpl
         };
 
         CPIE_VIEW_TRAITS_DEFINE_K_T1(flatten_view, _TensorLike, flatten)
-
-        // template <typename _TensorLike>
-        // struct is_const<flatten_view<_TensorLike>> : std::false_type
-        // {
-        // };
-
-        // template <typename _TensorLike>
-        // struct is_const<const_flatten_view<_TensorLike>> : std::true_type
-        // {
-        // };
-
-        // template <typename _TensorLike>
-        // struct is_view<flatten_view<_TensorLike>> : std::true_type
-        // {
-        // };
-
-        // template <typename _TensorLike>
-        // struct is_view<const_flatten_view<_TensorLike>> : std::true_type
-        // {
-        // };
-
-        // template <typename _TensorLike>
-        // struct dimension<flatten_view<_TensorLike>>
-        // {
-        //     using type = flatten_view<_TensorLike>::shape;
-        // };
-
-        // template <typename _TensorLike>
-        // struct dimension<const_flatten_view<_TensorLike>>
-        // {
-        //     using type = const_flatten_view<_TensorLike>::shape;
-        // };
-
-        // template <typename _TensorLike>
-        // struct value_type<flatten_view<_TensorLike>>
-        // {
-        //     using type = flatten_view<_TensorLike>::value_type;
-        // };
-
-        // template <typename _TensorLike>
-        // struct value_type<const_flatten_view<_TensorLike>>
-        // {
-        //     using type = const_flatten_view<_TensorLike>::value_type;
-        // };
-
-        // template <typename _TensorLike>
-        // struct type_name<flatten_view<_TensorLike>>
-        // {
-        //     inline constexpr static const std::string name()
-        //     {
-        //         const std::string a = type_name<typename flatten_view<_TensorLike>::shape>::name();
-        //         const std::string b = a + type_name<typename flatten_view<_TensorLike>::value_type>::name();
-        //         const std::string c = "flatten:" + b;
-        //         return c;
-        //     }
-        // };
-
-        // template <typename _TensorLike>
-        // struct type_name<const_flatten_view<_TensorLike>>
-        // {
-        //     inline constexpr static const std::string name()
-        //     {
-        //         const std::string a = type_name<typename const_flatten_view<_TensorLike>::shape>::name();
-        //         const std::string b = a + type_name<typename const_flatten_view<_TensorLike>::value_type>::name();
-        //         const std::string c = "cflatten:" + b;
-        //         return c;
-        //     }
-        // };
-
-        // template <typename _TensorLike>
-        // struct repr<flatten_view<_TensorLike>>
-        // {
-        //     constexpr static std::string str(const flatten_view<_TensorLike> &v)
-        //     {
-        //         return utls::shape_format(v);
-        //     }
-        // };
-
-        // template <typename _TensorLike>
-        // struct repr<const_flatten_view<_TensorLike>>
-        // {
-        //     constexpr static std::string str(const const_flatten_view<_TensorLike> &v)
-        //     {
-        //         return utls::shape_format(v);
-        //     }
-        // };
-
-        // template <typename T, t_dimension K>
-        // struct access<flatten_view<T>, K>
-        // {
-        //     static constexpr decltype(auto) get(const flatten_view<T> &p)
-        //     {
-        //         return p.template get<K>();
-        //     }
-
-        //     static void set(flatten_view<T> &p, const value_type_t<T> &v)
-        //     {
-        //         p.template set<K>(v);
-        //     }
-        // };
-
-        // template <typename T, t_dimension K>
-        // struct access<const_flatten_view<T>, K>
-        // {
-        //     static constexpr decltype(auto) get(const const_flatten_view<T> &p)
-        //     {
-        //         return p.template get<K>();
-        //     }
-        // };
 
     } // namespace traits
 }
