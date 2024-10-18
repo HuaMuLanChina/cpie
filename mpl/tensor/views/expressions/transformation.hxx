@@ -23,7 +23,7 @@ namespace cpie
         } // namespace views
 
         template <typename _TensorLike, typename F>
-        constexpr auto transform(const _TensorLike &t, F f);
+        constexpr auto x_transform(const _TensorLike &t, F f);
 
         namespace traits
         {

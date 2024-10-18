@@ -43,7 +43,20 @@ namespace cpie::mpl
         private:
             const _TensorLike &_ref;
         };
+
+        template <typename _TensorLike>
+        constexpr auto make_exp_transpose::make_view(const _TensorLike &t) 
+        {
+            return transpose<_TensorLike>(t);
+        };
+
     } // namespace views
+
+    template <typename _TensorLike>
+    constexpr auto x_T(const _TensorLike &t)
+    {
+        return views::make_exp_transpose::template make_view(t);
+    }
 
     namespace traits
     {

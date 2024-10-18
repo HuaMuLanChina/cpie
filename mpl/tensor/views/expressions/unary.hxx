@@ -13,13 +13,13 @@ namespace cpie::mpl
 
         struct make_exp_unary
         {
-            template <typename _UnaryOp, typename _TensorLike>
-            constexpr static auto make_view(const _TensorLike &t);
+            template <typename _TensorLike, typename _UnaryOp>
+            constexpr static auto make_view(const _TensorLike &t, _UnaryOp unaryF);
         };
     } // namespace views
 
-    template <typename _UnaryOp, typename _TensorLike>
-    constexpr auto uop(const _TensorLike &t);
+    template <typename _TensorLike, typename _UnaryOp>
+    constexpr auto x_unary(const _TensorLike &t, _UnaryOp unaryF);
 
     namespace traits
     {

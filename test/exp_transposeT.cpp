@@ -32,7 +32,7 @@ void test_exp_transpose()
     using namespace exp_transposeT_test_data;
     std::cout << "}---------test_exp_transpose---------{" << std::endl;
     {
-        views::transpose<T234> t432(arr);
+        auto t432 = x_T(arr);
         utls::for_range_i<24>(
             [&](auto i)
             {
@@ -42,7 +42,7 @@ void test_exp_transpose()
 
     {
         T243 t243(row_major);
-        views::transpose<T243> t342(t243);
+        auto t342 = x_T(t243);
         utls::for_range_i<24>(
             [&](auto i)
             {
@@ -52,7 +52,7 @@ void test_exp_transpose()
 
     {
         std::cout << std::endl;
-        views::transpose<T23> t32(arr23);
+        auto t32 = x_T(arr23);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -61,7 +61,7 @@ void test_exp_transpose()
     }
 
     {
-        views::transpose<T6> t6(arr6);
+        auto t6 = x_T(arr6);
         utls::for_range_i<6>(
             [&](auto i)
             {

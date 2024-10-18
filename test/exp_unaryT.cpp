@@ -23,12 +23,11 @@ void test_exp_unary()
 {
     using namespace exp_unaryT_test_data;
     std::cout << "}---------test_exp_unary---------{" << std::endl;
-    
-    auto n = uop<std::negate<float>>(da0);
+
+    auto n = x_unary(da0, std::negate<float>{});
     utls::for_range_i<6>(
         [&](auto i)
         {
             assert(get<i>(n) == neg[i]);
-        }
-    );
+        });
 }

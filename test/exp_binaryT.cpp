@@ -27,11 +27,10 @@ void test_exp_binary()
     std::cout << "}---------test_exp_binary---------{" << std::endl;
 
     // views::binary<decltype(da0), decltype(da1), std::plus<float>> add(da0, da1);
-    auto bin = bop<std::plus<float>>(da0,da1);
+    auto bin = x_binary(da0, da1, std::plus<float>{});
     utls::for_range_i<6>(
         [&](auto i)
         {
             assert(get<i>(bin) == add[i]);
-        }
-    );
+        });
 }

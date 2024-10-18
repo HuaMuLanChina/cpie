@@ -47,7 +47,7 @@ namespace cpie::mpl
     }
 
     template <typename _TensorLike, typename F>
-    constexpr auto transform(const _TensorLike &t, F f)
+    constexpr auto x_transform(const _TensorLike &t, F f)
     {
         return views::make_exp_transformation::template make_view(t, f);
     }

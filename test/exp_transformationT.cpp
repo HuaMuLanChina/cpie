@@ -1,4 +1,4 @@
-#include "transformationT.hpp"
+#include "exp_transformationT.hpp"
 #include "mpl/tensor.hpp"
 
 using namespace cpie::mpl;
@@ -21,7 +21,7 @@ void test_transformation()
         return i + 2;
     };
     // std::cout << decltype(f){}(4) << std::endl;
-    auto trans = transform(t, f);
+    auto trans = x_transform(t, f);
     static_assert(is_expression_v<decltype(trans)>);
     static_assert(is_const_v<decltype(trans)>);
     static_assert(is_view_v<decltype(trans)>);

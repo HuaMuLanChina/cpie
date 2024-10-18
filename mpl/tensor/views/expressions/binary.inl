@@ -16,7 +16,7 @@ namespace cpie::mpl
             using value_type = decltype(std::declval<_BinaryOp>()(std::declval<value_type_t<_TensorLike0>>(), std::declval<value_type_t<_TensorLike1>>()));
             using shape = shape_idx::broadcasting_shape_t<shape0, shape1>;
 
-            constexpr explicit binary(const _TensorLike0 &t0, const _TensorLike1 &t1) : _oprand0{t0}, _oprand1{t1}
+            constexpr explicit binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF) : _oprand0{t0}, _oprand1{t1}, _op{binaryF}
             {
             }
 
@@ -46,22 +46,22 @@ namespace cpie::mpl
             }
 
         private:
-            _BinaryOp _op{};
+            _BinaryOp _op;
             const _TensorLike0 &_oprand0;
             const _TensorLike1 &_oprand1;
         };
 
-        template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
-        constexpr auto make_exp_binary::make_view(const _TensorLike0 &t0, const _TensorLike1 &t1)
+        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        constexpr auto make_exp_binary::make_view(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF)
         {
-            return binary<_TensorLike0, _TensorLike1, _BinaryOp>(t0, t1);
+            return binary(t0, t1, binaryF);
         }
     } // namespace views
 
-    template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
-    constexpr auto bop(const _TensorLike0 &t0, const _TensorLike1 &t1)
+    template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+    constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF)
     {
-        return views::make_exp_binary::template make_view<_BinaryOp>(t0, t1);
+        return views::make_exp_binary::template make_view(t0, t1, binaryF);
     }
 
     namespace traits

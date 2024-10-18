@@ -12,12 +12,21 @@ namespace cpie::mpl
     {
         template <typename _TensorLike>
         class transpose;
+
+        struct make_exp_transpose
+        {
+            template <typename _TensorLike>
+            constexpr static auto make_view(const _TensorLike &t);
+        };
     } // namespace views
+
+    template <typename _TensorLike>
+    constexpr auto x_T(const _TensorLike &t);
 
     namespace traits
     {
         using namespace views;
-        
+
         CPIE_EXP_TRAITS_DECLARE_KS_T1(transpose, _TensorLike)
 
     } // namespace traits

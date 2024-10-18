@@ -120,7 +120,7 @@ void test_accumulate()
         {
             return i > 0;
         };
-        auto m = transform(m2134, f);
+        auto m = x_transform(m2134, f);
         auto sum = alg::accumulate_m<std::plus>(t2134, m);
         std::cout << "----accumulate with mask----" << std::endl;
         assert(sum == msum);
@@ -282,7 +282,7 @@ void test_accumulate()
             return i > 0;
         };
         // views::transformation<T234, decltype(f)> m(m234);
-        auto m = transform(m234, f);
+        auto m = x_transform(m234, f);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
@@ -303,7 +303,7 @@ void test_accumulate()
         {
             return i > 0;
         };
-        auto m = transform(m324, f);
+        auto m = x_transform(m324, f);
         using result_shape = alg::accumulate_result_shape_t<T24, 1>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
@@ -325,7 +325,7 @@ void test_accumulate()
         {
             return i > 0;
         };
-        auto m = transform(m324, f);
+        auto m = x_transform(m324, f);
         using result_shape = alg::accumulate_result_shape_t<T24, 1, true>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
@@ -346,7 +346,7 @@ void test_accumulate()
         {
             return i > 0;
         };
-        auto m = transform(m324, f);
+        auto m = x_transform(m324, f);
         using result_shape = alg::accumulate_result_shape_t<T24, 1, true>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;

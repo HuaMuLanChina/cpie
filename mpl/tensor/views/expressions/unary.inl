@@ -13,7 +13,7 @@ namespace cpie::mpl
             using value_type = decltype(std::declval<_UnaryOp>()(std::declval<value_type_t<_TensorLike>>()));
             using shape = dimension_t<_TensorLike>;
 
-            constexpr explicit unary(const _TensorLike &t) : _oprand{t}
+            constexpr explicit unary(const _TensorLike &t, _UnaryOp unaryF) : _oprand{t}, _op{unaryF}
             {
             }
 
@@ -37,21 +37,21 @@ namespace cpie::mpl
             }
 
         private:
-            _UnaryOp _op{};
+            _UnaryOp _op;
             const _TensorLike &_oprand;
         };
 
-        template <typename _UnaryOp, typename _TensorLike>
-        constexpr auto make_exp_unary::make_view(const _TensorLike &t)
+        template <typename _TensorLike, typename _UnaryOp>
+        constexpr auto make_exp_unary::make_view(const _TensorLike &t, _UnaryOp unaryF)
         {
-            return unary<_TensorLike, _UnaryOp>(t);
+            return unary<_TensorLike, _UnaryOp>(t, unaryF);
         }
     } // namespace views
 
-    template <typename _UnaryOp, typename _TensorLike>
-    constexpr auto uop(const _TensorLike &t)
+    template <typename _TensorLike, typename _UnaryOp>
+    constexpr auto x_unary(const _TensorLike &t, _UnaryOp unaryF)
     {
-        return views::make_exp_unary::template make_view<_UnaryOp>(t);
+        return views::make_exp_unary::template make_view(t, unaryF);
     }
 
     namespace traits
@@ -63,6 +63,6 @@ namespace cpie::mpl
         };
 
         CPIE_EXP_TRAITS_DEFINE_KS_T2(unary, _TensorLike, _UnaryOp, unary)
-        
+
     } // namespace traits
 } // namespace cpie::mpl

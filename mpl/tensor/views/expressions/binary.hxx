@@ -13,13 +13,13 @@ namespace cpie::mpl
 
         struct make_exp_binary
         {
-            template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
-            constexpr static auto make_view(const _TensorLike0 &t0, const _TensorLike1 &t1);
+            template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+            constexpr static auto make_view(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF);
         };
     } // namespace views
 
-    template <typename _BinaryOp, typename _TensorLike0, typename _TensorLike1>
-    constexpr auto bop(const _TensorLike0 &t0, const _TensorLike1 &t1);
+    template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+    constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF);
 
     namespace traits
     {
