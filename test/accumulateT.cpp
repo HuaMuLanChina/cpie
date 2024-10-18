@@ -6,6 +6,7 @@
 #include "mpl/functional.hpp"
 #include "malloc.h"
 #include "mpl/utls/for_range_i.hpp"
+#include "mpl/utls/for_shape_i.hpp"
 
 using namespace cpie::mpl;
 
@@ -75,7 +76,7 @@ namespace accumulateT_test_data
     np.sum(t24,axis=1,where=b).flatten()
     #array([9, 5])
     */
-    static const float sum324_axis1_mask24[2] = {9, 5};
+    static const float sum24_axis1_mask324[2] = {9, 5};
 
     /* python:
     Booleans = (row_mask>0).reshape(2,3,4)
@@ -108,6 +109,12 @@ void test_accumulate()
 
     {
         T2134 t2134(row_major);
+        alg::accumulate_inplace<std::plus>(t2134);
+        assert(get<23>(t2134) == 1476);
+    }
+
+    {
+        T2134 t2134(row_major);
         T2134 m2134(row_mask);
         auto f = [](auto i)
         {
@@ -125,6 +132,14 @@ void test_accumulate()
         std::cout << "----accumulate with mask brodcasting ----" << std::endl;
         assert(sum == bmsum);
     }
+
+    {
+        T2134 t2134(row_major);
+        alg::accumulate_m_inplace<std::plus>(t2134, bmask);
+        std::cout << "----accumulate_m_inplace ,mask brodcasting ----" << std::endl;
+        assert(get<23>(t2134) == bmsum);
+    }
+
     // accumulate with initial value
     {
         T2134 t2134(row_major);
@@ -148,6 +163,19 @@ void test_accumulate()
             [&](auto i)
             {
                 assert(get<i>(sum) == sum234_axis1[i]);
+            });
+    }
+
+    // accumulate_inplace along axis
+    {
+        T234 t234(row_major);
+        alg::accumulate_inplace<1, std::plus>(t234);
+        std::cout << "----accumulate_inplace along axis----" << std::endl;
+        utls::for_shape_i<shape_idx::shape<2, 4>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::select<i, 2, j>;
+                assert((get<sel>(t234) == sum234_axis1[shape_idx::map_indices_2_linear_v<shape_idx::shape<2, 4>, i, j>]));
             });
     }
 
@@ -176,6 +204,23 @@ void test_accumulate()
             });
     }
 
+    {
+        T234 t234(row_major);
+        auto sum = alg::accumulate_m_inplace<1, std::plus>(t234, bmask);
+        std::cout << "----accumulate_m_inplace,axis,mask----" << std::endl;
+        utls::for_shape_i<shape_idx::shape<2, 4>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::select<i, 2, j>;
+                assert((get<sel>(t234) == sum234_axis1_mask4[shape_idx::map_indices_2_linear_v<shape_idx::shape<2, 4>, i, j>]));
+            });
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis1_mask4[i]);
+            });
+    }
+
     // accumulate along axis no return
     {
         T234 t234(row_major);
@@ -184,6 +229,27 @@ void test_accumulate()
         result_type r;
         alg::Accumulate<1, std::plus>(t234, r);
         std::cout << "----accumulate along axis no return----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis1[i]);
+            });
+    }
+
+    // accumulate along axis no return
+    {
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_inplace<1, std::plus>(t234, r);
+        std::cout << "----accumulate along axis no return----" << std::endl;
+        utls::for_shape_i<shape_idx::shape<2, 4>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::select<i, 2, j>;
+                assert((get<sel>(t234) == sum234_axis1[shape_idx::map_indices_2_linear_v<shape_idx::shape<2, 4>, i, j>]));
+            });
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -247,7 +313,7 @@ void test_accumulate()
         utls::for_range_i<2>(
             [&](auto i)
             {
-                assert(get<i>(r) == sum324_axis1_mask24[i]);
+                assert(get<i>(r) == sum24_axis1_mask324[i]);
             });
     }
 
@@ -269,7 +335,34 @@ void test_accumulate()
         utls::for_range_i<2>(
             [&](auto i)
             {
-                assert(get<i>(r) == sum324_axis1_mask24[i]);
+                assert(get<i>(r) == sum24_axis1_mask324[i]);
+            });
+    }
+
+    {
+        T24 t24({1, 2, 3, 4, 1, 2, 3, 4});
+        T324 m324(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        auto m = transform(m324, f);
+        using result_shape = alg::accumulate_result_shape_t<T24, 1, true>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_m_inplace<1, std::plus, true>(t24, r, m);
+        std::cout << "----Accumulate_m_inplace ,axis , big mask ,no return, keepdims----" << std::endl;
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<2, 1>>);
+        utls::for_shape_i<shape_idx::shape<2, 1>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::shape<i,3>;
+                assert((get<sel>(t24) == sum24_axis1_mask324[i]));
+            });
+        utls::for_range_i<2>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum24_axis1_mask324[i]);
             });
     }
 

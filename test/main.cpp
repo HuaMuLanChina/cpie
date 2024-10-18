@@ -39,12 +39,12 @@ int main(int argc, char *arg[])
     test_exp_binary();
     test_exp_unary();
     test_exp_transpose();
-    test_accumulate();
     test_any();
     test_all();
     test_sum();
     test_max();
     test_min();
     test_flatten();
+    test_accumulate();
     test_compiler_macro();
 }
