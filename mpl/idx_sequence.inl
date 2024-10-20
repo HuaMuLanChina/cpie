@@ -277,8 +277,7 @@ namespace cpie
                 struct AllT
                 {
                     using type = std::conditional_t<
-                        List0::size() == List1::size() &&
-                            std::equality_comparable_with<typename List0::value_type, typename List1::value_type>,
+                        List0::size() == List1::size(),
                         _AllT1<List0, List1, BinaryPred>,
                         _FalseHelper<>>::type;
                 };
