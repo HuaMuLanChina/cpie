@@ -2,6 +2,7 @@
 #include "views/slice_view.hxx"
 #include "views/flatten.hxx"
 #include "views/concatenate.hxx"
+#include "views/sub.hxx"
 #include "views/expressions/unary.hxx"
 #include "views/expressions/binary.hxx"
 #include "views/expressions/transformation.hxx"

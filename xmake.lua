@@ -33,5 +33,6 @@ target("cpie-test")
         "test/maxT.cpp",
         "test/minT.cpp",
         "test/flattenT.cpp",
-        "test/concatenateT.cpp"
+        "test/concatenateT.cpp",
+        "test/view_subT.cpp"
         )

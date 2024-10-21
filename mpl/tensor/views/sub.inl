@@ -1,0 +1,152 @@
+#include "mpl/shape.hpp"
+#include "mpl/utls/shape_format.hpp"
+#include "mpl/tensor/views/VIEW_DEFINATION.HXX"
+
+namespace cpie::mpl
+{
+    namespace shape_idx
+    {
+        namespace details
+        {
+            template <typename _Tshape, t_dimension... Sel>
+            struct exp_sub_result_shapeT
+            {
+                using type = shape_idx::pop_nfront_t<_Tshape, sizeof...(Sel)>;
+            };
+        } // namespace details
+    } // namespace shape_idx
+
+    namespace views
+    {
+        template <typename _TensorLike, t_dimension... Sel>
+            requires(!is_const_v<_TensorLike>)
+        class sub
+        {
+            using base_shape = dimension_t<_TensorLike>;
+            using base_sel_prefix = shape_idx::select<Sel...>;
+
+        public:
+            using value_type = value_type_t<_TensorLike>;
+            using shape = shape_idx::exp_sub_result_shape_t<base_shape, Sel...>;
+            constexpr explicit sub(_TensorLike &v) : _value{v}
+            {
+            }
+
+            /// @brief Get a coordinate
+            /// @tparam K coordinate to get
+            /// @return the coordinate
+            template <t_dimension K>
+            constexpr decltype(auto) get() const
+            {
+                using sel = shape_idx::map_linear_2_select_t<shape, K>;
+                using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
+                return cpie::mpl::get<base_sel>(_value);
+            }
+
+            /// @brief Get a coordinate
+            /// @tparam K coordinate to get
+            /// @return the coordinate
+            template <t_dimension... K>
+                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
+            constexpr decltype(auto) get() const
+            {
+                using sel = shape_idx::select<K...>;
+                using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
+                return cpie::mpl::get<base_sel>(_value);
+            }
+
+            /// @brief Set a coordinate
+            /// @tparam K coordinate to set
+            template <t_dimension K>
+            void set(const value_type &v)
+            {
+                using sel = shape_idx::map_linear_2_select_t<shape, K>;
+                using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
+                cpie::mpl::set<base_sel>(_value, v);
+            }
+
+            /// @brief Set a coordinate
+            /// @tparam K coordinate to set
+            template <t_dimension... K>
+                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
+            void set(const value_type &v)
+            {
+                using sel = shape_idx::select<K...>;
+                using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
+                cpie::mpl::set<base_sel>(_value, v);
+            }
+
+        private:
+            _TensorLike &_value;
+        };
+
+        template <typename _TensorLike, t_dimension... Sel>
+        class const_sub
+        {
+        public:
+            using value_type = value_type_t<_TensorLike>;
+            using shape = shape_idx::exp_sub_result_shape_t<dimension_t<_TensorLike>, Sel...>;
+            constexpr explicit const_sub(const _TensorLike &v) : _value{v}
+            {
+            }
+
+            /// @brief Get a coordinate
+            /// @tparam K coordinate to get
+            /// @return the coordinate
+            template <t_dimension K>
+            constexpr decltype(auto) get() const
+            {
+                return _value.template get<K>();
+            }
+
+            /// @brief Get a coordinate
+            /// @tparam K coordinate to get
+            /// @return the coordinate
+            template <t_dimension... K>
+                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
+            constexpr decltype(auto) get() const
+            {
+                return _value.template get<K...>();
+            }
+
+        private:
+            sub<const _TensorLike> &_value;
+        };
+
+        template <typename _TensorLike, t_dimension... Sel>
+        constexpr auto make_exp_sub::make_view(_TensorLike &v)
+        {
+            return sub<_TensorLike, Sel...>(v);
+        };
+
+        template <typename _TensorLike, t_dimension... Sel>
+        constexpr auto make_exp_const_sub::make_view(const _TensorLike &v)
+        {
+            return const_sub<_TensorLike, Sel...>(v);
+        };
+    } // namespace views
+
+    template <t_dimension... Sel, typename _TensorLike>
+        requires(!is_const_v<_TensorLike>)
+    constexpr auto v_sub(_TensorLike &v)
+    {
+        return views::make_exp_sub::template make_view<_TensorLike, Sel...>(v);
+    };
+
+    template <t_dimension... Sel, typename _TensorLike>
+    constexpr auto cv_sub(const _TensorLike &v)
+    {
+        return views::make_exp_const_sub::template make_view<_TensorLike, Sel...>(v);
+    };
+
+    namespace traits
+    {
+        using namespace views;
+
+        CPIE_EXP_TRAITS_DEFINE_KS(
+            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),
+            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_NONTYPE_ARGS_DEC1(t_dimension, Sel)),
+            sub)
+    } // namespace traits
+
+} // namespace cpie::mpl

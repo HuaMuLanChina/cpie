@@ -1,0 +1,63 @@
+#ifndef CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_SUB_HXX
+#define CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_SUB_HXX
+
+#include "mpl/virtual_primary_template.hpp"
+#include "mpl/tensor/TENSOR_DECLARE.HXX"
+
+namespace cpie::mpl
+{
+    namespace shape_idx
+    {
+        namespace details
+        {
+            template <typename _Tshape, t_dimension... Sel>
+            struct exp_sub_result_shapeT;
+        } // namespace details
+
+        template <typename _Tshape, t_dimension... Sel>
+        using exp_sub_result_shape_t = details::exp_sub_result_shapeT<_Tshape, Sel...>::type;
+    } // namespace shape_idx
+
+    namespace views
+    {
+        //TODO need const tensor concept
+        template <typename _TensorLike, t_dimension... Sel>
+            requires(!is_const_v<_TensorLike>)
+        class sub;
+
+        template <typename _TensorLike, t_dimension... Sel>
+        class const_sub;
+
+        struct make_exp_sub
+        {
+            template <typename _TensorLike, t_dimension... Sel>
+            constexpr static auto make_view(_TensorLike &t);
+        };
+
+        struct make_exp_const_sub
+        {
+            template <typename _TensorLike, t_dimension... Sel>
+            constexpr static auto make_view(const _TensorLike &t);
+        };
+    } // namespace views
+
+    template <t_dimension... Sel, typename _TensorLike>
+        requires(!is_const_v<_TensorLike>)
+    constexpr auto v_sub(_TensorLike &v);
+
+    template <t_dimension... Sel, typename _TensorLike>
+    constexpr auto cv_sub(_TensorLike &v);
+
+    namespace traits
+    {
+        using namespace views;
+
+        CPIE_VIEW_TRAITS_DECLARE_KS(
+            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),
+            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CONST_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),
+            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_NONTYPE_ARGS_DEC1(t_dimension, Sel)))
+    } // namespace traits
+
+} // namespace cpie::mpl
+
+#endif

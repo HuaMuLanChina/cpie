@@ -22,6 +22,7 @@
 #include "minT.hpp"
 #include "flattenT.hpp"
 #include "concatenateT.hpp"
+#include "view_subT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -48,5 +49,6 @@ int main(int argc, char *arg[])
     test_flatten();
     test_accumulate();
     test_concatenate();
+    test_view_sub();
     test_compiler_macro();
 }
