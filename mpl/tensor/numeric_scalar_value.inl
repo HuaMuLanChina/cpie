@@ -1,5 +1,9 @@
 #define TRAITS_DEFINE(X)                      \
     template <>                               \
+    struct is_tensor_like<X> : std::true_type \
+    {                                         \
+    };                                        \
+    template <>                               \
     struct is_const<X> : std::true_type       \
     {                                         \
     };                                        \
@@ -34,8 +38,16 @@
     {                                         \
         static std::string str(const X &v)    \
         {                                     \
-            return std::format("{}",v);         \
+            return std::format("{}", v);      \
         }                                     \
+    };                                        \
+    template <>                               \
+    struct type_name<X>                       \
+    {                                         \
+        static std::string name()             \
+        {                                     \
+            return _type_name<X>::value;      \
+        };                                    \
     };
 
 namespace cpie
@@ -58,53 +70,7 @@ namespace cpie
             TRAITS_DEFINE(unsigned long)
             TRAITS_DEFINE(long long)
             TRAITS_DEFINE(unsigned long long)
-            // template <>
-            // struct view<float> : std::false_type{};
 
-            // template <>
-            // struct const_view<float> : std::false_type{};
-
-            // template <>
-            // struct dimension<float>
-            // {
-            //     using type = shape_idx::shape<1>;
-            // };
-
-            // template <t_dimension... K>
-            // struct access<float, K...>
-            // {
-            //     static constexpr auto get(const float &p)
-            //     {
-            //         return p;
-            //     }
-            // };
-
-            // template <>
-            // struct tag<float>
-            // {
-            //     using type = tensor_tag;
-            // };
-
-            // template <>
-            // struct my_type<float>
-            // {
-            //     using type = float;
-            // };
-
-            // template <>
-            // struct value_type<float>
-            // {
-            //     using type = float;
-            // };
-
-            // template <>
-            // struct repr<float>
-            // {
-            //     constexpr static std::string str(const float &v)
-            //     {
-            //         return std::to_string(v);
-            //     }
-            // };
         } // namespace traits
 
     } // namespace mpl

@@ -21,11 +21,10 @@ namespace cpie::mpl
     namespace views
     {
         //TODO need const tensor concept
-        template <typename _TensorLike, t_dimension... Sel>
-            requires(!is_const_v<_TensorLike>)
+        template <concepts::PieNonConstTensorLike T, t_dimension... Sel>
         class sub;
 
-        template <typename _TensorLike, t_dimension... Sel>
+        template <concepts::PieConstTensorLike _TensorLike, t_dimension... Sel>
         class const_sub;
 
         struct make_exp_sub

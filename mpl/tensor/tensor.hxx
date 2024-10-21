@@ -6,18 +6,7 @@
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
 #include "mpl/mem_order.hpp"
-
-#define TRAITS_DECLARE0(X)                                           \
-    template <typename Data_Type, typename Shape, mem_order order> \
-    struct X<tensor<Data_Type, Shape, order>>;
-
-#define TRAITS_DECLARE1(X)                                           \
-    template <typename Data_Type, typename Shape, mem_order order> \
-    struct X<Tensor<Data_Type, Shape, order>>;
-
-#define TRAITS_DECLARE(X) \
-    TRAITS_DECLARE0(X)    \
-    TRAITS_DECLARE1(X)
+#include "TENSOR_DECLARE.HXX"
 
 namespace cpie
 {
@@ -53,26 +42,20 @@ namespace cpie
 
         namespace traits
         {
-            TRAITS_DECLARE(is_const)
-            TRAITS_DECLARE(is_contiguous)
-            TRAITS_DECLARE(is_view)
-            TRAITS_DECLARE(dimension)
-            TRAITS_DECLARE(value_type)
-            TRAITS_DECLARE(type_name)
-            TRAITS_DECLARE(repr)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY(
+                CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(tensor, CPIE_MACRO_TEMPLATE_ARGS1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS1(Shape), CPIE_MACRO_TEMPLATE_ARGS1(order)),
+                CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS_DEC1(Shape), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(mem_order, order)))
 
-            template <typename Data_Type, typename Shape, mem_order order, t_dimension... K>
-            struct access<tensor<Data_Type, Shape, order>, K...>;
-
-            template <typename Data_Type, typename Shape, mem_order order, t_dimension... K>
-            struct access<Tensor<Data_Type, Shape, order>, K...>;
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY(
+                CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(Tensor, CPIE_MACRO_TEMPLATE_ARGS1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS1(Shape), CPIE_MACRO_TEMPLATE_ARGS1(order)),
+                CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS_DEC1(Shape), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(mem_order, order)))
 
         } // namespace traits
     } // namespace mpl
 } // namespace cpie
 
-#undef TRAITS_DECLARE0
-#undef TRAITS_DECLARE1
-#undef TRAITS_DECLARE
+// #undef TRAITS_DECLARE0
+// #undef TRAITS_DECLARE1
+// #undef TRAITS_DECLARE
 
 #endif

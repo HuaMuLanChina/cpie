@@ -6,6 +6,22 @@
 #pragma region views defination codes macros
 /*-----------------VIEWS DEFINATION TEMPLATE MACROS-----------------*/
 
+#define CPIE_VIEW_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS) \
+    template <DEC_TEMPLATE_ARGS>                                                          \
+    struct is_tensor_like<DEC_CLS> : std::true_type                                       \
+    {                                                                                     \
+    };                                                                                    \
+    template <DEC_TEMPLATE_ARGS>                                                          \
+    struct is_tensor_like<CONST_DEC_CLS> : std::true_type                                 \
+    {                                                                                     \
+    };
+
+#define CPIE_EXP_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, DEC_TEMPLATE_ARGS) \
+    template <DEC_TEMPLATE_ARGS>                                          \
+    struct is_tensor_like<DEC_CLS> : std::true_type                       \
+    {                                                                     \
+    };
+
 #define CPIE_VIEW_TRAITS_DEFINE_IS_CONST(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS>                                                    \
     struct is_const<DEC_CLS> : std::false_type                                      \
@@ -211,6 +227,7 @@ need 1 more after CPIE_VIEW_TRAITS_DEFINE CPIE_VIEW_TRAITS_DEFINE defines is_con
 */
 // view traits for access us var template arg K... see CPIE_VIEW_TRAITS_DEFINE_ACCESS_KS
 #define CPIE_VIEW_TRAITS_DEFINE_KS(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS, REPR)    \
+    CPIE_VIEW_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)  \
     CPIE_VIEW_TRAITS_DEFINE_IS_CONST(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)        \
     CPIE_VIEW_TRAITS_DEFINE_IS_VIEW(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)         \
     CPIE_VIEW_TRAITS_DEFINE_DIMENSION(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)       \
@@ -222,6 +239,7 @@ need 1 more after CPIE_VIEW_TRAITS_DEFINE CPIE_VIEW_TRAITS_DEFINE defines is_con
 
 // view traits for access us var template arg K see CPIE_VIEW_TRAITS_DEFINE_ACCESS_K
 #define CPIE_EXP_TRAITS_DEFINE_KS(DEC_CLS, DEC_TEMPLATE_ARGS, REPR)    \
+    CPIE_EXP_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, DEC_TEMPLATE_ARGS)  \
     CPIE_EXP_TRAITS_DEFINE_IS_CONST(DEC_CLS, DEC_TEMPLATE_ARGS)        \
     CPIE_EXP_TRAITS_DEFINE_IS_VIEW(DEC_CLS, DEC_TEMPLATE_ARGS)         \
     CPIE_EXP_TRAITS_DEFINE_DIMENSION(DEC_CLS, DEC_TEMPLATE_ARGS)       \
@@ -232,6 +250,7 @@ need 1 more after CPIE_VIEW_TRAITS_DEFINE CPIE_VIEW_TRAITS_DEFINE defines is_con
     CPIE_EXP_TRAITS_DEFINE_ACCESS_K(DEC_CLS, DEC_TEMPLATE_ARGS)
 
 #define CPIE_VIEW_TRAITS_DEFINE_K(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS, REPR)     \
+    CPIE_VIEW_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)  \
     CPIE_VIEW_TRAITS_DEFINE_IS_CONST(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)        \
     CPIE_VIEW_TRAITS_DEFINE_IS_VIEW(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)         \
     CPIE_VIEW_TRAITS_DEFINE_DIMENSION(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)       \
@@ -241,6 +260,7 @@ need 1 more after CPIE_VIEW_TRAITS_DEFINE CPIE_VIEW_TRAITS_DEFINE defines is_con
     CPIE_VIEW_TRAITS_DEFINE_ACCESS_K(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)
 
 #define CPIE_EXP_TRAITS_DEFINE_K(DEC_CLS, DEC_TEMPLATE_ARGS, REPR)     \
+    CPIE_EXP_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, DEC_TEMPLATE_ARGS)  \
     CPIE_EXP_TRAITS_DEFINE_IS_CONST(DEC_CLS, DEC_TEMPLATE_ARGS)        \
     CPIE_EXP_TRAITS_DEFINE_IS_VIEW(DEC_CLS, DEC_TEMPLATE_ARGS)         \
     CPIE_EXP_TRAITS_DEFINE_DIMENSION(DEC_CLS, DEC_TEMPLATE_ARGS)       \

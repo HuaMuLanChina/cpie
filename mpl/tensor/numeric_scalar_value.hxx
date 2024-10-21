@@ -1,21 +1,24 @@
 #ifndef CPIE_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HXX
 #define CPIE_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HXX
+#include "TENSOR_DECLARE.HXX"
 
-#define TRAITS_DECLARE(X)       \
-    template <>                 \
-    struct is_const<X>;         \
-    template <>                 \
-    struct is_contiguous<X>;    \
-    template <>                 \
-    struct is_view<X>;          \
-    template <>                 \
-    struct dimension<X>;        \
-    template <t_dimension... K> \
-    struct access<X, K...>;     \
-    template <>                 \
-    struct value_type<X>;       \
-    template <>                 \
-    struct repr<X>;
+// #define TRAITS_DECLARE(X)       \
+//     template <>                 \
+//     struct is_tensor_like<X>;   \
+//     template <>                 \
+//     struct is_const<X>;         \
+//     template <>                 \
+//     struct is_contiguous<X>;    \
+//     template <>                 \
+//     struct is_view<X>;          \
+//     template <>                 \
+//     struct dimension<X>;        \
+//     template <t_dimension... K> \
+//     struct access<X, K...>;     \
+//     template <>                 \
+//     struct value_type<X>;       \
+//     template <>                 \
+//     struct repr<X>;
 
 namespace cpie
 {
@@ -23,46 +26,25 @@ namespace cpie
     {
         namespace traits
         {
-            TRAITS_DECLARE(bool)
-            TRAITS_DECLARE(float)
-            TRAITS_DECLARE(double)
-            TRAITS_DECLARE(char)
-            TRAITS_DECLARE(unsigned char)
-            TRAITS_DECLARE(int)
-            TRAITS_DECLARE(unsigned int)
-            TRAITS_DECLARE(short)
-            TRAITS_DECLARE(unsigned short)
-            TRAITS_DECLARE(long)
-            TRAITS_DECLARE(unsigned long)
-            TRAITS_DECLARE(long long)
-            TRAITS_DECLARE(unsigned long long)
-            // // float
-            // template <>
-            // struct view<float>;
+            // CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(bool)
 
-            // template <>
-            // struct const_view<float>;
-
-            // template <>
-            // struct dimension<float>;
-
-            // template <t_dimension... K>
-            // struct access<float, K...>;
-
-            // template <>
-            // struct tag<float>;
-
-            // template <>
-            // struct my_type<float>;
-
-            // template <>
-            // struct value_type<float>;
-
-            // template <>
-            // struct repr<float>;
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(bool)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(float)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(double)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(char)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned char)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(int)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned int)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(short)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned short)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned long)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long long)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned long long)
         } // namespace traits
     } // namespace mpl
 } // namespace cpie
-#undef TRAITS_DECLARE
+
+// #undef TRAITS_DECLARE
 
 #endif // CPIE_MLP_TENSOR_NUMERIC_SCALAR_VALUE_HXX

@@ -129,6 +129,11 @@ namespace cpie
         namespace traits
         {
             template <typename Data_Type, typename Shape, mem_order order>
+            struct is_tensor_like<tensor<Data_Type, Shape, order>> : std::true_type
+            {
+            };
+
+            template <typename Data_Type, typename Shape, mem_order order>
             struct is_const<tensor<Data_Type, Shape, order>> : std::false_type
             {
             };

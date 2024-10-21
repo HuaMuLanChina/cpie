@@ -18,17 +18,16 @@ namespace cpie::mpl
 
     namespace views
     {
-        template <typename _TensorLike, t_dimension... Sel>
-            requires(!is_const_v<_TensorLike>)
+        template <concepts::PieNonConstTensorLike T, t_dimension... Sel>
         class sub
         {
-            using base_shape = dimension_t<_TensorLike>;
+            using base_shape = dimension_t<T>;
             using base_sel_prefix = shape_idx::select<Sel...>;
 
         public:
-            using value_type = value_type_t<_TensorLike>;
+            using value_type = value_type_t<T>;
             using shape = shape_idx::exp_sub_result_shape_t<base_shape, Sel...>;
-            constexpr explicit sub(_TensorLike &v) : _value{v}
+            constexpr explicit sub(T &v) : _value{v}
             {
             }
 
@@ -77,16 +76,16 @@ namespace cpie::mpl
             }
 
         private:
-            _TensorLike &_value;
+            T &_value;
         };
 
-        template <typename _TensorLike, t_dimension... Sel>
+        template <concepts::PieConstTensorLike T, t_dimension... Sel>
         class const_sub
         {
         public:
-            using value_type = value_type_t<_TensorLike>;
-            using shape = shape_idx::exp_sub_result_shape_t<dimension_t<_TensorLike>, Sel...>;
-            constexpr explicit const_sub(const _TensorLike &v) : _value{v}
+            using value_type = value_type_t<T>;
+            using shape = shape_idx::exp_sub_result_shape_t<dimension_t<T>, Sel...>;
+            constexpr explicit const_sub(const T &v) : _value{v}
             {
             }
 
@@ -110,7 +109,7 @@ namespace cpie::mpl
             }
 
         private:
-            sub<const _TensorLike> &_value;
+            sub<const T> &_value;
         };
 
         template <typename _TensorLike, t_dimension... Sel>

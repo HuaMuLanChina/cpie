@@ -9,3 +9,4 @@
 #include "virtual_primary_template/data_ptr.hpp"
 #include "virtual_primary_template/contiguous.hpp"
 #include "virtual_primary_template/constness.hpp"
+#include "virtual_primary_template/tensor_like.hpp"

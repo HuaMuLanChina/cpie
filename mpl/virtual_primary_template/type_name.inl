@@ -92,11 +92,11 @@ namespace cpie
             };
 
 
-            template <typename T>
-            std::string type_name<T> :: name()
-            {
-                return _type_name<T>::value;
-            };
+            // template <typename T>
+            // std::string type_name<T> :: name()
+            // {
+            //     return _type_name<T>::value;
+            // };
 
             // template <typename T>
             // struct type_name<const T>

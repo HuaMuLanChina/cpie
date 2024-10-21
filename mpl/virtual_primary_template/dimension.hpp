@@ -21,7 +21,7 @@ namespace cpie
         }
 
         template <typename T>
-        struct dimension : traits::dimension<std::remove_cvref_t<T>>
+        struct dimension : traits::dimension<std::remove_const_t<T>>
         {
         };
 
