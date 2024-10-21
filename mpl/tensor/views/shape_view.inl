@@ -6,14 +6,14 @@ namespace cpie
     {
         namespace views
         {
-            template <typename T, typename Tshape>
-                requires(shape_idx::prod_v<dimension_t<T>> == shape_idx::prod_v<Tshape>)
+            template <typename _TensorLike, typename _Tshape>
+                requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
             class shape_view
             {
             public:
-                using value_type = value_type_t<T>;
-                using shape = Tshape;
-                constexpr explicit shape_view(T &v) : _value{v}
+                using value_type = value_type_t<_TensorLike>;
+                using shape = _Tshape;
+                constexpr explicit shape_view(_TensorLike &v) : _value{v}
                 {
                 }
 
@@ -54,17 +54,17 @@ namespace cpie
                 }
 
             private:
-                T &_value;
+                _TensorLike &_value;
             };
 
-            template <typename T, typename Tshape>
-                requires(shape_idx::prod_v<dimension_t<T>> == shape_idx::prod_v<Tshape>)
+            template <typename _TensorLike, typename _Tshape>
+                requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
             class const_shape_view
             {
             public:
-                using value_type = value_type_t<T>;
-                using shape = Tshape;
-                constexpr explicit const_shape_view(const T &v) : _value{v}
+                using value_type = value_type_t<_TensorLike>;
+                using shape = _Tshape;
+                constexpr explicit const_shape_view(const _TensorLike &v) : _value{v}
                 {
                 }
 
@@ -74,7 +74,8 @@ namespace cpie
                 template <t_dimension K>
                 constexpr decltype(auto) get() const
                 {
-                    return cpie::mpl::get<K>(_value);
+                    return _value.template get<K>();
+                    // return cpie::mpl::get<K>(_value);
                 }
 
                 /// @brief Use indices K to select data
@@ -84,54 +85,56 @@ namespace cpie
                     requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
                 constexpr decltype(auto) get() const
                 {
-                    return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
+                    return _value.template get<K...>();
+                    // return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
                 }
 
             private:
-                const T &_value;
+                // const _TensorLike &_value;
+                shape_view<const _TensorLike, _Tshape> _value;
             };
 
-            template <typename _TShape, typename _TensorLike>
+            template <typename _Tshape, typename _TensorLike>
             constexpr auto make_reshape::make_view(_TensorLike &v)
             {
-                return shape_view<_TensorLike, _TShape>(v);
+                return shape_view<_TensorLike, _Tshape>(v);
             };
 
-            template <typename _TShape, typename _TensorLike>
+            template <typename _Tshape, typename _TensorLike>
             constexpr auto make_const_reshape::make_view(const _TensorLike &v)
             {
-                return const_shape_view<_TensorLike, _TShape>(v);
+                return const_shape_view<_TensorLike, _Tshape>(v);
             };
         } // namespace views
 
-        template <typename _TShape, typename _TensorLike>
+        template <typename _Tshape, typename _TensorLike>
             requires(!is_const_v<_TensorLike>)
-        constexpr auto reshape(_TensorLike &v)
+        constexpr auto v_reshape(_TensorLike &v)
         {
-            return views::make_reshape::template make_view<_TShape>(v);
+            return views::make_reshape::template make_view<_Tshape>(v);
         }
 
-        template <typename _TShape, typename _TensorLike>
-        constexpr auto creshape(const _TensorLike &v)
+        template <typename _Tshape, typename _TensorLike>
+        constexpr auto cv_reshape(const _TensorLike &v)
         {
-            return views::make_const_reshape::template make_view<_TShape>(v);
+            return views::make_const_reshape::template make_view<_Tshape>(v);
         }
 
         namespace traits
         {
             using namespace views;
 
-            template <typename _TensorLike, typename Tshape>
-            struct is_contiguous<shape_view<_TensorLike, Tshape>> : is_contiguous<_TensorLike>
+            template <typename _TensorLike, typename _Tshape>
+            struct is_contiguous<shape_view<_TensorLike, _Tshape>> : is_contiguous<_TensorLike>
             {
             };
 
-            template <typename _TensorLike, typename Tshape>
-            struct is_contiguous<const_shape_view<_TensorLike, Tshape>> : is_contiguous<_TensorLike>
+            template <typename _TensorLike, typename _Tshape>
+            struct is_contiguous<const_shape_view<_TensorLike, _Tshape>> : is_contiguous<_TensorLike>
             {
             };
 
-            CPIE_VIEW_TRAITS_DEFINE_KS_T2(shape_view, _TensorLike, Tshape, reshape)
+            CPIE_VIEW_TRAITS_DEFINE_KS_T2(shape_view, _TensorLike, _Tshape, reshape)
 
         } // namespace traits
     }

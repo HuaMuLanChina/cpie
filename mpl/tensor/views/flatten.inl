@@ -54,7 +54,7 @@ namespace cpie::mpl
         public:
             using value_type = value_type_t<_TensorLike>;
             using shape = shape_idx::shape<dimension_t<_TensorLike>::size()>;
-            constexpr explicit const_flatten_view(const _TensorLike &v) : _value{v}
+            constexpr explicit const_flatten_view(const _TensorLike &v):_value(v) //: _value{v}
             {
             }
 
@@ -64,11 +64,13 @@ namespace cpie::mpl
             template <t_dimension K>
             constexpr decltype(auto) get() const
             {
-                return cpie::mpl::get<K>(_value);
+                return _value.template get<K>();
+                // return cpie::mpl::get<K>(_value);
             }
 
         private:
-            const _TensorLike &_value;
+            // const _TensorLike &_value;
+            flatten_view<const _TensorLike> _value;
         };
 
         template <typename _TensorLike>
@@ -86,13 +88,13 @@ namespace cpie::mpl
 
     template <typename _TensorLike>
         requires(!is_const_v<_TensorLike>)
-    constexpr auto flatten(_TensorLike &v)
+    constexpr auto v_flatten(_TensorLike &v)
     {
         return views::make_flatten::make_view(v);
     };
 
     template <typename _TensorLike>
-    constexpr auto cflatten(const _TensorLike &v)
+    constexpr auto cv_flatten(const _TensorLike &v)
     {
         return views::make_const_flatten::make_view(v);
     };

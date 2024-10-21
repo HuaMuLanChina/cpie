@@ -21,6 +21,7 @@
 #include "maxT.hpp"
 #include "minT.hpp"
 #include "flattenT.hpp"
+#include "concatenateT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -46,5 +47,6 @@ int main(int argc, char *arg[])
     test_min();
     test_flatten();
     test_accumulate();
+    test_concatenate();
     test_compiler_macro();
 }

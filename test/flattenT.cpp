@@ -23,7 +23,7 @@ void test_flatten()
     std::cout << "}-----test_flatten-----{" << std::endl;
 
     {
-        auto f2134 = cflatten(rows);
+        auto f2134 = cv_flatten(rows);
         utls::for_range_i<24>(
             [&](auto i)
             {
@@ -33,7 +33,7 @@ void test_flatten()
 
     {
         T2134 t(row_major);
-        auto f2134 = flatten(t);
+        auto f2134 = v_flatten(t);
         utls::for_range_i<24>(
             [&](auto i)
             {
@@ -46,7 +46,7 @@ void test_flatten()
 
     {
         T234 t(row_major);
-        auto f234 = flatten(t);
+        auto f234 = v_flatten(t);
         utls::for_range_i<24>(
             [&](auto i)
             {
@@ -56,7 +56,7 @@ void test_flatten()
 
     {
         T324 t(row_major);
-        auto f324 = flatten(t);
+        auto f324 = v_flatten(t);
         utls::for_range_i<24>(
             [&](auto i)
             {

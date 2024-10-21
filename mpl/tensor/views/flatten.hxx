@@ -43,10 +43,10 @@ namespace cpie::mpl
 
     template <typename _TensorLike>
         requires(!is_const_v<_TensorLike>)
-    constexpr auto flatten(_TensorLike &v);
+    constexpr auto v_flatten(_TensorLike &v);
 
     template <typename _TensorLike>
-    constexpr auto cflatten(const _TensorLike &v);
+    constexpr auto cv_flatten(const _TensorLike &v);
 
     namespace traits
     {

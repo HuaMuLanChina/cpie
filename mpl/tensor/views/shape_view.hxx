@@ -49,10 +49,10 @@ namespace cpie
 
         template <typename _TShape, typename _TensorLike>
             requires(!is_const_v<_TensorLike>)
-        constexpr auto reshape(_TensorLike &v);
+        constexpr auto v_reshape(_TensorLike &v);
 
         template <typename _TShape, typename _TensorLike>
-        constexpr auto creshape(const _TensorLike &v);
+        constexpr auto cv_reshape(const _TensorLike &v);
 
         namespace traits
         {

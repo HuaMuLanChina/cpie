@@ -25,7 +25,7 @@ namespace cpie::mpl
             using shape1 = dimension_t<_TensorLike1>;
 
         public:
-            using value_type = std::common_type<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>;
+            using value_type = std::common_type_t<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>;
             using shape = shape_idx::view_concatenate_result_shape_t<dimension_t<_TensorLike0>, dimension_t<_TensorLike1>, _AXIS>;
             constexpr explicit concatenate(_TensorLike0 &v0, _TensorLike1 &v1) : _value0{v0}, _value1{v1}
             {
@@ -34,7 +34,21 @@ namespace cpie::mpl
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
             /// @return the data at K
+            template <t_dimension K>
+            constexpr decltype(auto) get() const
+            {
+                using sel = shape_idx::map_linear_2_select_t<shape, K>;
+                if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
+                    return cpie::mpl::get<sel>(_value0);
+                else
+                    return cpie::mpl::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1);
+            }
+
+            /// @brief Get use a flattened linear address K
+            /// @tparam K  to get
+            /// @return the data at K
             template <t_dimension... K>
+                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
             constexpr decltype(auto) get() const
             {
                 using sel = shape_idx::select<K...>;
@@ -46,14 +60,27 @@ namespace cpie::mpl
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
+            template <t_dimension K>
+            void set(const value_type &v)
+            {
+                using sel = shape_idx::map_linear_2_select_t<shape, K>;
+                if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
+                    cpie::mpl::set<sel>(_value0, v);
+                else
+                    cpie::mpl::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1, v);
+            }
+
+            /// @brief Use indices K to select data
+            /// @tparam K indices
             template <t_dimension... K>
+                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
             void set(const value_type &v)
             {
                 using sel = shape_idx::select<K...>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    return cpie::mpl::set<K...>(_value0, v);
+                    cpie::mpl::set<K...>(_value0, v);
                 else
-                    return cpie::mpl::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1, v);
+                    cpie::mpl::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1, v);
             }
 
         private:
@@ -69,28 +96,45 @@ namespace cpie::mpl
             using shape1 = dimension_t<_TensorLike1>;
 
         public:
-            using value_type = std::common_type<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>;
+            using value_type = std::common_type_t<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>;
             using shape = shape_idx::view_concatenate_result_shape_t<dimension_t<_TensorLike0>, dimension_t<_TensorLike1>, _AXIS>;
-            constexpr explicit const_concatenate(const _TensorLike0 &v0, const _TensorLike1 &v1) : _value0{v0}, _value1{v1}
+            constexpr explicit const_concatenate(const _TensorLike0 &v0, const _TensorLike1 &v1) : _value(v0, v1) //: _value0{v0}, _value1{v1}
             {
             }
 
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
             /// @return the data at K
-            template <t_dimension... K>
+            template <t_dimension K>
             constexpr decltype(auto) get() const
             {
-                using sel = shape_idx::select<K...>;
-                if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    return cpie::mpl::get<K...>(_value0);
-                else
-                    return cpie::mpl::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1);
+                return _value.template get<K>();
+                // using sel = shape_idx::map_linear_2_select_t<shape, K>;
+                // if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
+                //     return cpie::mpl::get<sel>(_value0);
+                // else
+                //     return cpie::mpl::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1);
+            }
+
+            /// @brief Get use a flattened linear address K
+            /// @tparam K  to get
+            /// @return the data at K
+            template <t_dimension... K>
+                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
+            constexpr decltype(auto) get() const
+            {
+                return _value.template get<K...>();
+                // using sel = shape_idx::select<K...>;
+                // if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
+                //     return cpie::mpl::get<K...>(_value0);
+                // else
+                //     return cpie::mpl::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1);
             }
 
         private:
-            const _TensorLike0 &_value0;
-            const _TensorLike1 &_value1;
+            concatenate<const _TensorLike0, const _TensorLike1, _AXIS> _value;
+            // const _TensorLike0 &_value0;
+            // const _TensorLike1 &_value1;
         };
 
         template <size_t _AXIS, typename _TensorLike0, typename _TensorLike1>

@@ -35,10 +35,10 @@ namespace cpie
 
         template <typename _TslicesList, typename _TensorLike>
             requires(!is_const_v<_TensorLike>)
-        constexpr auto slice(_TensorLike &v);
+        constexpr auto v_slice(_TensorLike &v);
 
         template <typename _TslicesList, typename _TensorLike>
-        constexpr auto cslice(const _TensorLike &v);
+        constexpr auto cv_slice(const _TensorLike &v);
 
         namespace traits
         {
