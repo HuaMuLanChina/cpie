@@ -16,7 +16,7 @@ namespace cpie
             {
                 using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
                 using op = BinaryOp<compute_type>;
-                utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>>(
+                utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>, compute_order::any_order>(
                     [&](auto... i)
                     {
                         return [&, i...](auto... j)
@@ -36,7 +36,7 @@ namespace cpie
                 using op = BinaryOp<compute_type>;
                 using shape = dimension_t<T0>;
                 using mask_shape = dimension_t<Tmask>;
-                utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>>(
+                utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>, compute_order::any_order>(
                     [&](auto... i)
                     {
                         return [&, i...](auto... j)

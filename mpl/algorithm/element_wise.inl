@@ -21,7 +21,7 @@ namespace cpie
                         if constexpr (std::is_same_v<Tmask, bool>)
                         {
                             if (mask)
-                                utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
+                                utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>, compute_order::any_order>(
                                     [&](auto i)
                                     {
                                         set<i>(p, _Op{}(get<i>(p), get<i>(v)));
@@ -31,7 +31,7 @@ namespace cpie
                         {
                             using shape = dimension_t<T0>;
                             using mask_shape = dimension_t<Tmask>;
-                            utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
+                            utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>, compute_order::any_order>(
                                 [&](auto i)
                                 {
                                     using sel = shape_idx::map_linear_2_select_t<shape, i>;
@@ -48,7 +48,7 @@ namespace cpie
                         if constexpr (std::is_same_v<Tmask, bool>)
                         {
                             if (mask)
-                                utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
+                                utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>, compute_order::any_order>(
                                     [&](auto i)
                                     {
                                         set<i>(p, _Op{}(get<i>(p)));
@@ -58,7 +58,7 @@ namespace cpie
                         {
                             using shape = dimension_t<T0>;
                             using mask_shape = dimension_t<Tmask>;
-                            utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>>(
+                            utls::for_range_i<shape_idx::prod_v<dimension_t<T0>>, compute_order::any_order>(
                                 [&](auto i)
                                 {
                                     using sel = shape_idx::map_linear_2_select_t<shape, i>;

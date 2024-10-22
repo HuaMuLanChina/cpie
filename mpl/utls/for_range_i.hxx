@@ -2,6 +2,7 @@
 #define CPIE_MPL_UTLS_FOR_RANGE_I_HXX
 
 #include <cstddef> //size_t
+#include "mpl/compute_order.hxx"
 
 namespace cpie
 {
@@ -16,7 +17,7 @@ namespace cpie
             \tparam E iterator end
             \tparam F callback F::(size_t i)->void
             */
-            template <size_t S, size_t E, typename F>
+            template <size_t S, size_t E, compute_order order = compute_order::inc, typename F>
             constexpr void for_range_i(F f);
 
             /*!
@@ -25,7 +26,7 @@ namespace cpie
             \tparam I iterator
             \tparam F callback F::(size_t i)->void
             */
-            template <size_t I, typename F>
+            template <size_t I, compute_order order = compute_order::inc, typename F>
             constexpr void for_range_i(F f);
 
             /*!
@@ -40,7 +41,7 @@ namespace cpie
             \tparam Tmask mask
             */
             // waiting for dimension/scalar/broadcasting constrain
-            template <size_t S, size_t E, typename _BinaryOp, typename _TensorLikeResult, typename _TensorLike0, typename _TensorLike1, typename Tmask>
+            template <size_t S, size_t E, typename _BinaryOp, compute_order order = compute_order::inc, typename _TensorLikeResult, typename _TensorLike0, typename _TensorLike1, typename Tmask>
             constexpr inline void for_range_ib(_TensorLikeResult &R, const _TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask);
 
             /*!
@@ -53,7 +54,7 @@ namespace cpie
             \tparam _TensorLike1 oprand1 for _BinaryOp
             \tparam Tmask mask
             */
-            template <size_t S, size_t E, typename _BinaryOp, typename _TensorLike0, typename _TensorLike1, typename Tmask>
+            template <size_t S, size_t E, typename _BinaryOp, compute_order order = compute_order::inc, typename _TensorLike0, typename _TensorLike1, typename Tmask>
             constexpr inline void for_range_ib_inplace(_TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask);
 
             /*!
@@ -66,7 +67,7 @@ namespace cpie
             \tparam _TensorLike1 oprand1 for _BinaryOp
             \tparam Tmask mask
             */
-            template <size_t I, typename _BinaryOp, typename _TensorLikeResult, typename _TensorLike0, typename _TensorLike1, typename Tmask>
+            template <size_t I, typename _BinaryOp, compute_order order = compute_order::inc, typename _TensorLikeResult, typename _TensorLike0, typename _TensorLike1, typename Tmask>
             constexpr void for_range_ib(_TensorLikeResult &R, const _TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask);
 
             /*!
@@ -78,7 +79,7 @@ namespace cpie
             \tparam _TensorLike1 oprand1 for _BinaryOp
             \tparam Tmask mask
             */
-            template <size_t I, typename _BinaryOp, typename _TensorLike0, typename _TensorLike1, typename Tmask>
+            template <size_t I, typename _BinaryOp, compute_order order = compute_order::inc, typename _TensorLike0, typename _TensorLike1, typename Tmask>
             constexpr void for_range_ib_inplace(_TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask);
 
             /*!
@@ -91,7 +92,7 @@ namespace cpie
             \tparam _TensorLike oprand for _UnaryOp
             \tparam Tmask mask
             */
-            template <size_t S, size_t E, typename _UnaryOp, typename _TensorLikeResult, typename _TensorLike, typename Tmask>
+            template <size_t S, size_t E, typename _UnaryOp, compute_order order = compute_order::inc, typename _TensorLikeResult, typename _TensorLike, typename Tmask>
             constexpr inline void for_range_iu(_TensorLikeResult &R, const _TensorLike &oprand, const Tmask &mask);
 
             /*!
@@ -103,7 +104,7 @@ namespace cpie
             \tparam _TensorLike oprand for _UnaryOp
             \tparam Tmask mask
             */
-            template <size_t S, size_t E, typename _UnaryOp, typename _TensorLike, typename Tmask>
+            template <size_t S, size_t E, typename _UnaryOp, compute_order order = compute_order::inc, typename _TensorLike, typename Tmask>
             constexpr inline void for_range_iu_inplace(_TensorLike &oprand, const Tmask &mask);
 
             /*!
@@ -115,7 +116,7 @@ namespace cpie
             \tparam _TensorLike
             \tparam Tmask mask
             */
-            template <size_t I, typename _UnaryOp, typename _TensorLikeResult, typename _TensorLike, typename Tmask> // waiting for dimension/scalar/broadcasting constrain
+            template <size_t I, typename _UnaryOp, compute_order order = compute_order::inc, typename _TensorLikeResult, typename _TensorLike, typename Tmask> // waiting for dimension/scalar/broadcasting constrain
             constexpr inline void for_range_iu(_TensorLikeResult &R, const _TensorLike &oprand, const Tmask &mask);
 
             /*!
@@ -128,7 +129,7 @@ namespace cpie
             \tparam Tmask mask
             */
             // waiting for dimension/scalar/broadcasting constrain
-            template <size_t I, typename _UnaryOp, typename _TensorLike, typename Tmask>
+            template <size_t I, typename _UnaryOp, compute_order order = compute_order::inc, typename _TensorLike, typename Tmask>
             constexpr inline void for_range_iu_inplace(_TensorLike &oprand, const Tmask &mask);
         } // namespace utls
     } // namespace mpl

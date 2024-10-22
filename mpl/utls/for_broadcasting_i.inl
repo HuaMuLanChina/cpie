@@ -41,7 +41,7 @@ namespace cpie::mpl
 
         } // namespace details
 
-        template <typename _Tshape0, typename _Tshape1, typename F>
+        template <typename _Tshape0, typename _Tshape1, compute_order order, typename F>
             requires(shape_idx::is_shape_broadcasting_v<_Tshape0, _Tshape1>)
         constexpr void for_broadcasting_i(F f)
         {
