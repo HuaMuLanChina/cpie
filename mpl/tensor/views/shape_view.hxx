@@ -55,7 +55,8 @@ namespace cpie
 
         namespace traits
         {
-            using namespace views;
+            using views::shape_view;
+            using views::const_shape_view;
 
             CPIE_VIEW_TRAITS_DECLARE_KS_T2(shape_view,_TensorLike,_Tshape)
 

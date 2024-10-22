@@ -121,7 +121,7 @@ namespace cpie
 
         namespace traits
         {
-            using namespace views;
+            // using namespace views;
 
             template <typename _TensorLike, typename _Tshape>
             struct is_contiguous<shape_view<_TensorLike, _Tshape>> : is_contiguous<_TensorLike>

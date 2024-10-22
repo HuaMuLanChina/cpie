@@ -23,7 +23,7 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
+        using views::binary;
         CPIE_EXP_TRAITS_DECLARE_KS_T3(binary, _TensorLike0, _TensorLike1, _BinaryOp)
     } // namespace traits
 

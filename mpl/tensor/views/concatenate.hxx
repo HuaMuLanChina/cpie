@@ -50,7 +50,8 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
+        using views::concatenate;
+        using views::const_concatenate;
 
         CPIE_VIEW_TRAITS_DECLARE_KS(
             CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(concatenate, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike0), CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike1), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),

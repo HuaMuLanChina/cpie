@@ -49,7 +49,9 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
+        using views::flatten_view;
+        using views::const_flatten_view;
+        
         CPIE_VIEW_TRAITS_DECLARE_KS_T1(flatten_view, _TensorLike)
 
     } // namespace traits

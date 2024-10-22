@@ -23,10 +23,8 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
-
+        using views::unary;
         CPIE_EXP_TRAITS_DECLARE_KS_T2(unary, _TensorLike, _UnaryOp)
-
     } // namespace traits
 
 } // namespace cpie::mpl

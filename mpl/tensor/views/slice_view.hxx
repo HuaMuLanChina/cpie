@@ -41,7 +41,9 @@ namespace cpie
 
         namespace traits
         {
-            using namespace views;
+            // using namespace views;
+            using views::slice_view;
+            using views::const_slice_view;
 
             CPIE_VIEW_TRAITS_DECLARE_KS_T2(slice_view,_TensorLike,_TslicesList)
 

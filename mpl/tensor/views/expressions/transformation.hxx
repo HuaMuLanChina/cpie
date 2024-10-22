@@ -27,10 +27,8 @@ namespace cpie
 
         namespace traits
         {
-            using namespace views;
-
+            using views::transformation;
             CPIE_EXP_TRAITS_DECLARE_KS_T2(transformation, _TensorLike, F)
-            
         } // namespace traits
     }
 }

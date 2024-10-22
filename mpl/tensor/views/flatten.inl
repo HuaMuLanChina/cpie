@@ -100,7 +100,7 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
+        // using namespace views;
 
         template <typename _TensorLike>
         struct is_contiguous<flatten_view<_TensorLike>> : is_contiguous<_TensorLike>

@@ -143,15 +143,14 @@ namespace cpie
 
         namespace traits
         {
-            using namespace views;
 
             template <typename _TensorLike, typename Tslices>
-            struct is_contiguous<slice_view<_TensorLike, Tslices>> : std::bool_constant<is_contiguous<_TensorLike>::value && shape_slc::is_contiguous<Tslices>::value>
+            struct is_contiguous<slice_view<_TensorLike, Tslices>> : std::bool_constant<is_contiguous<_TensorLike>::value && views::shape_slc::is_contiguous<Tslices>::value>
             {
             };
 
             template <typename _TensorLike, typename Tslices>
-            struct is_contiguous<const_slice_view<_TensorLike, Tslices>> : std::bool_constant<is_contiguous<_TensorLike>::value && shape_slc::is_contiguous<Tslices>::value>
+            struct is_contiguous<const_slice_view<_TensorLike, Tslices>> : std::bool_constant<is_contiguous<_TensorLike>::value && views::shape_slc::is_contiguous<Tslices>::value>
             {
             };
 

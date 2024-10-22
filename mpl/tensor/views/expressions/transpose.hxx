@@ -25,10 +25,8 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
-
+        using views::transpose;
         CPIE_EXP_TRAITS_DECLARE_KS_T1(transpose, _TensorLike)
-
     } // namespace traits
 }
 

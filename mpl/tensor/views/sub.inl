@@ -139,7 +139,15 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
+        template <typename _TensorLike, t_dimension... Sel>
+        struct is_contiguous<sub<_TensorLike, Sel...>> : is_contiguous<_TensorLike>
+        {
+        };
+
+        template <typename _TensorLike, t_dimension... Sel>
+        struct is_contiguous<const_sub<_TensorLike, Sel...>> : is_contiguous<_TensorLike>
+        {
+        };
 
         CPIE_EXP_TRAITS_DEFINE_KS(
             CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),

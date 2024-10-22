@@ -48,7 +48,8 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
+        using views::sub;
+        using views::const_sub;
 
         CPIE_VIEW_TRAITS_DECLARE_KS(
             CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),

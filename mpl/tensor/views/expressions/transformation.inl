@@ -54,7 +54,7 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using namespace views;
+        // using namespace views;
 
         template <typename _TensorLike, typename F>
         struct is_contiguous<transformation<_TensorLike, F>> : std::false_type
