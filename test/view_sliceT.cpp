@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cassert>
 
-#include "sliceT.hpp"
+#include "view_sliceT.hpp"
 #include "mpl/slice.hpp"
 #include "mpl/tensor.hpp"
 // #include "mpl/tensor/tensor.hpp"

@@ -2,7 +2,7 @@
 #include <cassert>
 #include <numbers>
 
-#include "matrixT.hpp"
+#include "tensor_matrixT.hpp"
 #include "mpl/math.hpp"
 #include "mpl/tensor.hpp"
 #include "mpl/matrix.hpp"
