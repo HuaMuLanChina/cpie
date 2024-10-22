@@ -14,7 +14,7 @@ namespace cpie::mpl
             struct is_identity;
         } // namespace details
 
-        template <typename Data_Type, typename _Tshape>
+        template <typename Data_Type, concepts::PieShape _Tshape>
             requires(details::is_identity<_Tshape>::value)
         class identity;
 

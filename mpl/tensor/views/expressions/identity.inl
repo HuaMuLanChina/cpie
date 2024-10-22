@@ -17,7 +17,7 @@ namespace cpie::mpl
 
         } // namespace details
 
-        template <typename Data_Type, typename _Tshape>
+        template <typename Data_Type, concepts::PieShape _Tshape>
             requires(details::is_identity<_Tshape>::value)//last 2 dimension equal
         class identity
         {
