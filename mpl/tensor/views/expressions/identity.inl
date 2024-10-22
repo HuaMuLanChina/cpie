@@ -6,12 +6,24 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <typename Data_Type, t_dimension D, t_dimension Rank>
+        namespace details
+        {
+            template <typename _Tshape>
+            struct is_identity
+            {
+                using back2 = shape_idx::nback_t<_Tshape, 2>;
+                constexpr static bool value = _Tshape::size() > 1 && (shape_idx::front_t<back2>::value == shape_idx::back_t<back2>::value);
+            };
+
+        } // namespace details
+
+        template <typename Data_Type, typename _Tshape>
+            requires(details::is_identity<_Tshape>::value)//last 2 dimension equal
         class identity
         {
         public:
             using value_type = Data_Type;
-            using shape = shape_idx::repeat_t<D, Rank>;
+            using shape = _Tshape;
 
             constexpr explicit identity()
             {
@@ -47,30 +59,27 @@ namespace cpie::mpl
             }
         };
 
-        template <typename Data_Type, t_dimension D, t_dimension Rank>
+        template <typename Data_Type, typename _Tshape>
         constexpr auto make_exp_identity::make_view()
         {
-            return identity<Data_Type, D, Rank>();
+            return identity<Data_Type, _Tshape>();
         };
     } // namespace views
 
-    template <typename Data_Type, t_dimension D, t_dimension Rank>
+    template <typename Data_Type, t_dimension... Indices>
     constexpr auto x_id()
     {
-        return views::make_exp_identity::make_view<Data_Type, D, Rank>();
+        return views::make_exp_identity::make_view<Data_Type, shape_idx::shape<Indices...>>();
     };
 
     namespace traits
     {
-        template <typename Data_Type, t_dimension D, t_dimension Rank>
-        struct is_contiguous<identity<Data_Type, D, Rank>> : std::false_type
+        template <typename Data_Type, typename _Tshape>
+        struct is_contiguous<identity<Data_Type, _Tshape>> : std::false_type
         {
         };
 
-        CPIE_EXP_TRAITS_DEFINE_KS(
-            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(identity, CPIE_MACRO_TEMPLATE_ARGS1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS1(D), CPIE_MACRO_TEMPLATE_ARGS1(Rank)),
-            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(Data_Type), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(t_dimension, D), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(t_dimension, Rank)),
-            identity)
+        CPIE_EXP_TRAITS_DEFINE_KS_T2(identity, Data_Type, _Tshape, identity)
     } // namespace traits
 
 } // namespace cpie::mpl
