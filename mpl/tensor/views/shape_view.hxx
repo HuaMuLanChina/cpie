@@ -17,10 +17,10 @@ namespace cpie
             \details shape_view have same linear address with source tensor like data T
             \ingroup tensor
             \tparam _TensorLike source tensor like data to view
-            \tparam _TShape new shape
+            \tparam _Tshape new shape
             */
-            template <typename _TensorLike, typename _TShape>
-                requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_TShape>)
+            template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
+                requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
             class shape_view;
 
             /*!
@@ -28,30 +28,29 @@ namespace cpie
             \details shape_view have same linear address with source tensor like data T
             \ingroup tensor
             \tparam _TensorLike source tensor like data to view
-            \tparam _TShape new shape
+            \tparam _Tshape new shape
             */
-            template <typename _TensorLike, typename _TShape>
-                requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_TShape>)
+            template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
+                requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
             class const_shape_view;
 
             struct make_reshape
             {
-                template <typename _TShape, typename _TensorLike>
+                template <typename _Tshape, typename _TensorLike>
                 constexpr static auto make_view(_TensorLike &v);
             };
 
             struct make_const_reshape
             {
-                template <typename _TShape, typename _TensorLike>
+                template <typename _Tshape, typename _TensorLike>
                 constexpr static auto make_view(const _TensorLike &v);
             };
         } // namespace views
 
-        template <typename _TShape, typename _TensorLike>
-            requires(!is_const_v<_TensorLike>)
+        template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto v_reshape(_TensorLike &v);
 
-        template <typename _TShape, typename _TensorLike>
+        template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto cv_reshape(const _TensorLike &v);
 
         namespace traits

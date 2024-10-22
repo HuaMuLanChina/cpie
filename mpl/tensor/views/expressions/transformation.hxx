@@ -12,7 +12,7 @@ namespace cpie
     {
         namespace views
         {
-            template <typename T, typename F>
+            template <concepts::PieTensorLike T, typename F>
             class transformation;
 
             struct make_exp_transformation
@@ -22,7 +22,7 @@ namespace cpie
             };
         } // namespace views
 
-        template <typename _TensorLike, typename F>
+        template <concepts::PieTensorLike _TensorLike, typename F>
         constexpr auto x_transform(const _TensorLike &t, F f);
 
         namespace traits

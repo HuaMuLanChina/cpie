@@ -12,11 +12,11 @@ namespace cpie
     {
         namespace views
         {
-            template <typename T, typename _TslicesList>
+            template <concepts::PieTensorLike T, typename _TslicesList>
                 requires(dimension_t<T>::size() == _TslicesList::size())
             class slice_view;
 
-            template <typename T, typename _TslicesList>
+            template <concepts::PieTensorLike T, typename _TslicesList>
                 requires(dimension_t<T>::size() == _TslicesList::size())
             class const_slice_view;
 
@@ -33,11 +33,10 @@ namespace cpie
             };
         } // namespace views
 
-        template <typename _TslicesList, typename _TensorLike>
-            requires(!is_const_v<_TensorLike>)
+        template <typename _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto v_slice(_TensorLike &v);
 
-        template <typename _TslicesList, typename _TensorLike>
+        template <typename _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto cv_slice(const _TensorLike &v);
 
         namespace traits

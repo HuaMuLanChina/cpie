@@ -20,7 +20,7 @@ namespace cpie
             (1, 4)
             >>> b[0:1,1:2,:].shape
             */
-            template <typename _TensorLike, typename... _TslicesList>
+            template <concepts::PieTensorLike _TensorLike, typename... _TslicesList>
             class slice_view<_TensorLike, type_list::typelist<_TslicesList...>>
             {
                 using slices = type_list::typelist<_TslicesList...>;
@@ -75,7 +75,7 @@ namespace cpie
                 _TensorLike &_value;
             };
 
-            template <typename _TensorLike, typename... _TslicesList>
+            template <concepts::PieTensorLike _TensorLike, typename... _TslicesList>
             class const_slice_view<_TensorLike, type_list::typelist<_TslicesList...>>
             {
                 using slices = type_list::typelist<_TslicesList...>;
@@ -129,14 +129,13 @@ namespace cpie
             };
         } // namespace views
 
-        template <typename _TslicesList, typename _TensorLike>
-            requires(!is_const_v<_TensorLike>)
+        template <typename _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto v_slice(_TensorLike &v)
         {
             return views::make_slice::template make_view<_TslicesList>(v);
         }
 
-        template <typename _TslicesList, typename _TensorLike>
+        template <typename _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto cv_slice(const _TensorLike &v)
         {
             return views::make_const_slice::template make_view<_TslicesList>(v);

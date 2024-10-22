@@ -10,7 +10,7 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <typename _TensorLike>
+        template <concepts::PieTensorLike _TensorLike>
         class transpose;
 
         struct make_exp_transpose
@@ -20,7 +20,7 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <typename _TensorLike>
+    template <concepts::PieTensorLike _TensorLike>
     constexpr auto x_T(const _TensorLike &t);
 
     namespace traits

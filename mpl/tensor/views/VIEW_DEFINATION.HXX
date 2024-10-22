@@ -63,7 +63,7 @@
     template <DEC_TEMPLATE_ARGS>                                                     \
     struct dimension<CONST_DEC_CLS>                                                  \
     {                                                                                \
-        using type = DEC_CLS::shape;                                                 \
+        using type = CONST_DEC_CLS::shape;                                                 \
     };
 
 #define CPIE_EXP_TRAITS_DEFINE_DIMENSION(DEC_CLS, DEC_TEMPLATE_ARGS) \

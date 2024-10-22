@@ -12,7 +12,7 @@ namespace cpie::mpl
     }
 
     template <typename T>
-    constexpr bool is_tensor_like_v = traits::is_tensor_like<T>::value;
+    constexpr bool is_tensor_like_v = traits::is_tensor_like<std::remove_const_t<T>>::value;
 
     namespace concepts
     {

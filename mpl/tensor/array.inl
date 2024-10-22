@@ -74,6 +74,11 @@ namespace cpie
             };
 
             template <typename _Arr, size_t N>
+            struct is_tensor_like<const _Arr[N]> : std::true_type
+            {
+            };
+
+            template <typename _Arr, size_t N>
             struct is_const<_Arr[N]> : std::false_type
             {
             };

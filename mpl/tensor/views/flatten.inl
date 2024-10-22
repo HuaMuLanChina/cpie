@@ -11,7 +11,7 @@ namespace cpie::mpl
         \ingroup tensor
         \tparam T source tensor like data to view
         */
-        template <typename _TensorLike>
+        template <concepts::PieTensorLike _TensorLike>
         class flatten_view
         {
         public:
@@ -48,7 +48,7 @@ namespace cpie::mpl
         \ingroup tensor
         \tparam T source tensor like data to view
         */
-        template <typename _TensorLike>
+        template <concepts::PieTensorLike _TensorLike>
         class const_flatten_view
         {
         public:
@@ -86,14 +86,13 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <typename _TensorLike>
-        requires(!is_const_v<_TensorLike>)
+    template <concepts::PieTensorLike _TensorLike>
     constexpr auto v_flatten(_TensorLike &v)
     {
         return views::make_flatten::make_view(v);
     };
 
-    template <typename _TensorLike>
+    template <concepts::PieTensorLike _TensorLike>
     constexpr auto cv_flatten(const _TensorLike &v)
     {
         return views::make_const_flatten::make_view(v);

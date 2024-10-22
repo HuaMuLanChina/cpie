@@ -6,7 +6,7 @@ namespace cpie
     {
         namespace views
         {
-            template <typename _TensorLike, typename _Tshape>
+            template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
                 requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
             class shape_view
             {
@@ -57,7 +57,7 @@ namespace cpie
                 _TensorLike &_value;
             };
 
-            template <typename _TensorLike, typename _Tshape>
+            template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
                 requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
             class const_shape_view
             {
@@ -107,14 +107,13 @@ namespace cpie
             };
         } // namespace views
 
-        template <typename _Tshape, typename _TensorLike>
-            requires(!is_const_v<_TensorLike>)
+        template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto v_reshape(_TensorLike &v)
         {
             return views::make_reshape::template make_view<_Tshape>(v);
         }
 
-        template <typename _Tshape, typename _TensorLike>
+        template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto cv_reshape(const _TensorLike &v)
         {
             return views::make_const_reshape::template make_view<_Tshape>(v);

@@ -4,7 +4,7 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <typename _TensorLike>
+        template <concepts::PieTensorLike _TensorLike>
         class transpose
         {
             using original_shape = dimension_t<_TensorLike>;
@@ -52,7 +52,7 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <typename _TensorLike>
+    template <concepts::PieTensorLike _TensorLike>
     constexpr auto x_T(const _TensorLike &t)
     {
         return views::make_exp_transpose::template make_view(t);

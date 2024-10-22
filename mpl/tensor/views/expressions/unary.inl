@@ -6,7 +6,7 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <typename _TensorLike, typename _UnaryOp>
+        template <concepts::PieTensorLike _TensorLike, typename _UnaryOp>
         class unary
         {
         public:
@@ -48,7 +48,7 @@ namespace cpie::mpl
         }
     } // namespace views
 
-    template <typename _TensorLike, typename _UnaryOp>
+    template <concepts::PieTensorLike _TensorLike, typename _UnaryOp>
     constexpr auto x_unary(const _TensorLike &t, _UnaryOp unaryF)
     {
         return views::make_exp_unary::template make_view(t, unaryF);

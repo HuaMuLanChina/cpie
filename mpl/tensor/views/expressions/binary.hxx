@@ -8,7 +8,7 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
         class binary;
 
         struct make_exp_binary
@@ -18,7 +18,7 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+    template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
     constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF);
 
     namespace traits

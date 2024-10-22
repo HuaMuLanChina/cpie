@@ -18,7 +18,7 @@ namespace cpie::mpl
 
     namespace views
     {
-        template <concepts::PieNonConstTensorLike T, t_dimension... Sel>
+        template <concepts::PieTensorLike T, t_dimension... Sel>
         class sub
         {
             using base_shape = dimension_t<T>;
@@ -79,7 +79,7 @@ namespace cpie::mpl
             T &_value;
         };
 
-        template <concepts::PieConstTensorLike T, t_dimension... Sel>
+        template <concepts::PieTensorLike T, t_dimension... Sel>
         class const_sub
         {
         public:
@@ -125,14 +125,13 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <t_dimension... Sel, typename _TensorLike>
-        requires(!is_const_v<_TensorLike>)
+    template <t_dimension... Sel, concepts::PieTensorLike _TensorLike>
     constexpr auto v_sub(_TensorLike &v)
     {
         return views::make_exp_sub::template make_view<_TensorLike, Sel...>(v);
     };
 
-    template <t_dimension... Sel, typename _TensorLike>
+    template <t_dimension... Sel, concepts::PieTensorLike _TensorLike>
     constexpr auto cv_sub(const _TensorLike &v)
     {
         return views::make_exp_const_sub::template make_view<_TensorLike, Sel...>(v);

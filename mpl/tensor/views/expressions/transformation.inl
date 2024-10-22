@@ -5,7 +5,7 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <typename T, typename F>
+        template <concepts::PieTensorLike T, typename F>
         class transformation
         {
         public:
@@ -46,7 +46,7 @@ namespace cpie::mpl
         };
     }
 
-    template <typename _TensorLike, typename F>
+    template <concepts::PieTensorLike _TensorLike, typename F>
     constexpr auto x_transform(const _TensorLike &t, F f)
     {
         return views::make_exp_transformation::template make_view(t, f);

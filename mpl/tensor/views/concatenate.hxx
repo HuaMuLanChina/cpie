@@ -23,10 +23,10 @@ namespace cpie::mpl
 
     namespace views
     {
-        template <typename _TensorLike0, typename _TensorLike1, size_t _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
         class concatenate;
 
-        template <typename _TensorLike0, typename _TensorLike1, size_t _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
         class const_concatenate;
 
         struct make_concatenate
@@ -42,11 +42,10 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <size_t _AXIS, typename _TensorLike0, typename _TensorLike1>
-        requires(!is_const_v<_TensorLike0> && !is_const_v<_TensorLike1>)
+    template <size_t _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
     constexpr auto v_concat(_TensorLike0 &, _TensorLike1 &);
 
-    template <size_t _AXIS, typename _TensorLike0, typename _TensorLike1>
+    template <size_t _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
     constexpr auto cv_concat(const _TensorLike0 &, const _TensorLike1 &);
 
     namespace traits

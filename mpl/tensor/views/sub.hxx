@@ -21,10 +21,10 @@ namespace cpie::mpl
     namespace views
     {
         //TODO need const tensor concept
-        template <concepts::PieNonConstTensorLike T, t_dimension... Sel>
+        template <concepts::PieTensorLike T, t_dimension... Sel>
         class sub;
 
-        template <concepts::PieConstTensorLike _TensorLike, t_dimension... Sel>
+        template <concepts::PieTensorLike _TensorLike, t_dimension... Sel>
         class const_sub;
 
         struct make_exp_sub
@@ -40,11 +40,10 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <t_dimension... Sel, typename _TensorLike>
-        requires(!is_const_v<_TensorLike>)
+    template <t_dimension... Sel, concepts::PieTensorLike _TensorLike>
     constexpr auto v_sub(_TensorLike &v);
 
-    template <t_dimension... Sel, typename _TensorLike>
+    template <t_dimension... Sel, concepts::PieTensorLike _TensorLike>
     constexpr auto cv_sub(_TensorLike &v);
 
     namespace traits

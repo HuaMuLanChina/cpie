@@ -6,7 +6,7 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
         class binary
         {
             using shape0 = dimension_t<_TensorLike0>;
@@ -58,7 +58,7 @@ namespace cpie::mpl
         }
     } // namespace views
 
-    template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
+    template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
     constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF)
     {
         return views::make_exp_binary::template make_view(t0, t1, binaryF);
