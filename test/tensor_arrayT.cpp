@@ -3,7 +3,7 @@
 #include <format>
 // #include <initializer_list>
 
-#include "arrayT.hpp"
+#include "tensor_arrayT.hpp"
 #include "mpl/tensor/tensor.hpp"
 #include "mpl/math.hpp"
 #include "mpl/utls/for_range_i.hpp"

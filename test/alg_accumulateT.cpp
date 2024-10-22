@@ -1,5 +1,5 @@
 #include <cassert>
-#include "accumulateT.hpp"
+#include "alg_accumulateT.hpp"
 
 #include "mpl/tensor.hpp"
 #include "mpl/alg.hpp"

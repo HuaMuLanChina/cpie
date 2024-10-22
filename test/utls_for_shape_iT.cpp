@@ -2,7 +2,7 @@
 
 #include <cassert>
 
-#include "for_shape_iT.hpp"
+#include "utls_for_shape_iT.hpp"
 #include "mpl/utls/for_shape_i.hpp"
 #include "mpl/tensor/tensor.hpp"
 #include "mpl/shape.hpp"

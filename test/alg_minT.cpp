@@ -1,4 +1,4 @@
-#include "minT.hpp"
+#include "alg_minT.hpp"
 
 #include <cassert>
 #include "mpl/tensor.hpp"

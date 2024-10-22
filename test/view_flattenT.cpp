@@ -1,4 +1,4 @@
-#include "flattenT.hpp"
+#include "view_flattenT.hpp"
 
 #include <cassert>
 #include "mpl/tensor.hpp"

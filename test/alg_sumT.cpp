@@ -1,4 +1,4 @@
-#include "sumT.hpp"
+#include "alg_sumT.hpp"
 #include <cassert>
 #include "mpl/tensor.hpp"
 #include "mpl/functional.hpp"
