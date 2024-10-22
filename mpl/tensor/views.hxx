@@ -7,3 +7,4 @@
 #include "views/expressions/binary.hxx"
 #include "views/expressions/transformation.hxx"
 #include "views/expressions/transpose.hxx"
+#include "views/expressions/identity.hxx"

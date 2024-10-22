@@ -27,6 +27,7 @@ target("cpie-test")
         "test/exp_binaryT.cpp",
         "test/exp_unaryT.cpp",
         "test/exp_transposeT.cpp",
+        "test/exp_identityT.cpp",
         "test/alg_anyT.cpp",
         "test/alg_allT.cpp",
         "test/alg_sumT.cpp",
