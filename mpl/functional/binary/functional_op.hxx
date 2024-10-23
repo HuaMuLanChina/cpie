@@ -5,8 +5,14 @@
 
 namespace cpie::mpl::functional::binary
 {
+    template <typename _Ty, template <typename> class _Tbinary>
+    struct flip;
+
     template <typename _Ty>
-    struct assign;
+    struct pick_1st;
+
+    template <typename _Ty>
+    struct pick_2nd;
 
     template <typename _Ty>
     struct max;

@@ -95,7 +95,7 @@ namespace cpie::mpl::alg
             using for_shape = std::conditional_t<axis == 0, shape_idx::shape<1>, shape_idx::nfront_t<shape, axis>>;
             inline static constexpr void apply(const T &v, const Tmask &mask, R &r, const I &initial)
             {
-                inplace_shape_broadcasting_op<functional::binary::assign>(r, initial);
+                inplace_shape_broadcasting_op<functional::binary::pick_2nd>(r, initial);
                 if constexpr (std::is_same_v<Tmask, bool>)
                 {
                     if (mask)
@@ -109,7 +109,7 @@ namespace cpie::mpl::alg
 
             inline static constexpr void apply_inplace(T &v, const Tmask &mask, R &r, const I &initial)
             {
-                inplace_shape_broadcasting_op<functional::binary::assign>(r, initial);
+                inplace_shape_broadcasting_op<functional::binary::pick_2nd>(r, initial);
                 if constexpr (std::is_same_v<Tmask, bool>)
                 {
                     if (mask)
@@ -181,7 +181,7 @@ namespace cpie::mpl::alg
                                 auto mask_slc = cv_slice<mask_slice>(padding_mask);
                                 auto result_slc = v_slice<rslices>(r);
                                 inplace_element_wise_mop<BinaryOp>(result_slc, view_slc, mask_slc);
-                                inplace_element_wise_op<functional::binary::assign>(view_slc, result_slc);
+                                inplace_element_wise_op<functional::binary::pick_2nd>(view_slc, result_slc);
                             });
                     });
             }
@@ -216,7 +216,7 @@ namespace cpie::mpl::alg
                                 auto view_slc = v_slice<slices>(v);
                                 auto result_slc = v_slice<rslices>(r);
                                 inplace_element_wise_op<BinaryOp>(result_slc, view_slc);
-                                inplace_element_wise_op<functional::binary::assign>(view_slc, result_slc);
+                                inplace_element_wise_op<functional::binary::pick_2nd>(view_slc, result_slc);
                             });
                     });
             }

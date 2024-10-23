@@ -21,6 +21,9 @@ namespace cpie::mpl
     template <concepts::PieTensorLike _TensorLike, typename _UnaryOp>
     constexpr auto x_unary(const _TensorLike &t, _UnaryOp unaryF);
 
+    template <template <typename> class _TUnaryOp, concepts::PieTensorLike _TensorLike>
+    constexpr auto x_unary(const _TensorLike &t);
+
     namespace traits
     {
         using views::unary;

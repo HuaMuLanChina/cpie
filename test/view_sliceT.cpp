@@ -333,7 +333,7 @@ void test_slice()
         auto view = v_slice<slices213>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
-        alg::inplace_shape_broadcasting_op<functional::binary::assign>(view, 6);
+        alg::inplace_shape_broadcasting_op<functional::binary::pick_2nd>(view, 6);
         auto F = [&](auto i)
         {
             int n = i % 3;

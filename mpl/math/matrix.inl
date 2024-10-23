@@ -93,7 +93,7 @@ namespace cpie
                 using result_type = mat4x4<compute_type>;
                 result_type result{m};
                 auto rcol3 = v_slice<lranges<lrange1<3>, lrange2<0, 4>>>(result);
-                alg::inplace_element_wise_op<functional::binary::assign>(rcol3, matrix_multiply(m, t));
+                alg::inplace_element_wise_op<functional::binary::pick_2nd>(rcol3, matrix_multiply(m, t));
                 return result_type{result};
             }
 
@@ -145,7 +145,7 @@ namespace cpie
                 Data_Type l_c = 1 - c;
                 // result_type result = identity<3>(1.0f);
                 result_type result;
-                alg::inplace_element_wise_op<functional::binary::assign>(result, x_identity<float,3,3>());
+                alg::inplace_element_wise_op<functional::binary::pick_2nd>(result, x_identity<float,3,3>());
                 set<0, 0>(result, c + l_c * (get<0>(axis) * get<0>(axis)));
                 set<0, 1>(result,l_c * get<0>(axis) * get<1>(axis) - s * get<2>(axis));
                 set<0, 2>(result,s * get<1>(axis) + l_c * get<0>(axis) * get<2>(axis));

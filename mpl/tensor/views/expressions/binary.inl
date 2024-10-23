@@ -64,6 +64,12 @@ namespace cpie::mpl
         return views::make_exp_binary::template make_view(t0, t1, binaryF);
     }
 
+    template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1)
+    {
+        return x_binary(t0, t1, _TBinaryOp<std::common_type_t<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>>{});
+    };
+
     namespace traits
     {
         template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>

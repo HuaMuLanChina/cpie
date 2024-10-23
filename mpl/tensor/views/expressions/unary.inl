@@ -54,6 +54,12 @@ namespace cpie::mpl
         return views::make_exp_unary::template make_view(t, unaryF);
     }
 
+    template <template <typename> class _TUnaryOp, concepts::PieTensorLike _TensorLike>
+    constexpr auto x_unary(const _TensorLike &t)
+    {
+        return x_unary(t, _TUnaryOp<value_type_t<_TensorLike>>{});
+    }
+
     namespace traits
     {
 

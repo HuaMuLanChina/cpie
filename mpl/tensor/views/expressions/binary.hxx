@@ -21,6 +21,9 @@ namespace cpie::mpl
     template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
     constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF);
 
+    template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1);
+
     namespace traits
     {
         using views::binary;
