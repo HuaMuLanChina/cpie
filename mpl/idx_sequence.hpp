@@ -186,12 +186,18 @@ namespace cpie
             template <typename _Tshape>
             constexpr bool is_valid_shape_v = is_valid_shape_t<_Tshape>::value;
 
+            // /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空
+            // template <typename _Tselect, typename _Tshape>
+            // constexpr bool is_valid_select_t = std::conditional_t<is_valid_shape_v<_Tshape>,
+            // all_t<_Tselect, repeat_t<t_dimension, 0, _Tselect::size()>, std::greater_equal>,>;
+
             /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空
             template <typename _Tselect, typename _Tshape>
             constexpr bool is_valid_select_v = is_valid_shape_v<_Tshape> &&
                                                all_v<_Tselect, repeat_t<t_dimension, 0, _Tselect::size()>, std::greater_equal> &&
                                                all_v<_Tselect, _Tshape, std::less>;
         } // namespace idx_seq
+
     } // namespace mpl
 } // namespace cpie
 
