@@ -53,7 +53,7 @@ namespace cpie::mpl
         {
         public:
             using value_type = value_type_t<_TensorLike>;
-            using shape = shape_idx::shape<dimension_t<_TensorLike>::size()>;
+            using shape = shape_idx::shape<shape_idx::prod_v<dimension_t<_TensorLike>>>;
             constexpr explicit const_flatten_view(const _TensorLike &v):_value(v) //: _value{v}
             {
             }

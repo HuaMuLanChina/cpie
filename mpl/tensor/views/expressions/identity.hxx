@@ -8,30 +8,28 @@ namespace cpie::mpl
 {
     namespace views
     {
-        namespace details
-        {
-            template <typename _Tshape>
-            struct is_identity;
-        } // namespace details
-
-        template <typename Data_Type, concepts::PieShape _Tshape>
-            requires(details::is_identity<_Tshape>::value)
+        template <typename Data_Type, concepts::PieShape _Tshape, int Offset>
         class identity;
 
         struct make_exp_identity
         {
-            template <typename Data_Type, typename _Tshape>
+            template <typename Data_Type, typename _Tshape, int Offset>
             constexpr static auto make_view();
         };
     } // namespace views
 
     template <typename Data_Type, t_dimension... Indices>
-    constexpr auto x_id();
+    constexpr auto x_identity();
+
+    template <typename Data_Type, typename _Tshape, int Offset>
+    constexpr auto x_identity();
 
     namespace traits
     {
         using views::identity;
-        CPIE_EXP_TRAITS_DECLARE_KS_T2(identity, Data_Type, _Tshape)
+        CPIE_EXP_TRAITS_DECLARE_KS(
+            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(identity, CPIE_MACRO_TEMPLATE_ARGS1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS1(_Tshape), CPIE_MACRO_TEMPLATE_ARGS1(Offset)),
+            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS_DEC1(_Tshape), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(int, Offset)))
     } // namespace traits
 
 } // namespace cpie::mpl

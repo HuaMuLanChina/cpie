@@ -24,6 +24,7 @@ void test_flatten()
 
     {
         auto f2134 = cv_flatten(rows);
+        static_assert(std::is_same_v<dimension_t<decltype(f2134)>, shape_idx::shape<24>>);
         utls::for_range_i<24>(
             [&](auto i)
             {

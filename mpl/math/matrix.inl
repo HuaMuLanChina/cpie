@@ -143,7 +143,9 @@ namespace cpie
                 Data_Type s = sin(radian);
                 Data_Type c = cos(radian);
                 Data_Type l_c = 1 - c;
-                result_type result = identity<3>(1.0f);
+                // result_type result = identity<3>(1.0f);
+                result_type result;
+                alg::inplace_element_wise_op<functional::binary::assign>(result, x_identity<float,3,3>());
                 set<0, 0>(result, c + l_c * (get<0>(axis) * get<0>(axis)));
                 set<0, 1>(result,l_c * get<0>(axis) * get<1>(axis) - s * get<2>(axis));
                 set<0, 2>(result,s * get<1>(axis) + l_c * get<0>(axis) * get<2>(axis));
