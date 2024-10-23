@@ -75,6 +75,9 @@ namespace cpie
                 template <concepts::Integral T, T _Tcompared_to_value>
                 struct filter_x_compare_toT;
 
+                // template <typename...>
+                // struct _FalseHelper;
+
                 template <typename List0, typename List1, template <typename> class BinaryPred>
                 struct AllT;
             } // namespace details
@@ -128,6 +131,7 @@ namespace cpie
             using pop_back_t = typename details::PopBackT<List>::type;
 
             template <typename List, size_t N>
+                requires(List::size() >= N)
             using pop_nback_t = typename details::NPopBackT<List, N>::type;
 
             template <typename List, template <typename> class UnaryPred>
@@ -140,7 +144,10 @@ namespace cpie
             constexpr bool is_all_zeros_v = std::is_same_v<typename details::repeatT<typename List::value_type, 0, List::size()>::type, List>;
 
             template <typename List>
-            constexpr bool is_empty_v = details::IsEmptyT<List>::value;
+            using is_empty_t = details::IsEmptyT<List>;
+
+            template <typename List>
+            constexpr bool is_empty_v = is_empty_t<List>::value;
 
             template <typename List0, typename List1>
             constexpr bool equal_v = details::AllT<List0, List1, std::equal_to>::type::value;
@@ -173,7 +180,11 @@ namespace cpie
 
             /// @brief 合法的shape每个索引不等于0,索引不能为空
             template <typename _Tshape>
-            constexpr bool is_valid_shape_v = all_v<_Tshape, repeat_t<t_dimension, 0, _Tshape::size()>, std::not_equal_to> && (!is_empty_v<_Tshape>);
+            using is_valid_shape_t = std::conditional_t<!is_empty_v<_Tshape>, all_t<_Tshape, repeat_t<t_dimension, 0, _Tshape::size()>, std::not_equal_to>, std::false_type>;
+
+            /// @brief 合法的shape每个索引不等于0,索引不能为空
+            template <typename _Tshape>
+            constexpr bool is_valid_shape_v = is_valid_shape_t<_Tshape>::value;
 
             /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空
             template <typename _Tselect, typename _Tshape>

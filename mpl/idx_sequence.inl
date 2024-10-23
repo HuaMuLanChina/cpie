@@ -135,6 +135,12 @@ namespace cpie
                     using type = idx_seq::idx_sequence<T, I>;
                 };
 
+                template <concepts::Integral T, T I>
+                struct repeatT<T, I, 0>
+                {
+                    using type = idx_seq::idx_sequence<T>;
+                };
+
                 template <typename List, size_t N>
                 struct NPopFrontT
                     : NPopFrontT<typename PopFrontT<List>::type, N - 1>

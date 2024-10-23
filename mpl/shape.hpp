@@ -33,8 +33,10 @@ namespace cpie
             using idx_seq::front_t;
             using idx_seq::idx_sequence;
             using idx_seq::is_all_zeros_v;
+            using idx_seq::is_empty_t;
             using idx_seq::is_empty_v;
             using idx_seq::is_valid_select_v;
+            using idx_seq::is_valid_shape_t;
             using idx_seq::is_valid_shape_v;
             using idx_seq::nback_t;
             using idx_seq::nfront_t;
@@ -87,6 +89,9 @@ namespace cpie
 
                 template <typename _TshapeRef, typename _Tshape>
                 struct alignr_paddingT;
+
+                template <typename _TshapeRef, typename _Tshape>
+                struct alignl_padding0T;
 
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
                 struct is_coveredT;
@@ -146,10 +151,14 @@ namespace cpie
             template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
                 requires(_TshapeRef::size() < _Tshape::size())
             using alignr_crop_t = typename details::alignr_cropT<_TshapeRef, _Tshape>::type;
-            
+
             template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
                 requires(_TshapeRef::size() > _Tshape::size())
             using alignr_padding_t = typename details::alignr_paddingT<_TshapeRef, _Tshape>::type;
+
+            template <typename _TshapeRef, typename _Tshape>
+                requires(_TshapeRef::size() >= _Tshape::size())
+            using alignl_padding0_t = typename details::alignl_padding0T<_TshapeRef, _Tshape>::type;
 
             template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
             using is_covered_t = typename details::is_coveredT<_Tshape0, _Tshape1>::type;

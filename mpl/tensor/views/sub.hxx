@@ -12,6 +12,9 @@ namespace cpie::mpl
         {
             template <typename _Tshape, t_dimension... Sel>
             struct exp_sub_result_shapeT;
+
+            template<typename _Tshape, typename _Tsel>
+            struct sub_constraintT;
         } // namespace details
 
         template <typename _Tshape, t_dimension... Sel>
@@ -20,7 +23,7 @@ namespace cpie::mpl
 
     namespace views
     {
-        //TODO need const tensor concept
+        // TODO need const tensor concept
         template <concepts::PieTensorLike T, t_dimension... Sel>
         class sub;
 
@@ -48,8 +51,8 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using views::sub;
         using views::const_sub;
+        using views::sub;
 
         CPIE_VIEW_TRAITS_DECLARE_KS(
             CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),

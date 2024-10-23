@@ -54,6 +54,10 @@ void test_Idx()
             using NRemoveLast2 = idx_sequence<t_dimension, 0, 1>;
             static_assert(equal_v<details::NPopBackT<T, 2>::type, NRemoveLast2>);
             static_assert(equal_v<pop_nback_t<T, 2>, NRemoveLast2>);
+            using NRemoveLast3 = idx_sequence<t_dimension, 0>;
+            static_assert(equal_v<pop_nback_t<T, 3>, NRemoveLast3>);
+            using ENPTY = idx_sequence<t_dimension>;
+            static_assert(equal_v<pop_nback_t<T, 4>, ENPTY>);
             static_assert(equal_v<push_back_t<T, 4>, idx_sequence<t_dimension, i0, i1, i2, i3, 4>>);
             static_assert(equal_v<reverse_t<T>, idx_sequence<t_dimension, i3, i2, i1, i0>>);
             static_assert(details::BackT<T>::type::value == i3);

@@ -11,8 +11,19 @@ namespace cpie::mpl
             template <typename _Tshape, t_dimension... Sel>
             struct exp_sub_result_shapeT
             {
-                using type = shape_idx::pop_nfront_t<_Tshape, sizeof...(Sel)>;
+                using type = std::conditional_t<sizeof...(Sel) == _Tshape::size(), shape_idx::shape<1>, shape_idx::pop_nfront_t<_Tshape, sizeof...(Sel)>>;
             };
+
+            template <typename _Tshape, typename _Tsel>
+            struct sub_constraintT
+            {
+                // using sel = shape_idx::alignl_padding0_t<_Tshape, _Tsel>;
+                constexpr static bool value = (_Tshape::size() >= _Tsel::size()) ? shape_idx::is_valid_select_v<_Tsel, _Tshape> : shape_idx::is_valid_select_v<shape_idx::alignl_padding0_t<_Tshape, _Tsel>, _Tshape>;
+                // using type = std::conditional_t<_Tshape::size() >= _Tsel::size(),
+                //                                 std::bool_constant<shape_idx::is_valid_select_v<_Tsel, _Tshape>>,
+                //                                 std::bool_constant<shape_idx::is_valid_select_v<_Tsel, shape_idx::pop_nback_t<_Tshape, _Tshape::size()-_Tsel::size()>>>>;
+            };
+
         } // namespace details
     } // namespace shape_idx
 
@@ -38,7 +49,7 @@ namespace cpie::mpl
             constexpr decltype(auto) get() const
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
-                using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
+                using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
                 return cpie::mpl::get<base_sel>(_value);
             }
 

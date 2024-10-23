@@ -131,6 +131,13 @@ namespace cpie
                     using type = concatenate_t<fronts, _Tshape>;
                 };
 
+                template <typename _TshapeRef, typename _Tshape>
+                struct alignl_padding0T
+                {
+                    using backs = repeat_t<0, _TshapeRef::size() - _Tshape::size()>;
+                    using type = concatenate_t<_Tshape, backs>;
+                };
+
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
                 struct is_coveredT
                 {
