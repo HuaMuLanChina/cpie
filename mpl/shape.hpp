@@ -35,6 +35,7 @@ namespace cpie
             using idx_seq::is_all_zeros_v;
             using idx_seq::is_empty_t;
             using idx_seq::is_empty_v;
+            using idx_seq::is_valid_select_t;
             using idx_seq::is_valid_select_v;
             using idx_seq::is_valid_shape_t;
             using idx_seq::is_valid_shape_v;

@@ -3,6 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
+#include "mpl/shape.hpp"
 
 namespace cpie::mpl
 {
@@ -13,7 +14,7 @@ namespace cpie::mpl
             template <typename _Tshape, t_dimension... Sel>
             struct exp_sub_result_shapeT;
 
-            template<typename _Tshape, typename _Tsel>
+            template <typename _Tshape, typename _Tsel>
             struct sub_constraintT;
         } // namespace details
 
@@ -25,6 +26,7 @@ namespace cpie::mpl
     {
         // TODO need const tensor concept
         template <concepts::PieTensorLike T, t_dimension... Sel>
+            requires(shape_idx::details::sub_constraintT<dimension_t<T>, shape_idx::select<Sel...>>::type::value)
         class sub;
 
         template <concepts::PieTensorLike _TensorLike, t_dimension... Sel>
