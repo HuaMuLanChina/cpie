@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_FUNCTIONAL_BINARY_HXX
 #define CPIE_MPL_FUNCTIONAL_BINARY_HXX
 
-#include "mpl/mpl_common_defines.hpp"
+#include "mpl/common_defines.hpp"
 
 namespace cpie::mpl::functional::binary
 {

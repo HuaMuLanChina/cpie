@@ -1,4 +1,4 @@
-#include "mpl/mpl_common_defines.hpp"
+#include "mpl/common_defines.hpp"
 #include "mpl/tensor/tensor.hxx"
 #include "mpl/tensor/views.hxx"
 #include "mpl/shape.hpp"

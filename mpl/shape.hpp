@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_SHAPE_HPP
 #define CPIE_MPL_SHAPE_HPP
 
-#include "mpl_common_defines.hpp"
+#include "common_defines.hpp"
 #include "idx_sequence.hpp"
 #include "utls/to_string.hpp"
 #include "mpl/virtual_primary_template/type_name.hpp"
