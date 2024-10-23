@@ -19,6 +19,7 @@ namespace exp_binaryT_test_data
     static const float div[6] = {0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f};
     static const float vv0[3] = {i0, i1, i2};
 
+    using T46 = tensor<float, shape_idx::shape<4, 6>>;
 } // namespace exp_binaryT_test_data
 
 void test_exp_binary()
@@ -35,12 +36,42 @@ void test_exp_binary()
             });
     }
 
-    { // views::binary<decltype(da0), decltype(da1), std::plus<float>> add(da0, da1);
+    {
         auto bin = x_binary<std::plus>(da0, da1);
         utls::for_range_i<6>(
             [&](auto i)
             {
                 assert(get<i>(bin) == add[i]);
+            });
+    }
+
+    {
+        auto bin = x_binary<std::minus>(da0, da1);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(bin) == sub[i]);
+            });
+    }
+
+    {
+        std::cout << "----x_binary,broadcasting,scalar----" << std::endl;
+        auto bin = x_binary<std::plus>(da0, 4);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(bin) == da0[i] + 4);
+            });
+    }
+
+    {
+        std::cout << "----x_binary,broadcasting----" << std::endl;
+        T46 t(row_major);
+        auto bin = x_binary<std::plus>(t, da0);
+        utls::for_range_i<24>(
+            [&](auto i)
+            {
+                assert(get<i>(bin) == row_major[i] + da0[i % 6]);
             });
     }
 }

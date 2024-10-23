@@ -39,7 +39,6 @@ int main(int argc, char *arg[])
     test_shape_view();
     test_transformation();
     test_shape();
-    test_exp_binary();
     test_exp_unary();
     test_exp_transpose();
     test_any();
@@ -52,5 +51,6 @@ int main(int argc, char *arg[])
     test_concatenate();
     test_view_sub();
     test_exp_identity();
+    test_exp_binary();
     test_compiler_macro();
 }

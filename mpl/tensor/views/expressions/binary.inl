@@ -1,4 +1,3 @@
-#include "mpl/shape.hpp"
 #include "mpl/utls/shape_format.hpp"
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
 
@@ -7,6 +6,7 @@ namespace cpie::mpl
     namespace views
     {
         template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
+            requires(shape_idx::is_shape_broadcasting_v<dimension_t<_TensorLike0>, dimension_t<_TensorLike1>>)
         class binary
         {
             using shape0 = dimension_t<_TensorLike0>;

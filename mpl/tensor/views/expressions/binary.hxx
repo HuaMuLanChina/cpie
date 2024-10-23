@@ -3,12 +3,14 @@
 
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
+#include "mpl/shape.hpp"
 
 namespace cpie::mpl
 {
     namespace views
     {
         template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
+            requires(shape_idx::is_shape_broadcasting_v<dimension_t<_TensorLike0>, dimension_t<_TensorLike1>>)
         class binary;
 
         struct make_exp_binary
