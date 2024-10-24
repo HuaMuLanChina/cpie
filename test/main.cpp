@@ -52,7 +52,7 @@ int main(int argc, char *arg[])
     test_concatenate();
     test_view_sub();
     test_exp_identity();
-    test_exp_binary();
     test_exp_arange();
+    test_exp_binary();
     test_compiler_macro();
 }

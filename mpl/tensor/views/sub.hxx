@@ -1,5 +1,5 @@
-#ifndef CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_SUB_HXX
-#define CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_SUB_HXX
+#ifndef CPIE_MPL_TENSOR_VIEWS_SUB_HXX
+#define CPIE_MPL_TENSOR_VIEWS_SUB_HXX
 
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"

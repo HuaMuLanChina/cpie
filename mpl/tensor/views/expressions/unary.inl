@@ -1,5 +1,5 @@
 #include "mpl/shape.hpp"
-#include "mpl/utls/shape_format.hpp"
+#include "mpl/utls/shape_format.hxx"
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
 
 namespace cpie::mpl

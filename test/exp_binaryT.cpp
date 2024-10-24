@@ -74,4 +74,10 @@ void test_exp_binary()
                 assert(get<i>(bin) == row_major[i] + da0[i % 6]);
             });
     }
+    // {
+    //     std::cout << "----x----" << std::endl;
+    //     T46 t0(row_major);
+    //     T46 t1(t0);
+    //     repr(t1);
+    // }
 }

@@ -72,7 +72,7 @@ namespace cpie
             } // end details
 
             template <template <typename> class BinaryOp, typename T0, typename T1>
-                requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> || std::is_arithmetic_v<T1>)
+                requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type>)
             inline constexpr void inplace_element_wise_op(T0 &p, const T1 &v)
             {
                 using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
@@ -91,7 +91,7 @@ namespace cpie
             }
 
             template <template <typename> class BinaryOp, typename T0, typename T1, typename Tmask>
-                requires((shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> || std::is_arithmetic_v<T1>) &&
+                requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
             inline constexpr void inplace_element_wise_mop(T0 &p, const T1 &v, const Tmask &mask)
             {

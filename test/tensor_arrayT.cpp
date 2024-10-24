@@ -241,14 +241,14 @@ static void i_e_w_o_1f_1f()
     }
 }
 
-static void i_e_w_o_213f_scalar()
+static void i_s_b_o_213f_scalar()
 {
     using namespace arrayT_test_data;
     {
         T213 bro = DA0;
-        alg::inplace_element_wise_op<std::plus>(bro, 2);
+        alg::inplace_shape_broadcasting_op<std::plus>(bro, 2);
         std::cout << std::endl;
-        std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(bro), get_type_name(2)) << std::endl;
+        std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro), get_type_name(2)) << std::endl;
 
         assert(get<i0>(bro) == (da0[0] + 2));
         assert(get<i1>(bro) == (da0[1] + 2));
@@ -314,7 +314,7 @@ static void inplace_element_wise_op()
     // binary op
     i_e_w_o_213f_213f();
 
-    i_e_w_o_213f_scalar();
+    i_s_b_o_213f_scalar();
     i_e_w_o_1f_1f();
     i_e_w_o_1f_1d();
 

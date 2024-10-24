@@ -25,6 +25,11 @@ namespace cpie
                 std::fill(_value, _value + (... * Dim), v);
             }
 
+            template <concepts::PieTensorLike T>
+            constexpr tensor(const T &v)
+            {
+            }
+
             constexpr explicit tensor(const tensor &v) = default;
 
             constexpr explicit tensor(const Data_Type (&arr)[(... * Dim)])
