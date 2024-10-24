@@ -25,6 +25,7 @@
 #include "view_flattenT.hpp"
 #include "view_concatenateT.hpp"
 #include "view_subT.hpp"
+#include "to_tensorT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -54,5 +55,6 @@ int main(int argc, char *arg[])
     test_exp_identity();
     test_exp_arange();
     test_exp_binary();
+    test_to_tensor();
     test_compiler_macro();
 }

@@ -20,7 +20,15 @@ namespace exp_binaryT_test_data
     static const float vv0[3] = {i0, i1, i2};
 
     using T46 = tensor<float, shape_idx::shape<4, 6>>;
+
+    T46 test_r()
+    {
+        T46 t0(row_major);
+        return T46{t0};
+    }
 } // namespace exp_binaryT_test_data
+
+
 
 void test_exp_binary()
 {
@@ -74,10 +82,4 @@ void test_exp_binary()
                 assert(get<i>(bin) == row_major[i] + da0[i % 6]);
             });
     }
-    // {
-    //     std::cout << "----x----" << std::endl;
-    //     T46 t0(row_major);
-    //     T46 t1(t0);
-    //     repr(t1);
-    // }
 }

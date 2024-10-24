@@ -1,6 +1,8 @@
 #include <initializer_list>
 #include <algorithm>
 #include "mpl/utls/for_range_i.hpp"
+#include "mpl/algorithm/element_wise.hpp"
+#include "mpl/functional/binary/functional_op.hpp"
 #include "mpl/utls/shape_format.hpp"
 #include "mpl/virtual_primary_template.hpp"
 
@@ -26,8 +28,9 @@ namespace cpie
             }
 
             template <concepts::PieTensorLike T>
-            constexpr tensor(const T &v)
+            constexpr explicit tensor(const T &v)
             {
+                alg::inplace_element_wise_op<functional::binary::pick_2nd>(*this, v);
             }
 
             constexpr explicit tensor(const tensor &v) = default;
@@ -84,6 +87,8 @@ namespace cpie
         {
         public:
             using shape = shape_idx::shape<Dim...>;
+
+            constexpr explicit Tensor(const Tensor &v) = delete;
 
             constexpr explicit Tensor(Data_Type *v) : _value{v}
             {

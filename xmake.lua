@@ -36,5 +36,6 @@ target("cpie-test")
         "test/view_flattenT.cpp",
         "test/view_concatenateT.cpp",
         "test/exp_arangeT.cpp",
-        "test/view_subT.cpp"
+        "test/view_subT.cpp",
+        "test/to_tensorT.cpp"
         )
