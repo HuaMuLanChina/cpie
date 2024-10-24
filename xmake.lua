@@ -35,5 +35,6 @@ target("cpie-test")
         "test/alg_minT.cpp",
         "test/view_flattenT.cpp",
         "test/view_concatenateT.cpp",
+        "test/exp_arangeT.cpp",
         "test/view_subT.cpp"
         )

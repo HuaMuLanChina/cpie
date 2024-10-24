@@ -16,6 +16,7 @@
 #include "exp_unaryT.hpp"
 #include "exp_transposeT.hpp"
 #include "exp_identityT.hpp"
+#include "exp_arangeT.hpp"
 #include "alg_anyT.hpp"
 #include "alg_allT.hpp"
 #include "alg_sumT.hpp"
@@ -52,5 +53,6 @@ int main(int argc, char *arg[])
     test_view_sub();
     test_exp_identity();
     test_exp_binary();
+    test_exp_arange();
     test_compiler_macro();
 }
