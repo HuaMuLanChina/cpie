@@ -17,8 +17,9 @@ namespace view_subT_test_data
     using T324 = tensor<float, shape_idx::shape<3, 2, 4>>;
     using T24 = tensor<float, shape_idx::shape<2, 4>>;
 
-    static_assert(shape_idx::details::sub_constraintT<dimension_t<T2134>, shape_idx::select<1, 0, 2, 1>>::value);
-    // static_assert(!(false && shape_idx::details::sub_constraintT<dimension_t<T2134>, shape_idx::select<1, 0, 2, 1, 2>>::value));
+    static_assert(shape_idx::details::sub_constraintT<dimension_t<T2134>, shape_idx::select<1, 0, 2>>::type::value);
+    static_assert(shape_idx::details::sub_constraintT<dimension_t<T2134>, shape_idx::select<1, 0, 2, 1>>::type::value);
+    static_assert(!shape_idx::details::sub_constraintT<dimension_t<T2134>, shape_idx::select<1, 0, 2, 1, 2>>::type::value);
 
 } // namespace view_subT_test_data
 

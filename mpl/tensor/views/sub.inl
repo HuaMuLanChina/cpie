@@ -1,5 +1,5 @@
-#include "mpl/shape.hpp"
 #include "mpl/utls/shape_format.hpp"
+#include "mpl/common_types.hpp"
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
 
 namespace cpie::mpl
@@ -17,11 +17,8 @@ namespace cpie::mpl
             template <typename _Tshape, typename _Tsel>
             struct sub_constraintT
             {
-                // using sel = shape_idx::alignl_padding0_t<_Tshape, _Tsel>;
-                constexpr static bool value = (_Tshape::size() >= _Tsel::size()) ? shape_idx::is_valid_select_v<_Tsel, _Tshape> : shape_idx::is_valid_select_v<shape_idx::alignl_padding0_t<_Tshape, _Tsel>, _Tshape>;
-                // using type = std::conditional_t<_Tshape::size() >= _Tsel::size(),
-                //                                 std::bool_constant<shape_idx::is_valid_select_v<_Tsel, _Tshape>>,
-                //                                 std::bool_constant<shape_idx::is_valid_select_v<_Tsel, shape_idx::pop_nback_t<_Tshape, _Tshape::size()-_Tsel::size()>>>>;
+                using test_shape = typename std::conditional_t<_Tshape::size() >= _Tsel::size(), idx_seq::details::NPopBackT<_Tshape, _Tshape::size() - _Tsel::size()>, common::identity_type<_Tshape>>::type;
+                using type = shape_idx::is_valid_select_t<_Tsel, test_shape>;
             };
 
         } // namespace details
@@ -30,6 +27,7 @@ namespace cpie::mpl
     namespace views
     {
         template <concepts::PieTensorLike T, t_dimension... Sel>
+            requires(shape_idx::details::sub_constraintT<dimension_t<T>, shape_idx::select<Sel...>>::type::value)
         class sub
         {
             using base_shape = dimension_t<T>;

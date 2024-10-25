@@ -1,4 +1,3 @@
-#include "mpl/mpl_common_types.hpp"
 
 namespace cpie
 {
@@ -252,12 +251,6 @@ namespace cpie
                     };
                 };
 
-                template <typename...>
-                struct _FalseHelper
-                {
-                    using type = std::false_type;
-                };
-
                 template <typename List0, typename List1, typename _BinaryPred>
                 struct _AllT0
                 {
@@ -287,7 +280,7 @@ namespace cpie
                     using type = std::conditional_t<
                         List0::size() == List1::size(),
                         _AllT1<List0, List1, BinaryPred>,
-                        _FalseHelper<>>::type;
+                        common::false_type_helper<>>::type;
                 };
 
             } // namespace details

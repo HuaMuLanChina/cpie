@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_ALGORITHM_ALL_HXX
 #define CPIE_MPL_ALGORITHM_ALL_HXX
 
-#include "mpl/mpl_common_defines.hpp"
+#include "mpl/common_defines.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "accumulate.hpp"
 #include "mpl/shape.hpp"

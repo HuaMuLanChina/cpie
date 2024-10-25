@@ -3,52 +3,62 @@
 
 #include <format>
 
-namespace cpie
+namespace cpie::mpl::functional::binary
 {
-    namespace mpl
+    template <typename _Ty, template <typename> class _Tbinary>
+    struct flip
     {
-        namespace functional
+        _Tbinary<_Ty> binary;
+        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
         {
-            namespace binary
-            {
-                template <typename _Ty>
-                struct assign
-                {
-                    _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
-                    {
-                        return _Right;
-                    }
-                };
+            return binary(_Right, _Left);
+        }
+    };
 
-                template <typename _Ty>
-                struct max
-                {
-                    _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
-                    {
-                        return _Left > _Right ? _Left : _Right;
-                    }
-                };
+    template <typename _Ty>
+    struct pick_1st
+    {
+        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        {
+            return _Left;
+        }
+    };
 
-                template <typename _Ty>
-                struct min
-                {
-                    _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
-                    {
-                        return _Left > _Right ? _Right : _Left;
-                    }
-                };
+    template <typename _Ty>
+    struct pick_2nd
+    {
+        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        {
+            return _Right;
+        }
+    };
 
-                template <typename _Ty>
-                struct acc_max_format_str_len
-                {
-                    _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
-                    {
-                        return std::format("{}", _Left).length() < std::format("{}", _Right).length() ? _Right : _Left;
-                    }
-                };
-            } // namespace binary
-        } // namespace func_op
-    } // namespace mpl
-} // namespacegeo
+    template <typename _Ty>
+    struct max
+    {
+        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        {
+            return _Left > _Right ? _Left : _Right;
+        }
+    };
+
+    template <typename _Ty>
+    struct min
+    {
+        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        {
+            return _Left > _Right ? _Right : _Left;
+        }
+    };
+
+    template <typename _Ty>
+    struct acc_max_format_str_len
+    {
+        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        {
+            return std::format("{}", _Left).length() < std::format("{}", _Right).length() ? _Right : _Left;
+        }
+    };
+} // namespace cpie::mpl::functional::binary
 
 #endif

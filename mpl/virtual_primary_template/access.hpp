@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <utility>
 #include "coords_type.hpp"
-#include "../mpl_common_defines.hpp"
+#include "mpl/common_defines.hpp"
 
 namespace cpie
 {

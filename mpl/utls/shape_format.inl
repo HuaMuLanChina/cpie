@@ -1,11 +1,10 @@
 #include <cstddef> //size_t
 #include <iostream>
 #include <string>
-#include "mpl/mpl_common_defines.hpp"
+#include "mpl/common_defines.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
 #include "mpl/algorithm/accumulate.hpp"
-// #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
 #include "for_range_i.hpp"
 

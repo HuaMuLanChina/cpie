@@ -1,5 +1,4 @@
-#include "mpl/shape.hpp"
-#include "mpl/utls/shape_format.hpp"
+#include "mpl/utls/shape_format.hxx"
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
 
 namespace cpie::mpl
@@ -7,6 +6,7 @@ namespace cpie::mpl
     namespace views
     {
         template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
+            requires(shape_idx::is_shape_broadcasting_v<dimension_t<_TensorLike0>, dimension_t<_TensorLike1>>)
         class binary
         {
             using shape0 = dimension_t<_TensorLike0>;
@@ -63,6 +63,12 @@ namespace cpie::mpl
     {
         return views::make_exp_binary::template make_view(t0, t1, binaryF);
     }
+
+    template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1)
+    {
+        return x_binary(t0, t1, _TBinaryOp<std::common_type_t<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>>{});
+    };
 
     namespace traits
     {

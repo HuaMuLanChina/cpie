@@ -16,6 +16,7 @@
 #include "exp_unaryT.hpp"
 #include "exp_transposeT.hpp"
 #include "exp_identityT.hpp"
+#include "exp_arangeT.hpp"
 #include "alg_anyT.hpp"
 #include "alg_allT.hpp"
 #include "alg_sumT.hpp"
@@ -24,6 +25,7 @@
 #include "view_flattenT.hpp"
 #include "view_concatenateT.hpp"
 #include "view_subT.hpp"
+#include "to_tensorT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -39,7 +41,6 @@ int main(int argc, char *arg[])
     test_shape_view();
     test_transformation();
     test_shape();
-    test_exp_binary();
     test_exp_unary();
     test_exp_transpose();
     test_any();
@@ -52,5 +53,8 @@ int main(int argc, char *arg[])
     test_concatenate();
     test_view_sub();
     test_exp_identity();
+    test_exp_arange();
+    test_exp_binary();
+    test_to_tensor();
     test_compiler_macro();
 }

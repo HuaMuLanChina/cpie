@@ -24,10 +24,21 @@ void test_exp_unary()
     using namespace exp_unaryT_test_data;
     std::cout << "}---------test_exp_unary---------{" << std::endl;
 
-    auto n = x_unary(da0, std::negate<float>{});
-    utls::for_range_i<6>(
-        [&](auto i)
-        {
-            assert(get<i>(n) == neg[i]);
-        });
+    {
+        auto n = x_unary(da0, std::negate<float>{});
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(n) == neg[i]);
+            });
+    }
+
+    {
+        auto n = x_unary<std::negate>(da0);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(n) == neg[i]);
+            });
+    }
 }

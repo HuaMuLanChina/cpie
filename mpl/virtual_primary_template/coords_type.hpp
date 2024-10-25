@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_COORS_TYPE_HPP
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_COORS_TYPE_HPP
 
-#include "../mpl_common_defines.hpp"
+#include "mpl/common_defines.hpp"
 
 namespace cpie
 {

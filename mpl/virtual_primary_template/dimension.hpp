@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DIMENSION_HPP
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DIMENSION_HPP
 
-#include "mpl/mpl_common_defines.hpp"
+#include "mpl/common_defines.hpp"
 #include "mpl/idx_sequence.hpp"
 
 namespace cpie

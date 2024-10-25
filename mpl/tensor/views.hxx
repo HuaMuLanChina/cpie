@@ -8,3 +8,4 @@
 #include "views/expressions/transformation.hxx"
 #include "views/expressions/transpose.hxx"
 #include "views/expressions/identity.hxx"
+#include "views/expressions/arange.hxx"
