@@ -30,7 +30,7 @@ namespace cpie::mpl::alg
             using type = shape_idx::set_nth_t<dimension_t<T>, axis, 1>;
         };
 
-        /*TODO: Change to utls::for_X_i for furthure opt*/
+        /*TODO: Change to utls::for_X_i for furthure opt?*/
         template <typename T, typename BinaryOpF, typename Tmask, t_dimension Idx>
         struct accumulateT
         {

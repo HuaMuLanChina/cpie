@@ -1,4 +1,5 @@
 #include "algorithm/accumulate.hpp"
+#include "algorithm/argmax.hpp"
 #include "algorithm/any.hpp"
 #include "algorithm/all.hpp"
 #include "algorithm/sum.hpp"

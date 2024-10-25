@@ -37,5 +37,6 @@ target("cpie-test")
         "test/view_concatenateT.cpp",
         "test/exp_arangeT.cpp",
         "test/view_subT.cpp",
-        "test/to_tensorT.cpp"
+        "test/to_tensorT.cpp",
+        "test/alg_argmaxT.cpp"
         )

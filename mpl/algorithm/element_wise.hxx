@@ -10,10 +10,14 @@ namespace cpie
         /*爱因斯坦求积参考下*/
         namespace alg
         {
-            // TODO: remove std::is_arithmetic_v<T1> T1 scalar only use broadcasting
             template <template <typename> class BinaryOp, typename T0, typename T1>
                 requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type>)
             inline constexpr void inplace_element_wise_op(T0 &p, const T1 &v);
+
+            //TODO: need no template template implimentation
+            template <typename T0, typename T1, typename BinaryOp>
+                requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type>)
+            inline constexpr void inplace_element_wise_op(T0 &p, const T1 &v, BinaryOp op);
 
             template <template <typename> class UnaryOp, typename T0>
             inline constexpr void inplace_element_wise_op(T0 &p);

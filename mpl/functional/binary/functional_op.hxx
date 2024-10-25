@@ -21,6 +21,12 @@ namespace cpie::mpl::functional::binary
     struct min;
 
     template <typename _Ty>
+    struct is_great_than;
+
+    template <typename _Ty>
+    struct is_less_than;
+
+    template <typename _Ty>
     struct acc_max_format_str_len;
 
 } // namespace cpie::mpl::functional::binary

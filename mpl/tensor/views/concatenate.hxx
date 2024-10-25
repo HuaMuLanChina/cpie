@@ -7,22 +7,19 @@
 
 namespace cpie::mpl
 {
-    namespace shape_idx
+    namespace views
     {
         namespace details
         {
             template <typename _T0, typename _T1, size_t _AXIS>
-            struct view_concatenate_result_shapeT;
+            struct concatenate_result_shapeT;
         } // namespace details
 
-        template <concepts::PieShape _T0, concepts::PieShape _T1, size_t _AXIS>
-            requires(_T0::size() == _T1::size() &&
-                     shape_idx::equal_v<shape_idx::remove_nth_t<_T0, _AXIS>, shape_idx::remove_nth_t<_T1, _AXIS>>)
-        using view_concatenate_result_shape_t = details::view_concatenate_result_shapeT<_T0, _T1, _AXIS>::type;
-    }
+        template <concepts::PieTensorLike _T0, concepts::PieTensorLike _T1, size_t _AXIS>
+            requires(dimension_t<_T0>::size() == dimension_t<_T1>::size() &&
+                     shape_idx::equal_v<shape_idx::remove_nth_t<dimension_t<_T0>, _AXIS>, shape_idx::remove_nth_t<dimension_t<_T1>, _AXIS>>)
+        using concatenate_result_shape_t = details::concatenate_result_shapeT<_T0, _T1, _AXIS>::type;
 
-    namespace views
-    {
         template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
         class concatenate;
 

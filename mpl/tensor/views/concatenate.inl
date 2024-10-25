@@ -2,21 +2,20 @@
 
 namespace cpie::mpl
 {
-    namespace shape_idx
+    namespace views
     {
         namespace details
         {
             template <typename _T0, typename _T1, size_t _AXIS>
-            struct view_concatenate_result_shapeT
+            struct concatenate_result_shapeT
             {
-                using type = set_nth_t<_T0, _AXIS, nth_t<_T0, _AXIS>::value + nth_t<_T1, _AXIS>::value>;
+                using d0 = dimension_t<_T0>;
+                using d1 = dimension_t<_T1>;
+                using type = shape_idx::set_nth_t<d0, _AXIS, shape_idx::nth_t<d0, _AXIS>::value + shape_idx::nth_t<d1, _AXIS>::value>;
             };
 
         } // namespace details
-    }
 
-    namespace views
-    {
         template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
         class concatenate
         {
@@ -26,7 +25,7 @@ namespace cpie::mpl
 
         public:
             using value_type = std::common_type_t<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>;
-            using shape = shape_idx::view_concatenate_result_shape_t<dimension_t<_TensorLike0>, dimension_t<_TensorLike1>, _AXIS>;
+            using shape = concatenate_result_shape_t<_TensorLike0, _TensorLike1, _AXIS>;
             constexpr explicit concatenate(_TensorLike0 &v0, _TensorLike1 &v1) : _value0{v0}, _value1{v1}
             {
             }
@@ -97,7 +96,7 @@ namespace cpie::mpl
 
         public:
             using value_type = std::common_type_t<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>;
-            using shape = shape_idx::view_concatenate_result_shape_t<dimension_t<_TensorLike0>, dimension_t<_TensorLike1>, _AXIS>;
+            using shape = concatenate_result_shape_t<_TensorLike0, _TensorLike1, _AXIS>;
             constexpr explicit const_concatenate(const _TensorLike0 &v0, const _TensorLike1 &v1) : _value(v0, v1) //: _value0{v0}, _value1{v1}
             {
             }

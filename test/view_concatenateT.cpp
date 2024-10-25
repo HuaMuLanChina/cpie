@@ -43,10 +43,10 @@ namespace concatenateT_test_data
     */
     static const float concat213by213by213aixs1[18] = {0, 1, 2, 0, 2, 4, 0, 1, 2, 3, 4, 5, 6, 8, 10, 3, 4, 5};
 
-    using T213 = shape_idx::shape<2, 1, 3>;
-    using T233 = shape_idx::shape<2, 3, 3>;
+    using T213 = tensor<float, shape_idx::shape<2, 1, 3>>;
+    using T233 = tensor<float, shape_idx::shape<2, 3, 3>>;
 
-    static_assert(std::is_same_v<shape_idx::shape<2, 4, 3>, shape_idx::view_concatenate_result_shape_t<T213, T233, 1>>);
+    static_assert(std::is_same_v<shape_idx::shape<2, 4, 3>, views::concatenate_result_shape_t<T213, T233, 1>>);
 } // namespace concatenateT_test_data
 
 void test_concatenate()
