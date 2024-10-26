@@ -28,7 +28,7 @@ namespace cpie::mpl
     {
         template <concepts::PieTensorLike T, t_dimension... Sel>
             requires(shape_idx::details::sub_constraintT<dimension_t<T>, shape_idx::select<Sel...>>::type::value)
-        class sub
+        class sub<T, shape_idx::select<Sel...>>
         {
             using base_shape = dimension_t<T>;
             using base_sel_prefix = shape_idx::select<Sel...>;
@@ -89,7 +89,8 @@ namespace cpie::mpl
         };
 
         template <concepts::PieTensorLike T, t_dimension... Sel>
-        class const_sub
+            requires(shape_idx::details::sub_constraintT<dimension_t<T>, shape_idx::select<Sel...>>::type::value)
+        class const_sub<T, shape_idx::select<Sel...>>
         {
         public:
             using value_type = value_type_t<T>;
@@ -118,50 +119,63 @@ namespace cpie::mpl
             }
 
         private:
-            sub<const T> &_value;
+            sub<const T, shape_idx::select<Sel...>> _value;
         };
 
-        template <typename _TensorLike, t_dimension... Sel>
-        constexpr auto make_exp_sub::make_view(_TensorLike &v)
+        template <typename T, typename Sel>
+        constexpr auto make_sub::make_view(T &v)
         {
-            return sub<_TensorLike, Sel...>(v);
+            return sub<T, Sel>(v);
         };
 
-        template <typename _TensorLike, t_dimension... Sel>
-        constexpr auto make_exp_const_sub::make_view(const _TensorLike &v)
+        template <typename T, typename Sel>
+        constexpr auto make_const_sub::make_view(const T &v)
         {
-            return const_sub<_TensorLike, Sel...>(v);
+            return const_sub<T, Sel>(v);
         };
     } // namespace views
 
-    template <t_dimension... Sel, concepts::PieTensorLike _TensorLike>
-    constexpr auto v_sub(_TensorLike &v)
+    template <t_dimension... Sel, concepts::PieTensorLike T>
+    constexpr auto v_sub(T &v)
     {
-        return views::make_exp_sub::template make_view<_TensorLike, Sel...>(v);
+        return views::make_sub::template make_view<T, shape_idx::select<Sel...>>(v);
     };
 
-    template <t_dimension... Sel, concepts::PieTensorLike _TensorLike>
-    constexpr auto cv_sub(const _TensorLike &v)
+    template <typename Sel, concepts::PieTensorLike T>
+    constexpr auto v_sub(T &v)
     {
-        return views::make_exp_const_sub::template make_view<_TensorLike, Sel...>(v);
+        return views::make_sub::template make_view<T, Sel>(v);
+    };
+
+    template <t_dimension... Sel, concepts::PieTensorLike T>
+    constexpr auto cv_sub(const T &v)
+    {
+        return views::make_const_sub::template make_view<T, shape_idx::select<Sel...>>(v);
+    };
+
+    template <typename Sel, concepts::PieTensorLike T>
+    constexpr auto cv_sub(const T &v)
+    {
+        return views::make_const_sub::template make_view<T, Sel>(v);
     };
 
     namespace traits
     {
-        template <typename _TensorLike, t_dimension... Sel>
-        struct is_contiguous<sub<_TensorLike, Sel...>> : is_contiguous<_TensorLike>
+        template <typename T, typename Sel>
+        struct is_contiguous<sub<T, Sel>> : is_contiguous<T>
         {
         };
 
-        template <typename _TensorLike, t_dimension... Sel>
-        struct is_contiguous<const_sub<_TensorLike, Sel...>> : is_contiguous<_TensorLike>
+        template <typename T, typename Sel>
+        struct is_contiguous<const_sub<T, Sel>> : is_contiguous<T>
         {
         };
 
-        CPIE_EXP_TRAITS_DEFINE_KS(
-            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),
-            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(_TensorLike), CPIE_MACRO_TEMPLATE_VAR_NONTYPE_ARGS_DEC1(t_dimension, Sel)),
-            sub)
+        CPIE_VIEW_TRAITS_DEFINE_KS_T2(sub, T, Sel, sub)
+        // CPIE_EXP_TRAITS_DEFINE_KS(
+        //     CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),
+        //     CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_VAR_NONTYPE_ARGS_DEC1(t_dimension, Sel)),
+        //     sub)
     } // namespace traits
 
 } // namespace cpie::mpl

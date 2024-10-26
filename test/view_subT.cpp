@@ -39,6 +39,16 @@ void test_view_sub()
 
         {
             T2134 t(row_major);
+            auto sub = cv_sub<1, 0>(t);
+            utls::for_range_i<12>(
+                [&](auto i)
+                {
+                    assert(get<i>(sub) == sub10[i]);
+                });
+        }
+
+        {
+            T2134 t(row_major);
             auto sub = v_sub<1, 0, 2>(t);
             utls::for_range_i<4>(
                 [&](auto i)
@@ -49,7 +59,23 @@ void test_view_sub()
 
         {
             T2134 t(row_major);
+            auto sub = cv_sub<1, 0, 2>(t);
+            utls::for_range_i<4>(
+                [&](auto i)
+                {
+                    assert(get<i>(sub) == sub102[i]);
+                });
+        }
+
+        {
+            T2134 t(row_major);
             auto sub = v_sub<1, 0, 2, 1>(t);
+            assert(get<0>(sub) == 121);
+        }
+
+        {
+            T2134 t(row_major);
+            auto sub = cv_sub<1, 0, 2, 1>(t);
             assert(get<0>(sub) == 121);
         }
     }

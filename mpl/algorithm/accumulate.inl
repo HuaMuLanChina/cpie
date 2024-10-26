@@ -21,7 +21,8 @@ namespace cpie::mpl::alg
         template <typename T, size_t axis>
         struct accumulate_result_shapeT<T, axis, false>
         {
-            using type = shape_idx::remove_nth_t<dimension_t<T>, axis>;
+            using D = dimension_t<T>;
+            using type = std::conditional_t<D::size() == 1 && axis == 0, shape_idx::shape<1>, shape_idx::remove_nth_t<D, axis>>;
         };
 
         template <typename T, size_t axis>

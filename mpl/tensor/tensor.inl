@@ -27,7 +27,7 @@ namespace cpie
                 std::fill(_value, _value + (... * Dim), v);
             }
 
-            template <concepts::PieTensorLike T>
+            template <concepts::PieView T>
             constexpr explicit tensor(const T &v)
             {
                 alg::inplace_element_wise_op<functional::binary::pick_2nd>(*this, v);
