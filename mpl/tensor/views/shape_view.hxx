@@ -50,15 +50,23 @@ namespace cpie
         template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto v_reshape(_TensorLike &v);
 
+        // TODO
+        template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+        constexpr auto v_reshape(_TensorLike &v);
+
         template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
+        constexpr auto cv_reshape(const _TensorLike &v);
+
+        // TODO
+        template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
         constexpr auto cv_reshape(const _TensorLike &v);
 
         namespace traits
         {
-            using views::shape_view;
             using views::const_shape_view;
+            using views::shape_view;
 
-            CPIE_VIEW_TRAITS_DECLARE_KS_T2(shape_view,_TensorLike,_Tshape)
+            CPIE_VIEW_TRAITS_DECLARE_KS_T2(shape_view, _TensorLike, _Tshape)
 
         } // namespace traits
     }

@@ -108,11 +108,27 @@ namespace cpie
                         using type = type_list::concatenate_t<_fronts, _backs>;
                     };
 
+                    template <typename Tshape, typename Tselect>
+                    struct slice_select_rT
+                    {
+                        using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - Tselect::size()>;
+                        using _backs = typename select_2_slicesT<Tselect>::type;
+                        using type = type_list::concatenate_t<_fronts, _backs>;
+                    };
+
                     template <typename Tshape, t_dimension... Iselect>
                     struct slice_idxT
                     {
                         using _fronts = typename idx_2_slicesT<Iselect...>::type;
                         using _backs = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iselect)>;
+                        using type = type_list::concatenate_t<_fronts, _backs>;
+                    };
+
+                    template <typename Tshape, t_dimension... Iselect>
+                    struct slice_idx_rT
+                    {
+                        using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iselect)>;
+                        using _backs = typename idx_2_slicesT<Iselect...>::type;
                         using type = type_list::concatenate_t<_fronts, _backs>;
                     };
 

@@ -69,7 +69,8 @@ namespace cpie::mpl
             void set(const value_type &v)
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
-                using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
+                // using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
+                using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
                 cpie::mpl::set<base_sel>(_value, v);
             }
 

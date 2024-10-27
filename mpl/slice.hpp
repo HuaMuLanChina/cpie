@@ -29,8 +29,14 @@ namespace cpie::mpl
                 template <typename Tshape, typename Tselect>
                 struct slice_selectT;
 
+                template <typename Tshape, typename Tselect>
+                struct slice_select_rT;
+
                 template <typename Tshape, t_dimension... Iselect>
                 struct slice_idxT;
+
+                template <typename Tshape, t_dimension... Iselect>
+                struct slice_idx_rT;
 
                 template <typename Tshape, typename _Tslices>
                 struct slice_shapeT;
@@ -67,6 +73,9 @@ namespace cpie::mpl
             template <typename _Tsliceslist>
             using is_contiguous = typename details::is_contiguousT<_Tsliceslist>::type;
 
+            /*!
+            \brief slice result shape
+            */
             template <typename Tshape, typename _Tslices>
             using slice_shape_t = typename details::slice_shapeT<Tshape, _Tslices>::type;
 
@@ -139,6 +148,18 @@ namespace cpie::mpl
 
             template <typename Tshape, typename Tselect>
             using lranges_from_select = typename details::slice_selectT<Tshape, Tselect>::type;
+
+            /*!
+            \brief shape<x,y,z> I:X,Y lranges<lrange0,lrange1<X>, lrange1<Y>>
+            \details slicing from inidces
+            \tparam Tshape
+            \tparam I
+            */
+            template <typename Tshape, t_dimension... I>
+            using lranges_from_idx_r = typename details::slice_idx_rT<Tshape, I...>::type;
+
+            template <typename Tshape, typename Tselect>
+            using lranges_from_select_r = typename details::slice_select_rT<Tshape, Tselect>::type;
         }
     } // namespace views
 
@@ -152,7 +173,7 @@ namespace cpie::mpl
         {
             inline constexpr static const std::string name()
             {
-                const std::string a = ((type_name<slices>::name()+",")+...);
+                const std::string a = ((type_name<slices>::name() + ",") + ...);
                 const std::string c = "lranges" + a;
                 return "c" + c;
             }

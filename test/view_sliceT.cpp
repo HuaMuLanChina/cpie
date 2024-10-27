@@ -46,7 +46,9 @@ static void test_static()
     static_assert(std::is_same_v<_lranges_of_range1_from_idx<0, 2, 3>, typelist<lrange1<0>, lrange1<2>, lrange1<3>>>);
     static_assert(std::is_same_v<_lranges_of_range1_from_select<shape_idx::shape<0, 2, 3>>, typelist<lrange1<0>, lrange1<2>, lrange1<3>>>);
     static_assert(std::is_same_v<lranges_from_idx<shape_idx::shape<3, 4, 5, 6>, 1, 2>, typelist<lrange1<1>, lrange1<2>, lrange0, lrange0>>);
+    static_assert(std::is_same_v<lranges_from_idx_r<shape_idx::shape<3, 4, 5, 6>, 1, 2>, typelist<lrange0, lrange0, lrange1<1>, lrange1<2>>>);
     static_assert(std::is_same_v<lranges_from_select<shape_idx::shape<3, 4, 5, 6>, shape_idx::select<1, 2>>, typelist<lrange1<1>, lrange1<2>, lrange0, lrange0>>);
+    static_assert(std::is_same_v<lranges_from_select_r<shape_idx::shape<3, 4, 5, 6>, shape_idx::select<1, 2>>, typelist<lrange0, lrange0, lrange1<1>, lrange1<2>>>);
 }
 
 void test_slice()
@@ -95,31 +97,31 @@ void test_slice()
         using s1 = lranges<lrange1<3>>;
         static_assert(is_contiguous<s1>::value);
 
-        using s2 = lranges<lrange2<3,5>>;
+        using s2 = lranges<lrange2<3, 5>>;
         static_assert(is_contiguous<s2>::value);
 
-        using s3 = lranges<lrange3<3,5,1>>;
+        using s3 = lranges<lrange3<3, 5, 1>>;
         static_assert(is_contiguous<s3>::value);
 
-        using s4 = lranges<lrange3<3,5,3>>;
+        using s4 = lranges<lrange3<3, 5, 3>>;
         static_assert(!is_contiguous<s4>::value);
 
-        using s5 = lranges<lrangeN<3,5,3>>;
+        using s5 = lranges<lrangeN<3, 5, 3>>;
         static_assert(!is_contiguous<s5>::value);
 
-        using s6 = lranges<lrangeN<3,5,3>,lrange0,lrange0>;
+        using s6 = lranges<lrangeN<3, 5, 3>, lrange0, lrange0>;
         static_assert(!is_contiguous<s6>::value);
 
-        using s7 = lranges<lrange1<5>,lrange0,lrange0>;
+        using s7 = lranges<lrange1<5>, lrange0, lrange0>;
         static_assert(is_contiguous<s7>::value);
 
-        using s8 = lranges<lrange1<5>,lrange1<3>,lrange0>;
+        using s8 = lranges<lrange1<5>, lrange1<3>, lrange0>;
         static_assert(!is_contiguous<s8>::value);
 
-        using s9 = lranges<lrange2<1,4>,lrange1<3>,lrange0>;
+        using s9 = lranges<lrange2<1, 4>, lrange1<3>, lrange0>;
         static_assert(!is_contiguous<s9>::value);
 
-        using s10 = lranges<lrange2<1,4>,lrange0,lrange0>;
+        using s10 = lranges<lrange2<1, 4>, lrange0, lrange0>;
         static_assert(is_contiguous<s10>::value);
     }
     // v_slice view
