@@ -60,7 +60,7 @@ void test_to_tensor()
         using namespace views::shape_slc;
         T423 t423(row_major);
         using slices213 = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
-        auto x = cv_slice<slices213>(t423);
+        auto x = x_slice<slices213>(t423);
         repr(x);
         repr(views::to_tensor(x));
     }

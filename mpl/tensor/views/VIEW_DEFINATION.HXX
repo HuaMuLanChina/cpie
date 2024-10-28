@@ -6,6 +6,25 @@
 #pragma region views defination codes macros
 /*-----------------VIEWS DEFINATION TEMPLATE MACROS-----------------*/
 
+#define CPIE_VIEW_CONST_CLS_GET_K_DEFINE(x) \
+    template <t_dimension K>                \
+    constexpr value_type get() const        \
+    {                                       \
+        return x.template get<K>();         \
+    }
+
+#define CPIE_VIEW_CONST_CLS_GET_KS_DEFINE(x)                           \
+    template <t_dimension... K>                                        \
+        requires(shape::size() == sizeof...(K)) && (shape::size() > 1) \
+    constexpr value_type get() const                                   \
+    {                                                                  \
+        return x.template get<K...>();                                 \
+    }
+
+#define CPIE_VIEW_CONST_CLS_GET_DEFINE(x) \
+    CPIE_VIEW_CONST_CLS_GET_K_DEFINE(x)   \
+    CPIE_VIEW_CONST_CLS_GET_KS_DEFINE(x)
+
 #define CPIE_VIEW_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS>                                                          \
     struct is_tensor_like<DEC_CLS> : std::true_type                                       \
@@ -63,7 +82,7 @@
     template <DEC_TEMPLATE_ARGS>                                                     \
     struct dimension<CONST_DEC_CLS>                                                  \
     {                                                                                \
-        using type = CONST_DEC_CLS::shape;                                                 \
+        using type = CONST_DEC_CLS::shape;                                           \
     };
 
 #define CPIE_EXP_TRAITS_DEFINE_DIMENSION(DEC_CLS, DEC_TEMPLATE_ARGS) \
@@ -193,7 +212,7 @@
             const std::string a = type_name<typename DEC_CLS::shape>::name();                      \
             const std::string b = ":" + a + type_name<typename DEC_CLS::value_type>::name();       \
             const std::string c = #REPR_NAME + b;                                                  \
-            return c;                                                                              \
+            return "v_" + c;                                                                       \
         }                                                                                          \
     };                                                                                             \
     template <DEC_TEMPLATE_ARGS>                                                                   \
@@ -204,7 +223,7 @@
             const std::string a = type_name<typename CONST_DEC_CLS::shape>::name();                \
             const std::string b = ":" + a + type_name<typename CONST_DEC_CLS::value_type>::name(); \
             const std::string c = #REPR_NAME + b;                                                  \
-            return "c" + c;                                                                        \
+            return "x_" + c;                                                                       \
         }                                                                                          \
     };
 
@@ -217,7 +236,7 @@
             const std::string a = type_name<typename DEC_CLS::shape>::name();                \
             const std::string b = ":" + a + type_name<typename DEC_CLS::value_type>::name(); \
             const std::string c = #REPR_NAME + b;                                            \
-            return c;                                                                        \
+            return "x_" + c;                                                                 \
         }                                                                                    \
     };
 

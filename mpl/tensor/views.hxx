@@ -5,6 +5,5 @@
 #include "views/sub.hxx"
 #include "views/expressions/unary.hxx"
 #include "views/expressions/binary.hxx"
-#include "views/expressions/transpose.hxx"
 #include "views/expressions/identity.hxx"
 #include "views/expressions/arange.hxx"

@@ -14,7 +14,7 @@
 #include "exp_transformationT.hpp"
 #include "exp_binaryT.hpp"
 #include "exp_unaryT.hpp"
-#include "exp_transposeT.hpp"
+#include "view_transposeT.hpp"
 #include "exp_identityT.hpp"
 #include "exp_arangeT.hpp"
 #include "alg_anyT.hpp"

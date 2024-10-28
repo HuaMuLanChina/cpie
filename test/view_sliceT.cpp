@@ -209,7 +209,7 @@ void test_slice()
         auto sview = v_slice<slices>(s423);
         using sslices = shape_slc::lranges<shape_slc::lrange0, shape_slc::lrange1<0>, shape_slc::lrange2<1, 3>>;
         auto ss_view = v_slice<sslices>(sview);
-        auto css_view = cv_slice<sslices>(sview);
+        auto css_view = x_slice<sslices>(sview);
         {
             using slectI = shape_idx::shape<0, 1, 0>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, slices, slectI>;

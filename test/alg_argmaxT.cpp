@@ -79,6 +79,11 @@ void test_argmax()
     }
 
     {
+        auto x = alg::argmax<0,true>(row_major);
+        assert(get<0>(x) == 12);
+    }
+
+    {
         t_dimension x[1];
         alg::Argmax<0>(row_major, x);
         assert(x[0] == 12);
@@ -340,7 +345,7 @@ void test_argmax()
         auto op = [](auto x)
         { return x > 100; };
         auto mask = x_unary(row_major, op);
-        auto mask234 = cv_reshape<shape_idx::shape<2, 3, 4>>(mask);
+        auto mask234 = x_reshape<shape_idx::shape<2, 3, 4>>(mask);
         auto x = alg::argmax_m(test4, mask234);
         assert(x==2);
     }

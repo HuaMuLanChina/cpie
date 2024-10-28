@@ -1,15 +1,15 @@
 #ifndef CPIE_MPL_MATH_LINALG_NORMALIZE_HXX
 #define CPIE_MPL_MATH_LINALG_NORMALIZE_HXX
 
-#include "mpl/mpl_common_defines.hpp"
+#include "mpl/common_defines.hpp"
 
 namespace cpie::mpl::math::linalg
 {
-    template <typename T, typename Ord, t_dimension AXIS = 0>
+    template <typename Ord, typename T>
     inline constexpr auto norm(T &v);
 
-    template <typename T, typename Ord, t_dimension AXIS = 0>
-    inline constexpr void normlize(T &v);
+    template <t_axis AXIS = 0, typename Ord, typename T>
+    inline constexpr auto norm(T &v);
 } // cpie::mpl::math::linalg
 
 #endif // CPIE_MPL_MATH_LINALG_NORMALIZE_HXX

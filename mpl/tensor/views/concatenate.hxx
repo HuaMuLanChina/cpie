@@ -25,18 +25,7 @@ namespace cpie::mpl
 
         template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
         class const_concatenate;
-
-        struct make_concatenate
-        {
-            template <size_t _AXIS, typename _TensorLike0, typename _TensorLike1>
-            constexpr static auto make_view(_TensorLike0 &, _TensorLike1 &);
-        };
-
-        struct make_const_concatenate
-        {
-            template <size_t _AXIS, typename _TensorLike0, typename _TensorLike1>
-            constexpr static auto make_view(const _TensorLike0 &, const _TensorLike1 &);
-        };
+        
     } // namespace views
 
     template <size_t _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>

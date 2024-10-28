@@ -1,6 +1,5 @@
 #include "VIEW_DEFINATION.HXX"
 
-
 namespace cpie::mpl
 {
     namespace views
@@ -16,7 +15,7 @@ namespace cpie::mpl
         {
         public:
             using value_type = value_type_t<_TensorLike>;
-            using shape = shape_idx::shape<dimension_t<_TensorLike>::size()>;
+            using shape = shape_idx::shape<shape_idx::prod_v<dimension_t<_TensorLike>>>;
             constexpr explicit flatten_view(_TensorLike &v) : _value{v}
             {
             }
@@ -51,51 +50,33 @@ namespace cpie::mpl
         template <concepts::PieTensorLike _TensorLike>
         class const_flatten_view
         {
+            using ref_type = flatten_view<const _TensorLike>;
+
         public:
-            using value_type = value_type_t<_TensorLike>;
-            using shape = shape_idx::shape<shape_idx::prod_v<dimension_t<_TensorLike>>>;
-            constexpr explicit const_flatten_view(const _TensorLike &v):_value(v) //: _value{v}
+            using value_type = ref_type::value_type;
+            using shape = ref_type::shape;
+            constexpr explicit const_flatten_view(const _TensorLike &v) : _ref(v)
             {
             }
 
-            /// @brief Get use a flattened linear address K
-            /// @tparam K  to get
-            /// @return the data at K
-            template <t_dimension K>
-            constexpr decltype(auto) get() const
-            {
-                return _value.template get<K>();
-                // return cpie::mpl::get<K>(_value);
-            }
+            CPIE_VIEW_CONST_CLS_GET_K_DEFINE(_ref)
 
         private:
-            // const _TensorLike &_value;
-            flatten_view<const _TensorLike> _value;
+            flatten_view<const _TensorLike> _ref;
         };
 
-        template <typename _TensorLike>
-        constexpr auto make_flatten::make_view(_TensorLike &v)
-        {
-            return flatten_view<_TensorLike>(v);
-        };
-
-        template <typename _TensorLike>
-        constexpr auto make_const_flatten::make_view(const _TensorLike &v)
-        {
-            return const_flatten_view<_TensorLike>(v);
-        };
     } // namespace views
 
     template <concepts::PieTensorLike _TensorLike>
     constexpr auto v_flatten(_TensorLike &v)
     {
-        return views::make_flatten::make_view(v);
+        return views::flatten_view(v);
     };
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto cv_flatten(const _TensorLike &v)
+    constexpr auto x_flatten(const _TensorLike &v)
     {
-        return views::make_const_flatten::make_view(v);
+        return views::const_flatten_view(v);
     };
 
     namespace traits

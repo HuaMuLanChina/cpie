@@ -22,8 +22,8 @@ void test_shape_view()
     // views::shape_view<T423, shape243> t243(t);
     auto t243 = v_reshape<shape243>(t);
     auto tt243 = v_reshape<2, 4, 3>(t);
-    auto ct243 = cv_reshape<shape243>(t);
-    auto ctt243 = cv_reshape<2, 4, 3>(t);
+    auto ct243 = x_reshape<shape243>(t);
+    auto ctt243 = x_reshape<2, 4, 3>(t);
     assert(get<6>(t) == get<6>(t243));
     assert(get<6>(t) == get<6>(ct243));
     assert((get<shape_idx::map_linear_2_select_t<dimension_t<T423>, 6>>(t) == get<shape_idx::map_linear_2_select_t<shape243, 6>>(t243)));
@@ -36,7 +36,7 @@ void test_shape_view()
         using slices = lranges<s0, s1, lrange0>;
 
         auto reshape_view_slice = v_slice<slices>(t243);
-        auto creshape_view_slice = cv_slice<slices>(t243);
+        auto creshape_view_slice = x_slice<slices>(t243);
 
         utls::for_range_i<3>(
             [&](auto i)
@@ -63,7 +63,7 @@ void test_shape_view()
         using slices = lranges<s0, s1, lrange0>;
 
         auto reshape_view_slice = v_slice<slices>(tt243);
-        auto creshape_view_slice = cv_slice<slices>(ctt243);
+        auto creshape_view_slice = x_slice<slices>(ctt243);
 
         utls::for_range_i<3>(
             [&](auto i)
@@ -89,7 +89,7 @@ void test_shape_view()
         using slices = lranges<s0, lrange0, lrange0>;
 
         auto reshape_view_slice = v_slice<slices>(t243);
-        auto creshape_view_slice = cv_slice<slices>(t243);
+        auto creshape_view_slice = x_slice<slices>(t243);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -108,7 +108,7 @@ void test_shape_view()
         using slices = lranges<s0, lrange0, lrange0>;
 
         auto reshape_view_slice = v_slice<slices>(t243); // shape<1,4,3>
-        auto creshape_view_slice = cv_slice<slices>(t243);
+        auto creshape_view_slice = x_slice<slices>(t243);
 
         auto r_c_r223 = v_reshape<shape_idx::shape<2, 2, 3>>(reshape_view_slice);
 

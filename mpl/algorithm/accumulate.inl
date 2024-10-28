@@ -145,9 +145,9 @@ namespace cpie::mpl::alg
                                 using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i..., j>>;
                                 using mask_slice = views::shape_slc::lranges_from_select<padding_mask_shape, mask_select>;
                                 // std::cout << type_name<mapping_shape> << type_name<shape_idx::select<i..., j>>  << type_name<padding_mask_shape> << type_name<mapping_mask_shape> << type_name<mask_select> << std::endl;
-                                auto cview_slc = cv_slice<slices>(v);
-                                auto padding_mask = cv_reshape<padding_mask_shape>(mask);
-                                auto mask_slc = cv_slice<mask_slice>(padding_mask);
+                                auto cview_slc = x_slice<slices>(v);
+                                auto padding_mask = x_reshape<padding_mask_shape>(mask);
+                                auto mask_slc = x_slice<mask_slice>(padding_mask);
                                 auto result_slc = v_slice<rslices>(r);
                                 inplace_element_wise_mop<BinaryOp>(result_slc, cview_slc, mask_slc);
                             });
@@ -178,8 +178,8 @@ namespace cpie::mpl::alg
                                 using mask_slice = views::shape_slc::lranges_from_select<padding_mask_shape, mask_select>;
                                 // std::cout << type_name<mapping_shape> << type_name<shape_idx::select<i..., j>>  << type_name<padding_mask_shape> << type_name<mapping_mask_shape> << type_name<mask_select> << std::endl;
                                 auto view_slc = v_slice<slices>(v);
-                                auto padding_mask = cv_reshape<padding_mask_shape>(mask);
-                                auto mask_slc = cv_slice<mask_slice>(padding_mask);
+                                auto padding_mask = x_reshape<padding_mask_shape>(mask);
+                                auto mask_slc = x_slice<mask_slice>(padding_mask);
                                 auto result_slc = v_slice<rslices>(r);
                                 inplace_element_wise_mop<BinaryOp>(result_slc, view_slc, mask_slc);
                                 inplace_element_wise_op<functional::binary::pick_2nd>(view_slc, result_slc);
@@ -197,7 +197,7 @@ namespace cpie::mpl::alg
                             {
                                 using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
                                 using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
-                                auto cview_slc = cv_slice<slices>(v);
+                                auto cview_slc = x_slice<slices>(v);
                                 auto result_slc = v_slice<rslices>(r);
                                 inplace_element_wise_op<BinaryOp>(result_slc, cview_slc);
                             });

@@ -29,14 +29,6 @@ namespace cpie
                     using type = std::conditional_t<is_empty_v<_decayed_type>, shape<1>, _decayed_type>;
                 };
 
-                template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
-                struct shape_equivalentT
-                {
-                    using _d0 = typename decayT<_Tshape0>::type;
-                    using _d1 = typename decayT<_Tshape1>::type;
-                    using type = idx_seq::details::AllT<_d0, _d1, std::equal_to>::type;
-                };
-
                 template <concepts::PieShape _Tshape>
                 struct prodT
                 {
@@ -65,15 +57,29 @@ namespace cpie
                     using type = shape<Last - 1>;
                 };
 
-                // template <>
-                // struct prodT<shape<>>
-                // {
-                //     static constexpr t_dimension value = 0;
-                // };
-
                 template <concepts::PieShape _Tshape>
                 struct is_shape_1_T : std::false_type
                 {
+                };
+
+                template <typename _TshapeOselect>
+                struct transposeT<_TshapeOselect, false>
+                {
+                    using type = reverse_t<_TshapeOselect>;
+                };
+
+                template <typename _TshapeOselect>
+                struct transposeT<_TshapeOselect, true>
+                {
+                    using type = concatenate_t<pop_nback_t<_TshapeOselect, 2>, reverse_t<nback_t<_TshapeOselect, 2>>>;
+                };
+
+                template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+                struct shape_equivalentT
+                {
+                    using _d0 = typename decayT<_Tshape0>::type;
+                    using _d1 = typename decayT<_Tshape1>::type;
+                    using type = idx_seq::details::AllT<_d0, _d1, std::equal_to>::type;
                 };
 
                 template <>

@@ -39,30 +39,19 @@ namespace cpie::mpl
             requires(shape_idx::details::sub_constraintT<dimension_t<T>, shape_idx::select<Sel...>>::type::value)
         class const_sub<T, shape_idx::select<Sel...>>;
 
-        struct make_sub
-        {
-            template <typename T, typename Sel>
-            constexpr static auto make_view(T &t);
-        };
-
-        struct make_const_sub
-        {
-            template <typename T, typename Sel>
-            constexpr static auto make_view(const T &t);
-        };
     } // namespace views
 
-    template <t_dimension... Sel, concepts::PieTensorLike T>
-    constexpr auto v_sub(T &v);
-
     template <typename Sel, concepts::PieTensorLike T>
     constexpr auto v_sub(T &v);
 
     template <t_dimension... Sel, concepts::PieTensorLike T>
-    constexpr auto cv_sub(const T &v);
+    constexpr auto v_sub(T &v);
 
     template <typename Sel, concepts::PieTensorLike T>
-    constexpr auto cv_sub(const T &v);
+    constexpr auto x_sub(const T &v);
+
+    template <t_dimension... Sel, concepts::PieTensorLike T>
+    constexpr auto x_sub(const T &v);
 
     namespace traits
     {
@@ -70,10 +59,6 @@ namespace cpie::mpl
         using views::sub;
 
         CPIE_VIEW_TRAITS_DECLARE_KS_T2(sub, T, Sel)
-        // CPIE_VIEW_TRAITS_DECLARE_KS(
-        //     CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),
-        //     CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CONST_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),
-        //     CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_VAR_NONTYPE_ARGS_DEC1(t_dimension, Sel)))
     } // namespace traits
 
 } // namespace cpie::mpl

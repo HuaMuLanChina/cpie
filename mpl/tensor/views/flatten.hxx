@@ -28,24 +28,13 @@ namespace cpie::mpl
         template <concepts::PieTensorLike T>
         class const_flatten_view;
 
-        struct make_flatten
-        {
-            template <typename _TensorLike>
-            constexpr static auto make_view(_TensorLike &v);
-        };
-
-        struct make_const_flatten
-        {
-            template <typename _TensorLike>
-            constexpr static auto make_view(const _TensorLike &v);
-        };
     } // namespace views
 
     template <concepts::PieTensorLike _TensorLike>
     constexpr auto v_flatten(_TensorLike &v);
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto cv_flatten(const _TensorLike &v);
+    constexpr auto x_flatten(const _TensorLike &v);
 
     namespace traits
     {

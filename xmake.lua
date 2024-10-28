@@ -26,7 +26,7 @@ target("cpie-test")
         "test/exp_transformationT.cpp",
         "test/exp_binaryT.cpp",
         "test/exp_unaryT.cpp",
-        "test/exp_transposeT.cpp",
+        "test/view_transposeT.cpp",
         "test/exp_identityT.cpp",
         "test/alg_anyT.cpp",
         "test/alg_allT.cpp",

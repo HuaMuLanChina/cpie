@@ -64,9 +64,6 @@ namespace cpie
                 // shape<> decay_t to shape<1> is not allowed
                 struct decayT;
 
-                template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
-                struct shape_equivalentT;
-
                 template <concepts::PieShape _Tshape>
                 struct prodT;
 
@@ -75,6 +72,12 @@ namespace cpie
 
                 template <concepts::PieShape _Tshape>
                 struct is_shape_1_T;
+
+                template <typename _TshapeOselect, bool is_Matrix_T>
+                struct transposeT;
+
+                template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
+                struct shape_equivalentT;
 
                 template <concepts::PieShape _Tshape, typename _Tselet>
                 struct map_select_2_linearT;
@@ -144,6 +147,9 @@ namespace cpie
 
             template <concepts::PieShape _Tshape>
             inline constexpr bool is_shape_1_v = details::is_shape_1_T<_Tshape>::value;
+
+            template <typename _TshapeOselect, bool is_Matrix_T>
+            using transpose_t = details::transposeT<_TshapeOselect, is_Matrix_T>::type;
 
             template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
                 requires(_TshapeRef::size() < _Tshape::size())

@@ -66,10 +66,10 @@ namespace cpie::mpl::alg
                         using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - sizeof...(i)>;
                         using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i...>>;
                         // using mask_slice = views::shape_slc::lranges_from_select<padding_mask_shape, mask_select>;
-                        auto s = cv_sub<i...>(v);
+                        auto s = x_sub<i...>(v);
                         auto rslice = v_sub<i...>(r);
-                        auto padding_mask = cv_reshape<padding_mask_shape>(mask);
-                        auto mslice = cv_sub<mask_select>(padding_mask);
+                        auto padding_mask = x_reshape<padding_mask_shape>(mask);
+                        auto mslice = x_sub<mask_select>(padding_mask);
                         argmax_along_axisT<decltype(s), decltype(rslice), BinaryOp, decltype(mslice), keepdims, 0>::apply(s, mslice, rslice);
                     });
             }
@@ -80,7 +80,7 @@ namespace cpie::mpl::alg
                     [&](auto... i)
                     {
                         using slices = views::shape_slc::lranges_from_idx<shape, i...>;
-                        auto s = cv_sub<i...>(v);
+                        auto s = x_sub<i...>(v);
                         auto rslice = v_sub<i...>(r);
                         argmax_along_axisT<decltype(s), decltype(rslice), BinaryOp, bool, keepdims, 0>::apply(s, rslice);
                     });
@@ -113,8 +113,8 @@ namespace cpie::mpl::alg
                             using mapping_mask_shape = shape_idx::pop_front_t<mask_shape>;
                             using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i...>>;
                             using mask_slice = views::shape_slc::lranges_from_select_r<mask_shape, mask_select>;
-                            auto s = cv_slice<slices>(v);
-                            auto m_slice = cv_slice<mask_slice>(mask);
+                            auto s = x_slice<slices>(v);
+                            auto m_slice = x_slice<mask_slice>(mask);
                             auto argmax = std::get<0>(argmaxT<decltype(s), BinaryOp, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, BinaryOp{}, m_slice));
                             cpie::mpl::set<sel>(r, argmax);
                         });
@@ -133,9 +133,9 @@ namespace cpie::mpl::alg
                             using mapping_mask_shape = shape_idx::pop_nfront_t<padding_mask_shape, padding_mask_shape::size() - sizeof...(i)>;
                             using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i...>>;
                             using mask_slice = views::shape_slc::lranges_from_select_r<padding_mask_shape, mask_select>;
-                            auto s = cv_slice<slices>(v);
-                            auto padding_mask = cv_reshape<padding_mask_shape>(mask);
-                            auto m_slice = cv_slice<mask_slice>(padding_mask);
+                            auto s = x_slice<slices>(v);
+                            auto padding_mask = x_reshape<padding_mask_shape>(mask);
+                            auto m_slice = x_slice<mask_slice>(padding_mask);
                             auto argmax = std::get<0>(argmaxT<decltype(s), BinaryOp, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, BinaryOp{}, m_slice));
                             // static_assert(!std::is_const_v<decltype(r)>);
                             set<sel>(r, argmax);
@@ -156,7 +156,7 @@ namespace cpie::mpl::alg
                         {
                             using sel = std::conditional_t<keepdims, shape_idx::select<0, i...>, shape_idx::select<i...>>;
                             using slices = views::shape_slc::lranges<views::shape_slc::lrange0, views::shape_slc::lrange1<i>...>;
-                            auto s = cv_slice<slices>(v);
+                            auto s = x_slice<slices>(v);
                             auto argmax = std::get<0>(argmaxT<decltype(s), BinaryOp, bool, shape_idx::front_t<shape>::value - 1>::result(s, BinaryOp{}));
                             set<sel>(r, argmax);
                         });

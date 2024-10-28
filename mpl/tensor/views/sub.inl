@@ -93,71 +93,44 @@ namespace cpie::mpl
             requires(shape_idx::details::sub_constraintT<dimension_t<T>, shape_idx::select<Sel...>>::type::value)
         class const_sub<T, shape_idx::select<Sel...>>
         {
+            using ref_type = sub<const T, shape_idx::select<Sel...>>;
+
         public:
-            using value_type = value_type_t<T>;
-            using shape = shape_idx::exp_sub_result_shape_t<dimension_t<T>, Sel...>;
-            constexpr explicit const_sub(const T &v) : _value{v}
+            using value_type = ref_type::value_type;
+            using shape = ref_type::shape;
+            constexpr explicit const_sub(const T &v) : _ref{v}
             {
             }
 
-            /// @brief Get a coordinate
-            /// @tparam K coordinate to get
-            /// @return the coordinate
-            template <t_dimension K>
-            constexpr decltype(auto) get() const
-            {
-                return _value.template get<K>();
-            }
-
-            /// @brief Get a coordinate
-            /// @tparam K coordinate to get
-            /// @return the coordinate
-            template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            constexpr decltype(auto) get() const
-            {
-                return _value.template get<K...>();
-            }
+            CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 
         private:
-            sub<const T, shape_idx::select<Sel...>> _value;
-        };
-
-        template <typename T, typename Sel>
-        constexpr auto make_sub::make_view(T &v)
-        {
-            return sub<T, Sel>(v);
-        };
-
-        template <typename T, typename Sel>
-        constexpr auto make_const_sub::make_view(const T &v)
-        {
-            return const_sub<T, Sel>(v);
+            sub<const T, shape_idx::select<Sel...>> _ref;
         };
     } // namespace views
 
-    template <t_dimension... Sel, concepts::PieTensorLike T>
-    constexpr auto v_sub(T &v)
-    {
-        return views::make_sub::template make_view<T, shape_idx::select<Sel...>>(v);
-    };
-
     template <typename Sel, concepts::PieTensorLike T>
     constexpr auto v_sub(T &v)
     {
-        return views::make_sub::template make_view<T, Sel>(v);
+        return views::sub<T, Sel>(v);
     };
 
     template <t_dimension... Sel, concepts::PieTensorLike T>
-    constexpr auto cv_sub(const T &v)
+    constexpr auto v_sub(T &v)
     {
-        return views::make_const_sub::template make_view<T, shape_idx::select<Sel...>>(v);
+        return v_sub<shape_idx::select<Sel...>>(v);
     };
 
     template <typename Sel, concepts::PieTensorLike T>
-    constexpr auto cv_sub(const T &v)
+    constexpr auto x_sub(const T &v)
     {
-        return views::make_const_sub::template make_view<T, Sel>(v);
+        return views::const_sub<T, Sel>(v);
+    };
+
+    template <t_dimension... Sel, concepts::PieTensorLike T>
+    constexpr auto x_sub(const T &v)
+    {
+        return x_sub<shape_idx::select<Sel...>>(v);
     };
 
     namespace traits
@@ -173,10 +146,6 @@ namespace cpie::mpl
         };
 
         CPIE_VIEW_TRAITS_DEFINE_KS_T2(sub, T, Sel, sub)
-        // CPIE_EXP_TRAITS_DEFINE_KS(
-        //     CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(sub, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_VAR_ARGS1(Sel)),
-        //     CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_VAR_NONTYPE_ARGS_DEC1(t_dimension, Sel)),
-        //     sub)
     } // namespace traits
 
 } // namespace cpie::mpl
