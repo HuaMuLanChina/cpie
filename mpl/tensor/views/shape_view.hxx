@@ -50,14 +50,12 @@ namespace cpie
         template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto v_reshape(_TensorLike &v);
 
-        // TODO
         template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
         constexpr auto v_reshape(_TensorLike &v);
 
         template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto cv_reshape(const _TensorLike &v);
 
-        // TODO
         template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
         constexpr auto cv_reshape(const _TensorLike &v);
 

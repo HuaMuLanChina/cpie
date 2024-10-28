@@ -113,10 +113,22 @@ namespace cpie
             return views::make_reshape::template make_view<_Tshape>(v);
         }
 
+        template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+        constexpr auto v_reshape(_TensorLike &v)
+        {
+            return v_reshape<shape_idx::shape<Indices...>>(v);
+        }
+
         template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto cv_reshape(const _TensorLike &v)
         {
             return views::make_const_reshape::template make_view<_Tshape>(v);
+        }
+
+        template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+        constexpr auto cv_reshape(const _TensorLike &v)
+        {
+            return cv_reshape<shape_idx::shape<Indices...>>(v);
         }
 
         namespace traits

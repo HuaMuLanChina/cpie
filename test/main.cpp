@@ -39,7 +39,6 @@ int main(int argc, char *arg[])
     test_for_broadcasting_i();
     test_tensor();
     test_array();
-    test_shape_view();
     test_transformation();
     test_shape();
     test_exp_unary();
@@ -58,5 +57,6 @@ int main(int argc, char *arg[])
     test_exp_binary();
     test_to_tensor();
     test_argmax();
+    test_shape_view();
     test_compiler_macro();
 }

@@ -10,7 +10,6 @@
 #include "mpl/tensor/views/to_tensor.hpp"
 #include "mpl/tensor/views/expressions/binary.hpp"
 #include "mpl/tensor/views/expressions/unary.hpp"
-#include "mpl/tensor/views/expressions/transformation.hpp"
 #include "mpl/tensor/views/expressions/transpose.hpp"
 #include "mpl/tensor/views/expressions/identity.hpp"
 #include "mpl/tensor/views/expressions/arange.hpp"

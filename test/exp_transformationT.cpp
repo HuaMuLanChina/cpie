@@ -21,7 +21,7 @@ void test_transformation()
         return i + 2;
     };
     // std::cout << decltype(f){}(4) << std::endl;
-    auto trans = x_transform(t, f);
+    auto trans = x_unary(t, f);
     static_assert(is_expression_v<decltype(trans)>);
     static_assert(is_const_v<decltype(trans)>);
     static_assert(is_view_v<decltype(trans)>);

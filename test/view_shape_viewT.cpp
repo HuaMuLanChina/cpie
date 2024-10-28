@@ -21,13 +21,16 @@ void test_shape_view()
     T423 t(row_major);
     // views::shape_view<T423, shape243> t243(t);
     auto t243 = v_reshape<shape243>(t);
+    auto tt243 = v_reshape<2, 4, 3>(t);
     auto ct243 = cv_reshape<shape243>(t);
+    auto ctt243 = cv_reshape<2, 4, 3>(t);
     assert(get<6>(t) == get<6>(t243));
     assert(get<6>(t) == get<6>(ct243));
     assert((get<shape_idx::map_linear_2_select_t<dimension_t<T423>, 6>>(t) == get<shape_idx::map_linear_2_select_t<shape243, 6>>(t243)));
 
     // v_slice after v_reshape
     {
+        std::cout << "v_slice after v_reshape" << std::endl;
         using s0 = lrange1<0>;
         using s1 = lrangeN<0, 3, 2, 1>;
         using slices = lranges<s0, s1, lrange0>;
@@ -35,10 +38,44 @@ void test_shape_view()
         auto reshape_view_slice = v_slice<slices>(t243);
         auto creshape_view_slice = cv_slice<slices>(t243);
 
-        repr(t);
-        repr(t243);
-        repr(reshape_view_slice);
-        repr(creshape_view_slice);
+        utls::for_range_i<3>(
+            [&](auto i)
+            {
+                assert((get<2, 1, i>(t) == get<1, 1, i>(t243)));
+            });
+
+        utls::for_range_i<3>(
+            [&](auto i)
+            {
+                assert((get<0, 3, i>(reshape_view_slice) == get<0, 1, i>(t243)));
+            });
+
+        static_assert(!is_contiguous_v<decltype(reshape_view_slice)>);
+        static_assert(is_view_v<decltype(reshape_view_slice)>);
+        static_assert(!is_const_v<decltype(reshape_view_slice)>);
+        static_assert(is_const_v<decltype(creshape_view_slice)>);
+    }
+
+    {
+        std::cout << "v_slice after v_reshape indices" << std::endl;
+        using s0 = lrange1<0>;
+        using s1 = lrangeN<0, 3, 2, 1>;
+        using slices = lranges<s0, s1, lrange0>;
+
+        auto reshape_view_slice = v_slice<slices>(tt243);
+        auto creshape_view_slice = cv_slice<slices>(ctt243);
+
+        utls::for_range_i<3>(
+            [&](auto i)
+            {
+                assert((get<2, 1, i>(t) == get<1, 1, i>(tt243)));
+            });
+
+        utls::for_range_i<3>(
+            [&](auto i)
+            {
+                assert((get<0, 3, i>(reshape_view_slice) == get<0, 1, i>(tt243)));
+            });
 
         static_assert(!is_contiguous_v<decltype(reshape_view_slice)>);
         static_assert(is_view_v<decltype(reshape_view_slice)>);
@@ -47,12 +84,19 @@ void test_shape_view()
     }
     // contiguous v_slice after v_reshape
     {
+        std::cout << "contiguous v_slice after v_reshape" << std::endl;
         using s0 = lrange1<0>;
         using slices = lranges<s0, lrange0, lrange0>;
 
         auto reshape_view_slice = v_slice<slices>(t243);
         auto creshape_view_slice = cv_slice<slices>(t243);
-
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(t243) == get<i>(reshape_view_slice));
+            });
+        
+        static_assert(std::is_same_v<shape_idx::shape<1, 4, 3>, dimension_t<decltype(reshape_view_slice)>>);
         static_assert(is_contiguous_v<decltype(reshape_view_slice)>);
         static_assert(is_view_v<decltype(reshape_view_slice)>);
         static_assert(!is_const_v<decltype(reshape_view_slice)>);
@@ -68,7 +112,7 @@ void test_shape_view()
 
         auto r_c_r223 = v_reshape<shape_idx::shape<2, 2, 3>>(reshape_view_slice);
 
-        std::cout << type_name<decltype(r_c_r223)> << std::endl;
+        static_assert(std::is_same_v<shape_idx::shape<2, 2, 3>, decltype(r_c_r223)::shape>);
 
         static_assert(is_contiguous_v<decltype(r_c_r223)>);
         static_assert(is_view_v<decltype(r_c_r223)>);
@@ -76,23 +120,28 @@ void test_shape_view()
     }
     // array v_reshape v_slice
     {
+        std::cout << "array v_reshape v_slice" << std::endl;
         float arr[2][3][4] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
-        auto r423 = v_reshape<shape_idx::shape<4,2,3>>(arr);
-        repr(r423);
+        auto r423 = v_reshape<shape_idx::shape<4, 2, 3>>(arr);
+        static_assert(std::is_same_v<shape_idx::shape<4, 2, 3>, decltype(r423)::shape>);
+        assert((get<0,1,2>(r423)==11));
+        set<0,1,2>(r423,6.0f);
+        assert((get<0,1,2>(r423)==6));
+        // repr(r423);
         using s0 = lrange1<0>;
         using slices = lranges<s0, lrange0, lrange0>;
         auto sl = v_slice<slices>(r423);
-        repr(sl);
+        // repr(sl);
         static_assert(is_contiguous_v<decltype(sl)>);
         static_assert(is_view_v<decltype(sl)>);
         static_assert(!is_const_v<decltype(sl)>);
-        auto r32 = v_reshape<shape_idx::shape<3,2>>(sl);
-        repr(r32);
+        auto r32 = v_reshape<shape_idx::shape<3, 2>>(sl);
+        // repr(r32);
         static_assert(is_contiguous_v<decltype(r32)>);
         static_assert(is_view_v<decltype(r32)>);
         static_assert(!is_const_v<decltype(r32)>);
-            static_assert(!is_expression_v<decltype(r32)>);
-        auto s2 = v_slice<lranges<lrange1<1>,lrange0>>(r32);
-        repr(s2);
+        static_assert(!is_expression_v<decltype(r32)>);
+        auto s2 = v_slice<lranges<lrange1<1>, lrange0>>(r32);
+        // repr(s2);
     }
 }
