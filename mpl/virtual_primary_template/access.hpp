@@ -3,7 +3,7 @@
 
 #include <cstddef>
 #include <utility>
-#include "coords_type.hpp"
+#include "value_type.hpp"
 #include "mpl/common_defines.hpp"
 
 namespace cpie

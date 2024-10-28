@@ -24,21 +24,21 @@ namespace cpie::mpl::alg
         return Accumulate<axis, binary::min, keepdims>(v, r, initial);
     }
 
-    template <typename T, typename Tmask>
+    template <typename T, concepts::PieMask Tmask>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto min_m(const T &v, const Tmask &mask, value_type_t<T> initial)
     {
         return accumulate_m<binary::min>(v, mask, initial);
     }
 
-    template <size_t axis, bool keepdims, typename T, typename Tmask, typename I>
+    template <size_t axis, bool keepdims, typename T, concepts::PieMask Tmask, typename I>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto min_m(const T &v, const Tmask &mask, const I &initial)
     {
         return accumulate_m<axis, binary::min, keepdims>(v, mask, initial);
     }
 
-    template <size_t axis, bool keepdims, typename T, typename Result, typename Tmask, typename I>
+    template <size_t axis, bool keepdims, typename T, typename Result, concepts::PieMask Tmask, typename I>
         requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Min_m(const T &v, Result &r, const Tmask &mask, const I &initial)

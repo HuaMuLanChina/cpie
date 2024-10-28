@@ -26,7 +26,7 @@ namespace cpie
                     });
             };
 
-            template <template <typename> class BinaryOp, concepts::PieTensorLike T0, concepts::PieTensorLike T1, typename Tmask>
+            template <template <typename> class BinaryOp, concepts::PieTensorLike T0, concepts::PieTensorLike T1, concepts::PieMask Tmask>
                 requires(shape_idx::is_covered_v<dimension_t<T0>, dimension_t<T1>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<T1>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)

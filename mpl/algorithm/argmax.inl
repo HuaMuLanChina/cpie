@@ -2,7 +2,7 @@ namespace cpie::mpl::alg
 {
     namespace details
     {
-        template <typename T, typename BinaryCompF, typename Tmask, t_dimension Idx>
+        template <typename T, typename BinaryCompF, concepts::PieMask Tmask, t_dimension Idx>
         struct argmaxT
         {
             using shape = dimension_t<T>;
@@ -31,7 +31,7 @@ namespace cpie::mpl::alg
             }
         };
 
-        template <typename T, typename BinaryOpF, typename Tmask>
+        template <typename T, typename BinaryOpF, concepts::PieMask Tmask>
         struct argmaxT<T, BinaryOpF, Tmask, 0>
         {
             using shape = dimension_t<T>;
@@ -46,7 +46,7 @@ namespace cpie::mpl::alg
             }
         };
 
-        template <typename T, typename R, typename BinaryOp, typename Tmask, bool keepdims, size_t axis>
+        template <typename T, typename R, typename BinaryOp, concepts::PieMask Tmask, bool keepdims, size_t axis>
         struct argmax_along_axisT
         {
             using shape = dimension_t<T>;
@@ -87,7 +87,7 @@ namespace cpie::mpl::alg
             }
         };
 
-        template <typename T, typename R, typename BinaryOp, typename Tmask, bool keepdims>
+        template <typename T, typename R, typename BinaryOp, concepts::PieMask Tmask, bool keepdims>
         struct argmax_along_axisT<T, R, BinaryOp, Tmask, keepdims, 0>
         {
             using shape = dimension_t<T>;
@@ -192,7 +192,7 @@ namespace cpie::mpl::alg
         details::argmax_along_axisT<T, Result, Op, bool, keepdims, axis>::apply(v, r);
     };
 
-    template <typename T, typename Tmask>
+    template <typename T, concepts::PieMask Tmask>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto argmax_m(const T &v, const Tmask &mask)
     {
@@ -202,7 +202,7 @@ namespace cpie::mpl::alg
         return std::get<0>(x);
     };
 
-    template <size_t axis, bool keepdims, typename T, typename Tmask>
+    template <size_t axis, bool keepdims, typename T, concepts::PieMask Tmask>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto argmax_m(const T &v, const Tmask &mask)
     {
@@ -214,7 +214,7 @@ namespace cpie::mpl::alg
         return result_type{r};
     };
 
-    template <size_t axis, bool keepdims, typename T, typename Result, typename Tmask>
+    template <size_t axis, bool keepdims, typename T, typename Result, concepts::PieMask Tmask>
         requires(std::is_same_v<argmax_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Argmax_m(const T &v, Result &r, const Tmask &mask)

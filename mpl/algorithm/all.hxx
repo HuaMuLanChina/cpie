@@ -18,13 +18,13 @@ namespace cpie::mpl::alg
         requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
     inline constexpr void All(const T &v, Result &r);
 
-    template <typename T, typename Tmask>
+    template <typename T, concepts::PieMask Tmask>
     _NODISCARD inline constexpr auto all_m(const T &v, const Tmask &mask);
 
-    template <size_t axis, bool keepdims = false, typename T, typename Tmask>
+    template <size_t axis, bool keepdims = false, typename T, concepts::PieMask Tmask>
     _NODISCARD inline constexpr auto all_m(const T &v, const Tmask &mask);
 
-    template <size_t axis, bool keepdims = false, typename T, typename Result, typename Tmask>
+    template <size_t axis, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask>
         requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
     inline constexpr void All_m(const T &v, Result &r, const Tmask &mask);
 

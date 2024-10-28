@@ -19,19 +19,19 @@ namespace cpie::mpl::alg
         Accumulate<axis, std::logical_or, keepdims>(v, r, false);
     };
 
-    template <typename T, typename Tmask>
+    template <typename T, concepts::PieMask Tmask>
     _NODISCARD inline constexpr auto any_m(const T &v, const Tmask &mask)
     {
         return accumulate_m<std::logical_or>(v, mask, false);
     }
 
-    template <size_t axis, bool keepdims, typename T, typename Tmask>
+    template <size_t axis, bool keepdims, typename T, concepts::PieMask Tmask>
     _NODISCARD inline constexpr auto any_m(const T &v, const Tmask &mask)
     {
         return accumulate_m<axis, std::logical_or, keepdims>(v, mask, false);
     }
 
-    template <size_t axis, bool keepdims, typename T, typename Result, typename Tmask>
+    template <size_t axis, bool keepdims, typename T, typename Result, concepts::PieMask Tmask>
         requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
     inline constexpr void Any_m(const T &v, Result &r, const Tmask &mask)
     {

@@ -20,15 +20,15 @@ namespace cpie::mpl::alg
         requires(std::is_same_v<argmax_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
     inline constexpr void Argmax(const T &v, Result &r);
 
-    template <typename T, typename Tmask>
+    template <typename T, concepts::PieMask Tmask>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto argmax_m(const T &v, const Tmask &mask);
 
-    template <size_t axis, bool keepdims = false, typename T, typename Tmask>
+    template <size_t axis, bool keepdims = false, typename T, concepts::PieMask Tmask>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto argmax_m(const T &v, const Tmask &mask);
 
-    template <size_t axis, bool keepdims = false, typename T, typename Result, typename Tmask>
+    template <size_t axis, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask>
         requires(std::is_same_v<argmax_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Argmax_m(const T &v, Result &r, const Tmask &mask);
