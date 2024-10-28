@@ -3,19 +3,13 @@
 
 #include "mpl/mpl_common_defines.hpp"
 
-namespace cpie
+namespace cpie::mpl::math::linalg
 {
-    namespace mpl
-    {
-        namespace math
-        {
-            namespace linalg
-            {
-                template <typename T, t_dimension axis=0>
-                inline constexpr void norm(T &v);
-            } // namespace linalg
-        }
-    }
-}
+    template <typename T, typename Ord, t_dimension AXIS = 0>
+    inline constexpr auto norm(T &v);
 
-#endif//CPIE_MPL_MATH_LINALG_NORMALIZE_HXX
+    template <typename T, typename Ord, t_dimension AXIS = 0>
+    inline constexpr void normlize(T &v);
+} // cpie::mpl::math::linalg
+
+#endif // CPIE_MPL_MATH_LINALG_NORMALIZE_HXX

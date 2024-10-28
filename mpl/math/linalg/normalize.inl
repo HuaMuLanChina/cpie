@@ -1,17 +1,13 @@
 
-namespace cpie
+namespace cpie::mpl::math::linalg
 {
-    namespace mpl
+    template <typename T, typename Ord, t_dimension AXIS>
+    inline constexpr auto norm(T &v)
     {
-        namespace math
-        {
-            namespace linalg
-            {
-                template <typename T, t_dimension axis>
-                inline constexpr void norm(T &v)
-                {
-                }
-            } // namespace linalg
-        }
+    }
+
+    template <typename T, typename Ord, t_dimension AXIS = 0>
+    inline constexpr void normlize(T &v)
+    {
     }
 }

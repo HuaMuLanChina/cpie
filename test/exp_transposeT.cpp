@@ -43,6 +43,8 @@ void test_exp_transpose()
     {
         T243 t243(row_major);
         auto t342 = x_T(t243);
+        repr(t243);
+        repr(t342);
         utls::for_range_i<24>(
             [&](auto i)
             {

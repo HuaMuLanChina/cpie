@@ -42,7 +42,6 @@ int main(int argc, char *arg[])
     test_transformation();
     test_shape();
     test_exp_unary();
-    test_exp_transpose();
     test_any();
     test_all();
     test_sum();
@@ -58,5 +57,6 @@ int main(int argc, char *arg[])
     test_to_tensor();
     test_argmax();
     test_shape_view();
+    test_exp_transpose();
     test_compiler_macro();
 }
