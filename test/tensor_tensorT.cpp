@@ -24,8 +24,8 @@ namespace tensorT_test_data
     static const float sub[6] = {-i0, -i1, -i2, -i3, -i4, -i5};
     static const float div[6] = {0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f};
     static const float vv0[3] = {i0, i1, i2};
-    static const float t2223addt213[24] = {0,   2,   4,   3,  11,  13,  15,  17,  25,  24,  26,  28, 100,
-       102, 104, 103, 111, 113, 115, 117, 125, 124, 126, 128};
+    static const float t2223addt213[24] = {0, 2, 4, 3, 11, 13, 15, 17, 25, 24, 26, 28, 100,
+                                           102, 104, 103, 111, 113, 115, 117, 125, 124, 126, 128};
 
     using T2223 = tensor<float, shape_idx::shape<2, 2, 2, 3>>;
     using T213 = tensor<float, shape_idx::shape<2, 1, 3>>;
@@ -76,20 +76,24 @@ static void test_static()
 static void test_identity()
 {
     std::cout << "test_identity" << std::endl;
-    auto i22 = identity<2>(1.0f);
+    auto i22 = x_identity<float, 2, 2>();
     utls::for_range_i<2>(
         [&](auto i)
         {
             assert((i22.get<i, i>() == 1.0f));
         });
 
-    auto i5 = identity<5, 5>(4);
+    auto i5 = x_binary<std::multiplies>(x_identity<float, 5, 5, 5, 5, 5>(), 4);
     using T = decltype(i5);
 
     utls::for_range_i<5>(
         [&](auto i)
         {
-            assert((get<shape_idx::repeat_t<i, 5>>(i5) == 4));
+            assert((get<i, i, i, 0, 0>(i5) == 4));
+            assert((get<i, i, i, 1, 1>(i5) == 4));
+            assert((get<i, i, i, 2, 2>(i5) == 4));
+            assert((get<i, i, i, 3, 3>(i5) == 4));
+            assert((get<i, i, i, 4, 4>(i5) == 4));
         });
     std::cout << std::endl;
 }
@@ -122,8 +126,7 @@ static void s_b_o_2223f_213f()
             [&](auto i)
             {
                 assert(get<i>(op0) == t2223addt213[i]);
-            }
-        );
+            });
     }
 }
 

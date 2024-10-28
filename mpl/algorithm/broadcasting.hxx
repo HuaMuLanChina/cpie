@@ -16,11 +16,11 @@ namespace cpie
                 \tparam T0
                 \tparam T1
             */
-            template <template <typename> class BinaryOp, typename T0, typename T1>
+            template <template <typename> class BinaryOp, concepts::PieTensorLike T0, concepts::PieTensorLike T1>
                 requires(shape_idx::is_covered_v<dimension_t<T0>, dimension_t<T1>> && shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<T1>>)
             inline constexpr void inplace_shape_broadcasting_op(T0 &p, const T1 &v);
 
-            template <template <typename> class BinaryOp, typename T0, typename T1, typename Tmask>
+            template <template <typename> class BinaryOp, concepts::PieTensorLike T0, concepts::PieTensorLike T1, typename Tmask>
                 requires(shape_idx::is_covered_v<dimension_t<T0>, dimension_t<T1>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<T1>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)

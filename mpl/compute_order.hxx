@@ -9,7 +9,7 @@ namespace cpie
         {
             inc,
             dec,
-            any_order
+            any
         };
     }
 }

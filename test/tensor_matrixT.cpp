@@ -53,7 +53,7 @@ static void test_static()
     static_assert(equal_v<result_shape_of_matrix_multiply<shape<3, 4>, shape<4>>, shape<3>>);
     static_assert(equal_v<result_shape_of_matrix_multiply<shape<5, 6, 3, 4>, shape<4>>, shape<5, 6, 3>>);
     static_assert(equal_v<result_shape_of_matrix_multiply<shape<4, 4, 4, 4>, shape<4>>, shape<4, 4, 4>>);
-    
+
     static_assert(!concepts::PieMatrix4x4<float>);
     static_assert(!concepts::PieMatrix3x3<float>);
     static_assert(!concepts::PieVec2<float>);
@@ -100,7 +100,7 @@ void test_matrix()
 
     // matrix translate
     {
-        auto id44 = identity<4, 2, float>();
+        auto id44 = views::to_tensor(x_identity<float,4,4>());
         using T = decltype(id44);
         {
             vec3f to(translate_vec);

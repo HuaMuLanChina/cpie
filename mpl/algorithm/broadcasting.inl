@@ -10,13 +10,13 @@ namespace cpie
     {
         namespace alg
         {
-            template <template <typename> class BinaryOp, typename T0, typename T1>
+            template <template <typename> class BinaryOp, concepts::PieTensorLike T0, concepts::PieTensorLike T1>
                 requires(shape_idx::is_covered_v<dimension_t<T0>, dimension_t<T1>> && shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<T1>>)
             inline constexpr void inplace_shape_broadcasting_op(T0 &p, const T1 &v)
             {
                 using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
                 using op = BinaryOp<compute_type>;
-                utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>, compute_order::any_order>(
+                utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>, compute_order::any>(
                     [&](auto... i)
                     {
                         return [&, i...](auto... j)
@@ -26,7 +26,7 @@ namespace cpie
                     });
             };
 
-            template <template <typename> class BinaryOp, typename T0, typename T1, typename Tmask>
+            template <template <typename> class BinaryOp, concepts::PieTensorLike T0, concepts::PieTensorLike T1, typename Tmask>
                 requires(shape_idx::is_covered_v<dimension_t<T0>, dimension_t<T1>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<T1>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
@@ -36,7 +36,7 @@ namespace cpie
                 using op = BinaryOp<compute_type>;
                 using shape = dimension_t<T0>;
                 using mask_shape = dimension_t<Tmask>;
-                utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>, compute_order::any_order>(
+                utls::for_broadcasting_i<dimension_t<T0>, dimension_t<T1>, compute_order::any>(
                     [&](auto... i)
                     {
                         return [&, i...](auto... j)

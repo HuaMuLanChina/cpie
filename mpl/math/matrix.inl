@@ -3,7 +3,6 @@
 #include "mpl/vec.hpp"
 #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
-#include "mpl/tensor/identity.hpp"
 
 namespace cpie
 {

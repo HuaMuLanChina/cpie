@@ -5,7 +5,7 @@
 #include "mpl/alg.hpp"
 #include "mpl/math.hpp"
 #include "mpl/shape.hpp"
-#include "mpl/pointxx.hpp"
+#include "mpl/point.hpp"
 
 #pragma region test_point
 void test_point2f()
