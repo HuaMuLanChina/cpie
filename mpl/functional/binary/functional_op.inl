@@ -2,6 +2,7 @@
 #define PIE_GEOMETRY_MPL_MATH_TENSOR_FUNCTIONAL_OP_HPP
 
 #include <format>
+#include <cmath>
 
 namespace cpie::mpl::functional::binary
 {

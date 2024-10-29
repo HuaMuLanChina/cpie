@@ -222,6 +222,103 @@ namespace cpie::mpl::alg
                     });
             }
         };
+
+        template <typename T, typename I, typename R, concepts::PieMask Tmask, typename BinaryOp>
+        struct accumulate_along_axisT<T, I, R, Tmask, BinaryOp, 0>
+        {
+            using shape = dimension_t<T>;
+            using result_shape = dimension_t<R>;
+            inline static constexpr void apply(const T &v, const Tmask &mask, R &r, BinaryOp bop, const I &initial)
+            {
+                inplace_shape_broadcasting_op<functional::binary::pick_2nd>(r, initial);
+                if constexpr (std::is_same_v<Tmask, bool>)
+                {
+                    if (mask)
+                        _apply(v, r, bop);
+                }
+                else
+                {
+                    _apply(v, mask, r, bop);
+                }
+            }
+
+            inline static constexpr void _apply(const T &v, const Tmask &mask, R &r, BinaryOp bop)
+            {
+                utls::for_range_i<shape_idx::front_t<shape>::value>(
+                    [&](auto j)
+                    {
+                        using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - 1>;
+                        using mask_shape = dimension_t<Tmask>;
+                        using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
+                        using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - 1>;
+                        using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<j>>;
+                        auto subj = x_sub<j>(v);
+                        auto padding_mask = x_reshape<padding_mask_shape>(mask);
+                        auto subj_mask = x_sub<mask_select>(padding_mask);
+                        std::cout << type_name<padding_mask_shape> << type_name<mask_select> << std::endl;
+                        // repr(mask);
+                        // repr(padding_mask);
+                        // repr(subj_mask);
+                        // utls::for_range_ib_inplace<shape_idx::prod_v<dimension_t<R>>>(r, subj, subj_mask, bop);
+                        // utls::for_range_ib<0, shape_idx::prod_v<dimension_t<R>>>(r, r, subj, subj_mask, bop);
+                        // inplace_element_wise_mop(r, subj, subj_mask, bop);
+                    });
+            }
+
+            inline static constexpr void _apply(const T &v, R &r, BinaryOp bop)
+            {
+                utls::for_range_i<shape_idx::front_t<shape>::value>(
+                    [&](auto j)
+                    {
+                        auto subj = x_sub<j>(v);
+                        inplace_element_wise_op(r, subj, bop);
+                    });
+            }
+
+            inline static constexpr void apply_inplace(T &v, const Tmask &mask, R &r, BinaryOp bop, const I &initial)
+            {
+                inplace_shape_broadcasting_op<functional::binary::pick_2nd>(r, initial);
+                if constexpr (std::is_same_v<Tmask, bool>)
+                {
+                    if (mask)
+                        _apply_inplace(v, r, bop);
+                }
+                else
+                {
+                    _apply_inplace(v, mask, r, bop);
+                }
+            }
+
+            inline static constexpr void _apply_inplace(T &v, const Tmask &mask, R &r, BinaryOp bop)
+            {
+                utls::for_range_i<shape_idx::front_t<shape>::value>(
+                    [&](auto j)
+                    {
+                        using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - 1>;
+                        using mask_shape = dimension_t<Tmask>;
+                        // shape::size() > mask_shape::size() 就对mask做padding，前面补1与shape对齐，否者直接用mask因为get的索引不会outshape
+                        using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
+                        using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - 1>;
+                        using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<j>>;
+                        auto subj = v_sub<j>(v);
+                        auto padding_mask = x_reshape<padding_mask_shape>(mask);
+                        auto subj_mask = x_sub<mask_select>(padding_mask);
+                        inplace_element_wise_mop(r, subj, subj_mask, bop);
+                        inplace_element_wise_op<functional::binary::pick_2nd>(subj, r);
+                    });
+            }
+
+            inline static constexpr void _apply_inplace(T &v, R &r, BinaryOp bop)
+            {
+                utls::for_range_i<shape_idx::front_t<shape>::value>(
+                    [&](auto j)
+                    {
+                        auto subj = v_sub<j>(v);
+                        inplace_element_wise_op(r, subj, bop);
+                        inplace_element_wise_op<functional::binary::pick_2nd>(subj, r);
+                    });
+            }
+        };
     } // namespace details
 #pragma region accumulate
 

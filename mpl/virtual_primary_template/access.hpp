@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <utility>
 #include "value_type.hpp"
+#include "dimension.hpp"
+#include "mpl/shape.hpp"
 #include "mpl/common_defines.hpp"
 
 namespace cpie
@@ -51,13 +53,43 @@ namespace cpie
         template <t_dimension... K, typename T>
         void set(T &p, const value_type_t<T> &v)
         {
-            return traits::access<T, K...>::set(p, v);
+            traits::access<T, K...>::set(p, v);
         }
 
         template <typename IdxSeq, typename T>
         void set(T &p, const value_type_t<T> &v)
         {
-            return traits::access_by_seq<T, IdxSeq>::set(p, v);
+            traits::access_by_seq<T, IdxSeq>::set(p, v);
+        }
+
+        //-------------------broadcasting shortcut-------------------------
+
+        template <typename Ref, t_dimension... K, typename T>
+        decltype(auto) constexpr bget(const T &p)
+        {
+            using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, shape_idx::select<K...>>;
+            return get<sel>(p);
+        }
+
+        template <typename Ref, typename Select, typename T>
+        decltype(auto) constexpr bget(const T &p)
+        {
+            using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, Select>;
+            return get<sel>(p);
+        }
+
+        template <typename Ref, t_dimension... K, typename T>
+        void bset(T &p, const value_type_t<T> &v)
+        {
+            using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, shape_idx::select<K...>>;
+            set<sel>(p, v);
+        }
+
+        template <typename Ref, typename Select, typename T>
+        void bset(T &p, const value_type_t<T> &v)
+        {
+            using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, Select>;
+            set<sel>(p, v);
         }
     } /*end mpl*/
 } /*end cpie*/
