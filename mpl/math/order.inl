@@ -1,0 +1,3 @@
+namespace cpie::mpl::math
+{
+}

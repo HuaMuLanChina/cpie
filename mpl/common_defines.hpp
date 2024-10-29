@@ -20,6 +20,7 @@
 
 //long name wish no confliction
 #define PIE_GEOMETRY_MPL_NO_INIT(T) static_assert(sizeof(T)==0);
+#define PIE_GEOMETRY_MPL_NOT_IMPLIMENTED(T) PIE_GEOMETRY_MPL_NO_INIT(T)
 #define _NODISCARD [[nodiscard]]
 
 namespace cpie

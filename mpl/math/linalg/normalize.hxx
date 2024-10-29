@@ -8,7 +8,10 @@ namespace cpie::mpl::math::linalg
     template <typename Ord, typename T>
     inline constexpr auto norm(T &v);
 
-    template <t_axis AXIS = 0, typename Ord, typename T>
+    template <t_axis AXIS, typename Ord, typename T>
+    inline constexpr auto norm(T &v);
+
+    template <t_axis AXIS0, t_axis AXIS1, typename Ord, typename T>
     inline constexpr auto norm(T &v);
 } // cpie::mpl::math::linalg
 
