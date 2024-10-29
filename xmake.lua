@@ -38,5 +38,6 @@ target("cpie-test")
         "test/exp_arangeT.cpp",
         "test/view_subT.cpp",
         "test/to_tensorT.cpp",
-        "test/alg_argmaxT.cpp"
+        "test/alg_argmaxT.cpp",
+        "test/math_linalg_normT.cpp"
         )

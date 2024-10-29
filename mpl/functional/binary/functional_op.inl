@@ -70,6 +70,15 @@ namespace cpie::mpl::functional::binary
     };
 
     template <typename _Ty>
+    struct power
+    {
+        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        {
+            return std::pow(_Left, _Right);
+        }
+    };
+
+    template <typename _Ty>
     struct acc_max_format_str_len
     {
         _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const

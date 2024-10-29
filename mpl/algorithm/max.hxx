@@ -9,6 +9,9 @@
 namespace cpie::mpl::alg
 {
     template <typename T>
+    _NODISCARD inline constexpr auto max(const T &v);
+
+    template <typename T>
     _NODISCARD inline constexpr auto max(const T &v, value_type_t<T> initial);
 
     template <size_t axis, bool keepdims = false, typename T, typename I>

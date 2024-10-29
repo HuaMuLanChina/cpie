@@ -1,10 +1,10 @@
-#ifndef CPIE_MPL_MATH_ORDER_HXX
-#define CPIE_MPL_MATH_ORDER_HXX
+#ifndef CPIE_MPL_MATH_LINALG_ORDER_HXX
+#define CPIE_MPL_MATH_LINALG_ORDER_HXX
 
 #include "mpl/common_defines.hpp"
 #include <type_traits>
 
-namespace cpie::mpl::math
+namespace cpie::mpl::math::linalg
 {
     /*
     \brief +infinite
@@ -20,4 +20,4 @@ namespace cpie::mpl::math
     using ord = std::integral_constant<int, _Ord>;
 }
 
-#endif // CPIE_MPL_MATH_ORDER_HXX
+#endif // CPIE_MPL_MATH_LINALG_ORDER_HXX

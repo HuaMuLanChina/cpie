@@ -23,6 +23,7 @@ namespace accumulateT_test_data
     np.sum(row_major,axis=1).flatten()
     #array([ 30,  33,  36,  39, 330, 333, 336, 339])
     */
+    static const float sum234_axis0[12] = {100,102,104,106,120,122,124,126,140,142,144,146};
     static const float sum234_axis1[8] = {30, 33, 36, 39, 330, 333, 336, 339};
 
     /* python:
@@ -157,6 +158,20 @@ void test_accumulate()
     // accumulate along axis
     {
         T234 t234(row_major);
+        auto sum = alg::accumulate<0, std::plus>(t234);
+        std::cout << "----accumulate 234 along axis 0----" << std::endl;
+        // repr(t234);
+        // repr(sum);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis0[i]);
+            });
+    }
+
+    // accumulate along axis
+    {
+        T234 t234(row_major);
         auto sum = alg::accumulate<1, std::plus>(t234);
         std::cout << "----accumulate along axis----" << std::endl;
         utls::for_range_i<8>(
@@ -164,6 +179,20 @@ void test_accumulate()
             {
                 assert(get<i>(sum) == sum234_axis1[i]);
             });
+    }
+
+    {
+        T234 t234(row_major);
+        repr(t234);
+        alg::accumulate_inplace<0, std::plus>(t234);
+        std::cout << "----accumulate_inplace along axis----" << std::endl;
+        repr(t234);
+        // utls::for_shape_i<shape_idx::shape<2, 4>>(
+        //     [&](auto i, auto j)
+        //     {
+        //         using sel = shape_idx::select<i, 2, j>;
+        //         assert((get<sel>(t234) == sum234_axis1[shape_idx::map_indices_2_linear_v<shape_idx::shape<2, 4>, i, j>]));
+        //     });
     }
 
     // accumulate_inplace along axis

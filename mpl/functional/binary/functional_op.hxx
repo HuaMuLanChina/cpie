@@ -1,5 +1,5 @@
-#ifndef CPIE_MPL_FUNCTIONAL_BINARY_HXX
-#define CPIE_MPL_FUNCTIONAL_BINARY_HXX
+#ifndef CPIE_MPL_FUNCTIONAL_BINARY_FUNCTIONAL_OP_HXX
+#define CPIE_MPL_FUNCTIONAL_BINARY_FUNCTIONAL_OP_HXX
 
 #include "mpl/common_defines.hpp"
 
@@ -27,8 +27,11 @@ namespace cpie::mpl::functional::binary
     struct is_less_than;
 
     template <typename _Ty>
+    struct power;
+
+    template <typename _Ty>
     struct acc_max_format_str_len;
 
 } // namespace cpie::mpl::functional::binary
 
-#endif // CPIE_MPL_FUNCTIONAL_BINARY_HXX
+#endif // CPIE_MPL_FUNCTIONAL_BINARY_FUNCTIONAL_OP_HXX

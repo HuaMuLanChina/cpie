@@ -6,6 +6,12 @@ namespace cpie::mpl::alg
     using namespace cpie::mpl::functional;
 
     template <typename T>
+    _NODISCARD inline constexpr auto max(const T &v)
+    {
+        return accumulate<binary::max>(v, get<0>(v));
+    }
+
+    template <typename T>
     _NODISCARD inline constexpr auto max(const T &v, value_type_t<T> initial)
     {
         return accumulate<binary::max>(v, initial);

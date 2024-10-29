@@ -195,8 +195,8 @@ namespace cpie::mpl::alg
                         utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
                             [&](auto j)
                             {
-                                using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
-                                using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
+                                using slices = std::conditional_t<axis == 0, views::shape_slc::lranges_from_idx<shape, j>, views::shape_slc::lranges_from_idx<shape, i..., j>>;
+                                using rslices = std::conditional_t<axis == 0, type_list::repeat_t<views::shape_slc::lrange0, result_shape::size()>, views::shape_slc::lranges_from_idx<result_shape, i...>>;
                                 auto cview_slc = x_slice<slices>(v);
                                 auto result_slc = v_slice<rslices>(r);
                                 inplace_element_wise_op(result_slc, cview_slc, bop);
