@@ -15,6 +15,7 @@ namespace exp_transposeT_test_data
     static const float arr[2][3][4] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
     using T234 = float[2][3][4];
     static const float a432T[24] = {0, 100, 10, 110, 20, 120, 1, 101, 11, 111, 21, 121, 2, 102, 12, 112, 22, 122, 3, 103, 13, 113, 23, 123};
+    static const float a432MT[24] = {0, 10, 20, 1, 11, 21, 2, 12, 22, 3, 13, 23, 100, 110, 120, 101, 111, 121, 102, 112, 122, 103, 113, 123};
 
     using T243 = tensor<float, shape_idx::shape<2, 4, 3>>;
     static const float a342T[24] = {0, 100, 3, 103, 12, 112, 21, 121, 1, 101, 10, 110, 13, 113, 22, 122, 2, 102, 11, 111, 20, 120, 23, 123};
@@ -40,11 +41,19 @@ void test_exp_transpose()
             });
     }
 
+    std::cout << "}---------test_exp_transpose---------{" << std::endl;
+    {
+        auto t432 = x_MT(arr);
+        utls::for_range_i<24>(
+            [&](auto i)
+            {
+                assert(get<i>(t432) == a432MT[i]);
+            });
+    }
+
     {
         T243 t243(row_major);
         auto t342 = x_T(t243);
-        repr(t243);
-        repr(t342);
         utls::for_range_i<24>(
             [&](auto i)
             {
@@ -63,7 +72,26 @@ void test_exp_transpose()
     }
 
     {
+        std::cout << std::endl;
+        auto t32 = x_MT(arr23);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(t32) == a32[i]);
+            });
+    }
+
+    {
         auto t6 = x_T(arr6);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(t6) == arr6[i]);
+            });
+    }
+
+    {
+        auto t6 = x_MT(arr6);
         utls::for_range_i<6>(
             [&](auto i)
             {

@@ -69,9 +69,15 @@ namespace cpie
                 };
 
                 template <typename _TshapeOselect>
-                struct transposeT<_TshapeOselect, true>
+                struct transpose_matrixT
                 {
                     using type = concatenate_t<pop_nback_t<_TshapeOselect, 2>, reverse_t<nback_t<_TshapeOselect, 2>>>;
+                };
+
+                template <typename _TshapeOselect>
+                struct transposeT<_TshapeOselect, true>
+                {
+                    using type = std::conditional_t<_TshapeOselect::size() < 2, common::identity_type<_TshapeOselect>, transpose_matrixT<_TshapeOselect>>::type;
                 };
 
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>

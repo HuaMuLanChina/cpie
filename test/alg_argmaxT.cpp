@@ -15,11 +15,17 @@ namespace argmaxT_test_data
     static const float test1[1] = {3};
     static const bool bmask[4] = {false, true, false, true};
     static const t_dimension argmax234_axis0[12] = {1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1};
+    static const t_dimension argmin234_axis0[12] = {0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0};
     static const t_dimension argmax234_axis0_bmask[12] = {1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1};
+    static const t_dimension argmin234_axis0_bmask[12] = {1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0};
     static const t_dimension argmax234_axis1[8] = {2, 0, 1, 2, 0, 2, 0, 2};
+    static const t_dimension argmin234_axis1[8] = {0, 1, 2, 0, 1, 0, 1, 0};
     static const t_dimension argmax234_axis1_bmask[8] = {2, 0, 2, 2, 2, 2, 2, 2};
+    static const t_dimension argmin234_axis1_bmask[8] = {2, 1, 2, 0, 2, 0, 2, 0};
     static const t_dimension argmax234_axis2[6] = {2, 2, 3, 0, 3, 3};
+    static const t_dimension argmin234_axis2[6] = {0, 0, 0, 3, 2, 2};
     static const t_dimension argmax234_axis2_bmask[6] = {1, 3, 3, 1, 3, 3};
+    static const t_dimension argmin234_axis2_bmask[6] = {3, 1, 1, 3, 1, 1};
 
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
 }
@@ -34,12 +40,27 @@ void test_argmax()
     }
 
     {
+        auto x = alg::argmin(row_major);
+        assert(x == 0);
+    }
+
+    {
         auto x = alg::argmax(test2);
         assert(x == 0);
     }
 
     {
+        auto x = alg::argmin(test2);
+        assert(x == 1);
+    }
+
+    {
         auto x = alg::argmax(test1);
+        assert(x == 0);
+    }
+
+    {
+        auto x = alg::argmin(test1);
         assert(x == 0);
     }
 
@@ -49,8 +70,18 @@ void test_argmax()
     }
 
     {
+        auto x = alg::argmin(test4);
+        assert(x == 1);
+    }
+
+    {
         auto x = alg::argmax_m(test4, bmask);
         assert(x == 3);
+    }
+
+    {
+        auto x = alg::argmin_m(test4, bmask);
+        assert(x == 1);
     }
 
     {
@@ -62,9 +93,23 @@ void test_argmax()
     }
 
     {
+        auto op = [](auto x)
+        { return x > 3 && x < 100; };
+        auto mask = x_unary(row_major, op);
+        auto x = alg::argmin_m(row_major, mask);
+        assert(x == 4);
+    }
+
+    {
         T234 t234(row_major);
         auto x = alg::argmax(t234);
         assert(x == 12);
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin(t234);
+        assert(x == 0);
     }
 
     {
@@ -74,13 +119,29 @@ void test_argmax()
     }
 
     {
+        T234 t234(row_major);
+        auto x = alg::argmin_m(t234, bmask);
+        assert(x == 15);
+    }
+
+    {
         auto x = alg::argmax<0>(row_major);
         assert(get<0>(x) == 12);
     }
 
     {
-        auto x = alg::argmax<0,true>(row_major);
+        auto x = alg::argmin<0>(row_major);
+        assert(get<0>(x) == 0);
+    }
+
+    {
+        auto x = alg::argmax<0, true>(row_major);
         assert(get<0>(x) == 12);
+    }
+
+    {
+        auto x = alg::argmin<0, true>(row_major);
+        assert(get<0>(x) == 0);
     }
 
     {
@@ -90,12 +151,28 @@ void test_argmax()
     }
 
     {
+        t_dimension x[1];
+        alg::Argmin<0>(row_major, x);
+        assert(x[0] == 0);
+    }
+
+    {
         T234 t234(row_major);
         auto x = alg::argmax<0>(t234);
         utls::for_range_i<12>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis0[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin<0>(t234);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis0[i]);
             });
     }
 
@@ -112,11 +189,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[3][4];
+        alg::Argmin<0>(t234, x);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis0[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax<0, true>(t234);
         utls::for_range_i<12>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis0[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin<0, true>(t234);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis0[i]);
             });
     }
 
@@ -133,11 +231,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[1][3][4];
+        alg::Argmin<0, true>(t234, x);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis0[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax_m<0>(t234, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis0_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin_m<0>(t234, bmask);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis0_bmask[i]);
             });
     }
 
@@ -154,11 +273,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[3][4];
+        alg::Argmin_m<0>(t234, x, bmask);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis0_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax_m<0, true>(t234, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis0_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin_m<0, true>(t234, bmask);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis0_bmask[i]);
             });
     }
 
@@ -175,11 +315,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[1][3][4];
+        alg::Argmin_m<0, true>(t234, x, bmask);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis0_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax<1>(t234);
         utls::for_range_i<8>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis1[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin<1>(t234);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis1[i]);
             });
     }
 
@@ -196,11 +357,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[2][4];
+        alg::Argmin<1>(t234, x);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis1[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax<1, true>(t234);
         utls::for_range_i<8>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis1[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin<1, true>(t234);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis1[i]);
             });
     }
 
@@ -217,11 +399,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[2][1][4];
+        alg::Argmin<1, true>(t234, x);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis1[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax_m<1>(t234, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis1_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin_m<1>(t234, bmask);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis1_bmask[i]);
             });
     }
 
@@ -238,11 +441,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[2][4];
+        alg::Argmin_m<1>(t234, x, bmask);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis1_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax_m<1, true>(t234, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis1_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin_m<1, true>(t234, bmask);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis1_bmask[i]);
             });
     }
 
@@ -259,11 +483,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[2][1][4];
+        alg::Argmin_m<1, true>(t234, x, bmask);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis1_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax<2>(t234);
         utls::for_range_i<6>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis2[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin<2>(t234);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis2[i]);
             });
     }
 
@@ -280,11 +525,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[2][3];
+        alg::Argmin<2>(t234, x);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis2[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax<2, true>(t234);
         utls::for_range_i<6>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis2[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin<2, true>(t234);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis2[i]);
             });
     }
 
@@ -301,11 +567,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[2][3][1];
+        alg::Argmin<2, true>(t234, x);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis2[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax_m<2>(t234, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis2_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin_m<2>(t234, bmask);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis2_bmask[i]);
             });
     }
 
@@ -322,11 +609,32 @@ void test_argmax()
 
     {
         T234 t234(row_major);
+        t_dimension x[2][3];
+        alg::Argmin_m<2>(t234, x, bmask);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis2_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
         auto x = alg::argmax_m<2, true>(t234, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
                 assert(get<i>(x) == argmax234_axis2_bmask[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        auto x = alg::argmin_m<2, true>(t234, bmask);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis2_bmask[i]);
             });
     }
 
@@ -340,6 +648,17 @@ void test_argmax()
                 assert(get<i>(x) == argmax234_axis2_bmask[i]);
             });
     }
+
+    {
+        T234 t234(row_major);
+        t_dimension x[2][3][1];
+        alg::Argmin_m<2, true>(t234, x, bmask);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == argmin234_axis2_bmask[i]);
+            });
+    }
     // big mask broadcasting
     {
         auto op = [](auto x)
@@ -347,6 +666,15 @@ void test_argmax()
         auto mask = x_unary(row_major, op);
         auto mask234 = x_reshape<shape_idx::shape<2, 3, 4>>(mask);
         auto x = alg::argmax_m(test4, mask234);
-        assert(x==2);
+        assert(x == 2);
+    }
+
+    {
+        auto op = [](auto x)
+        { return x > 100; };
+        auto mask = x_unary(row_major, op);
+        auto mask234 = x_reshape<shape_idx::shape<2, 3, 4>>(mask);
+        auto x = alg::argmin_m(test4, mask234);
+        assert(x == 1);
     }
 }

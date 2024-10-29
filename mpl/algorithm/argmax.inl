@@ -164,6 +164,8 @@ namespace cpie::mpl::alg
         };
     } // namespace details
 
+#pragma region max
+
     template <typename T>
     _NODISCARD inline constexpr auto argmax(const T &v)
     {
@@ -222,4 +224,65 @@ namespace cpie::mpl::alg
         using Op = functional::binary::is_great_than<value_type_t<T>>;
         details::argmax_along_axisT<T, Result, Op, Tmask, keepdims, axis>::apply(v, mask, r);
     };
+#pragma endregion max
+#pragma region min
+    template <typename T>
+    _NODISCARD inline constexpr auto argmin(const T &v)
+    {
+        using Op = functional::binary::is_less_than<value_type_t<T>>;
+        using shape = dimension_t<T>;
+        auto x = details::argmaxT<T, Op, bool, shape_idx::prod_v<shape> - 1>::result(v, Op{});
+        return std::get<0>(x);
+    };
+
+    template <size_t axis, bool keepdims, typename T>
+    _NODISCARD inline constexpr auto argmin(const T &v)
+    {
+        using result_shape = argmax_result_shape_t<T, axis, keepdims>;
+        using result_type = cpie::mpl::tensor<t_dimension, result_shape>;
+        using Op = functional::binary::is_less_than<value_type_t<T>>;
+        result_type r;
+        details::argmax_along_axisT<T, result_type, Op, bool, keepdims, axis>::apply(v, r);
+        return result_type{r};
+    };
+
+    template <size_t axis, bool keepdims, typename T, typename Result>
+        requires(std::is_same_v<argmax_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+    inline constexpr void Argmin(const T &v, Result &r)
+    {
+        using Op = functional::binary::is_less_than<value_type_t<T>>;
+        details::argmax_along_axisT<T, Result, Op, bool, keepdims, axis>::apply(v, r);
+    };
+
+    template <typename T, concepts::PieMask Tmask>
+        requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+    _NODISCARD inline constexpr auto argmin_m(const T &v, const Tmask &mask)
+    {
+        using Op = functional::binary::is_less_than<value_type_t<T>>;
+        using shape = dimension_t<T>;
+        auto x = details::argmaxT<T, Op, Tmask, shape_idx::prod_v<shape> - 1>::result(v, Op{}, mask);
+        return std::get<0>(x);
+    };
+
+    template <size_t axis, bool keepdims, typename T, concepts::PieMask Tmask>
+        requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+    _NODISCARD inline constexpr auto argmin_m(const T &v, const Tmask &mask)
+    {
+        using result_shape = argmax_result_shape_t<T, axis, keepdims>;
+        using result_type = cpie::mpl::tensor<t_dimension, result_shape>;
+        using Op = functional::binary::is_less_than<value_type_t<T>>;
+        result_type r;
+        details::argmax_along_axisT<T, result_type, Op, Tmask, keepdims, axis>::apply(v, mask, r);
+        return result_type{r};
+    };
+
+    template <size_t axis, bool keepdims, typename T, typename Result, concepts::PieMask Tmask>
+        requires(std::is_same_v<argmax_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
+                 shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+    inline constexpr void Argmin_m(const T &v, Result &r, const Tmask &mask)
+    {
+        using Op = functional::binary::is_less_than<value_type_t<T>>;
+        details::argmax_along_axisT<T, Result, Op, Tmask, keepdims, axis>::apply(v, mask, r);
+    };
+#pragma endregion min
 } // namespace cpie::mpl::alg

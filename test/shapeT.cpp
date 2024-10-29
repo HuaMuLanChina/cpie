@@ -99,6 +99,12 @@ void test_shape()
                 static_assert(is_shape_1_v<shape<1>>);
                 static_assert(!is_shape_1_v<shape<3>>);
                 static_assert(!is_shape_1_v<shape<1, 2, 1>>);
+                static_assert(std::is_same_v<transpose_t<shape<1, 2, 1>, false>, shape<1, 2, 1>>);
+                static_assert(std::is_same_v<transpose_t<shape<1, 2, 1>, true>, shape<1, 1, 2>>);
+                static_assert(std::is_same_v<transpose_t<shape<2, 1>, false>, shape<1, 2>>);
+                static_assert(std::is_same_v<transpose_t<shape<2, 1>, true>, shape<1, 2>>);
+                static_assert(std::is_same_v<transpose_t<shape<2>, false>, shape<2>>);
+                static_assert(std::is_same_v<transpose_t<shape<2>, true>, shape<2>>);
                 static_assert(equal_v<shape<1>, shape<1>>);
                 static_assert(map_select_2_linear_v<shp, sel> == linear);
                 static_assert(map_select_2_linear_v<shp, sel> == linear);

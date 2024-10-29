@@ -55,8 +55,8 @@ int main(int argc, char *arg[])
     test_exp_arange();
     test_exp_binary();
     test_to_tensor();
-    test_argmax();
     test_shape_view();
     test_exp_transpose();
+    test_argmax();
     test_compiler_macro();
 }
