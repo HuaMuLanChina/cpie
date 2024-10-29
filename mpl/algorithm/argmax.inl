@@ -2,7 +2,7 @@ namespace cpie::mpl::alg
 {
     namespace details
     {
-        template <typename T, typename BinaryCompF, concepts::PieMask Tmask, t_dimension Idx>
+        template <typename T, typename CompF, concepts::PieMask Tmask, t_dimension Idx>
         struct argmaxT
         {
             using shape = dimension_t<T>;
@@ -10,9 +10,9 @@ namespace cpie::mpl::alg
             using broad_casting_shape = shape_idx::broadcasting_shape_t<shape, mask_shape>;
             using sel = shape_idx::map_linear_2_select_t<shape, Idx>;
             using msel = shape_idx::broadcasting_correspondence_t<mask_shape, shape, sel>;
-            inline static constexpr auto result(const T &v, BinaryCompF op, const Tmask &mask)
+            inline static constexpr auto result(const T &v, CompF op, const Tmask &mask)
             {
-                auto pre_value = argmaxT<T, BinaryCompF, Tmask, Idx - 1>::result(v, op, mask);
+                auto pre_value = argmaxT<T, CompF, Tmask, Idx - 1>::result(v, op, mask);
                 bool is_initialized = std::get<2>(pre_value);
 
                 if (!is_initialized)
@@ -24,29 +24,29 @@ namespace cpie::mpl::alg
                     return pre_value;
             }
 
-            inline static constexpr auto result(const T &v, BinaryCompF op)
+            inline static constexpr auto result(const T &v, CompF op)
             {
-                auto pre_value = argmaxT<T, BinaryCompF, Tmask, Idx - 1>::result(v, op);
+                auto pre_value = argmaxT<T, CompF, Tmask, Idx - 1>::result(v, op);
                 return op(get<Idx>(v), std::get<1>(pre_value)) ? std::tuple<t_dimension, value_type_t<T>>(Idx, get<Idx>(v)) : pre_value;
             }
         };
 
-        template <typename T, typename BinaryOpF, concepts::PieMask Tmask>
-        struct argmaxT<T, BinaryOpF, Tmask, 0>
+        template <typename T, typename CompF, concepts::PieMask Tmask>
+        struct argmaxT<T, CompF, Tmask, 0>
         {
             using shape = dimension_t<T>;
-            inline static constexpr auto result(const T &v, BinaryOpF op, const Tmask &mask)
+            inline static constexpr auto result(const T &v, CompF op, const Tmask &mask)
             {
                 return std::tuple<t_dimension, value_type_t<T>, bool>(0, get<0>(v), get<0>(mask));
             }
 
-            inline static constexpr auto result(const T &v, BinaryOpF op)
+            inline static constexpr auto result(const T &v, CompF op)
             {
                 return std::tuple<t_dimension, value_type_t<T>>(0, get<0>(v));
             }
         };
 
-        template <typename T, typename R, typename BinaryOp, concepts::PieMask Tmask, bool keepdims, size_t axis>
+        template <typename T, typename R, typename CompF, concepts::PieMask Tmask, bool keepdims, size_t axis>
         struct argmax_along_axisT
         {
             using shape = dimension_t<T>;
@@ -70,7 +70,7 @@ namespace cpie::mpl::alg
                         auto rslice = v_sub<i...>(r);
                         auto padding_mask = x_reshape<padding_mask_shape>(mask);
                         auto mslice = x_sub<mask_select>(padding_mask);
-                        argmax_along_axisT<decltype(s), decltype(rslice), BinaryOp, decltype(mslice), keepdims, 0>::apply(s, mslice, rslice);
+                        argmax_along_axisT<decltype(s), decltype(rslice), CompF, decltype(mslice), keepdims, 0>::apply(s, mslice, rslice);
                     });
             }
 
@@ -82,13 +82,13 @@ namespace cpie::mpl::alg
                         using slices = views::shape_slc::lranges_from_idx<shape, i...>;
                         auto s = x_sub<i...>(v);
                         auto rslice = v_sub<i...>(r);
-                        argmax_along_axisT<decltype(s), decltype(rslice), BinaryOp, bool, keepdims, 0>::apply(s, rslice);
+                        argmax_along_axisT<decltype(s), decltype(rslice), CompF, bool, keepdims, 0>::apply(s, rslice);
                     });
             }
         };
 
-        template <typename T, typename R, typename BinaryOp, concepts::PieMask Tmask, bool keepdims>
-        struct argmax_along_axisT<T, R, BinaryOp, Tmask, keepdims, 0>
+        template <typename T, typename R, typename CompF, concepts::PieMask Tmask, bool keepdims>
+        struct argmax_along_axisT<T, R, CompF, Tmask, keepdims, 0>
         {
             using shape = dimension_t<T>;
             using result_shape = dimension_t<R>;
@@ -99,7 +99,7 @@ namespace cpie::mpl::alg
             {
                 if constexpr (shape::size() == 1)
                 {
-                    auto argmax = std::get<0>(argmaxT<T, BinaryOp, Tmask, shape_idx::prod_v<shape> - 1>::result(v, BinaryOp{}, mask));
+                    auto argmax = std::get<0>(argmaxT<T, CompF, Tmask, shape_idx::prod_v<shape> - 1>::result(v, CompF{}, mask));
                     set<0>(r, argmax);
                 }
                 else if constexpr (shape::size() == mask_shape::size())
@@ -115,7 +115,7 @@ namespace cpie::mpl::alg
                             using mask_slice = views::shape_slc::lranges_from_select_r<mask_shape, mask_select>;
                             auto s = x_slice<slices>(v);
                             auto m_slice = x_slice<mask_slice>(mask);
-                            auto argmax = std::get<0>(argmaxT<decltype(s), BinaryOp, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, BinaryOp{}, m_slice));
+                            auto argmax = std::get<0>(argmaxT<decltype(s), CompF, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, CompF{}, m_slice));
                             cpie::mpl::set<sel>(r, argmax);
                         });
                 }
@@ -136,7 +136,7 @@ namespace cpie::mpl::alg
                             auto s = x_slice<slices>(v);
                             auto padding_mask = x_reshape<padding_mask_shape>(mask);
                             auto m_slice = x_slice<mask_slice>(padding_mask);
-                            auto argmax = std::get<0>(argmaxT<decltype(s), BinaryOp, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, BinaryOp{}, m_slice));
+                            auto argmax = std::get<0>(argmaxT<decltype(s), CompF, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, CompF{}, m_slice));
                             // static_assert(!std::is_const_v<decltype(r)>);
                             set<sel>(r, argmax);
                         });
@@ -147,7 +147,7 @@ namespace cpie::mpl::alg
             {
                 if constexpr (shape::size() == 1)
                 {
-                    auto argmax = std::get<0>(argmaxT<T, BinaryOp, bool, shape_idx::prod_v<shape> - 1>::result(v, BinaryOp{}));
+                    auto argmax = std::get<0>(argmaxT<T, CompF, bool, shape_idx::prod_v<shape> - 1>::result(v, CompF{}));
                     set<0>(r, argmax);
                 }
                 else
@@ -157,7 +157,7 @@ namespace cpie::mpl::alg
                             using sel = std::conditional_t<keepdims, shape_idx::select<0, i...>, shape_idx::select<i...>>;
                             using slices = views::shape_slc::lranges<views::shape_slc::lrange0, views::shape_slc::lrange1<i>...>;
                             auto s = x_slice<slices>(v);
-                            auto argmax = std::get<0>(argmaxT<decltype(s), BinaryOp, bool, shape_idx::front_t<shape>::value - 1>::result(s, BinaryOp{}));
+                            auto argmax = std::get<0>(argmaxT<decltype(s), CompF, bool, shape_idx::front_t<shape>::value - 1>::result(s, CompF{}));
                             set<sel>(r, argmax);
                         });
             }

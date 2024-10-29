@@ -32,7 +32,7 @@ namespace cpie::mpl::alg
         };
 
         /*TODO: Change to utls::for_X_i for furthure opt?*/
-        template <typename T, typename BinaryOpF, concepts::PieMask Tmask, t_dimension Idx>
+        template <typename T, concepts::PieMask Tmask, typename BinaryOpF, t_dimension Idx>
         struct accumulateT
         {
             using shape = dimension_t<T>;
@@ -42,29 +42,29 @@ namespace cpie::mpl::alg
             using msel = shape_idx::broadcasting_correspondence_t<mask_shape, shape, sel>;
             inline static constexpr auto result(const T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
-                return get<msel>(mask) ? op(get<Idx>(v), accumulateT<T, BinaryOpF, Tmask, Idx - 1>::result(v, op, mask, initial)) : accumulateT<T, BinaryOpF, Tmask, Idx - 1>::result(v, op, mask, initial);
+                return get<msel>(mask) ? op(get<Idx>(v), accumulateT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask, initial)) : accumulateT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask, initial);
             }
 
             inline static constexpr void apply_inplace(T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
-                accumulateT<T, BinaryOpF, Tmask, Idx - 1>::apply_inplace(v, op, mask, initial);
+                accumulateT<T, Tmask, BinaryOpF, Idx - 1>::apply_inplace(v, op, mask, initial);
                 set<Idx>(v, get<msel>(mask) ? op(get<Idx>(v), get<Idx - 1>(v)) : get<Idx - 1>(v));
             }
 
             inline static constexpr auto result(const T &v, BinaryOpF op, const value_type_t<T> &initial)
             {
-                return op(get<Idx>(v), accumulateT<T, BinaryOpF, Tmask, Idx - 1>::result(v, op, initial));
+                return op(get<Idx>(v), accumulateT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, initial));
             }
 
             inline static constexpr void apply_inplace(T &v, BinaryOpF op, const value_type_t<T> &initial)
             {
-                accumulateT<T, BinaryOpF, Tmask, Idx - 1>::apply_inplace(v, op, initial);
+                accumulateT<T, Tmask, BinaryOpF, Idx - 1>::apply_inplace(v, op, initial);
                 set<Idx>(v, op(get<Idx>(v), get<Idx - 1>(v)));
             }
         };
 
-        template <typename T, typename BinaryOpF, concepts::PieMask Tmask>
-        struct accumulateT<T, BinaryOpF, Tmask, 0>
+        template <typename T, concepts::PieMask Tmask, typename BinaryOpF>
+        struct accumulateT<T, Tmask, BinaryOpF, 0>
         {
             using shape = dimension_t<T>;
             inline static constexpr auto result(const T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
@@ -88,7 +88,7 @@ namespace cpie::mpl::alg
             }
         };
 
-        template <typename T, typename I, typename R, typename BinaryOp, concepts::PieMask Tmask, size_t axis>
+        template <typename T, typename I, typename R, concepts::PieMask Tmask, typename BinaryOp, size_t axis>
         struct accumulate_along_axisT
         {
             using shape = dimension_t<T>;
@@ -229,7 +229,7 @@ namespace cpie::mpl::alg
     _NODISCARD inline constexpr auto accumulate(const T &v, BinaryOp bop, value_type_t<T> initial)
     {
         using shape = dimension_t<T>;
-        return details::accumulateT<T, BinaryOp, bool, shape_idx::prod_v<shape> - 1>::result(v, bop, initial);
+        return details::accumulateT<T, bool, BinaryOp, shape_idx::prod_v<shape> - 1>::result(v, bop, initial);
     }
 
     template <template <typename> class BinaryOp, typename T>
@@ -243,7 +243,7 @@ namespace cpie::mpl::alg
     inline constexpr void accumulate_inplace(T &v, BinaryOp bop, value_type_t<T> initial)
     {
         using shape = dimension_t<T>;
-        details::accumulateT<T, BinaryOp, bool, shape_idx::prod_v<shape> - 1>::apply_inplace(v, bop, initial);
+        details::accumulateT<T, bool, BinaryOp, shape_idx::prod_v<shape> - 1>::apply_inplace(v, bop, initial);
     }
 
     template <template <typename> class BinaryOp, typename T>
@@ -261,7 +261,7 @@ namespace cpie::mpl::alg
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
         using result_type = cpie::mpl::tensor<value_type_t<T>, result_shape>;
         result_type r;
-        details::accumulate_along_axisT<T, I, result_type, BinaryOp, bool, axis>::apply(v, true, r, bop, initial);
+        details::accumulate_along_axisT<T, I, result_type, bool, BinaryOp, axis>::apply(v, true, r, bop, initial);
         return result_type{r};
     }
 
@@ -283,7 +283,7 @@ namespace cpie::mpl::alg
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
         using result_type = cpie::mpl::tensor<value_type_t<T>, result_shape>;
         result_type r;
-        details::accumulate_along_axisT<T, I, result_type, BinaryOp, bool, axis>::apply_inplace(v, true, r, bop, initial);
+        details::accumulate_along_axisT<T, I, result_type, bool, BinaryOp, axis>::apply_inplace(v, true, r, bop, initial);
         return result_type{r};
     }
 
@@ -302,7 +302,7 @@ namespace cpie::mpl::alg
                  shape_idx::is_shape_broadcasting_v<dimension_t<Result>, dimension_t<I>>)
     inline constexpr void Accumulate(const T &v, Result &r, BinaryOp bop, const I &initial)
     {
-        details::accumulate_along_axisT<T, I, Result, BinaryOp, bool, axis>::apply(v, true, r, bop, initial);
+        details::accumulate_along_axisT<T, I, Result, bool, BinaryOp, axis>::apply(v, true, r, bop, initial);
     }
 
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename Result, typename I>
@@ -321,7 +321,7 @@ namespace cpie::mpl::alg
                  shape_idx::is_shape_broadcasting_v<dimension_t<Result>, dimension_t<I>>)
     inline constexpr void Accumulate_inplace(T &v, Result &r, BinaryOp bop, const I &initial)
     {
-        details::accumulate_along_axisT<T, I, Result, BinaryOp, bool, axis>::apply_inplace(v, true, r, bop, initial);
+        details::accumulate_along_axisT<T, I, Result, bool, BinaryOp, axis>::apply_inplace(v, true, r, bop, initial);
     }
 
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename Result, typename I>
@@ -339,7 +339,7 @@ namespace cpie::mpl::alg
     _NODISCARD inline constexpr auto accumulate_m(const T &v, const Tmask &mask, BinaryOp bop, value_type_t<T> initial)
     {
         using shape = dimension_t<T>;
-        return details::accumulateT<T, BinaryOp, Tmask, shape_idx::prod_v<shape> - 1>::result(v, bop, mask, initial);
+        return details::accumulateT<T, Tmask, BinaryOp, shape_idx::prod_v<shape> - 1>::result(v, bop, mask, initial);
     }
 
     template <template <typename> class BinaryOp, typename T, concepts::PieMask Tmask>
@@ -355,7 +355,7 @@ namespace cpie::mpl::alg
     inline constexpr void accumulate_m_inplace(T &v, const Tmask &mask, BinaryOp bop, value_type_t<T> initial)
     {
         using shape = dimension_t<T>;
-        details::accumulateT<T, BinaryOp, Tmask, shape_idx::prod_v<shape> - 1>::apply_inplace(v, bop, mask, initial);
+        details::accumulateT<T, Tmask, BinaryOp, shape_idx::prod_v<shape> - 1>::apply_inplace(v, bop, mask, initial);
     }
 
     template <template <typename> class BinaryOp, typename T, concepts::PieMask Tmask>
@@ -375,7 +375,7 @@ namespace cpie::mpl::alg
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
         using result_type = cpie::mpl::tensor<value_type_t<T>, result_shape>;
         result_type r;
-        details::accumulate_along_axisT<T, I, result_type, BinaryOp, Tmask, axis>::apply(v, mask, r, bop, initial);
+        details::accumulate_along_axisT<T, I, result_type, Tmask, BinaryOp, axis>::apply(v, mask, r, bop, initial);
         return result_type{r};
     }
 
@@ -398,7 +398,7 @@ namespace cpie::mpl::alg
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
         using result_type = cpie::mpl::tensor<value_type_t<T>, result_shape>;
         result_type r;
-        details::accumulate_along_axisT<T, I, result_type, BinaryOp, Tmask, axis>::apply_inplace(v, mask, r, bop, initial);
+        details::accumulate_along_axisT<T, I, result_type, Tmask, BinaryOp, axis>::apply_inplace(v, mask, r, bop, initial);
         return result_type{r};
     }
 
@@ -420,7 +420,7 @@ namespace cpie::mpl::alg
     inline constexpr void Accumulate_m(const T &v, Result &r, const Tmask &mask, BinaryOp bop, const I &initial)
     {
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
-        details::accumulate_along_axisT<T, I, Result, BinaryOp, Tmask, axis>::apply(v, mask, r, bop, initial);
+        details::accumulate_along_axisT<T, I, Result, Tmask, BinaryOp, axis>::apply(v, mask, r, bop, initial);
     }
 
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename Result, concepts::PieMask Tmask, typename I>
@@ -442,7 +442,7 @@ namespace cpie::mpl::alg
     inline constexpr void Accumulate_m_inplace(T &v, Result &r, const Tmask &mask, BinaryOp bop, const I &initial)
     {
         using result_shape = accumulate_result_shape_t<T, axis, keepdims>;
-        details::accumulate_along_axisT<T, I, Result, BinaryOp, Tmask, axis>::apply_inplace(v, mask, r, bop, initial);
+        details::accumulate_along_axisT<T, I, Result, Tmask, BinaryOp, axis>::apply_inplace(v, mask, r, bop, initial);
     }
 
     template <size_t axis, template <typename> class BinaryOp, bool keepdims, typename T, typename Result, concepts::PieMask Tmask, typename I>
