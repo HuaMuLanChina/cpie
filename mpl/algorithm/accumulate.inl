@@ -255,13 +255,7 @@ namespace cpie::mpl::alg
                         auto subj = x_sub<j>(v);
                         auto padding_mask = x_reshape<padding_mask_shape>(mask);
                         auto subj_mask = x_sub<mask_select>(padding_mask);
-                        std::cout << type_name<padding_mask_shape> << type_name<mask_select> << std::endl;
-                        // repr(mask);
-                        // repr(padding_mask);
-                        // repr(subj_mask);
-                        // utls::for_range_ib_inplace<shape_idx::prod_v<dimension_t<R>>>(r, subj, subj_mask, bop);
-                        // utls::for_range_ib<0, shape_idx::prod_v<dimension_t<R>>>(r, r, subj, subj_mask, bop);
-                        // inplace_element_wise_mop(r, subj, subj_mask, bop);
+                        inplace_element_wise_mop(r, subj, subj_mask, bop);
                     });
             }
 

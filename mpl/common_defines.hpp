@@ -1,5 +1,5 @@
-#ifndef CPIE_MPL_MPL_COMMON_DEFINES_HPP
-#define CPIE_MPL_MPL_COMMON_DEFINES_HPP
+#ifndef CPIE_MPL_COMMON_DEFINES_HPP
+#define CPIE_MPL_COMMON_DEFINES_HPP
 
 // #include <cstddef>
 #include <stddef.h>
@@ -32,4 +32,4 @@ namespace cpie
     } // namespace mpl
 } // namespace cpie
 
-#endif
+#endif //CPIE_MPL_COMMON_DEFINES_HPP

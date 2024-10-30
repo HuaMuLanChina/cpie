@@ -1,5 +1,5 @@
-#ifndef CPIE_MPL_MPL_COMMON_TYPES_HPP
-#define CPIE_MPL_MPL_COMMON_TYPES_HPP
+#ifndef CPIE_MPL_COMMON_TYPES_HPP
+#define CPIE_MPL_COMMON_TYPES_HPP
 
 #include <type_traits>
 
@@ -37,4 +37,4 @@ namespace cpie::mpl::common
 
 } // namespace cpie::mpl::common
 
-#endif // CPIE_MPL_MPL_COMMON_TYPES_HPP
+#endif // CPIE_MPL_COMMON_TYPES_HPP

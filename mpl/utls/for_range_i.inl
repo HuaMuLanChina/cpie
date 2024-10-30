@@ -1,5 +1,6 @@
 #include <cstddef> //size_t
 #include <functional>
+#include "mpl/broadcasting_access.hpp"
 
 namespace cpie
 {
@@ -43,7 +44,7 @@ namespace cpie
                     template <typename _TensorLikeResult, typename _TensorLike0, typename _TensorLike1, typename Tmask, typename _BinaryOp>
                     constexpr static inline void apply(_TensorLikeResult &R, const _TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask, _BinaryOp bop)
                     {
-                        if (get<Start>(mask))
+                        if (bget<_TensorLike0, Start>(mask))
                             set<Start>(R, bop(get<Start>(oprand0), get<Start>(oprand1)));
                         for_range_ib<Start + 1, End>::apply(R, oprand0, oprand1, mask, bop);
                     }

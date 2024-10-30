@@ -48,6 +48,7 @@ namespace accumulateT_test_data
     np.sum(aa,axis=1,where=bmask).flatten()
     #array([ 30,   0,   0,   0, 330,   0,   0,   0])
     */
+    static const float sum234_axis0_mask4[12] = {100, 0, 0, 0, 120, 0, 0, 0, 140, 0, 0, 0};
     static const float sum234_axis1_mask4[8] = {30, 0, 0, 0, 330, 0, 0, 0};
 
     /* python:
@@ -268,25 +269,15 @@ void test_accumulate()
     // accumulate along axis using mask
     {
         std::cout << "----accumulate (2,3,4) axis 0 mask----" << std::endl;
-        // auto reshaped = x_reshape<1, 1, 4>(bmask);
-        // auto subm = x_sub<0>(reshaped);
-        // T234 t234(row_major);
-        // repr(t234);
-        // repr(subm);
-        // std::cout << bget<T234,0,0,0>(subm) << std::endl;
-        // std::cout << bget<T234,1,0,0>(subm) << std::endl;
-        // std::cout << bget<T234,0,1,0>(subm) << std::endl;
-        // std::cout << bget<T234,1,1,0>(subm) << std::endl;
-        // std::cout << bget<T234,0,2,0>(subm) << std::endl;
-        // std::cout << bget<T234,1,2,0>(subm) << std::endl;
-        // auto sum = alg::accumulate_m<0, std::plus>(t234, bmask);
-        // repr(t234);
-        // repr(sum);
-        // utls::for_range_i<8>(
-        //     [&](auto i)
-        //     {
-        //         assert(get<i>(sum) == sum234_axis1_mask4[i]);
-        //     });
+        T234 t234(row_major);
+        auto sum = alg::accumulate_m<0, std::plus>(t234, bmask);
+        repr(t234);
+        repr(sum);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis0_mask4[i]);
+            });
     }
 
     {
