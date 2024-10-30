@@ -752,7 +752,7 @@ void test_accumulate()
     }
 
     {
-        std::cout << "----accumulate along axis 1, heap Tensor, no return----" << std::endl;
+        std::cout << "----Accumulate along axis 1, heap Tensor, no return----" << std::endl;
         T234 t234(row_major);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = Tensor<value_type_t<T234>, result_shape>;
