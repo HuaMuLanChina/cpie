@@ -18,7 +18,7 @@ namespace cpie::mpl::alg
                 if (!is_initialized)
                     return std::tuple<t_dimension, value_type_t<T>, bool>(Idx, get<Idx>(v), get<msel>(mask));
 
-                if (get<msel>(mask) && is_initialized)
+                if (get<msel>(mask))
                     return op(get<Idx>(v), std::get<1>(pre_value)) ? std::tuple<t_dimension, value_type_t<T>, bool>(Idx, get<Idx>(v), true) : pre_value;
                 else
                     return pre_value;

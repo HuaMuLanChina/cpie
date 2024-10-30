@@ -26,16 +26,32 @@ namespace cpie
             */
 
             template <typename T, typename BinaryOp>
-            _NODISCARD inline constexpr auto accumulate(const T &v, BinaryOp bop, value_type_t<T> initial = 0);
+            _NODISCARD inline constexpr auto accumulate(const T &v, BinaryOp bop);
 
             template <template <typename> class BinaryOp, typename T>
-            _NODISCARD inline constexpr auto accumulate(const T &v, value_type_t<T> initial = 0);
+            _NODISCARD inline constexpr auto accumulate(const T &v);
 
             template <typename T, typename BinaryOp>
-            inline constexpr void accumulate_inplace(T &v, BinaryOp bop, value_type_t<T> initial = 0);
+            _NODISCARD inline constexpr auto accumulate(const T &v, BinaryOp bop, value_type_t<T> initial);
 
             template <template <typename> class BinaryOp, typename T>
-            inline constexpr void accumulate_inplace(T &v, value_type_t<T> initial = 0);
+            _NODISCARD inline constexpr auto accumulate(const T &v, value_type_t<T> initial);
+
+            //---------------------------------------------------------------------------------------------
+
+            template <typename T, typename BinaryOp>
+            inline constexpr auto accumulate_inplace(T &v, BinaryOp bop);
+
+            template <template <typename> class BinaryOp, typename T>
+            inline constexpr auto accumulate_inplace(T &v);
+
+            template <typename T, typename BinaryOp>
+            inline constexpr void accumulate_inplace(T &v, BinaryOp bop, value_type_t<T> initial);
+
+            template <template <typename> class BinaryOp, typename T>
+            inline constexpr void accumulate_inplace(T &v, value_type_t<T> initial);
+
+            //---------------------------------------------------------------------------------------------
 
             template <size_t axis, bool keepdims = false, typename T, typename BinaryOp, typename I = float>
                 requires(shape_idx::is_covered_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>> &&
@@ -47,6 +63,8 @@ namespace cpie
                          shape_idx::is_shape_broadcasting_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>>)
             _NODISCARD inline constexpr auto accumulate(const T &v, const I &initial = I{});
 
+            //---------------------------------------------------------------------------------------------
+            
             template <size_t axis, bool keepdims = false, typename T, typename BinaryOp, typename I = float>
                 requires(shape_idx::is_covered_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>>)

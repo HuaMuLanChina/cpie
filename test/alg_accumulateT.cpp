@@ -116,8 +116,9 @@ void test_accumulate()
 
     {
         T2134 t2134(row_major);
-        alg::accumulate_inplace<std::plus>(t2134);
+        auto x = alg::accumulate_inplace<std::plus>(t2134);
         assert(get<23>(t2134) == 1476);
+        assert(x == 1476);
     }
 
     {
