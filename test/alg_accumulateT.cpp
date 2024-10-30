@@ -50,6 +50,7 @@ namespace accumulateT_test_data
     */
     static const float sum234_axis0_mask4[12] = {100, 0, 0, 0, 120, 0, 0, 0, 140, 0, 0, 0};
     static const float sum234_axis1_mask4[8] = {30, 0, 0, 0, 330, 0, 0, 0};
+    static const float sum234_axis2_mask4[6] = {0, 10, 20, 100, 110, 120};
 
     /* python:
     Booleans = (row_mask>0).reshape(2,3,4)
@@ -57,7 +58,9 @@ namespace accumulateT_test_data
     np.sum(aa,axis=1,where=Booleans).flatten()
     #array([ 20,  33,  14,  26,   0, 333,   0, 339])
     */
+    static const float sum234_axis0_mask24[12] = {0, 102, 2, 106, 0, 122, 12, 113, 20, 142, 0, 146};
     static const float sum234_axis1_mask24[8] = {20, 33, 14, 26, 0, 333, 0, 339};
+    static const float sum234_axis2_mask24[6] = {6, 23, 64, 204, 224, 244};
 
     /* python:
     Booleans = (row_mask>0).reshape(2,3,4)
@@ -79,6 +82,7 @@ namespace accumulateT_test_data
     np.sum(t24,axis=1,where=b).flatten()
     #array([9, 5])
     */
+    static const float sum24_axis0_mask324[4] = {0, 4, 6, 4};
     static const float sum24_axis1_mask324[2] = {9, 5};
 
     /* python:
@@ -271,8 +275,6 @@ void test_accumulate()
         std::cout << "----accumulate (2,3,4) axis 0 mask----" << std::endl;
         T234 t234(row_major);
         auto sum = alg::accumulate_m<0, std::plus>(t234, bmask);
-        repr(t234);
-        repr(sum);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -281,9 +283,9 @@ void test_accumulate()
     }
 
     {
+        std::cout << "----accumulate (2,3,4) axis 1 mask----" << std::endl;
         T234 t234(row_major);
         auto sum = alg::accumulate_m<1, std::plus>(t234, bmask);
-        std::cout << "----accumulate along axis using mask----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -292,9 +294,37 @@ void test_accumulate()
     }
 
     {
+        std::cout << "----accumulate (2,3,4) axis 2 using mask----" << std::endl;
+        T234 t234(row_major);
+        auto sum = alg::accumulate_m<2, std::plus>(t234, bmask);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis2_mask4[i]);
+            });
+    }
+
+    {
+        std::cout << "----accumulate_m_inplace (2,3,4),axis 0,mask----" << std::endl;
+        T234 t234(row_major);
+        auto sum = alg::accumulate_m_inplace<0, std::plus>(t234, bmask);
+        utls::for_shape_i<shape_idx::shape<3, 4>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::select<1, i, j>;
+                assert((get<sel>(t234) == sum234_axis0_mask4[shape_idx::map_indices_2_linear_v<shape_idx::shape<3, 4>, i, j>]));
+            });
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis0_mask4[i]);
+            });
+    }
+
+    {
+        std::cout << "----accumulate_m_inplace(2,3,4),axis 1,mask----" << std::endl;
         T234 t234(row_major);
         auto sum = alg::accumulate_m_inplace<1, std::plus>(t234, bmask);
-        std::cout << "----accumulate_m_inplace,axis,mask----" << std::endl;
         utls::for_shape_i<shape_idx::shape<2, 4>>(
             [&](auto i, auto j)
             {
@@ -308,14 +338,46 @@ void test_accumulate()
             });
     }
 
+    {
+        std::cout << "----accumulate_m_inplace(2,3,4),axis 2,mask----" << std::endl;
+        T234 t234(row_major);
+        auto sum = alg::accumulate_m_inplace<2, std::plus>(t234, bmask);
+        utls::for_shape_i<shape_idx::shape<2, 3>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::select<i, j, 3>;
+                assert((get<sel>(t234) == sum234_axis2_mask4[shape_idx::map_indices_2_linear_v<shape_idx::shape<2, 3>, i, j>]));
+            });
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis2_mask4[i]);
+            });
+    }
+
     // accumulate along axis no return
     {
+        std::cout << "----Accumulate along axis 0 no return----" << std::endl;
+        const int axis = 0;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate<axis, std::plus>(t234, r);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis0[i]);
+            });
+    }
+
+    {
+        std::cout << "----Accumulate along axis 1 no return----" << std::endl;
         T234 t234(row_major);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
         alg::Accumulate<1, std::plus>(t234, r);
-        std::cout << "----accumulate along axis no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -323,7 +385,43 @@ void test_accumulate()
             });
     }
 
+    {
+        std::cout << "----Accumulate along axis 2 no return----" << std::endl;
+        const int axis = 2;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate<axis, std::plus>(t234, r);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis2[i]);
+            });
+    }
+
     // accumulate along axis no return
+    {
+        std::cout << "----Accumulate_inplace (2,3,4) axis 0 no return----" << std::endl;
+        const int axis = 0;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_inplace<axis, std::plus>(t234, r);
+        utls::for_shape_i<shape_idx::shape<3, 4>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::select<1, i, j>;
+                assert((get<sel>(t234) == sum234_axis0[shape_idx::map_indices_2_linear_v<shape_idx::shape<3, 4>, i, j>]));
+            });
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis0[i]);
+            });
+    }
+
     {
         T234 t234(row_major);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
@@ -344,9 +442,46 @@ void test_accumulate()
             });
     }
 
+    {
+        std::cout << "----Accumulate_inplace (2,3,4) axis 0 no return----" << std::endl;
+        const int axis = 2;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_inplace<axis, std::plus>(t234, r);
+        utls::for_shape_i<shape_idx::shape<2, 3>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::select<i, j, 3>;
+                assert((get<sel>(t234) == sum234_axis2[shape_idx::map_indices_2_linear_v<shape_idx::shape<2, 3>, i, j>]));
+            });
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis2[i]);
+            });
+    }
+
     // accumulate along axis no return
     {
-        std::cout << "----accumulate along axis, no return, keepdims----" << std::endl;
+        std::cout << "----Accumulate along axis 0, no return, keepdims----" << std::endl;
+        const int axis = 0;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis, true>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate<axis, std::plus, true>(t234, r);
+        static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<1, 3, 4>>);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis0[i]);
+            });
+    }
+
+    {
+        std::cout << "----Accumulate along axis 1, no return, keepdims----" << std::endl;
         T234 t234(row_major);
         using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
@@ -360,8 +495,46 @@ void test_accumulate()
             });
     }
 
+    {
+        std::cout << "----Accumulate along axis 2, no return, keepdims----" << std::endl;
+        const int axis = 2;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis, true>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate<axis, std::plus, true>(t234, r);
+        static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 3, 1>>);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis2[i]);
+            });
+    }
+
     // accumulate along axis using mask no return
     {
+        std::cout << "----Accumulate_m (2,3,4) 0 , mask24 , no return----" << std::endl;
+        const int axis = 0;
+        T234 t234(row_major);
+        T234 m234(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        auto m = x_unary(m234, f);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_m<axis, std::plus>(t234, r, m);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis0_mask24[i]);
+            });
+    }
+
+    {
+        std::cout << "----Accumulate_m (2,3,4) axis 1, mask , no return----" << std::endl;
         T234 t234(row_major);
         T234 m234(row_mask);
         auto f = [](auto i)
@@ -374,7 +547,6 @@ void test_accumulate()
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
         alg::Accumulate_m<1, std::plus>(t234, r, m);
-        std::cout << "----accumulate along axis , mask , no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -382,8 +554,31 @@ void test_accumulate()
             });
     }
 
+    {
+        std::cout << "----Accumulate_m (2,3,4) axis 2 , mask24 , no return----" << std::endl;
+        const int axis = 2;
+        T234 t234(row_major);
+        T234 m234(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        auto m = x_unary(m234, f);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_m<axis, std::plus>(t234, r, m);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis2_mask24[i]);
+            });
+    }
+
     // accumulate along axis using mask no return
     {
+        std::cout << "----Accumulate_m (2,4) axis , big mask ,no return----" << std::endl;
+        const int axis = 0;
         T24 t24({1, 2, 3, 4, 1, 2, 3, 4});
         T324 m324(row_mask);
         auto f = [](auto i)
@@ -391,21 +586,43 @@ void test_accumulate()
             return i > 0;
         };
         auto m = x_unary(m324, f);
-        using result_shape = alg::accumulate_result_shape_t<T24, 1>;
+        using result_shape = alg::accumulate_result_shape_t<T24, axis>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
-        alg::Accumulate_m<1, std::plus>(t24, r, m);
-        std::cout << "----accumulate along axis , big mask ,no return----" << std::endl;
-        static_assert(std::is_same_v<result_shape, shape_idx::shape<2>>);
-        utls::for_range_i<2>(
+        alg::Accumulate_m<axis, std::plus>(t24, r, m);
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<4>>);
+        utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(r) == sum24_axis1_mask324[i]);
+                assert(get<i>(r) == sum24_axis0_mask324[i]);
             });
     }
 
-    // accumulate along axis using mask no return
+    // accumulate along axis using mask no return keep
     {
+        std::cout << "----Accumulate_m (2,4) axis 0, big mask ,no return, keepdims----" << std::endl;
+        const int axis = 0;
+        T24 t24({1, 2, 3, 4, 1, 2, 3, 4});
+        T324 m324(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        auto m = x_unary(m324, f);
+        using result_shape = alg::accumulate_result_shape_t<T24, axis, true>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_m<axis, std::plus, true>(t24, r, m);
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<1, 4>>);
+        utls::for_range_i<4>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum24_axis0_mask324[i]);
+            });
+    }
+
+    {
+        std::cout << "----Accumulate_m (2,4) axis 1, big mask ,no return, keepdims----" << std::endl;
         T24 t24({1, 2, 3, 4, 1, 2, 3, 4});
         T324 m324(row_mask);
         auto f = [](auto i)
@@ -417,7 +634,6 @@ void test_accumulate()
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
         alg::Accumulate_m<1, std::plus, true>(t24, r, m);
-        std::cout << "----accumulate along axis , big mask ,no return, keepdims----" << std::endl;
         static_assert(std::is_same_v<result_shape, shape_idx::shape<2, 1>>);
         utls::for_range_i<2>(
             [&](auto i)
@@ -427,6 +643,35 @@ void test_accumulate()
     }
 
     {
+        std::cout << "----Accumulate_m_inplace (2,4) axis 0, big mask ,no return, keepdims----" << std::endl;
+        const int axis = 0;
+        T24 t24({1, 2, 3, 4, 1, 2, 3, 4});
+        T324 m324(row_mask);
+        auto f = [](auto i)
+        {
+            return i > 0;
+        };
+        auto m = x_unary(m324, f);
+        using result_shape = alg::accumulate_result_shape_t<T24, axis, true>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        alg::Accumulate_m_inplace<axis, std::plus, true>(t24, r, m);
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<1, 4>>);
+        utls::for_shape_i<shape_idx::shape<1, 4>>(
+            [&](auto i, auto j)
+            {
+                using sel = shape_idx::shape<1, j>;
+                assert((get<sel>(t24) == sum24_axis0_mask324[j]));
+            });
+        utls::for_range_i<4>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum24_axis0_mask324[i]);
+            });
+    }
+
+    {
+        std::cout << "----Accumulate_m_inplace (2,4) axis 1, big mask ,no return, keepdims----" << std::endl;
         T24 t24({1, 2, 3, 4, 1, 2, 3, 4});
         T324 m324(row_mask);
         auto f = [](auto i)
@@ -438,7 +683,6 @@ void test_accumulate()
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
         alg::Accumulate_m_inplace<1, std::plus, true>(t24, r, m);
-        std::cout << "----Accumulate_m_inplace ,axis , big mask ,no return, keepdims----" << std::endl;
         static_assert(std::is_same_v<result_shape, shape_idx::shape<2, 1>>);
         utls::for_shape_i<shape_idx::shape<2, 1>>(
             [&](auto i, auto j)
@@ -455,13 +699,30 @@ void test_accumulate()
 
     // accumulate along axis use heap Tensor no return
     {
+        std::cout << "----Accumulate along axis 0, heap Tensor, no return----" << std::endl;
+        const int axis = 0;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis>;
+        using result_type = Tensor<value_type_t<T234>, result_shape>;
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
+        result_type r(p);
+        alg::Accumulate<axis, std::plus>(t234, r);
+        utls::for_range_i<12>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis0[i]);
+            });
+        delete p;
+    }
+
+    {
+        std::cout << "----accumulate along axis 1, heap Tensor, no return----" << std::endl;
         T234 t234(row_major);
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = Tensor<value_type_t<T234>, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
         alg::Accumulate<1, std::plus>(t234, r);
-        std::cout << "----accumulate along axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -469,4 +730,22 @@ void test_accumulate()
             });
         delete p;
     }
+
+    {
+        std::cout << "----Accumulate along axis 0, heap Tensor, no return----" << std::endl;
+        const int axis = 2;
+        T234 t234(row_major);
+        using result_shape = alg::accumulate_result_shape_t<T234, axis>;
+        using result_type = Tensor<value_type_t<T234>, result_shape>;
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
+        result_type r(p);
+        alg::Accumulate<axis, std::plus>(t234, r);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis2[i]);
+            });
+        delete p;
+    }
+
 }
