@@ -73,126 +73,46 @@ namespace cpie::mpl::alg
         };
 
         template <typename T, typename I, typename R, concepts::PieMask Tmask, typename BinaryOp, size_t axis>
-        struct accumulate_along_axisT
+        struct accumulate_axisT
         {
-            using shape = dimension_t<T>;
-            using result_shape = dimension_t<R>;
-            using for_shape = std::conditional_t<axis == 0, shape_idx::shape<1>, shape_idx::nfront_t<shape, axis>>;
-
-            inline static constexpr void apply_inplace(T &v, const Tmask &mask, R &r, BinaryOp bop, const I &initial)
-            {
-                inplace_shape_broadcasting_op<functional::binary::pick_2nd>(r, initial);
-                if constexpr (std::is_same_v<Tmask, bool>)
-                {
-                    if (mask)
-                        _apply_inplace(v, r, bop);
-                }
-                else
-                {
-                    _apply_inplace(v, mask, r, bop);
-                }
-            }
-
-            inline static constexpr void _apply_inplace(T &v, const Tmask &mask, R &r, BinaryOp bop)
-            {
-                utls::for_shape_i<for_shape>(
-                    [&](auto... i)
-                    {
-                        utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
-                            [&](auto j)
-                            {
-                                /*这部分是用去掉具体计算部分的mapping shape去求lranges_from_select*/
-                                using slices = views::shape_slc::lranges_from_idx<shape, i..., j>; // 将要被累加的部分
-                                // 将shape去掉for_shape::size和1(axis轴)就是参与计算的大小,pop_nback去掉这个大小,就是shape中需要被slice选择的部分
-                                using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - sizeof...(i) - 1>;
-
-                                using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>; // 累加的部分放入对应的result部分
-
-                                using mask_shape = dimension_t<Tmask>;
-                                // shape::size() > mask_shape::size() 就对mask做padding，前面补1与shape对齐，否者直接用mask因为get的索引不会outshape
-                                using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
-                                // 用与shape对齐后的padding_mask_shape同样的方法得到mapping_mask_shape
-                                using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - sizeof...(i) - 1>;
-                                using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i..., j>>;
-                                using mask_slice = views::shape_slc::lranges_from_select<padding_mask_shape, mask_select>;
-                                // std::cout << type_name<mapping_shape> << type_name<shape_idx::select<i..., j>>  << type_name<padding_mask_shape> << type_name<mapping_mask_shape> << type_name<mask_select> << std::endl;
-                                auto view_slc = v_slice<slices>(v);
-                                auto padding_mask = x_reshape<padding_mask_shape>(mask);
-                                auto mask_slc = x_slice<mask_slice>(padding_mask);
-                                auto result_slc = v_slice<rslices>(r);
-                                inplace_element_wise_mop(result_slc, view_slc, mask_slc, bop);
-                                inplace_element_wise_op<functional::binary::pick_2nd>(view_slc, result_slc);
-                            });
-                    });
-            }
-
-            inline static constexpr void _apply_inplace(T &v, R &r, BinaryOp bop)
-            {
-                utls::for_shape_i<for_shape>(
-                    [&](auto... i)
-                    {
-                        utls::for_range_i<shape_idx::nth_t<shape, axis>::value>(
-                            [&](auto j)
-                            {
-                                using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
-                                using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
-                                auto view_slc = v_slice<slices>(v);
-                                auto result_slc = v_slice<rslices>(r);
-                                inplace_element_wise_op(result_slc, view_slc, bop);
-                                inplace_element_wise_op<functional::binary::pick_2nd>(view_slc, result_slc);
-                            });
-                    });
-            }
         };
 
         template <typename T, typename I, typename R, concepts::PieMask Tmask, typename BinaryOp>
-        struct accumulate_along_axisT<T, I, R, Tmask, BinaryOp, 0>
+        struct accumulate_axisT<T, I, R, Tmask, BinaryOp, 0>
         {
             using shape = dimension_t<T>;
             using result_shape = dimension_t<R>;
-
-            inline static constexpr void apply_inplace(T &v, const Tmask &mask, R &r, BinaryOp bop, const I &initial)
+            inline static constexpr void apply(const T &v, const Tmask &mask, R &r, BinaryOp bop)
             {
-                inplace_shape_broadcasting_op<functional::binary::pick_2nd>(r, initial);
                 if constexpr (std::is_same_v<Tmask, bool>)
                 {
                     if (mask)
-                        _apply_inplace(v, r, bop);
+                        _apply(v, r, bop);
                 }
                 else
                 {
-                    _apply_inplace(v, mask, r, bop);
+                    _apply(v, mask, r, bop);
                 }
             }
 
-            inline static constexpr void _apply_inplace(T &v, const Tmask &mask, R &r, BinaryOp bop)
+            inline static constexpr void _apply(const T &v, const Tmask &mask, R &r, BinaryOp bop)
             {
-                utls::for_range_i<shape_idx::front_t<shape>::value>(
-                    [&](auto j)
-                    {
-                        using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - 1>;
-                        using mask_shape = dimension_t<Tmask>;
-                        // shape::size() > mask_shape::size() 就对mask做padding，前面补1与shape对齐，否者直接用mask因为get的索引不会outshape
-                        using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
-                        using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - 1>;
-                        using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<j>>;
-                        auto subj = v_sub<j>(v);
-                        auto padding_mask = x_reshape<padding_mask_shape>(mask);
-                        auto subj_mask = x_sub<mask_select>(padding_mask);
-                        inplace_element_wise_mop(r, subj, subj_mask, bop);
-                        inplace_element_wise_op<functional::binary::pick_2nd>(subj, r);
-                    });
+                PIE_MPL_NOT_IMPLIMENTED(T)
             }
 
-            inline static constexpr void _apply_inplace(T &v, R &r, BinaryOp bop)
+            inline static constexpr void _apply(const T &v, R &r, BinaryOp bop)
             {
-                utls::for_range_i<shape_idx::front_t<shape>::value>(
-                    [&](auto j)
-                    {
-                        auto subj = v_sub<j>(v);
-                        inplace_element_wise_op(r, subj, bop);
-                        inplace_element_wise_op<functional::binary::pick_2nd>(subj, r);
-                    });
+                auto sub0 = s_sub<0>(v);
+                inplace_element_wise_op<functional::binary::pick_2nd>(r, sub0);
+                if constexpr (shape_idx::front_t<shape>::value > 1)
+                {
+                    utls::for_range_i<1, shape_idx::front_t<shape>::value>(
+                        [&](auto j)
+                        {
+                            auto subj = x_sub<j>(v);
+                            inplace_element_wise_op(r, subj, bop);
+                        });
+                }
             }
         };
     } // namespace details

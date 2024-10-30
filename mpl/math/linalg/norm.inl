@@ -67,6 +67,6 @@ namespace cpie::mpl::math::linalg
     template <t_axis AXIS0, t_axis AXIS1, typename Ord, typename T>
     inline constexpr auto norm(const T &v)
     {
-        PIE_GEOMETRY_MPL_NOT_IMPLIMENTED(T);
+        PIE_MPL_NOT_IMPLIMENTED(T);
     }
 }

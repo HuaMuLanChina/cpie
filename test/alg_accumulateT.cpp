@@ -101,6 +101,7 @@ namespace accumulateT_test_data
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
     using T324 = tensor<float, shape_idx::shape<3, 2, 4>>;
     using T24 = tensor<float, shape_idx::shape<2, 4>>;
+    using T1 = tensor<float, shape_idx::shape<24>>;
 } // namespace accumulateT_test_data
 
 void test_accumulate()
@@ -160,6 +161,40 @@ void test_accumulate()
         T2134 t2134(max_len);
         auto sum = alg::accumulate<functional::binary::acc_max_format_str_len>(t2134);
         assert(sum == max_len[23]);
+    }
+
+    {
+        T1 t1(row_major);
+        auto sum = alg::accumulate<0, std::plus>(t1);
+        assert(get<0>(sum) == 1476);
+    }
+
+    {
+        T1 t1(row_major);
+        float x[1];
+        alg::Accumulate<0, std::plus>(t1, x);
+        assert(get<0>(x) == 1476);
+    }
+
+    {
+        T1 t1(row_major);
+        T1 tm1(row_mask);
+        auto f = [](auto i)
+        { return i > 0; };
+        auto bm = x_unary(tm1, f);
+        auto sum = alg::accumulate_m<0, std::plus>(t1, bm);
+        assert(get<0>(sum) == 765);
+    }
+
+    {
+        T1 t1(row_major);
+        T1 tm1(row_mask);
+        float x[1];
+        auto f = [](auto i)
+        { return i > 0; };
+        auto bm = x_unary(tm1, f);
+        alg::Accumulate_m<0, std::plus>(t1, x, bm);
+        assert(get<0>(x) == 765);
     }
 
     // accumulate along axis
@@ -748,5 +783,4 @@ void test_accumulate()
             });
         delete p;
     }
-
 }

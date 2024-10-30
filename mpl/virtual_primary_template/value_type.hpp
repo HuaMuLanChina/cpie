@@ -15,7 +15,7 @@ namespace cpie
             template <typename T>
             struct value_type
             {
-                PIE_GEOMETRY_MPL_NO_INIT(T)
+                PIE_MPL_NO_INIT(T)
             };
         }
 

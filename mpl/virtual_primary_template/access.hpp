@@ -15,13 +15,13 @@ namespace cpie::mpl
         template <typename T, t_dimension... K>
         struct access
         {
-            PIE_GEOMETRY_MPL_NO_INIT(T)
+            PIE_MPL_NO_INIT(T)
         };
 
         template <typename T, typename Seq>
         struct access_by_seq
         {
-            PIE_GEOMETRY_MPL_NO_INIT(T)
+            PIE_MPL_NO_INIT(T)
         };
 
         template <typename T, t_dimension... K>

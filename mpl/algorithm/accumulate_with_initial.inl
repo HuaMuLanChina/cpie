@@ -61,30 +61,16 @@ namespace cpie::mpl::alg
                 utls::for_shape_i<for_shape>(
                     [&](auto... i)
                     {
-                        utls::for_range_i<shape_idx::nth_t<shape, AXIS>::value>(
-                            [&](auto j)
-                            {
-                                /*这部分是用去掉具体计算部分的mapping shape去求lranges_from_select*/
-                                using slices = views::shape_slc::lranges_from_idx<shape, i..., j>; // 将要被累加的部分
-                                // 将shape去掉for_shape::size和1(axis轴)就是参与计算的大小,pop_nback去掉这个大小,就是shape中需要被slice选择的部分
-                                using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - sizeof...(i) - 1>;
-
-                                using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>; // 累加的部分放入对应的result部分
-
-                                using mask_shape = dimension_t<Tmask>;
-                                // shape::size() > mask_shape::size() 就对mask做padding，前面补1与shape对齐，否者直接用mask因为get的索引不会outshape
-                                using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
-                                // 用与shape对齐后的padding_mask_shape同样的方法得到mapping_mask_shape
-                                using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - sizeof...(i) - 1>;
-                                using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i..., j>>;
-                                using mask_slice = views::shape_slc::lranges_from_select<padding_mask_shape, mask_select>;
-                                // std::cout << type_name<mapping_shape> << type_name<shape_idx::select<i..., j>>  << type_name<padding_mask_shape> << type_name<mapping_mask_shape> << type_name<mask_select> << std::endl;
-                                auto cview_slc = x_slice<slices>(v);
-                                auto padding_mask = x_reshape<padding_mask_shape>(mask);
-                                auto mask_slc = x_slice<mask_slice>(padding_mask);
-                                auto result_slc = v_slice<rslices>(r);
-                                inplace_element_wise_mop(result_slc, cview_slc, mask_slc, bop);
-                            });
+                        using mask_shape = dimension_t<Tmask>;
+                        using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - sizeof...(i)>;
+                        using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
+                        using mapping_mask_shape = shape_idx::pop_nback_t<padding_mask_shape, shape::size() - sizeof...(i)>;
+                        using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i...>>;
+                        auto subi = x_sub<i...>(v);
+                        auto subi_r = v_sub<i...>(r);
+                        auto padding_mask = x_reshape<padding_mask_shape>(mask);
+                        auto subi_m = x_sub<mask_select>(padding_mask);
+                        accumulate_axis_with_initialT<decltype(subi), I, decltype(subi_r), decltype(subi_m), BinaryOp, 0>::_apply(subi, subi_m, subi_r, bop);
                     });
             }
 
@@ -93,15 +79,9 @@ namespace cpie::mpl::alg
                 utls::for_shape_i<for_shape>(
                     [&](auto... i)
                     {
-                        utls::for_range_i<shape_idx::nth_t<shape, AXIS>::value>(
-                            [&](auto j)
-                            {
-                                using slices = views::shape_slc::lranges_from_idx<shape, i..., j>;
-                                using rslices = views::shape_slc::lranges_from_idx<result_shape, i...>;
-                                auto cview_slc = x_slice<slices>(v);
-                                auto result_slc = v_slice<rslices>(r);
-                                inplace_element_wise_op(result_slc, cview_slc, bop);
-                            });
+                        auto subi = x_sub<i...>(v);
+                        auto subi_r = v_sub<i...>(r);
+                        accumulate_axis_with_initialT<decltype(subi), I, decltype(subi_r), Tmask, BinaryOp, 0>::_apply(subi, subi_r, bop);
                     });
             }
         };
