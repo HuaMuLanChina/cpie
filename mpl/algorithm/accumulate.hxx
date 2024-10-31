@@ -71,15 +71,21 @@ namespace cpie
 
             //---------------------------------------------------------------------------------------------
 
+            template <size_t axis, bool keepdims = false, typename T, typename BinaryOp>
+            inline constexpr auto accumulate_inplace(T &v, BinaryOp bop);
+
+            template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T>
+            inline constexpr auto accumulate_inplace(T &v);
+
             template <size_t axis, bool keepdims = false, typename T, typename BinaryOp, typename I = float>
                 requires(shape_idx::is_covered_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>>)
-            inline constexpr auto accumulate_inplace(T &v, BinaryOp bop, const I &initial = I{});
+            inline constexpr auto accumulate_inplace(T &v, BinaryOp bop, const I &initial);
 
             template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename I = float>
                 requires(shape_idx::is_covered_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>>)
-            inline constexpr auto accumulate_inplace(T &v, const I &initial = I{});
+            inline constexpr auto accumulate_inplace(T &v, const I &initial);
 
             //---------------------------------------------------------------------------------------------
 
@@ -105,17 +111,25 @@ namespace cpie
 
             //---------------------------------------------------------------------------------------------
 
+            template <size_t axis, bool keepdims = false, typename T, typename Result, typename BinaryOp>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+            inline constexpr void Accumulate_inplace(T &v, Result &r, BinaryOp bop);
+
+            template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename Result>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+            inline constexpr void Accumulate_inplace(T &v, Result &r);
+
             template <size_t axis, bool keepdims = false, typename T, typename Result, typename BinaryOp, typename I = float>
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                          shape_idx::is_covered_v<dimension_t<Result>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<Result>, dimension_t<I>>)
-            inline constexpr void Accumulate_inplace(T &v, Result &r, BinaryOp bop, const I &initial = I{});
+            inline constexpr void Accumulate_inplace(T &v, Result &r, BinaryOp bop, const I &initial);
 
             template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename Result, typename I = float>
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                          shape_idx::is_covered_v<dimension_t<Result>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<Result>, dimension_t<I>>)
-            inline constexpr void Accumulate_inplace(T &v, Result &r, const I &initial = I{});
+            inline constexpr void Accumulate_inplace(T &v, Result &r, const I &initial);
 
             //---------------------------------------------------------------------------------------------
 
@@ -139,11 +153,19 @@ namespace cpie
 
             template <typename T, concepts::PieMask Tmask, typename BinaryOp>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>) // 多轴dimension_t<T>::size()>1还是需要broadcasting
-            inline constexpr void accumulate_m_inplace(T &v, const Tmask &mask, BinaryOp bop, value_type_t<T> initial = 0);
+            inline constexpr void accumulate_m_inplace(T &v, const Tmask &mask, BinaryOp bop);
 
             template <template <typename> class BinaryOp, typename T, concepts::PieMask Tmask>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>) // 多轴dimension_t<T>::size()>1还是需要broadcasting
-            inline constexpr void accumulate_m_inplace(T &v, const Tmask &mask, value_type_t<T> initial = 0);
+            inline constexpr void accumulate_m_inplace(T &v, const Tmask &mask);
+
+            template <typename T, concepts::PieMask Tmask, typename BinaryOp>
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>) // 多轴dimension_t<T>::size()>1还是需要broadcasting
+            inline constexpr void accumulate_m_inplace(T &v, const Tmask &mask, BinaryOp bop, value_type_t<T> initial);
+
+            template <template <typename> class BinaryOp, typename T, concepts::PieMask Tmask>
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>) // 多轴dimension_t<T>::size()>1还是需要broadcasting
+            inline constexpr void accumulate_m_inplace(T &v, const Tmask &mask, value_type_t<T> initial);
 
             //---------------------------------------------------------------------------------------------
 
@@ -169,17 +191,25 @@ namespace cpie
 
             //---------------------------------------------------------------------------------------------
 
+            template <size_t axis, bool keepdims = false, typename T, concepts::PieMask Tmask, typename BinaryOp>
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+            inline constexpr auto accumulate_m_inplace(T &v, const Tmask &mask, BinaryOp bop);
+
+            template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, concepts::PieMask Tmask>
+                requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+            inline constexpr auto accumulate_m_inplace(T &v, const Tmask &mask);
+
             template <size_t axis, bool keepdims = false, typename T, concepts::PieMask Tmask, typename BinaryOp, typename I = float>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>> &&
                          shape_idx::is_covered_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>>)
-            inline constexpr auto accumulate_m_inplace(T &v, const Tmask &mask, BinaryOp bop, const I &initial = I{});
+            inline constexpr auto accumulate_m_inplace(T &v, const Tmask &mask, BinaryOp bop, const I &initial);
 
             template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, concepts::PieMask Tmask, typename I = float>
                 requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>> &&
                          shape_idx::is_covered_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>>)
-            inline constexpr auto accumulate_m_inplace(T &v, const Tmask &mask, const I &initial = I{});
+            inline constexpr auto accumulate_m_inplace(T &v, const Tmask &mask, const I &initial);
 
             //---------------------------------------------------------------------------------------------
 
@@ -209,19 +239,29 @@ namespace cpie
 
             //---------------------------------------------------------------------------------------------
 
+            template <size_t axis, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask, typename BinaryOp>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
+                         shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+            inline constexpr void Accumulate_m_inplace(T &v, Result &r, const Tmask &mask, BinaryOp bop);
+
+            template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask>
+                requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
+                         shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
+            inline constexpr void Accumulate_m_inplace(T &v, Result &r, const Tmask &mask);
+
             template <size_t axis, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask, typename BinaryOp, typename I = float>
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>> &&
                          shape_idx::is_covered_v<dimension_t<Result>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<Result>, dimension_t<I>>)
-            inline constexpr void Accumulate_m_inplace(T &v, Result &r, const Tmask &mask, BinaryOp bop, const I &initial = I{});
+            inline constexpr void Accumulate_m_inplace(T &v, Result &r, const Tmask &mask, BinaryOp bop, const I &initial);
 
             template <size_t axis, template <typename> class BinaryOp, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask, typename I = float>
                 requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>> &&
                          shape_idx::is_covered_v<dimension_t<Result>, dimension_t<I>> &&
                          shape_idx::is_shape_broadcasting_v<dimension_t<Result>, dimension_t<I>>)
-            inline constexpr void Accumulate_m_inplace(T &v, Result &r, const Tmask &mask, const I &initial = I{});
+            inline constexpr void Accumulate_m_inplace(T &v, Result &r, const Tmask &mask, const I &initial);
 
         }
     }
