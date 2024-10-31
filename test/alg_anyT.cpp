@@ -13,22 +13,7 @@ namespace anyT_test_data
     // static only-in-this-file data for testing
     static const float row_major[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
     static const float row_mask[24] = {0, 1, 2, 3, 0, 11, 12, 0, 20, 21, 0, 23, 0, 101, 0, 103, 0, 111, 0, 113, 0, 121, 0, 123};
-    static const float max_len[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 1133, 120, 121, 122, 12347};
-    static const float sum = 1476;
 
-    /* python:
-    row_major = row_major.reshape(2,3,4)
-    np.sum(row_major,axis=1).flatten()
-    #array([ 30,  33,  36,  39, 330, 333, 336, 339])
-    */
-    static const float sum234_axis1[8] = {30, 33, 36, 39, 330, 333, 336, 339};
-
-    /* python:
-    a = [0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123]
-    m = [0, 1, 2, 3, 0, 11, 12, 0, 20, 21, 0, 23, 0, 101, 0, 103, 0, 111, 0, 113, 0, 121, 0, 123]
-    sum([a[i] for i in np.arange(len(a)) if m[i] > 0])
-    */
-    static const float msum = 765;
     /* python:
     aa = a.reshape(2,1,3,4)
     bmask = np.array([True,False,False,False])
@@ -39,22 +24,6 @@ namespace anyT_test_data
     static const float bmsum = 360;
 
     /* python:
-    aa = aa.reshape(2,3,4)
-    bmask = np.array([True,False,False,False])
-    np.sum(aa,axis=1,where=bmask).flatten()
-    #array([ 30,   0,   0,   0, 330,   0,   0,   0])
-    */
-    static const float sum234_axis1_mask4[8] = {30, 0, 0, 0, 330, 0, 0, 0};
-
-    /* python:
-    Booleans = (row_mask>0).reshape(2,3,4)
-    aa = aa.reshape(2,3,4)
-    np.sum(aa,axis=1,where=Booleans).flatten()
-    #array([ 20,  33,  14,  26,   0, 333,   0, 339])
-    */
-    static const float sum234_axis1_mask24[8] = {20, 33, 14, 26, 0, 333, 0, 339};
-
-    /* python:
     Booleans = (row_mask>0).reshape(2,3,4)
     np.any(Booleans,axis=1,where=bmask).flatten()
     #array([ True, False, False, False, False, False, False, False])
@@ -62,31 +31,12 @@ namespace anyT_test_data
     static const bool any234_axis1_mask4[8] = {true, false, false, false, false, false, false, false};
 
     /* python:
-    np.all(Booleans,axis=1,where=bmask).flatten()
-    #array([False,  True,  True,  True, False,  True,  True,  True])
-    */
-    static const bool all234_axis1_mask4[8] = {false, true, true, true, false, true, true, true};
-
-    /* python:
-    Booleans = (row_mask>0).reshape(3,2,4)
-    t24 = np.array([1, 2, 3, 4, 1, 2, 3, 4]).reshape(2,4)
-    b  = Booleans[0,:,:]
-    np.sum(t24,axis=1,where=b).flatten()
-    #array([9, 5])
-    */
-    static const float sum324_axis1_mask24[2] = {9, 5};
-
-    /* python:
     Booleans = (row_mask>0).reshape(2,3,4)
     np.any(Booleans,axis=1).flatten()
     #array([ True,  True,  True,  True, False,  True, False,  True])
     */
     static const bool any234_axis1[8] = {true, true, true, true, false, true, false, true};
-    /* python:
-    np.all(Booleans,axis=1).flatten()
-    #array([ False,  True, False, False, False,  True, False,  True])
-    */
-    static const bool all234_axis1[8] = {false, true, false, false, false, true, false, true};
+
 
     using T2134 = tensor<float, shape_idx::shape<2, 1, 3, 4>>;
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;

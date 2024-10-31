@@ -13,8 +13,10 @@ namespace cpie::mpl::alg
             inline static constexpr auto result(T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
                 auto pre_value = accumulate_with_initial_inplaceT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask, initial);
-                auto cur_value = get<msel>(mask) ? op(get<Idx>(v), pre_value) : pre_value;
-                set<Idx>(v, cur_value);
+                bool masked = get<msel>(mask);
+                auto cur_value = masked ? op(get<Idx>(v), pre_value) : pre_value;
+                if (masked)
+                    set<Idx>(v, cur_value);
                 return cur_value;
             }
 
@@ -95,7 +97,7 @@ namespace cpie::mpl::alg
                                 auto mask_slc = x_slice<mask_slice>(padding_mask);
                                 auto result_slc = v_slice<rslices>(r);
                                 inplace_element_wise_mop(result_slc, view_slc, mask_slc, bop);
-                                inplace_element_wise_op<functional::binary::pick_2nd>(view_slc, result_slc);
+                                inplace_element_wise_mop<functional::binary::pick_2nd>(view_slc, result_slc, mask_slc);
                             });
                     });
             }
@@ -154,7 +156,7 @@ namespace cpie::mpl::alg
                         auto padding_mask = x_reshape<padding_mask_shape>(mask);
                         auto subj_mask = x_sub<mask_select>(padding_mask);
                         inplace_element_wise_mop(r, subj, subj_mask, bop);
-                        inplace_element_wise_op<functional::binary::pick_2nd>(subj, r);
+                        inplace_element_wise_mop<functional::binary::pick_2nd>(subj, r, subj_mask);
                     });
             }
 
@@ -172,17 +174,17 @@ namespace cpie::mpl::alg
     } // namespace details
 
     template <typename T, typename BinaryOp>
-    inline constexpr void accumulate_inplace(T &v, BinaryOp bop, value_type_t<T> initial)
+    inline constexpr auto accumulate_inplace(T &v, BinaryOp bop, value_type_t<T> initial)
     {
         using shape = dimension_t<T>;
-        details::accumulate_with_initial_inplaceT<T, bool, BinaryOp, shape_idx::prod_v<shape> - 1>::result(v, bop, initial);
+        return details::accumulate_with_initial_inplaceT<T, bool, BinaryOp, shape_idx::prod_v<shape> - 1>::result(v, bop, initial);
     }
 
     template <template <typename> class BinaryOp, typename T>
-    inline constexpr void accumulate_inplace(T &v, value_type_t<T> initial)
+    inline constexpr auto accumulate_inplace(T &v, value_type_t<T> initial)
     {
         using Op = BinaryOp<value_type_t<T>>;
-        accumulate_inplace(v, Op{}, initial);
+        return accumulate_inplace(v, Op{}, initial);
     }
 
     template <typename T, concepts::PieMask Tmask, typename BinaryOp>
@@ -240,7 +242,7 @@ namespace cpie::mpl::alg
         using Op = BinaryOp<value_type_t<T>>;
         Accumulate_inplace<axis, keepdims>(v, r, Op{}, initial);
     }
-    
+
     template <size_t axis, bool keepdims, typename T, concepts::PieMask Tmask, typename BinaryOp, typename I>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>> &&
                  shape_idx::is_covered_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<I>> &&

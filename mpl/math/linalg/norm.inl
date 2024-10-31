@@ -31,7 +31,7 @@ namespace cpie::mpl::math::linalg
             {
                 auto x = x_unary<functional::unary::abs>(v);
                 auto sum = alg::sum<0>(x);
-                return alg::max(sum, get<0>(sum));
+                return alg::max(sum);
             }
         };
 

@@ -46,10 +46,10 @@ namespace cpie
             inline constexpr auto accumulate_inplace(T &v);
 
             template <typename T, typename BinaryOp>
-            inline constexpr void accumulate_inplace(T &v, BinaryOp bop, value_type_t<T> initial);
+            inline constexpr auto accumulate_inplace(T &v, BinaryOp bop, value_type_t<T> initial);
 
             template <template <typename> class BinaryOp, typename T>
-            inline constexpr void accumulate_inplace(T &v, value_type_t<T> initial);
+            inline constexpr auto accumulate_inplace(T &v, value_type_t<T> initial);
 
             //---------------------------------------------------------------------------------------------
 
