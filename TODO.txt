@@ -1,4 +1,3 @@
 +mpl::range
 +mpl::rangeIndices
-
-constrain on seq get/set
+remove constrain on tensor get/set

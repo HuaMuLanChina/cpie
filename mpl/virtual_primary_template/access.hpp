@@ -47,8 +47,15 @@ namespace cpie::mpl
         return traits::access<T, K...>::get(p);
     }
 
+    // template <typename IdxSeq, typename T>
+    //     requires(IdxSeq::size() == 1 && ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value))
+    // decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    // {
+    //     return traits::access_by_seq<T, IdxSeq>::get(p);
+    // }
+
     template <typename IdxSeq, typename T>
-        // requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : (shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value)
+        requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value))
     decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
         return traits::access_by_seq<T, IdxSeq>::get(p);
@@ -69,7 +76,7 @@ namespace cpie::mpl
     }
 
     template <typename IdxSeq, typename T>
-        // requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : (shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value)
+        requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value))
     void set(T &p, const value_type_t<T> &v)
     {
         traits::access_by_seq<T, IdxSeq>::set(p, v);

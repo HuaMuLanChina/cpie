@@ -204,16 +204,14 @@ void test_slice()
         using slc0221 = shape_slc::lrangeN<0, 2, 2, 1>;
         using slices = shape_slc::lranges<slc131, shape_slc::lrange0, slc0221>;
         using slice_shape224 = shape_slc::slice_shape_t<testShape, slices>;
-        std::cout << type_name<slice_shape224> << std::endl;
 
         auto sview = v_slice<slices>(s423);
         using sslices = shape_slc::lranges<shape_slc::lrange0, shape_slc::lrange1<0>, shape_slc::lrange2<1, 3>>;
         auto ss_view = v_slice<sslices>(sview);
         auto css_view = x_slice<sslices>(sview);
         {
-            using slectI = shape_idx::shape<0, 1, 0>;
+            using slectI = shape_idx::shape<1, 0, 1>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, slices, slectI>;
-            std::cout << type_name<slectI> << type_name<dimension_t<decltype(sview)>> << type_name<mapI> << type_name<dimension_t<decltype(s423)>> << std::endl;
             assert((get<slectI>(sview)) == (get<mapI>(s423)));
             auto to_v = v_slice<slices>(s423);
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));

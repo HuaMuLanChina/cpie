@@ -443,8 +443,6 @@ void test_tensor()
             assert((traits::access<float, 0>::get(5)) == 5);
             assert((traits::access<float, 1>::get(5)) == 5);
             assert((get<0>(5)) == 5);
-            assert((get<shape_idx::shape<4, 8>>(5)) == 5);
-            assert((get<shape_idx::shape<4, 8, 9>>(5)) == 5);
 
             // shape<1> scalar
             using T1 = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<1>>;
