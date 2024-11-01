@@ -16,6 +16,8 @@ namespace cpie::mpl::math::linalg
     */
     struct inf;
 
+    struct fro;
+
     template <int _Ord>
     using ord = std::integral_constant<int, _Ord>;
 }

@@ -18,7 +18,6 @@ void test_math_alg_norm()
     using namespace math::linalg;
     {
         auto x = norm<ord<2>>(test0);
-        // repr(x);
     }
 
     {
@@ -26,7 +25,12 @@ void test_math_alg_norm()
         // repr(d);
         auto d33 = x_reshape<3, 3>(d);
         // repr(d33);
-        auto x = norm<ord<2>>(d33);
-        assert(x == 7);
+        {
+            auto x = norm<ord<2>>(d);
+        }
+        {
+            auto x = norm<fro>(d33);
+            assert(x == 7);
+        }
     }
 }

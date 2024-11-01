@@ -3,3 +3,5 @@
 
 move tensor/views/expressions out of mpl??
 constrain on get/set
+struct AIXS?
+struct NONE?
