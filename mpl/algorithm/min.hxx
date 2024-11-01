@@ -16,20 +16,20 @@ namespace cpie::mpl::alg
 
     //---------------------------------------------------------------------------------------------
 
-    template <size_t axis, bool keepdims = false, typename T>
+    template <t_axis AXIS, bool keepdims = false, typename T>
     _NODISCARD inline constexpr auto min(const T &v);
 
-    template <size_t axis, bool keepdims = false, typename T, typename I>
+    template <t_axis AXIS, bool keepdims = false, typename T, typename I>
     _NODISCARD inline constexpr auto min(const T &v, const I &initial = I{});
 
     //---------------------------------------------------------------------------------------------
 
-    template <size_t axis, bool keepdims = false, typename T, typename Result>
-        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+    template <t_axis AXIS, bool keepdims = false, typename T, typename Result>
+        requires(std::is_same_v<accumulate_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
     inline constexpr void Min(const T &v, Result &r);
 
-    template <size_t axis, bool keepdims = false, typename T, typename Result, typename I>
-        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+    template <t_axis AXIS, bool keepdims = false, typename T, typename Result, typename I>
+        requires(std::is_same_v<accumulate_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
     inline constexpr void Min(const T &v, Result &r, const I &initial);
 
     //---------------------------------------------------------------------------------------------
@@ -44,23 +44,23 @@ namespace cpie::mpl::alg
 
     //---------------------------------------------------------------------------------------------
 
-    template <size_t axis, bool keepdims = false, typename T, concepts::PieMask Tmask>
+    template <t_axis AXIS, bool keepdims = false, typename T, concepts::PieMask Tmask>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto min_m(const T &v, const Tmask &mask);
 
-    template <size_t axis, bool keepdims = false, typename T, concepts::PieMask Tmask, typename I>
+    template <t_axis AXIS, bool keepdims = false, typename T, concepts::PieMask Tmask, typename I>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto min_m(const T &v, const Tmask &mask, const I &initial);
 
     //---------------------------------------------------------------------------------------------
 
-    template <size_t axis, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask>
-        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
+    template <t_axis AXIS, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask>
+        requires(std::is_same_v<accumulate_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Min_m(const T &v, Result &r, const Tmask &mask);
 
-    template <size_t axis, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask, typename I>
-        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>> &&
+    template <t_axis AXIS, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask, typename I>
+        requires(std::is_same_v<accumulate_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Min_m(const T &v, Result &r, const Tmask &mask, const I &initial);
 } // namespace cpie::mpl::alg

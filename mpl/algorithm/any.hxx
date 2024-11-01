@@ -11,21 +11,21 @@ namespace cpie::mpl::alg
     template <typename T>
     _NODISCARD inline constexpr bool any(const T &v);
 
-    template <size_t axis, bool keepdims = false, typename T>
+    template <t_axis AXIS, bool keepdims = false, typename T>
     _NODISCARD inline constexpr auto any(const T &v);
 
-    template <size_t axis, bool keepdims = false, typename T, typename Result>
-        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+    template <t_axis AXIS, bool keepdims = false, typename T, typename Result>
+        requires(std::is_same_v<accumulate_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
     inline constexpr void Any(const T &v, Result &r);
 
     template <typename T, concepts::PieMask Tmask>
     _NODISCARD inline constexpr auto any_m(const T &v, const Tmask &mask);
 
-    template <size_t axis, bool keepdims = false, typename T, concepts::PieMask Tmask>
+    template <t_axis AXIS, bool keepdims = false, typename T, concepts::PieMask Tmask>
     _NODISCARD inline constexpr auto any_m(const T &v, const Tmask &mask);
 
-    template <size_t axis, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask>
-        requires(std::is_same_v<accumulate_result_shape_t<T, axis, keepdims>, dimension_t<Result>>)
+    template <t_axis AXIS, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask>
+        requires(std::is_same_v<accumulate_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
     inline constexpr void Any_m(const T &v, Result &r, const Tmask &mask);
 } // namespace cpie::mpl::alg
 

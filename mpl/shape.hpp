@@ -60,6 +60,9 @@ namespace cpie
                 template <t_dimension... _Tindices>
                 struct is_empty_indicesT;
 
+                template <typename _Tshape, t_axis AXIS>
+                struct axisT;
+
                 template <concepts::PieShape _Tshape>
                 // shape<> decay_t to shape<1> is not allowed
                 struct decayT;
@@ -126,6 +129,9 @@ namespace cpie
             template <t_dimension... _Tindices>
                 requires(!details::is_empty_indicesT<_Tindices...>::value)
             using select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
+
+            template <concepts::PieShape _Tshape, t_axis AXIS>
+            inline constexpr int axis_v = details::axisT<_Tshape, AXIS>::value;
 
             template <t_dimension... _Tindices>
             inline constexpr bool is_empty_indices = details::is_empty_indicesT<_Tindices...>::value;

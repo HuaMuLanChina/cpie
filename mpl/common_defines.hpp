@@ -29,6 +29,7 @@ namespace cpie
     {
         using t_dimension = size_t;
         using t_axis = int;
+        using t_real_axis = size_t;
     } // namespace mpl
 } // namespace cpie
 

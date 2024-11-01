@@ -92,6 +92,12 @@ void test_shape()
 
                 using shp = shape<shape0, shape1, shape2>;
                 using sel = shape<sel0, sel1, sel2>;
+                static_assert((axis_v<shp, -3> == 0));
+                static_assert((axis_v<shp, -2> == 1));
+                static_assert((axis_v<shp, -1> == 2));
+                static_assert((axis_v<shp, 0> == 0));
+                static_assert((axis_v<shp, 1> == 1));
+                static_assert((axis_v<shp, 2> == 2));
                 static_assert(details::prodT<shp>::value == prod_value);
                 static_assert(prod_v<shp> == prod_value);
                 static_assert(prod_v<shape<6>> == 6);
