@@ -14,11 +14,10 @@ namespace cpie::mpl
 
             constexpr explicit arange() {}
 
-            /// @brief Get a coordinate
-            /// @tparam K coordinate to get
-            /// @return the coordinate
-            template <t_dimension K>
-            constexpr value_type get() const
+            /// @brief Set use a flattened linear address K
+            /// @tparam K  to get
+            /// @return the data at K
+            CPIE_EXP_TENSOR_K_GET_DECLARE
             {
                 return value_type(K) * _Step + _From;
             }

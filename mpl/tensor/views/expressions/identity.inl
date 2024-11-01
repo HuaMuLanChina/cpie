@@ -17,11 +17,10 @@ namespace cpie::mpl
             {
             }
 
-            /// @brief Get a coordinate
-            /// @tparam K coordinate to get
-            /// @return the coordinate
-            template <t_dimension K>
-            constexpr value_type get() const
+            /// @brief Set use a flattened linear address K
+            /// @tparam K  to get
+            /// @return the data at K
+            CPIE_EXP_TENSOR_K_GET_DECLARE
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using back2 = shape_idx::nback_t<sel, 2>;
@@ -31,12 +30,10 @@ namespace cpie::mpl
                     return 0;
             }
 
-            /// @brief Get a coordinate
-            /// @tparam K coordinate to get
-            /// @return the coordinate
-            template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            constexpr value_type get() const
+            /// @brief Use indices K to select data
+            /// @tparam K indices
+            /// @return the data at K
+            CPIE_EXP_TENSOR_KS_GET_DECLARE
             {
                 using sel = shape_idx::select<K...>;
                 using back2 = shape_idx::nback_t<sel, 2>;

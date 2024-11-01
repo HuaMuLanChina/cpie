@@ -36,8 +36,7 @@ namespace cpie
                 /// @brief Get a coordinate
                 /// @tparam K coordinate to get
                 /// @return the coordinate
-                template <t_dimension K>
-                constexpr decltype(auto) get() const
+                CPIE_VIEW_TENSOR_K_GET_DECLARE
                 {
                     // shape_idx::map_linear_2_select_t<shape, K> linear index K to select index shape(idx_sequence) within shape
                     // map_slice_i_2_base_i_t transform to original select index shape(idx_sequence) within _base_shape;
@@ -47,26 +46,21 @@ namespace cpie
                 /// @brief Get a coordinate
                 /// @tparam K coordinate to get
                 /// @return the coordinate
-                template <t_dimension... K>
-                    requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                constexpr decltype(auto) get() const
+                CPIE_VIEW_TENSOR_KS_GET_DECLARE
                 {
                     return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
                 }
 
                 /// @brief Set a coordinate
                 /// @tparam K coordinate to set
-                template <t_dimension K>
-                void set(const value_type &v)
+                CPIE_VIEW_TENSOR_K_SET_DECLARE
                 {
                     cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value, v);
                 }
 
                 /// @brief Set a coordinate
                 /// @tparam K coordinate to set
-                template <t_dimension... K>
-                    requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-                void set(const value_type &v)
+                CPIE_VIEW_TENSOR_KS_SET_DECLARE
                 {
                     cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value, v);
                 }

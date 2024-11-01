@@ -43,8 +43,7 @@ namespace cpie
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
             /// @return the data at K
-            template <t_dimension K>
-                requires((shape_idx::prod_v<shape>) > K)
+            CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE
             constexpr Data_Type const &get() const
             {
                 return _value[K];
@@ -53,8 +52,7 @@ namespace cpie
             /// @brief Use indices K to select data
             /// @tparam K indices
             /// @return the data at K
-            template <t_dimension... K>
-                requires(concepts::PieSelect<shape_idx::select<K...>,shape> && (sizeof...(K) > 1))
+            CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE
             constexpr Data_Type const &get() const
             {
                 return _value[shape_idx::map_indices_2_linear_v<shape, K...>];
@@ -62,8 +60,7 @@ namespace cpie
 
             /// @brief Set use a flattened linear address K
             /// @tparam K linear address
-            template <t_dimension K>
-                requires((shape_idx::prod_v<shape>) > K)
+            CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE
             void set(const Data_Type &v)
             {
                 _value[K] = v;
@@ -71,8 +68,7 @@ namespace cpie
 
             /// @brief Use indices K to set data
             /// @tparam K indices
-            template <t_dimension... K>
-                requires(concepts::PieSelect<shape_idx::select<K...>,shape> && (sizeof...(K) > 1))
+            CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE
             void set(const Data_Type &v)
             {
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
@@ -86,6 +82,7 @@ namespace cpie
         class Tensor<Data_Type, shape_idx::shape<Dim...>, Order>
         {
         public:
+            using value_type = Data_Type;
             using shape = shape_idx::shape<Dim...>;
 
             constexpr explicit Tensor(const Tensor &v) = delete;
@@ -97,8 +94,7 @@ namespace cpie
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
             /// @return the data at K
-            template <t_dimension K>
-                requires((shape_idx::prod_v<shape>) > K)
+            CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE
             constexpr Data_Type const &get() const
             {
                 return _value[K];
@@ -107,8 +103,7 @@ namespace cpie
             /// @brief Use indices K to select data
             /// @tparam K indices
             /// @return the data at K
-            template <t_dimension... K>
-                requires(concepts::PieSelect<shape_idx::select<K...>,shape> && (sizeof...(K) > 1))
+            CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE
             constexpr Data_Type const &get() const
             {
                 return _value[shape_idx::map_indices_2_linear_v<shape, K...>];
@@ -116,8 +111,7 @@ namespace cpie
 
             /// @brief Set use a flattened linear address K
             /// @tparam K linear address
-            template <t_dimension K>
-                requires((shape_idx::prod_v<shape>) > K)
+            CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE
             void set(const Data_Type &v)
             {
                 _value[K] = v;
@@ -125,8 +119,7 @@ namespace cpie
 
             /// @brief Use indices K to set data
             /// @tparam K indices
-            template <t_dimension... K>
-                requires(concepts::PieSelect<shape_idx::select<K...>,shape> && (sizeof...(K) > 1))
+            CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE
             void set(const Data_Type &v)
             {
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;

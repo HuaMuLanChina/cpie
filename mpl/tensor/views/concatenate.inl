@@ -33,8 +33,7 @@ namespace cpie::mpl
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
             /// @return the data at K
-            template <t_dimension K>
-            constexpr decltype(auto) get() const
+            CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
@@ -46,9 +45,7 @@ namespace cpie::mpl
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
             /// @return the data at K
-            template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            constexpr decltype(auto) get() const
+            CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
                 using sel = shape_idx::select<K...>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
@@ -59,8 +56,7 @@ namespace cpie::mpl
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
-            template <t_dimension K>
-            void set(const value_type &v)
+            CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
@@ -71,9 +67,7 @@ namespace cpie::mpl
 
             /// @brief Use indices K to select data
             /// @tparam K indices
-            template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            void set(const value_type &v)
+            CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
                 using sel = shape_idx::select<K...>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)

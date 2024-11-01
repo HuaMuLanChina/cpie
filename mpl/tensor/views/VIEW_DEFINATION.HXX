@@ -2,25 +2,23 @@
 #define CPIE_MPL_TENSOR_VIEWS_VIEW_MACROS_HPP
 
 #include "mpl/MACRO.HXX"
+#include "mpl/tensor/TENSOR_DECLARE.HXX"
 
 #pragma region views defination codes macros
 /*-----------------VIEWS DEFINATION TEMPLATE MACROS-----------------*/
-#define CPIE_K_GET_REQUIRES
-#define CPIE_KS_GET_REQUIRES
 
 #define CPIE_VIEW_CONST_CLS_GET_K_DEFINE(x) \
-    template <t_dimension K>                \
+    CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE  \
     constexpr value_type get() const        \
     {                                       \
         return x.template get<K>();         \
     }
 
-#define CPIE_VIEW_CONST_CLS_GET_KS_DEFINE(x)                           \
-    template <t_dimension... K>                                        \
-        requires(shape::size() == sizeof...(K)) && (shape::size() > 1) \
-    constexpr value_type get() const                                   \
-    {                                                                  \
-        return x.template get<K...>();                                 \
+#define CPIE_VIEW_CONST_CLS_GET_KS_DEFINE(x) \
+    CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE  \
+    constexpr value_type get() const         \
+    {                                        \
+        return x.template get<K...>();       \
     }
 
 #define CPIE_VIEW_CONST_CLS_GET_DEFINE(x) \

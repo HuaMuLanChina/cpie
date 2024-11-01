@@ -23,16 +23,14 @@ namespace cpie::mpl
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
             /// @return the data at K
-            template <t_dimension K>
-            constexpr decltype(auto) get() const
+            CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
                 return cpie::mpl::get<K>(_value);
             }
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
-            template <t_dimension K>
-            void set(const value_type &v)
+            CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
                 cpie::mpl::set<K>(_value, v);
             }

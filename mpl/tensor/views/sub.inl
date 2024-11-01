@@ -43,8 +43,7 @@ namespace cpie::mpl
             /// @brief Get a coordinate
             /// @tparam K coordinate to get
             /// @return the coordinate
-            template <t_dimension K>
-            constexpr decltype(auto) get() const
+            CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
@@ -54,9 +53,7 @@ namespace cpie::mpl
             /// @brief Get a coordinate
             /// @tparam K coordinate to get
             /// @return the coordinate
-            template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            constexpr decltype(auto) get() const
+            CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
                 using sel = shape_idx::select<K...>;
                 using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
@@ -65,8 +62,7 @@ namespace cpie::mpl
 
             /// @brief Set a coordinate
             /// @tparam K coordinate to set
-            template <t_dimension K>
-            void set(const value_type &v)
+            CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 // using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
@@ -76,9 +72,7 @@ namespace cpie::mpl
 
             /// @brief Set a coordinate
             /// @tparam K coordinate to set
-            template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
-            void set(const value_type &v)
+            CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
                 using sel = shape_idx::select<K...>;
                 using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;

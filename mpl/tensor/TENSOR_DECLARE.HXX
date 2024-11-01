@@ -4,6 +4,37 @@
 #include "mpl/MACRO.HXX"
 
 #pragma region veiws decaration codes macros
+/*-----------------VIEWS GET/SET DECLARATION TEMPLATE MACROS-----------------*/
+#define CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE template <t_dimension K>
+
+#define CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE \
+    template <t_dimension... K>                 \
+        requires(sizeof...(K) > 1)
+
+#define CPIE_VIEW_TENSOR_K_GET_DECLARE     \
+    CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE \
+    constexpr decltype(auto) get() const
+
+#define CPIE_VIEW_TENSOR_KS_GET_DECLARE     \
+    CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE \
+    constexpr decltype(auto) get() const
+
+#define CPIE_VIEW_TENSOR_K_SET_DECLARE     \
+    CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE \
+    void set(const value_type &v)
+
+#define CPIE_VIEW_TENSOR_KS_SET_DECLARE     \
+    CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE \
+    void set(const value_type &v)
+
+#define CPIE_EXP_TENSOR_K_GET_DECLARE      \
+    CPIE_TENSOR_K_GET_SET_TEMPLATE_DECLARE \
+    constexpr value_type get() const
+
+#define CPIE_EXP_TENSOR_KS_GET_DECLARE      \
+    CPIE_TENSOR_KS_GET_SET_TEMPLATE_DECLARE \
+    constexpr value_type get() const
+
 /*-----------------VIEWS DECLARATION TEMPLATE MACROS-----------------*/
 #define CPIE_VIEW_TRAITS_DECLARE_X0(X, DEC_CLS, DEC_TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS>                                   \
