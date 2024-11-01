@@ -48,7 +48,6 @@ int main(int argc, char *arg[])
     test_max();
     test_min();
     test_flatten();
-    test_concatenate();
     test_view_sub();
     test_exp_identity();
     test_exp_arange();
@@ -60,5 +59,6 @@ int main(int argc, char *arg[])
     test_accumulate();
     test_math_alg_norm();
     test_shape();
+    test_concatenate();
     test_compiler_macro();
 }

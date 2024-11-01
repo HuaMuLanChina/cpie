@@ -16,7 +16,7 @@ namespace cpie::mpl
 
         } // namespace details
 
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_real_axis _AXIS>
         class concatenate
         {
         private:
@@ -87,7 +87,7 @@ namespace cpie::mpl
             _TensorLike1 &_value1;
         };
 
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_real_axis _AXIS>
         class const_concatenate
         {
         private:
@@ -108,16 +108,16 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <size_t _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
     constexpr auto v_concat(_TensorLike0 &v0, _TensorLike1 &v1)
     {
-        return views::concatenate<_TensorLike0, _TensorLike1, _AXIS>(v0, v1);
+        return views::concatenate<_TensorLike0, _TensorLike1, shape_idx::axis_v<dimension_t<_TensorLike0>, _AXIS>>(v0, v1);
     }
 
-    template <size_t _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
     constexpr auto cv_concat(const _TensorLike0 &v0, const _TensorLike1 &v1)
     {
-        return views::const_concatenate<_TensorLike0, _TensorLike1, _AXIS>(v0, v1);
+        return views::const_concatenate<_TensorLike0, _TensorLike1, shape_idx::axis_v<dimension_t<_TensorLike0>, _AXIS>>(v0, v1);
     }
 
     namespace traits

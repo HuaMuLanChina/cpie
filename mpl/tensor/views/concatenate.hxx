@@ -11,27 +11,27 @@ namespace cpie::mpl
     {
         namespace details
         {
-            template <typename _T0, typename _T1, size_t _AXIS>
+            template <typename _T0, typename _T1, t_real_axis _AXIS>
             struct concatenate_result_shapeT;
         } // namespace details
 
-        template <concepts::PieTensorLike _T0, concepts::PieTensorLike _T1, size_t _AXIS>
+        template <concepts::PieTensorLike _T0, concepts::PieTensorLike _T1, t_axis _AXIS>
             requires(dimension_t<_T0>::size() == dimension_t<_T1>::size() &&
-                     shape_idx::equal_v<shape_idx::remove_nth_t<dimension_t<_T0>, _AXIS>, shape_idx::remove_nth_t<dimension_t<_T1>, _AXIS>>)
-        using concatenate_result_shape_t = details::concatenate_result_shapeT<_T0, _T1, _AXIS>::type;
+                     shape_idx::equal_v<shape_idx::remove_nth_t<dimension_t<_T0>, shape_idx::axis_v<dimension_t<_T0>, _AXIS>>, shape_idx::remove_nth_t<dimension_t<_T1>, shape_idx::axis_v<dimension_t<_T0>, _AXIS>>>)
+        using concatenate_result_shape_t = details::concatenate_result_shapeT<_T0, _T1, shape_idx::axis_v<dimension_t<_T0>, _AXIS>>::type;
 
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_real_axis _AXIS>
         class concatenate;
 
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, size_t _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_real_axis _AXIS>
         class const_concatenate;
-        
+
     } // namespace views
 
-    template <size_t _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
     constexpr auto v_concat(_TensorLike0 &, _TensorLike1 &);
 
-    template <size_t _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
     constexpr auto cv_concat(const _TensorLike0 &, const _TensorLike1 &);
 
     namespace traits
