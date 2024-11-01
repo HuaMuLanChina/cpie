@@ -121,9 +121,8 @@ void test_exp_arange()
     {
         std::cout << "x_arange<double, 0., 0.59, 0.1>" << std::endl;
         auto x = x_arange<double, 0., 0.59, 0.1>();
-        // repr(x);
         static_assert(std::is_same_v<dimension_t<decltype(x)>, shape_idx::shape<6>>);
-        utls::for_range_i<7>(
+        utls::for_range_i<6>(
             [&](auto i)
             {
                 assert(get<i>(x) == i * 0.1);

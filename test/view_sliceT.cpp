@@ -213,6 +213,7 @@ void test_slice()
         {
             using slectI = shape_idx::shape<0, 1, 0>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, slices, slectI>;
+            std::cout << type_name<slectI> << type_name<dimension_t<decltype(sview)>> << type_name<mapI> << type_name<dimension_t<decltype(s423)>> << std::endl;
             assert((get<slectI>(sview)) == (get<mapI>(s423)));
             auto to_v = v_slice<slices>(s423);
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));

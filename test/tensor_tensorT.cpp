@@ -442,7 +442,7 @@ void test_tensor()
             // numeric_scalar_value
             assert((traits::access<float, 0>::get(5)) == 5);
             assert((traits::access<float, 1>::get(5)) == 5);
-            assert((get<2>(5)) == 5);
+            assert((get<0>(5)) == 5);
             assert((get<shape_idx::shape<4, 8>>(5)) == 5);
             assert((get<shape_idx::shape<4, 8, 9>>(5)) == 5);
 

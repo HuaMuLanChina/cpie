@@ -33,7 +33,6 @@ int main(int argc, char *arg[])
 {
     test_Idx();
     test_matrix();
-    test_slice();
     test_point();
     test_for_shape_i();
     test_vec();
@@ -50,7 +49,6 @@ int main(int argc, char *arg[])
     test_flatten();
     test_view_sub();
     test_exp_identity();
-    test_exp_arange();
     test_exp_binary();
     test_to_tensor();
     test_shape_view();
@@ -60,5 +58,7 @@ int main(int argc, char *arg[])
     test_math_alg_norm();
     test_shape();
     test_concatenate();
+    test_exp_arange();
+    test_slice();
     test_compiler_macro();
 }

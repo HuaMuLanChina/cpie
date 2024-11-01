@@ -54,7 +54,7 @@ namespace cpie
             /// @tparam K indices
             /// @return the data at K
             template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1) && (sizeof...(K) > 1)
+                requires(concepts::PieSelect<shape_idx::select<K...>,shape> && (sizeof...(K) > 1))
             constexpr Data_Type const &get() const
             {
                 return _value[shape_idx::map_indices_2_linear_v<shape, K...>];
@@ -63,7 +63,7 @@ namespace cpie
             /// @brief Set use a flattened linear address K
             /// @tparam K linear address
             template <t_dimension K>
-            // requires dimension_requires::gt_than<Dim, k>::value
+                requires((shape_idx::prod_v<shape>) > K)
             void set(const Data_Type &v)
             {
                 _value[K] = v;
@@ -72,7 +72,7 @@ namespace cpie
             /// @brief Use indices K to set data
             /// @tparam K indices
             template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
+                requires(concepts::PieSelect<shape_idx::select<K...>,shape> && (sizeof...(K) > 1))
             void set(const Data_Type &v)
             {
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;
@@ -108,7 +108,7 @@ namespace cpie
             /// @tparam K indices
             /// @return the data at K
             template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1) && (sizeof...(K) > 1)
+                requires(concepts::PieSelect<shape_idx::select<K...>,shape> && (sizeof...(K) > 1))
             constexpr Data_Type const &get() const
             {
                 return _value[shape_idx::map_indices_2_linear_v<shape, K...>];
@@ -117,7 +117,7 @@ namespace cpie
             /// @brief Set use a flattened linear address K
             /// @tparam K linear address
             template <t_dimension K>
-            // requires dimension_requires::gt_than<Dim, k>::value
+                requires((shape_idx::prod_v<shape>) > K)
             void set(const Data_Type &v)
             {
                 _value[K] = v;
@@ -126,7 +126,7 @@ namespace cpie
             /// @brief Use indices K to set data
             /// @tparam K indices
             template <t_dimension... K>
-                requires(shape::size() == sizeof...(K)) && (shape::size() > 1)
+                requires(concepts::PieSelect<shape_idx::select<K...>,shape> && (sizeof...(K) > 1))
             void set(const Data_Type &v)
             {
                 _value[shape_idx::map_indices_2_linear_v<shape, K...>] = v;

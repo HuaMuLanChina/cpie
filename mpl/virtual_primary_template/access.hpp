@@ -4,6 +4,8 @@
 #include <utility>
 #include "value_type.hpp"
 #include "mpl/common_defines.hpp"
+#include "mpl/shape.hpp"
+#include "dimension.hpp"
 
 namespace cpie::mpl
 {
@@ -31,27 +33,43 @@ namespace cpie::mpl
 
     }
 
+    template <t_dimension K, typename T>
+        requires((shape_idx::prod_v<dimension_t<T>>) > K)
+    decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    {
+        return traits::access<T, K>::get(p);
+    }
+
     template <t_dimension... K, typename T>
-    // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
-    decltype(auto) constexpr get(const T &p)
+        requires(concepts::PieSelect<shape_idx::select<K...>, dimension_t<T>> && (sizeof...(K) > 1))
+    decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
         return traits::access<T, K...>::get(p);
     }
 
     template <typename IdxSeq, typename T>
-    // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
-    decltype(auto) constexpr get(const T &p)
+        // requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : (shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value)
+    decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
         return traits::access_by_seq<T, IdxSeq>::get(p);
     }
 
+    template <t_dimension K, typename T>
+        requires((shape_idx::prod_v<dimension_t<T>>) > K)
+    void set(T &p, const value_type_t<T> &v)
+    {
+        traits::access<T, K>::set(p, v);
+    }
+
     template <t_dimension... K, typename T>
+        requires(concepts::PieSelect<shape_idx::select<K...>, dimension_t<T>> && (sizeof...(K) > 1))
     void set(T &p, const value_type_t<T> &v)
     {
         traits::access<T, K...>::set(p, v);
     }
 
     template <typename IdxSeq, typename T>
+        // requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : (shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value)
     void set(T &p, const value_type_t<T> &v)
     {
         traits::access_by_seq<T, IdxSeq>::set(p, v);

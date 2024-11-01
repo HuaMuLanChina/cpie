@@ -5,6 +5,8 @@
 
 #pragma region views defination codes macros
 /*-----------------VIEWS DEFINATION TEMPLATE MACROS-----------------*/
+#define CPIE_K_GET_REQUIRES
+#define CPIE_KS_GET_REQUIRES
 
 #define CPIE_VIEW_CONST_CLS_GET_K_DEFINE(x) \
     template <t_dimension K>                \

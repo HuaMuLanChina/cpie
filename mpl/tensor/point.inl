@@ -1,7 +1,6 @@
 #include <initializer_list>
 #include <algorithm>
 #include "mpl/utls/to_string.hpp"
-#include "mpl/idx.hpp"
 
 namespace cpie::mpl
 {
@@ -25,28 +24,28 @@ namespace cpie::mpl
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::equal<D, 1>::value
+            requires (D==1)
         constexpr explicit point(const Data_Type &x)
             : _value{x}
         {
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::equal<D, 2>::value
+            requires (D==2)
         constexpr explicit point(const Data_Type &x, const Data_Type &y)
             : _value{x, y}
         {
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::equal<D, 3>::value
+            requires (D==3)
         constexpr explicit point(const Data_Type &x, const Data_Type &y, const Data_Type &z)
             : _value{x, y, z}
         {
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::equal<D, 4>::value
+            requires (D==4)
         constexpr explicit point(const Data_Type &x, const Data_Type &y, const Data_Type &z, const Data_Type &w)
             : _value{x, y, z, w}
         {
@@ -56,7 +55,7 @@ namespace cpie::mpl
         /// @tparam K coordinate to get
         /// @return the coordinate
         template <t_dimension K>
-            requires idx::details::gt_than<Dimension, K>::value
+            requires (Dimension>K)
         constexpr Data_Type const &get() const
         {
             return _value[K];
@@ -65,7 +64,7 @@ namespace cpie::mpl
         /// @brief Set a coordinate
         /// @tparam K coordinate to set
         template <t_dimension K>
-            requires idx::details::gt_than<Dimension, K>::value
+            requires (Dimension>K)
         void set(const Data_Type &v)
         {
             _value[K] = v;
@@ -82,42 +81,42 @@ namespace cpie::mpl
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::gteq_than<D, 2>::value
+            requires (D>=2)
         Data_Type const &y() const
         {
             return _value[1];
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::gteq_than<D, 2>::value
+            requires (D>=2)
         void y(const Data_Type &v)
         {
             _value[1] = v;
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::gteq_than<D, 3>::value
+            requires (D>=3)
         Data_Type const &z() const
         {
             return _value[2];
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::gteq_than<D, 3>::value
+            requires (D>=3)
         void z(const Data_Type &v)
         {
             _value[2] = v;
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::gteq_than<D, 4>::value
+            requires (D>=4)
         Data_Type const &w() const
         {
             return _value[3];
         }
 
         template <t_dimension D = Dimension>
-            requires idx::details::gteq_than<D, 4>::value
+            requires (D>=4)
         void w(const Data_Type &v)
         {
             _value[3] = v;
