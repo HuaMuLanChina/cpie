@@ -123,6 +123,111 @@ void test_slice()
 
         using s10 = lranges<lrange2<1, 4>, lrange0, lrange0>;
         static_assert(is_contiguous<s10>::value);
+
+        using s11 = lranges<lidx1<1>, lrange0, lrange0>;
+        static_assert(is_contiguous<s11>::value);
+    }
+
+    {
+        /*(4,2,3)  slices  (1,1)
+            +++     +++
+            +++     +++
+
+            +++     +++
+            +++     +++
+
+            +++     +--     +--
+            +++     +--     +-!   ! is at (2,1,2)
+
+            +++     +++
+            +++     +++
+        */
+        using namespace shape_slc;
+        using shape = shape_idx::shape<4, 2, 3>;
+        using slices = lranges<lidx1<2>,lrange0,lrange2<1,3>>;
+        using result_shape = slice_shape_t<shape,slices>;
+        static_assert(std::is_same_v<result_shape,shape_idx::shape<2,2>>);
+        using slice_select = shape_idx::select<1,1>;
+        using map_sel = map_slice_i_2_base_i_t<shape,slices,slice_select>;
+        using test_map_sel = shape_idx::select<2,1,2>;
+        static_assert(std::is_same_v<map_sel,test_map_sel>);
+    }
+
+    {
+        /* (4,2,3)  slices  (1)
+            +++     +++
+            +++     +++
+
+            +++     +++
+            +++     +++
+
+            +++     +--     +-!
+            +++     +++             ! is at (2,0,2)
+
+            +++     +++
+            +++     +++
+        */
+
+        using namespace shape_slc;
+        using shape = shape_idx::shape<4, 2, 3>;
+        using slices = lranges<lidx1<2>,lidx1<0>,lrange2<1,3>>;
+        using result_shape = slice_shape_t<shape,slices>;
+        static_assert(std::is_same_v<result_shape,shape_idx::shape<2>>);
+        using slice_select = shape_idx::select<1>;
+        using map_sel = map_slice_i_2_base_i_t<shape,slices,slice_select>;
+        using test_map_sel = shape_idx::select<2,0,2>;
+        static_assert(std::is_same_v<map_sel,test_map_sel>);
+    }
+
+    {
+        /* (4,2,3)  slices  (1,0)
+            +++     +--
+            +++     +++
+
+            +++     +--     +!-
+            +++     +++
+
+            +++     +--     
+            +++     +++             ! is at (1,0,1)
+
+            +++     +--
+            +++     +++
+        */
+        using namespace shape_slc;
+        using shape = shape_idx::shape<4, 2, 3>;
+        using slices = lranges<lrange0,lidx1<0>,lrange2<1,3>>;
+        using result_shape = slice_shape_t<shape,slices>;
+        static_assert(std::is_same_v<result_shape,shape_idx::shape<4,2>>);
+        using slice_select = shape_idx::select<1,0>;
+        using map_sel = map_slice_i_2_base_i_t<shape,slices,slice_select>;
+        using test_map_sel = shape_idx::select<1,0,1>;
+        static_assert(std::is_same_v<map_sel,test_map_sel>);
+    }
+
+    {
+        /* (4,2,3)  slices  (0)
+            +++     +++
+            +++     +++
+
+            +++     +++     
+            +++     +++
+
+            +++     +-+     +!+    
+            +++     +++             ! is at (2,0,1)
+
+            +++     +++
+            +++     +++
+        */
+
+        using namespace shape_slc;
+        using shape = shape_idx::shape<4, 2, 3>;
+        using slices = lranges<lidx1<2>,lidx1<0>,lidx1<1>>;
+        using result_shape = slice_shape_t<shape,slices>;
+        static_assert(std::is_same_v<result_shape,idx_seq::idx_sequence<t_dimension,1>>);
+        using slice_select = shape_idx::select<0>;
+        using map_sel = map_slice_i_2_base_i_t<shape,slices,slice_select>;
+        using test_map_sel = shape_idx::select<2,0,1>;
+        static_assert(std::is_same_v<map_sel,test_map_sel>);
     }
     // v_slice view
     {

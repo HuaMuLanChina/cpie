@@ -67,7 +67,7 @@ namespace cpie::mpl
                 \tparam axis
                 */
                 template <typename Tshape, typename Tslices, typename Tselect, size_t axis = Tshape::size() - 1>
-                struct map_shape_2_sliceT;
+                struct map_slice_select_2_base_selectT;
             } // namespace details
 
             template <typename _Tsliceslist>
@@ -86,11 +86,11 @@ namespace cpie::mpl
             \tparam Tslices
             \tparam Tselect
             */
-            template <typename Tshape, typename Tslices, typename Tselect>
-            using map_slice_i_2_base_i_t = typename details::map_shape_2_sliceT<Tshape, Tslices, Tselect>::type;
+            template <typename Tbase_shape, typename Tslices, typename Tselect>
+            using map_slice_i_2_base_i_t = typename details::map_slice_select_2_base_selectT<Tbase_shape, Tslices, Tselect>::type;
 
             /*!
-            \brief slice From:To:Step
+            \brief array[From:To:Step,0:2] result shape (N,2) ,N = (_To - _From - 1) / _Step + 1
             \details slicing
             \tparam From >0
             \tparam To >0
@@ -100,7 +100,7 @@ namespace cpie::mpl
             using lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, Step>>;
 
             /*!
-            \brief slice From:To:1
+            \brief array[From:To:1,0:2] result shape (N,2) ,N = (_To - _From)
             \details slicing
             \tparam From
             \tparam To
@@ -109,17 +109,30 @@ namespace cpie::mpl
             using lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, 1>>;
 
             /*!
-            \brief slice From:From+1:1  only select index From within the aix;
+            \brief array[From,0:2] result shape (2)
             \details slicing
+            \tparam From
+            */
+            template <t_dimension From>
+            using lidx1 = details::sliceT<std::integral_constant<t_dimension, From>, void, void>;
+
+            /*!
+            \brief array[From:From+1:1,0:2] result shape (1,2)
+            \details no slicing
             \tparam From
             */
             template <t_dimension From>
             using lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_dimension, 1>>;
 
+            /*!
+            \brief array[:,0:2] result shape (N,2) N=array.shape()[0]
+            \details no slicing
+            \tparam From
+            */
             using lrange0 = details::slice_defaultT;
 
             /*!
-            \brief indexing [[idx0,idx1,idx2...]] select the indexed dim within the aix;
+            \brief array[[idx0,idx1,idx2],0:2] result shape (3,2);
             \details slicing
             \tparam From
             \tparam To

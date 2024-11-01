@@ -31,6 +31,16 @@ namespace cpie
                         }
                     };
 
+                    template <t_dimension _From>
+                    struct sliceT<std::integral_constant<t_dimension, _From>, void, void>
+                    {
+                        static constexpr bool is_contiguous = true;
+                        _NODISCARD static constexpr size_t size() noexcept
+                        {
+                            return 1;
+                        }
+                    };
+
                     template <t_dimension... _Indices>
                     struct sliceT<idx_seq::idx_sequence<t_dimension, _Indices...>, void, void>
                     {
@@ -136,11 +146,21 @@ namespace cpie
                     {
                     };
 
-                    template <t_dimension _Tshape_head, t_dimension... _Tshape_tails, typename _Tslice_head, typename... _Tslice_tails>
-                    struct slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_head, _Tshape_tails...>, type_list::typelist<_Tslice_head, _Tslice_tails...>>
+                    template <typename Tshape, typename _Tslice_head, typename... _Tslice_tails>
+                    struct slice_shapeT<Tshape, type_list::typelist<_Tslice_head, _Tslice_tails...>>
                     {
-                        using _recursive = typename slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_tails...>, type_list::typelist<_Tslice_tails...>>::type;
+                        using _recursive = typename slice_shapeT<idx_seq::pop_front_t<Tshape>, type_list::typelist<_Tslice_tails...>>::type;
                         using type = shape_idx::push_front_t<_recursive, _Tslice_head::size()>;
+                    };
+
+                    /*!
+                    \brief specialize for sliceT<std::integral_constant<t_dimension, _From>, void, void>
+                    */
+                    template <typename Tshape, t_dimension _From, typename... _Tslice_tails>
+                    struct slice_shapeT<Tshape, type_list::typelist<sliceT<std::integral_constant<t_dimension, _From>, void, void>, _Tslice_tails...>>
+                    {
+                        using _type = typename slice_shapeT<idx_seq::pop_front_t<Tshape>, type_list::typelist<_Tslice_tails...>>::type;
+                        using type = std::conditional_t<std::is_same_v<idx_seq::idx_sequence<t_dimension>, _type>, shape_idx::shape<1>, _type>;
                     };
 
                     /*!
@@ -189,13 +209,13 @@ namespace cpie
                     \tparam axis
                     */
                     template <typename Tshape, typename Tslices, typename Tselect, size_t axis>
-                    struct map_shape_2_sliceT;
+                    struct map_slice_select_2_base_selectT;
 
                     template <
                         t_dimension _Tshape_head, t_dimension... _Tshape_tails,
                         t_dimension _From, t_dimension _To, t_dimension _Step, typename... _Tslice_tails,
                         t_dimension _Tslect_head, t_dimension... _Tslect_tails, size_t axis>
-                    struct map_shape_2_sliceT<
+                    struct map_slice_select_2_base_selectT<
                         shape_idx::shape<_Tshape_head, _Tshape_tails...>,
                         type_list::typelist<sliceT<
                                                 std::integral_constant<t_dimension, _From>,
@@ -209,7 +229,7 @@ namespace cpie
                         using _nextshape = shape_idx::shape<_Tshape_tails...>;
                         using _nextslice = type_list::typelist<_Tslice_tails...>;
                         using _nextselect = shape_idx::select<_Tslect_tails...>;
-                        using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
+                        using _back = map_slice_select_2_base_selectT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
                         using type = shape_idx::push_front_t<_back, _Tslect_head * _Step + _From>;
                     };
 
@@ -217,7 +237,7 @@ namespace cpie
                         t_dimension _Tshape_head,
                         t_dimension _From, t_dimension _To, t_dimension _Step,
                         t_dimension _Tslect_head>
-                    struct map_shape_2_sliceT<
+                    struct map_slice_select_2_base_selectT<
                         shape_idx::shape<_Tshape_head>,
                         type_list::typelist<sliceT<
                             std::integral_constant<t_dimension, _From>,
@@ -233,7 +253,7 @@ namespace cpie
                         t_dimension _Tshape_head, t_dimension... _Tshape_tails,
                         typename... _Tslice_tails,
                         t_dimension _Tslect_head, t_dimension... _Tslect_tails, size_t axis>
-                    struct map_shape_2_sliceT<
+                    struct map_slice_select_2_base_selectT<
                         shape_idx::shape<_Tshape_head, _Tshape_tails...>,
                         type_list::typelist<slice_defaultT, _Tslice_tails...>,
                         shape_idx::select<_Tslect_head, _Tslect_tails...>, axis>
@@ -242,14 +262,14 @@ namespace cpie
                         using _nextshape = shape_idx::shape<_Tshape_tails...>;
                         using _nextslice = type_list::typelist<_Tslice_tails...>;
                         using _nextselect = shape_idx::select<_Tslect_tails...>;
-                        using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
+                        using _back = map_slice_select_2_base_selectT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
                         using type = shape_idx::push_front_t<_back, _Tslect_head>;
                     };
 
                     template <
                         t_dimension _Tshape_head,
                         t_dimension _Tslect_head>
-                    struct map_shape_2_sliceT<
+                    struct map_slice_select_2_base_selectT<
                         shape_idx::shape<_Tshape_head>,
                         type_list::typelist<slice_defaultT>,
                         shape_idx::select<_Tslect_head>, 0>
@@ -262,7 +282,7 @@ namespace cpie
                         t_dimension _Tshape_head, t_dimension... _Tshape_tails,
                         t_dimension... _Indices, typename... _Tslice_tails,
                         t_dimension _Tslect_head, t_dimension... _Tslect_tails, size_t axis>
-                    struct map_shape_2_sliceT<
+                    struct map_slice_select_2_base_selectT<
                         shape_idx::shape<_Tshape_head, _Tshape_tails...>,
                         type_list::typelist<sliceT<
                                                 idx_seq::idx_sequence<t_dimension, _Indices...>,
@@ -276,7 +296,7 @@ namespace cpie
                         using _nextshape = shape_idx::shape<_Tshape_tails...>;
                         using _nextslice = type_list::typelist<_Tslice_tails...>;
                         using _nextselect = shape_idx::select<_Tslect_tails...>;
-                        using _back = map_shape_2_sliceT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
+                        using _back = map_slice_select_2_base_selectT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
                         using type = shape_idx::push_front_t<_back, _Off>;
                     };
 
@@ -284,7 +304,7 @@ namespace cpie
                         t_dimension _Tshape_head,
                         t_dimension... _Indices,
                         t_dimension _Tslect_head>
-                    struct map_shape_2_sliceT<
+                    struct map_slice_select_2_base_selectT<
                         shape_idx::shape<_Tshape_head>,
                         type_list::typelist<sliceT<
                             idx_seq::idx_sequence<t_dimension, _Indices...>,
@@ -294,6 +314,33 @@ namespace cpie
                     //_Tshape_head > _Tslect_head
                     {
                         using type = shape_idx::select<idx_seq::nth_t<idx_seq::idx_sequence<t_dimension, _Indices...>, _Tslect_head>::value>;
+                    };
+
+                    template <
+                        typename _Tshape,
+                        t_dimension _From, typename... _Tslice_tails,
+                        typename _Tselect, size_t axis>
+                    struct map_slice_select_2_base_selectT<
+                        _Tshape,
+                        type_list::typelist<sliceT<
+                                                std::integral_constant<t_dimension, _From>, void, void>,
+                                            _Tslice_tails...>,
+                        _Tselect, axis>
+                    {
+                        using _nextshape = shape_idx::pop_front_t<_Tshape>;
+                        using _nextslice = type_list::typelist<_Tslice_tails...>;
+                        using _nextselect = _Tselect;
+                        using _back = map_slice_select_2_base_selectT<_nextshape, _nextslice, _nextselect, axis - 1>::type;
+                        using type = shape_idx::push_front_t<_back, _From>;
+                    };
+
+                    template <typename _Tshape, t_dimension _From, typename _Tselect>
+                    struct map_slice_select_2_base_selectT<
+                        _Tshape,
+                        type_list::typelist<sliceT<std::integral_constant<t_dimension, _From>, void, void>>,
+                        _Tselect, 0>
+                    {
+                        using type = shape_idx::select<_From>;
                     };
                 } // namespace details
             }
