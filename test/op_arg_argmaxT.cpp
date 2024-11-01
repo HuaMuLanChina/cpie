@@ -1,4 +1,4 @@
-#include "alg_argmaxT.hpp"
+#include "op_arg_argmaxT.hpp"
 
 #include <cassert>
 #include "mpl/tensor.hpp"

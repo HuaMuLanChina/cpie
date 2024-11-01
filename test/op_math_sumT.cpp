@@ -1,14 +1,14 @@
-#include "alg_allT.hpp"
+#include "op_math_sumT.hpp"
 #include <cassert>
 #include "mpl/tensor.hpp"
 #include "mpl/functional.hpp"
 #include "malloc.h"
 #include "mpl/utls/for_range_i.hpp"
-#include "mpl/operation/logic/all.hpp"
+#include "mpl/operation/math/sum.hpp"
 
 using namespace cpie::mpl;
 
-namespace allT_test_data
+namespace sumT_test_data
 {
     // static only-in-this-file data for testing
     static const float row_major[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
@@ -92,132 +92,146 @@ namespace allT_test_data
     using T234 = tensor<float, shape_idx::shape<2, 3, 4>>;
     using T324 = tensor<float, shape_idx::shape<3, 2, 4>>;
     using T24 = tensor<float, shape_idx::shape<2, 4>>;
-} // namespace allT_test_data
+} // namespace sumT_test_data
 
-void test_all()
+void test_sum()
 {
-    using namespace allT_test_data;
-    std::cout << "}-----test_all-----{" << std::endl;
-
-    // all
+    using namespace sumT_test_data;
+    
+    std::cout << "}-----test_sum-----{" << std::endl;
+    
     {
-        std::cout << "----all----" << std::endl;
-        auto all = logic::all(bmask);
-        assert(all == false);
+        T2134 t2134(row_major);
+        auto sum = math::sum(t2134);
+        assert(sum == 1476);
     }
 
     {
-        bool t0[4] = {true, true, true, true};
-        auto all0 = logic::all(t0);
-        assert(all0 == true);
+        T2134 t2134(row_major);
+        auto sum = math::sum(t2134, 6);
+        assert(sum == 1476 + 6);
     }
 
+    // accumulate along axis
     {
-        std::cout << "----all,aixs----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        auto Booleans = x_unary(m234, f);
-        auto all = logic::all<1>(Booleans);
-        static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 4>>);
+        T234 t234(row_major);
+        auto sum = math::sum<1>(t234);
+        std::cout << "----sum,axis----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(all) == all234_axis1[i]);
+                assert(get<i>(sum) == sum234_axis1[i]);
             });
     }
 
     {
-        std::cout << "----all_m,aixs----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        auto Booleans = x_unary(m234, f);
-        auto all = logic::all_m<1>(Booleans, bmask);
-        static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 4>>);
+        std::cout << "----sum , axis, keepdims----" << std::endl;
+        T234 t234(row_major);
+        auto sum = math::sum<1, true>(t234);
+        static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(all) == all234_axis1_mask4[i]);
+                assert(get<i>(sum) == sum234_axis1[i]);
             });
     }
 
     {
-        std::cout << "----all,aixs,keepdims----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        auto Booleans = x_unary(m234, f);
-        auto all = logic::all<1, true>(Booleans);
-        static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 1, 4>>);
+        T234 t234(row_major);
+        using result_shape = math::sum_result_shape_t<T234, 1>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        math::Sum<1>(t234, r);
+        std::cout << "----Sum , axis ,no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(all) == all234_axis1[i]);
+                assert(get<i>(r) == sum234_axis1[i]);
             });
     }
 
     {
-        std::cout << "----all_m,aixs,keepdims----" << std::endl;
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        auto Booleans = x_unary(m234, f);
-        auto all = logic::all_m<1, true>(Booleans, bmask);
-        static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 1, 4>>);
+        std::cout << "----Sum , axis, no return, keepdims----" << std::endl;
+        T234 t234(row_major);
+        using result_shape = math::sum_result_shape_t<T234, 1, true>;
+        using result_type = tensor<value_type_t<T234>, result_shape>;
+        result_type r;
+        math::Sum<1, true>(t234, r);
+        static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(all) == all234_axis1_mask4[i]);
+                assert(get<i>(r) == sum234_axis1[i]);
             });
     }
 
     {
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        auto Booleans = x_unary(m234, f);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-        using result_type = Tensor<bool, result_shape>;
-        bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
+        T234 t234(row_major);
+        using result_shape = math::sum_result_shape_t<T234, 1>;
+        using result_type = Tensor<value_type_t<T234>, result_shape>;
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        logic::All<1>(Booleans, r);
-        std::cout << "----All, axis , heap Tensor, no return----" << std::endl;
+        math::Sum<1>(t234, r);
+        std::cout << "----Sum , axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(r) == all234_axis1[i]);
+                assert(get<i>(r) == sum234_axis1[i]);
             });
         delete p;
     }
 
     {
-        T234 m234(row_mask);
-        auto f = [](auto i)
-        {
-            return i > 0;
-        };
-        auto Booleans = x_unary(m234, f);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
-        using result_type = Tensor<bool, result_shape>;
-        bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
-        result_type r(p);
-        logic::All_m<1>(Booleans, r, bmask);
-        std::cout << "----All_m, axis , heap Tensor, no return----" << std::endl;
+        std::cout << "----sum_m----" << std::endl;
+        float test[4] = {2,13,4,6};
+        bool mask[4] = {true,false,true,true};
+        auto sum = math::sum_m(test, mask);
+        assert(sum == 2+4+6);
+    }
+
+    {
+        std::cout << "----sum_m, initial----" << std::endl;
+        float test[4] = {2,13,4,6};
+        bool mask[4] = {true,false,true,true};
+        auto sum = math::sum_m(test, mask, 8);
+        assert(sum == 2+4+6+8);
+    }
+
+    {
+        std::cout << "----sum_m,aixs----" << std::endl;
+        T234 t234(row_major);
+        auto sum = math::sum_m<1>(t234, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(r) == all234_axis1_mask4[i]);
+                assert(get<i>(sum) == sum234_axis1_mask4[i]);
+            });
+    }
+
+    {
+        std::cout << "----sum_m,aixs,keepdims----" << std::endl;
+        T234 t234(row_major);
+        auto sum = math::sum_m<1, true>(t234, bmask);
+        static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(sum) == sum234_axis1_mask4[i]);
+            });
+    }
+
+    {
+        T234 t234(row_major);
+        using result_shape = math::sum_result_shape_t<T234, 1>;
+        using result_type = Tensor<float, result_shape>;
+        float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
+        result_type r(p);
+        math::Sum_m<1>(t234, r, bmask);
+        std::cout << "----Sum_m, axis , heap Tensor, no return----" << std::endl;
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(get<i>(r) == sum234_axis1_mask4[i]);
             });
         delete p;
     }

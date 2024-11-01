@@ -1,4 +1,4 @@
-#include "alg_minT.hpp"
+#include "op_math_minT.hpp"
 
 #include <cassert>
 #include "mpl/tensor.hpp"
@@ -112,7 +112,7 @@ void test_min()
 
     {
         T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_shape = math::min_result_shape_t<T234, 1>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
         math::Min<1>(t234, r, 999);
@@ -127,7 +127,7 @@ void test_min()
     {
         std::cout << "----Min , axis, no return, keepdims----" << std::endl;
         T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
+        using result_shape = math::min_result_shape_t<T234, 1, true>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
         math::Min<1, true>(t234, r, 999);
@@ -141,7 +141,7 @@ void test_min()
 
     {
         T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_shape = math::min_result_shape_t<T234, 1>;
         using result_type = Tensor<value_type_t<T234>, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
@@ -196,7 +196,7 @@ void test_min()
 
     {
         T234 t234(row_major);
-        using result_shape = alg::accumulate_result_shape_t<T234, 1>;
+        using result_shape = math::min_result_shape_t<T234, 1>;
         using result_type = Tensor<float, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
