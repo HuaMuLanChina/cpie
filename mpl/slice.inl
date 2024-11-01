@@ -35,7 +35,6 @@ namespace cpie
                     struct sliceT<idx_seq::idx_sequence<t_dimension, _Indices...>, void, void>
                     {
                         static constexpr bool is_contiguous = false; // to do : is_contigous_sequence ?
-                        static constexpr t_dimension Idx[sizeof...(_Indices)] = {_Indices...};
                         _NODISCARD static constexpr size_t size() noexcept
                         {
                             return sizeof...(_Indices);
