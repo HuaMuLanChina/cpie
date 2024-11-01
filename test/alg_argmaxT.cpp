@@ -2,7 +2,7 @@
 
 #include <cassert>
 #include "mpl/tensor.hpp"
-#include "mpl/alg.hpp"
+#include "mpl/operation/arg/argmax.hpp"
 
 using namespace cpie::mpl;
 
@@ -35,52 +35,52 @@ void test_argmax()
     using namespace argmaxT_test_data;
 
     {
-        auto x = alg::argmax(row_major);
+        auto x = arg::argmax(row_major);
         assert(x == 12);
     }
 
     {
-        auto x = alg::argmin(row_major);
+        auto x = arg::argmin(row_major);
         assert(x == 0);
     }
 
     {
-        auto x = alg::argmax(test2);
+        auto x = arg::argmax(test2);
         assert(x == 0);
     }
 
     {
-        auto x = alg::argmin(test2);
+        auto x = arg::argmin(test2);
         assert(x == 1);
     }
 
     {
-        auto x = alg::argmax(test1);
+        auto x = arg::argmax(test1);
         assert(x == 0);
     }
 
     {
-        auto x = alg::argmin(test1);
+        auto x = arg::argmin(test1);
         assert(x == 0);
     }
 
     {
-        auto x = alg::argmax(test4);
+        auto x = arg::argmax(test4);
         assert(x == 0);
     }
 
     {
-        auto x = alg::argmin(test4);
+        auto x = arg::argmin(test4);
         assert(x == 1);
     }
 
     {
-        auto x = alg::argmax_m(test4, bmask);
+        auto x = arg::argmax_m(test4, bmask);
         assert(x == 3);
     }
 
     {
-        auto x = alg::argmin_m(test4, bmask);
+        auto x = arg::argmin_m(test4, bmask);
         assert(x == 1);
     }
 
@@ -88,7 +88,7 @@ void test_argmax()
         auto op = [](auto x)
         { return x > 3 && x < 100; };
         auto mask = x_unary(row_major, op);
-        auto x = alg::argmax_m(row_major, mask);
+        auto x = arg::argmax_m(row_major, mask);
         assert(x == 11);
     }
 
@@ -96,69 +96,69 @@ void test_argmax()
         auto op = [](auto x)
         { return x > 3 && x < 100; };
         auto mask = x_unary(row_major, op);
-        auto x = alg::argmin_m(row_major, mask);
+        auto x = arg::argmin_m(row_major, mask);
         assert(x == 4);
     }
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax(t234);
+        auto x = arg::argmax(t234);
         assert(x == 12);
     }
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin(t234);
+        auto x = arg::argmin(t234);
         assert(x == 0);
     }
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax_m(t234, bmask);
+        auto x = arg::argmax_m(t234, bmask);
         assert(x == 23);
     }
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin_m(t234, bmask);
+        auto x = arg::argmin_m(t234, bmask);
         assert(x == 15);
     }
 
     {
-        auto x = alg::argmax<0>(row_major);
+        auto x = arg::argmax<0>(row_major);
         assert(get<0>(x) == 12);
     }
 
     {
-        auto x = alg::argmin<0>(row_major);
+        auto x = arg::argmin<0>(row_major);
         assert(get<0>(x) == 0);
     }
 
     {
-        auto x = alg::argmax<0, true>(row_major);
+        auto x = arg::argmax<0, true>(row_major);
         assert(get<0>(x) == 12);
     }
 
     {
-        auto x = alg::argmin<0, true>(row_major);
+        auto x = arg::argmin<0, true>(row_major);
         assert(get<0>(x) == 0);
     }
 
     {
         t_dimension x[1];
-        alg::Argmax<0>(row_major, x);
+        arg::Argmax<0>(row_major, x);
         assert(x[0] == 12);
     }
 
     {
         t_dimension x[1];
-        alg::Argmin<0>(row_major, x);
+        arg::Argmin<0>(row_major, x);
         assert(x[0] == 0);
     }
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax<0>(t234);
+        auto x = arg::argmax<0>(t234);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -168,7 +168,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin<0>(t234);
+        auto x = arg::argmin<0>(t234);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -179,7 +179,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[3][4];
-        alg::Argmax<0>(t234, x);
+        arg::Argmax<0>(t234, x);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -190,7 +190,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[3][4];
-        alg::Argmin<0>(t234, x);
+        arg::Argmin<0>(t234, x);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -200,7 +200,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax<0, true>(t234);
+        auto x = arg::argmax<0, true>(t234);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -210,7 +210,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin<0, true>(t234);
+        auto x = arg::argmin<0, true>(t234);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -221,7 +221,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[1][3][4];
-        alg::Argmax<0, true>(t234, x);
+        arg::Argmax<0, true>(t234, x);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -232,7 +232,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[1][3][4];
-        alg::Argmin<0, true>(t234, x);
+        arg::Argmin<0, true>(t234, x);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -242,7 +242,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax_m<0>(t234, bmask);
+        auto x = arg::argmax_m<0>(t234, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -252,7 +252,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin_m<0>(t234, bmask);
+        auto x = arg::argmin_m<0>(t234, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -263,7 +263,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[3][4];
-        alg::Argmax_m<0>(t234, x, bmask);
+        arg::Argmax_m<0>(t234, x, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -274,7 +274,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[3][4];
-        alg::Argmin_m<0>(t234, x, bmask);
+        arg::Argmin_m<0>(t234, x, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -284,7 +284,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax_m<0, true>(t234, bmask);
+        auto x = arg::argmax_m<0, true>(t234, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -294,7 +294,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin_m<0, true>(t234, bmask);
+        auto x = arg::argmin_m<0, true>(t234, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -305,7 +305,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[1][3][4];
-        alg::Argmax_m<0, true>(t234, x, bmask);
+        arg::Argmax_m<0, true>(t234, x, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -316,7 +316,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[1][3][4];
-        alg::Argmin_m<0, true>(t234, x, bmask);
+        arg::Argmin_m<0, true>(t234, x, bmask);
         utls::for_range_i<12>(
             [&](auto i)
             {
@@ -326,7 +326,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax<1>(t234);
+        auto x = arg::argmax<1>(t234);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -336,7 +336,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin<1>(t234);
+        auto x = arg::argmin<1>(t234);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -347,7 +347,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][4];
-        alg::Argmax<1>(t234, x);
+        arg::Argmax<1>(t234, x);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -358,7 +358,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][4];
-        alg::Argmin<1>(t234, x);
+        arg::Argmin<1>(t234, x);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -368,7 +368,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax<1, true>(t234);
+        auto x = arg::argmax<1, true>(t234);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -378,7 +378,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin<1, true>(t234);
+        auto x = arg::argmin<1, true>(t234);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -389,7 +389,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][1][4];
-        alg::Argmax<1, true>(t234, x);
+        arg::Argmax<1, true>(t234, x);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -400,7 +400,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][1][4];
-        alg::Argmin<1, true>(t234, x);
+        arg::Argmin<1, true>(t234, x);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -410,7 +410,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax_m<1>(t234, bmask);
+        auto x = arg::argmax_m<1>(t234, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -420,7 +420,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin_m<1>(t234, bmask);
+        auto x = arg::argmin_m<1>(t234, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -431,7 +431,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][4];
-        alg::Argmax_m<1>(t234, x, bmask);
+        arg::Argmax_m<1>(t234, x, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -442,7 +442,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][4];
-        alg::Argmin_m<1>(t234, x, bmask);
+        arg::Argmin_m<1>(t234, x, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -452,7 +452,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax_m<1, true>(t234, bmask);
+        auto x = arg::argmax_m<1, true>(t234, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -462,7 +462,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin_m<1, true>(t234, bmask);
+        auto x = arg::argmin_m<1, true>(t234, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -473,7 +473,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][1][4];
-        alg::Argmax_m<1, true>(t234, x, bmask);
+        arg::Argmax_m<1, true>(t234, x, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -484,7 +484,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][1][4];
-        alg::Argmin_m<1, true>(t234, x, bmask);
+        arg::Argmin_m<1, true>(t234, x, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -494,7 +494,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax<2>(t234);
+        auto x = arg::argmax<2>(t234);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -504,7 +504,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin<2>(t234);
+        auto x = arg::argmin<2>(t234);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -515,7 +515,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][3];
-        alg::Argmax<2>(t234, x);
+        arg::Argmax<2>(t234, x);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -526,7 +526,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][3];
-        alg::Argmin<2>(t234, x);
+        arg::Argmin<2>(t234, x);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -536,7 +536,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax<2, true>(t234);
+        auto x = arg::argmax<2, true>(t234);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -546,7 +546,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin<2, true>(t234);
+        auto x = arg::argmin<2, true>(t234);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -557,7 +557,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][3][1];
-        alg::Argmax<2, true>(t234, x);
+        arg::Argmax<2, true>(t234, x);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -568,7 +568,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][3][1];
-        alg::Argmin<2, true>(t234, x);
+        arg::Argmin<2, true>(t234, x);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -578,7 +578,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax_m<2>(t234, bmask);
+        auto x = arg::argmax_m<2>(t234, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -588,7 +588,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin_m<2>(t234, bmask);
+        auto x = arg::argmin_m<2>(t234, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -599,7 +599,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][3];
-        alg::Argmax_m<2>(t234, x, bmask);
+        arg::Argmax_m<2>(t234, x, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -610,7 +610,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][3];
-        alg::Argmin_m<2>(t234, x, bmask);
+        arg::Argmin_m<2>(t234, x, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -620,7 +620,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmax_m<2, true>(t234, bmask);
+        auto x = arg::argmax_m<2, true>(t234, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -630,7 +630,7 @@ void test_argmax()
 
     {
         T234 t234(row_major);
-        auto x = alg::argmin_m<2, true>(t234, bmask);
+        auto x = arg::argmin_m<2, true>(t234, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -641,7 +641,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][3][1];
-        alg::Argmax_m<2, true>(t234, x, bmask);
+        arg::Argmax_m<2, true>(t234, x, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -652,7 +652,7 @@ void test_argmax()
     {
         T234 t234(row_major);
         t_dimension x[2][3][1];
-        alg::Argmin_m<2, true>(t234, x, bmask);
+        arg::Argmin_m<2, true>(t234, x, bmask);
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -665,7 +665,7 @@ void test_argmax()
         { return x > 100; };
         auto mask = x_unary(row_major, op);
         auto mask234 = x_reshape<shape_idx::shape<2, 3, 4>>(mask);
-        auto x = alg::argmax_m(test4, mask234);
+        auto x = arg::argmax_m(test4, mask234);
         assert(x == 2);
     }
 
@@ -674,7 +674,7 @@ void test_argmax()
         { return x > 100; };
         auto mask = x_unary(row_major, op);
         auto mask234 = x_reshape<shape_idx::shape<2, 3, 4>>(mask);
-        auto x = alg::argmin_m(test4, mask234);
+        auto x = arg::argmin_m(test4, mask234);
         assert(x == 1);
     }
 }

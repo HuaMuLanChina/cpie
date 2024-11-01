@@ -1,0 +1,7 @@
+#ifndef CPIE_MPL_OPERATION_LINALG_ORDER_HPP
+#define CPIE_MPL_OPERATION_LINALG_ORDER_HPP
+
+#include "order.hxx"
+#include "order.inl"
+
+#endif // CPIE_MPL_OPERATION_LINALG_ORDER_HPP

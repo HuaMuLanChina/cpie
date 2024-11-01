@@ -4,7 +4,7 @@
 #include "mpl/functional.hpp"
 #include "malloc.h"
 #include "mpl/utls/for_range_i.hpp"
-#include "mpl/alg.hpp"
+#include "mpl/operation/math/sum.hpp"
 
 using namespace cpie::mpl;
 
@@ -102,20 +102,20 @@ void test_sum()
     
     {
         T2134 t2134(row_major);
-        auto sum = alg::sum(t2134);
+        auto sum = math::sum(t2134);
         assert(sum == 1476);
     }
 
     {
         T2134 t2134(row_major);
-        auto sum = alg::sum(t2134, 6);
+        auto sum = math::sum(t2134, 6);
         assert(sum == 1476 + 6);
     }
 
     // accumulate along axis
     {
         T234 t234(row_major);
-        auto sum = alg::sum<1>(t234);
+        auto sum = math::sum<1>(t234);
         std::cout << "----sum,axis----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -127,7 +127,7 @@ void test_sum()
     {
         std::cout << "----sum , axis, keepdims----" << std::endl;
         T234 t234(row_major);
-        auto sum = alg::sum<1, true>(t234);
+        auto sum = math::sum<1, true>(t234);
         static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -141,7 +141,7 @@ void test_sum()
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
-        alg::Sum<1>(t234, r);
+        math::Sum<1>(t234, r);
         std::cout << "----Sum , axis ,no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -156,7 +156,7 @@ void test_sum()
         using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
-        alg::Sum<1, true>(t234, r);
+        math::Sum<1, true>(t234, r);
         static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -171,7 +171,7 @@ void test_sum()
         using result_type = Tensor<value_type_t<T234>, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Sum<1>(t234, r);
+        math::Sum<1>(t234, r);
         std::cout << "----Sum , axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -185,7 +185,7 @@ void test_sum()
         std::cout << "----sum_m----" << std::endl;
         float test[4] = {2,13,4,6};
         bool mask[4] = {true,false,true,true};
-        auto sum = alg::sum_m(test, mask);
+        auto sum = math::sum_m(test, mask);
         assert(sum == 2+4+6);
     }
 
@@ -193,14 +193,14 @@ void test_sum()
         std::cout << "----sum_m, initial----" << std::endl;
         float test[4] = {2,13,4,6};
         bool mask[4] = {true,false,true,true};
-        auto sum = alg::sum_m(test, mask, 8);
+        auto sum = math::sum_m(test, mask, 8);
         assert(sum == 2+4+6+8);
     }
 
     {
         std::cout << "----sum_m,aixs----" << std::endl;
         T234 t234(row_major);
-        auto sum = alg::sum_m<1>(t234, bmask);
+        auto sum = math::sum_m<1>(t234, bmask);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -211,7 +211,7 @@ void test_sum()
     {
         std::cout << "----sum_m,aixs,keepdims----" << std::endl;
         T234 t234(row_major);
-        auto sum = alg::sum_m<1, true>(t234, bmask);
+        auto sum = math::sum_m<1, true>(t234, bmask);
         static_assert(std::is_same_v<dimension_t<decltype(sum)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -226,7 +226,7 @@ void test_sum()
         using result_type = Tensor<float, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Sum_m<1>(t234, r, bmask);
+        math::Sum_m<1>(t234, r, bmask);
         std::cout << "----Sum_m, axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)

@@ -5,7 +5,7 @@
 #include "mpl/functional.hpp"
 #include "malloc.h"
 #include "mpl/utls/for_range_i.hpp"
-#include "mpl/algorithm/max.hpp"
+#include "mpl/operation/math/max.hpp"
 // #include "mpl/algorithm/accumulate.hpp"
 
 using namespace cpie::mpl;
@@ -51,21 +51,21 @@ void test_max()
     std::cout << "}-----test_max-----{" << std::endl;
     {
         T2134 t2134(row_major);
-        auto max_ = alg::max(t2134, 0);
+        auto max_ = math::max(t2134, 0);
         assert(max_ == 123);
     }
 
     {
         std::cout << "----max----" << std::endl;
         float test[4] = {2, 13, 4, 6};
-        auto max = alg::max(test, 0);
+        auto max = math::max(test, 0);
         assert(max == 13);
     }
 
     // accumulate along axis
     {
         T234 t234(row_major);
-        auto max = alg::max<1>(t234, 0);
+        auto max = math::max<1>(t234, 0);
         std::cout << "----max,axis----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -77,7 +77,7 @@ void test_max()
     {
         std::cout << "----max , axis, keepdims----" << std::endl;
         T234 t234(row_major);
-        auto max = alg::max<1, true>(t234, 0);
+        auto max = math::max<1, true>(t234, 0);
         static_assert(std::is_same_v<dimension_t<decltype(max)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -91,7 +91,7 @@ void test_max()
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
-        alg::Max<1>(t234, r, 0);
+        math::Max<1>(t234, r, 0);
         std::cout << "----Max , axis ,no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -106,7 +106,7 @@ void test_max()
         using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
-        alg::Max<1, true>(t234, r, 0);
+        math::Max<1, true>(t234, r, 0);
         static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -121,7 +121,7 @@ void test_max()
         using result_type = Tensor<value_type_t<T234>, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Max<1>(t234, r, 0);
+        math::Max<1>(t234, r, 0);
         std::cout << "----Max , axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -135,7 +135,7 @@ void test_max()
         std::cout << "----max_m----" << std::endl;
         float test[4] = {2, 13, 4, 6};
         bool mask[4] = {true, false, true, true};
-        auto max = alg::max_m(test, mask, 0);
+        auto max = math::max_m(test, mask, 0);
         assert(max == 6);
     }
 
@@ -143,14 +143,14 @@ void test_max()
         std::cout << "----max_m, initial----" << std::endl;
         float test[4] = {2, 13, 4, 6};
         bool mask[4] = {true, false, true, true};
-        auto max = alg::max_m(test, mask, 8);
+        auto max = math::max_m(test, mask, 8);
         assert(max == 8);
     }
 
     {
         std::cout << "----max_m,aixs----" << std::endl;
         T234 t234(row_major);
-        auto max = alg::max_m<1>(t234, bmask, 0);
+        auto max = math::max_m<1>(t234, bmask, 0);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -161,7 +161,7 @@ void test_max()
     {
         std::cout << "----max_m,aixs,keepdims----" << std::endl;
         T234 t234(row_major);
-        auto max = alg::max_m<1, true>(t234, bmask, 0);
+        auto max = math::max_m<1, true>(t234, bmask, 0);
         static_assert(std::is_same_v<dimension_t<decltype(max)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -176,7 +176,7 @@ void test_max()
         using result_type = Tensor<float, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Max_m<1>(t234, r, bmask, 0);
+        math::Max_m<1>(t234, r, bmask, 0);
         std::cout << "----Max_m, axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)

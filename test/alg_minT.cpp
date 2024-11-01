@@ -5,8 +5,7 @@
 #include "mpl/functional.hpp"
 #include "malloc.h"
 #include "mpl/utls/for_range_i.hpp"
-#include "mpl/algorithm/min.hpp"
-// #include "mpl/algorithm/accumulate.hpp"
+#include "mpl/operation/math/min.hpp"
 
 using namespace cpie::mpl;
 
@@ -55,20 +54,20 @@ void test_min()
     std::cout << "}-----test_min-----{" << std::endl;
     {
         T2134 t2134(row_major);
-        auto min_ = alg::min(t2134, 999);
+        auto min_ = math::min(t2134, 999);
         assert(min_ == 0);
     }
 
     {
         std::cout << "----min----" << std::endl;
         float test[4] = {2, 13, 4, 6};
-        auto min = alg::min(test, 999);
+        auto min = math::min(test, 999);
         assert(min == 2);
     }
 
     {
         T234 t234(row_major);
-        auto min = alg::min<1>(t234, 999);
+        auto min = math::min<1>(t234, 999);
         std::cout << "----min,axis----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -79,7 +78,7 @@ void test_min()
 
     {
         T234 t234(row_major);
-        auto min = alg::min<1>(t234, 55);
+        auto min = math::min<1>(t234, 55);
         std::cout << "----min,axis,initial55----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -90,7 +89,7 @@ void test_min()
 
     {
         T234 t234(row_major);
-        auto min = alg::min<1>(t234, initial_vars);
+        auto min = math::min<1>(t234, initial_vars);
         std::cout << "----min,axis,initial vars----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -102,7 +101,7 @@ void test_min()
     {
         std::cout << "----min , axis, keepdims----" << std::endl;
         T234 t234(row_major);
-        auto min = alg::min<1, true>(t234, 999);
+        auto min = math::min<1, true>(t234, 999);
         static_assert(std::is_same_v<dimension_t<decltype(min)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -116,7 +115,7 @@ void test_min()
         using result_shape = alg::accumulate_result_shape_t<T234, 1>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
-        alg::Min<1>(t234, r, 999);
+        math::Min<1>(t234, r, 999);
         std::cout << "----Min , axis ,no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -131,7 +130,7 @@ void test_min()
         using result_shape = alg::accumulate_result_shape_t<T234, 1, true>;
         using result_type = tensor<value_type_t<T234>, result_shape>;
         result_type r;
-        alg::Min<1, true>(t234, r, 999);
+        math::Min<1, true>(t234, r, 999);
         static_assert(std::is_same_v<dimension_t<decltype(r)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -146,7 +145,7 @@ void test_min()
         using result_type = Tensor<value_type_t<T234>, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Min<1>(t234, r, 999);
+        math::Min<1>(t234, r, 999);
         std::cout << "----Min , axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -160,7 +159,7 @@ void test_min()
         std::cout << "----min_m----" << std::endl;
         float test[4] = {2, 13, 4, 6};
         bool mask[4] = {true, false, true, true};
-        auto min = alg::min_m(test, mask, 9);
+        auto min = math::min_m(test, mask, 9);
         assert(min == 2);
     }
 
@@ -168,14 +167,14 @@ void test_min()
         std::cout << "----min_m, initial----" << std::endl;
         float test[4] = {2, 13, 4, 6};
         bool mask[4] = {false, true, false, false};
-        auto min = alg::min_m(test, mask, 8);
+        auto min = math::min_m(test, mask, 8);
         assert(min == 8);
     }
 
     {
         std::cout << "----min_m,aixs----" << std::endl;
         T234 t234(row_major);
-        auto min = alg::min_m<1>(t234, bmask, 100);
+        auto min = math::min_m<1>(t234, bmask, 100);
         utls::for_range_i<8>(
             [&](auto i)
             {
@@ -186,7 +185,7 @@ void test_min()
     {
         std::cout << "----min_m,aixs,keepdims----" << std::endl;
         T234 t234(row_major);
-        auto min = alg::min_m<1, true>(t234, bmask, 100);
+        auto min = math::min_m<1, true>(t234, bmask, 100);
         static_assert(std::is_same_v<dimension_t<decltype(min)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -201,7 +200,7 @@ void test_min()
         using result_type = Tensor<float, result_shape>;
         float *p = (float *)malloc(sizeof(float) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Min_m<1>(t234, r, bmask, 100);
+        math::Min_m<1>(t234, r, bmask, 100);
         std::cout << "----Min_m, axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)

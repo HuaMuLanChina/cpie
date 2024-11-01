@@ -1,11 +1,13 @@
+#include "tensor_pointT.hpp"
 #include <iostream>
 #include <format>
 #include <cassert>
-#include "tensor_pointT.hpp"
+#include "mpl/tensor.hpp"
 #include "mpl/alg.hpp"
 #include "mpl/math.hpp"
 #include "mpl/shape.hpp"
-#include "mpl/point.hpp"
+#include "mpl/tensor.hpp"
+#include "mpl/operation/linalg/vec.hpp"
 
 #pragma region test_point
 void test_point2f()
@@ -329,8 +331,8 @@ void test_math()
     tp0.y(y0);
     tp0.z(z0);
     // shape_idx::is_vector_v<cpie::mpl::point3f>;
-    assert(cpie::mpl::math::dot(tp0, tp1) == dot);
-    cpie::mpl::point3f r = cpie::mpl::math::cross(tp0, tp1);
+    assert(cpie::mpl::linalg::dot(tp0, tp1) == dot);
+    cpie::mpl::point3f r = cpie::mpl::linalg::cross(tp0, tp1);
     assert(r.get<0>() == y0 * z1 - y1 * z0);
     assert(r.get<1>() == z0 * x1 - z1 * x0);
     assert(r.get<2>() == x0 * y1 - x1 * y0);

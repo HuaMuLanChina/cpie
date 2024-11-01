@@ -5,7 +5,7 @@
 #include "tensor_matrixT.hpp"
 #include "mpl/math.hpp"
 #include "mpl/tensor.hpp"
-#include "mpl/matrix.hpp"
+#include "mpl/operation/linalg/matrix.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
 using namespace cpie::mpl;
@@ -78,7 +78,7 @@ void test_matrix()
     m43 b(range);
     // matrix matrix_multiply (3,4)@(4,3)=(3,3)
     {
-        auto c = math::matrix_multiply(a, b);
+        auto c = linalg::matrix_multiply(a, b);
         utls::for_range_i<9>(
             [&](auto i)
             {
@@ -88,7 +88,7 @@ void test_matrix()
     // matrix matrix_multiply (3,4)@(3)=(3)
     {
         vec4f t0(vec4f_data);
-        auto d = math::matrix_multiply(a, t0);
+        auto d = linalg::matrix_multiply(a, t0);
         utls::for_range_i<3>(
             [&](auto i)
             {
@@ -104,7 +104,7 @@ void test_matrix()
         using T = decltype(id44);
         {
             vec3f to(translate_vec);
-            auto trans = math::translate(id44, to);
+            auto trans = linalg::translate(id44, to);
             utls::for_range_i<4 * 4>(
                 [&](auto i)
                 {
@@ -114,7 +114,7 @@ void test_matrix()
 
         {
             vec4f to0({translate_vec[0], translate_vec[1], translate_vec[2], 1});
-            auto trans0 = math::translate(id44, to0);
+            auto trans0 = linalg::translate(id44, to0);
             utls::for_range_i<4 * 4>(
                 [&](auto i)
                 {
@@ -124,7 +124,7 @@ void test_matrix()
 
         {
             vec3f to0({1, 0, 0});
-            auto rotate0 = math::rotation_from_axis(to0, float((45.0f / 180) * std::numbers::pi));
+            auto rotate0 = linalg::rotation_from_axis(to0, float((45.0f / 180) * std::numbers::pi));
             utls::for_range_i<3 * 3>(
                 [&](auto i)
                 {

@@ -1,0 +1,35 @@
+#ifndef CPIE_MPL_OPERATION_LOGIC_ANY_HXX
+#define CPIE_MPL_OPERATION_LOGIC_ANY_HXX
+
+#include "mpl/common_defines.hpp"
+#include "mpl/virtual_primary_template.hpp"
+#include "mpl/algorithm/accumulate.hpp"
+#include "mpl/shape.hpp"
+
+namespace cpie::mpl::logic
+{
+    template <typename T, t_axis AXIS, bool keepdims = false>
+    using any_result_shape_t = alg::accumulate_result_shape_t<T, AXIS, keepdims>;
+
+    template <typename T>
+    _NODISCARD inline constexpr bool any(const T &v);
+
+    template <t_axis AXIS, bool keepdims = false, typename T>
+    _NODISCARD inline constexpr auto any(const T &v);
+
+    template <t_axis AXIS, bool keepdims = false, typename T, typename Result>
+        requires(std::is_same_v<any_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
+    inline constexpr void Any(const T &v, Result &r);
+
+    template <typename T, concepts::PieMask Tmask>
+    _NODISCARD inline constexpr auto any_m(const T &v, const Tmask &mask);
+
+    template <t_axis AXIS, bool keepdims = false, typename T, concepts::PieMask Tmask>
+    _NODISCARD inline constexpr auto any_m(const T &v, const Tmask &mask);
+
+    template <t_axis AXIS, bool keepdims = false, typename T, typename Result, concepts::PieMask Tmask>
+        requires(std::is_same_v<any_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
+    inline constexpr void Any_m(const T &v, Result &r, const Tmask &mask);
+}
+
+#endif

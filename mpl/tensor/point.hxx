@@ -20,6 +20,14 @@ namespace cpie::mpl
     template <typename Data_Type, t_dimension Dimension>
     class point;
 
+    using point2f = point<float, 2>;
+    using point3f = point<float, 3>;
+    using point4f = point<float, 4>;
+
+    using point2d = point<double, 2>;
+    using point3d = point<double, 3>;
+    using point4d = point<double, 4>;
+
     namespace traits
     {
         TRAITS_DECLARE(is_tensor_like)

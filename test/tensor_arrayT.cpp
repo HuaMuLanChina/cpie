@@ -4,7 +4,7 @@
 // #include <initializer_list>
 
 #include "tensor_arrayT.hpp"
-#include "mpl/tensor/tensor.hpp"
+#include "mpl/tensor.hpp"
 #include "mpl/math.hpp"
 #include "mpl/utls/for_range_i.hpp"
 

@@ -3,7 +3,7 @@
 #include <cassert>
 #include "mpl/tensor.hpp"
 #include "mpl/math.hpp"
-#include "mpl/math/linalg.hpp"
+#include "mpl/operation/linalg/norm.hpp"
 
 using namespace cpie::mpl;
 
@@ -26,7 +26,7 @@ void test_math_alg_norm()
         auto d33 = x_reshape<3, 3>(d);
         // repr(d33);
         {
-            auto x = norm<ord<2>>(d);
+            auto x = norm<2>(d);
         }
         {
             auto x = norm<fro>(d33);

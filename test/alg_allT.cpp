@@ -4,7 +4,7 @@
 #include "mpl/functional.hpp"
 #include "malloc.h"
 #include "mpl/utls/for_range_i.hpp"
-#include "mpl/algorithm/all.hpp"
+#include "mpl/operation/logic/all.hpp"
 
 using namespace cpie::mpl;
 
@@ -102,13 +102,13 @@ void test_all()
     // all
     {
         std::cout << "----all----" << std::endl;
-        auto all = alg::all(bmask);
+        auto all = logic::all(bmask);
         assert(all == false);
     }
 
     {
         bool t0[4] = {true, true, true, true};
-        auto all0 = alg::all(t0);
+        auto all0 = logic::all(t0);
         assert(all0 == true);
     }
 
@@ -120,7 +120,7 @@ void test_all()
             return i > 0;
         };
         auto Booleans = x_unary(m234, f);
-        auto all = alg::all<1>(Booleans);
+        auto all = logic::all<1>(Booleans);
         static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -137,7 +137,7 @@ void test_all()
             return i > 0;
         };
         auto Booleans = x_unary(m234, f);
-        auto all = alg::all_m<1>(Booleans, bmask);
+        auto all = logic::all_m<1>(Booleans, bmask);
         static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -154,7 +154,7 @@ void test_all()
             return i > 0;
         };
         auto Booleans = x_unary(m234, f);
-        auto all = alg::all<1, true>(Booleans);
+        auto all = logic::all<1, true>(Booleans);
         static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -171,7 +171,7 @@ void test_all()
             return i > 0;
         };
         auto Booleans = x_unary(m234, f);
-        auto all = alg::all_m<1, true>(Booleans, bmask);
+        auto all = logic::all_m<1, true>(Booleans, bmask);
         static_assert(std::is_same_v<dimension_t<decltype(all)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -191,7 +191,7 @@ void test_all()
         using result_type = Tensor<bool, result_shape>;
         bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::All<1>(Booleans, r);
+        logic::All<1>(Booleans, r);
         std::cout << "----All, axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -212,7 +212,7 @@ void test_all()
         using result_type = Tensor<bool, result_shape>;
         bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::All_m<1>(Booleans, r, bmask);
+        logic::All_m<1>(Booleans, r, bmask);
         std::cout << "----All_m, axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)

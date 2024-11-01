@@ -4,7 +4,7 @@
 #include "mpl/functional.hpp"
 #include "malloc.h"
 #include "mpl/utls/for_range_i.hpp"
-#include "mpl/algorithm/any.hpp"
+#include "mpl/operation/logic/any.hpp"
 
 using namespace cpie::mpl;
 
@@ -52,7 +52,7 @@ void test_any()
     // any
     {
         std::cout << "----any----" << std::endl;
-        auto any = alg::any(bmask);
+        auto any = logic::any(bmask);
         assert(any == true);
     }
 
@@ -60,7 +60,7 @@ void test_any()
     {
         std::cout << "----any_m----" << std::endl;
         bool t[4] = {false, true, true, true};
-        auto any = alg::any_m(t, bmask);
+        auto any = logic::any_m(t, bmask);
         assert(any == false);
     }
 
@@ -72,7 +72,7 @@ void test_any()
             return i > 0;
         };
         auto Booleans = x_unary(m234, f);
-        auto any = alg::any<1>(Booleans);
+        auto any = logic::any<1>(Booleans);
         static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -89,7 +89,7 @@ void test_any()
             return i > 0;
         };
         auto Booleans = x_unary(m234, f);
-        auto any = alg::any_m<1>(Booleans, bmask);
+        auto any = logic::any_m<1>(Booleans, bmask);
         static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -106,7 +106,7 @@ void test_any()
             return i > 0;
         };
         auto Booleans = x_unary(m234, f);
-        auto any = alg::any<1, true>(Booleans);
+        auto any = logic::any<1, true>(Booleans);
         static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -123,7 +123,7 @@ void test_any()
             return i > 0;
         };
         auto Booleans = x_unary(m234, f);
-        auto any = alg::any_m<1, true>(Booleans, bmask);
+        auto any = logic::any_m<1, true>(Booleans, bmask);
         static_assert(std::is_same_v<dimension_t<decltype(any)>, shape_idx::shape<2, 1, 4>>);
         utls::for_range_i<8>(
             [&](auto i)
@@ -144,7 +144,7 @@ void test_any()
         using result_type = Tensor<bool, result_shape>;
         bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Any<1>(Booleans, r);
+        logic::Any<1>(Booleans, r);
         std::cout << "----Any, axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
@@ -166,7 +166,7 @@ void test_any()
         using result_type = Tensor<bool, result_shape>;
         bool *p = (bool *)malloc(sizeof(bool) * shape_idx::prod_v<result_shape>);
         result_type r(p);
-        alg::Any_m<1>(Booleans, r, bmask);
+        logic::Any_m<1>(Booleans, r, bmask);
         std::cout << "----Any_m, axis , heap Tensor, no return----" << std::endl;
         utls::for_range_i<8>(
             [&](auto i)
