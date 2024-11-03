@@ -4,7 +4,7 @@
 #include "mpl/common_defines.hpp"
 #include <type_traits>
 
-namespace cpie::mpl::math::linalg
+namespace cpie::mpl::linalg
 {
     /*
     \brief +infinite

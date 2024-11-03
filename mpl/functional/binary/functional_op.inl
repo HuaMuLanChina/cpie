@@ -128,7 +128,7 @@ namespace cpie::mpl::functional::binary
     {
         _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
         {
-            return std::abs(_Left - _Right) < std::numeric_limits::epsilon;
+            return std::abs(_Left - _Right) < std::numeric_limits<_Ty>::epsilon;
         }
     };
 

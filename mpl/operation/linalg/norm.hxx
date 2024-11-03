@@ -2,8 +2,9 @@
 #define CPIE_MPL_OPERATION_LINALG_NORM_HXX
 
 #include "mpl/common_defines.hpp"
+#include "order.hpp"
 
-namespace cpie::mpl::math::linalg
+namespace cpie::mpl::linalg
 {
     template <t_ord_num O, typename T>
     inline constexpr auto norm(const T &v);

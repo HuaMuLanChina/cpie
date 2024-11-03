@@ -6,25 +6,25 @@ namespace cpie::mpl::logic
         template <typename Tconfig, typename _Ty>
         struct _allclostT;
 
-        template <double rtol, double atol, typename _Ty>
-        struct _allclostT<allclose_config<rtol, atol, false>, _Ty>
+        template <typename T, T rtol, T atol, typename _Ty>
+        struct _allclostT<allclose_config<T, rtol, atol, false>, _Ty>
         {
             // absolute(a - b) <= (atol + rtol * absolute(b))
             _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
             {
-                return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right))
+                return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right));
             }
         };
 
-        template <double rtol, double atol, typename _Ty>
-        struct _allclostT<allclose_config<rtol, atol, true>, _Ty>
+        template <typename T, T rtol, T atol, typename _Ty>
+        struct _allclostT<allclose_config<T, rtol, atol, true>, _Ty>
         {
             // absolute(a - b) <= (atol + rtol * absolute(b)) and NaN == NaN return true
             _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
             {
                 if (std::isnan(_Left) && std::isnan(_Right))
                     return true;
-                return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right))
+                return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right));
             }
         };
     } // namespace details
@@ -55,14 +55,14 @@ namespace cpie::mpl::logic
     _NODISCARD inline constexpr auto allclose_m(const T &v0, const T &v1, const Tmask &mask)
     {
         auto x = x_binary(v0, v1, details::_allclostT<Tconfig, value_type_t<T>>{});
-        return allclose_m(x, Tmask);
+        return all_m(x, mask);
     };
 
     template <t_axis AXIS, typename Tconfig, bool keepdims, typename T, concepts::PieMask Tmask>
     _NODISCARD inline constexpr auto allclose_m(const T &v0, const T &v1, const Tmask &mask)
     {
         auto x = x_binary(v0, v1, details::_allclostT<Tconfig, value_type_t<T>>{});
-        return allclose_m<AXIS, keepdims>(x, Tmask);
+        return all_m<AXIS, keepdims>(x, mask);
     };
 
     template <t_axis AXIS, typename Tconfig, bool keepdims, typename T, typename Result, concepts::PieMask Tmask>
@@ -70,6 +70,6 @@ namespace cpie::mpl::logic
     inline constexpr void Allclose_m(const T &v0, const T &v1, Result &r, const Tmask &mask)
     {
         auto x = x_binary(v0, v1, details::_allclostT<Tconfig, value_type_t<T>>{});
-        return allclose_m<AXIS, keepdims>(x, r, Tmask);
+        return All_m<AXIS, keepdims>(x, r, mask);
     };
 }

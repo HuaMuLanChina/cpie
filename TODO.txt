@@ -1,4 +1,2 @@
 +mpl::range
 +mpl::rangeIndices
-lidx1 need data test
-linalg::norm test

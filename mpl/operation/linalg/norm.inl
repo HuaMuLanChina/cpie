@@ -1,8 +1,7 @@
 
 #include "mpl/operation/math/sum.hpp"
-#include "order.hpp"
 
-namespace cpie::mpl::math::linalg
+namespace cpie::mpl::linalg
 {
     namespace details
     {
@@ -15,11 +14,10 @@ namespace cpie::mpl::math::linalg
             template <typename T>
             inline static auto result(const T &v)
             {
-                using value_type = value_type_t<T>;
                 auto sqrt_mag = [](auto i)
                 { return std::pow(std::abs(i), _Ord); };
                 auto x = x_unary(v, sqrt_mag);
-                return value_type(std::pow(math::sum(x), 1. / _Ord));
+                return std::pow(math::sum(x), 1. / _Ord);
             }
         };
 
@@ -30,9 +28,8 @@ namespace cpie::mpl::math::linalg
             template <typename T>
             inline static auto result(const T &v)
             {
-                using value_type = value_type_t<T>;
-                auto x = x_sub<functional::unary::abs>(v);
-                return value_type(math::max(x));
+                auto x = x_unary<functional::unary::abs>(v);
+                return math::max(x);
             }
         };
 
@@ -43,9 +40,8 @@ namespace cpie::mpl::math::linalg
             template <typename T>
             inline static auto result(const T &v)
             {
-                using value_type = value_type_t<T>;
-                auto x = x_sub<functional::unary::abs>(v);
-                return value_type(math::min(x));
+                auto x = x_unary<functional::unary::abs>(v);
+                return math::min(x);
             }
         };
 
@@ -59,11 +55,10 @@ namespace cpie::mpl::math::linalg
             template <typename T>
             inline static auto result(const T &v)
             {
-                using value_type = value_type_t<T>;
                 auto sqrt_mag = [](auto i)
                 { return std::pow(std::abs(i), 2); };
                 auto x = x_unary(v, sqrt_mag);
-                return value_type(std::pow(math::sum(x), 1. / 2));
+                return std::pow(math::sum(x), 1. / 2);
             }
         };
 
@@ -90,6 +85,28 @@ namespace cpie::mpl::math::linalg
                 auto x = x_unary<functional::unary::abs>(v);
                 auto sum = math::sum<0>(x);
                 return math::min(sum);
+            }
+        };
+
+        // max(sum(abs(x), axis=0))
+        template <>
+        struct matrix_normT<ord<2>>
+        {
+            template <typename T>
+            inline static auto result(const T &v)
+            {
+                PIE_MPL_NOT_IMPLIMENTED(T)
+            }
+        };
+
+        // min(sum(abs(x), axis=0))
+        template <>
+        struct matrix_normT<ord<-2>>
+        {
+            template <typename T>
+            inline static auto result(const T &v)
+            {
+                PIE_MPL_NOT_IMPLIMENTED(T)
             }
         };
 

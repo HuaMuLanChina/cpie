@@ -27,7 +27,8 @@
 #include "view_subT.hpp"
 #include "to_tensorT.hpp"
 #include "op_arg_argmaxT.hpp"
-#include "math_linalg_normT.hpp"
+#include "op_logic_allcloseT.hpp"
+#include "op_linalg_normT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -55,10 +56,11 @@ int main(int argc, char *arg[])
     test_exp_transpose();
     test_argmax();
     test_accumulate();
-    test_math_alg_norm();
     test_shape();
     test_concatenate();
     test_exp_arange();
     test_slice();
+    test_op_logic_allclose();
+    test_math_alg_norm();
     test_compiler_macro();
 }
