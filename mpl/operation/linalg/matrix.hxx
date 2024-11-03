@@ -57,7 +57,7 @@ namespace cpie::mpl::linalg
     \param axis 旋转轴
     \param radian  角度
     */
-    template <concepts::PieVec3 _Tv3, concepts::Arithmetic _T>
+    template <concepts::PieVec3 _Tv3, concepts::PieArithmetic _T>
     inline constexpr auto rotation_from_axis(const _Tv3 &axis, const _T &radian);
 } // namespace cpie
 

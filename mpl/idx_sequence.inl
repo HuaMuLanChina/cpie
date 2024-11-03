@@ -9,7 +9,7 @@ namespace cpie
             /*
             TO DO: may impliment one lighter class list only with idx...
              */
-            template <concepts::Integral T, T... Idx>
+            template <concepts::PieIntegral T, T... Idx>
             using idx_sequence = std::integer_sequence<T, Idx...>;
 
             namespace details
@@ -17,7 +17,7 @@ namespace cpie
                 template <typename List>
                 struct FrontT;
 
-                template <concepts::Integral T, T Head, T... Tails>
+                template <concepts::PieIntegral T, T Head, T... Tails>
                 struct FrontT<idx_sequence<T, Head, Tails...>>
                 {
                     using type = std::integral_constant<T, Head>;
@@ -26,7 +26,7 @@ namespace cpie
                 template <typename List, typename List::value_type Head>
                 struct PushFrontT;
 
-                template <concepts::Integral T, T Head, T... Tails>
+                template <concepts::PieIntegral T, T Head, T... Tails>
                 struct PushFrontT<idx_sequence<T, Tails...>, Head>
                 {
                     using type = idx_sequence<T, Head, Tails...>;
@@ -35,7 +35,7 @@ namespace cpie
                 template <typename List>
                 struct PopFrontT;
 
-                template <concepts::Integral T, T Head, T... Tails>
+                template <concepts::PieIntegral T, T Head, T... Tails>
                 struct PopFrontT<idx_sequence<T, Head, Tails...>>
                 {
                     using type = idx_sequence<T, Tails...>;
@@ -44,7 +44,7 @@ namespace cpie
                 template <typename List, typename List::value_type Back>
                 struct PushBackT;
 
-                template <concepts::Integral T, T Back, T... Heads>
+                template <concepts::PieIntegral T, T Back, T... Heads>
                 struct PushBackT<idx_sequence<T, Heads...>, Back>
                 {
                     using type = idx_sequence<T, Heads..., Back>;
@@ -63,7 +63,7 @@ namespace cpie
                 template <typename List>
                 struct ReverseT;
 
-                template <concepts::Integral T, T... Idx>
+                template <concepts::PieIntegral T, T... Idx>
                 struct ReverseT<idx_sequence<T, Idx...>>
                 {
                     using _remove_front = typename PopFrontT<idx_sequence<T, Idx...>>::type;
@@ -71,13 +71,13 @@ namespace cpie
                     using type = PushBackT<typename ReverseT<_remove_front>::type, _front::value>::type;
                 };
 
-                template <concepts::Integral T, T _I>
+                template <concepts::PieIntegral T, T _I>
                 struct ReverseT<idx_sequence<T, _I>>
                 {
                     using type = idx_sequence<T, _I>;
                 };
 
-                template <concepts::Integral T>
+                template <concepts::PieIntegral T>
                 struct ReverseT<idx_sequence<T>>
                 {
                     using type = idx_sequence<T>;
@@ -86,12 +86,12 @@ namespace cpie
                 template <typename List>
                 struct BackT;
 
-                template <concepts::Integral T, T... Idx>
+                template <concepts::PieIntegral T, T... Idx>
                 struct BackT<idx_sequence<T, Idx...>> : BackT<typename PopFrontT<idx_sequence<T, Idx...>>::type> // 不能去掉typename 编译报错依赖名称不是类型
                 {
                 };
 
-                template <concepts::Integral T, T Idx>
+                template <concepts::PieIntegral T, T Idx>
                 struct BackT<idx_sequence<T, Idx>>
                 {
                     using type = std::integral_constant<T, Idx>;
@@ -108,7 +108,7 @@ namespace cpie
                 {
                 };
 
-                template <concepts::Integral T>
+                template <concepts::PieIntegral T>
                 struct IsEmptyT<idx_sequence<T>> : std::true_type
                 {
                 };
@@ -118,25 +118,25 @@ namespace cpie
                 {
                 };
 
-                template <concepts::Integral T, T... Idx0, T... Idx1>
+                template <concepts::PieIntegral T, T... Idx0, T... Idx1>
                 struct concatenateT<idx_sequence<T, Idx0...>, idx_sequence<T, Idx1...>>
                 {
                     using type = idx_sequence<T, Idx0..., Idx1...>;
                 };
 
-                template <concepts::Integral T, T I, size_t Repeat>
+                template <concepts::PieIntegral T, T I, size_t Repeat>
                 struct repeatT
                 {
                     using type = typename PushBackT<typename repeatT<T, I, Repeat - 1>::type, I>::type;
                 };
 
-                template <concepts::Integral T, T I>
+                template <concepts::PieIntegral T, T I>
                 struct repeatT<T, I, 1>
                 {
                     using type = idx_seq::idx_sequence<T, I>;
                 };
 
-                template <concepts::Integral T, T I>
+                template <concepts::PieIntegral T, T I>
                 struct repeatT<T, I, 0>
                 {
                     using type = idx_seq::idx_sequence<T>;
@@ -162,7 +162,7 @@ namespace cpie
                 template <typename List, size_t N>
                 struct NFrontT;
 
-                template <concepts::Integral T, T Head, T... Tails, size_t N>
+                template <concepts::PieIntegral T, T Head, T... Tails, size_t N>
                     requires(N > 1)
                 struct NFrontT<idx_sequence<T, Head, Tails...>, N>
                 {
@@ -171,13 +171,13 @@ namespace cpie
                     using type = typename PushFrontT<_remains, Head>::type;
                 };
 
-                template <concepts::Integral T, T Head, T... Tails>
+                template <concepts::PieIntegral T, T Head, T... Tails>
                 struct NFrontT<idx_sequence<T, Head, Tails...>, 1>
                 {
                     using type = idx_sequence<T, Head>;
                 };
 
-                template <concepts::Integral T, T... Idx>
+                template <concepts::PieIntegral T, T... Idx>
                 struct NFrontT<idx_sequence<T, Idx...>, 0>
                 {
                     using type = idx_sequence<T>;
@@ -188,7 +188,7 @@ namespace cpie
                 {
                 };
 
-                template <concepts::Integral T, T... Idx>
+                template <concepts::PieIntegral T, T... Idx>
                 struct NBackT<idx_sequence<T, Idx...>, 0>
                 {
                     using type = idx_sequence<T>;
@@ -213,7 +213,7 @@ namespace cpie
                 template <typename _List, template <typename> class _UnaryPred>
                 struct filterT;
 
-                template <concepts::Integral T, T... Idx, template <typename> class _UnaryPred>
+                template <concepts::PieIntegral T, T... Idx, template <typename> class _UnaryPred>
                 struct filterT<idx_sequence<T, Idx...>, _UnaryPred>
                 {
                     using _list = idx_sequence<T, Idx...>;
@@ -226,13 +226,13 @@ namespace cpie
                         typename PushFrontT<_remains, _front::value>::type>;
                 };
 
-                template <concepts::Integral T, template <typename> class _UnaryPred>
+                template <concepts::PieIntegral T, template <typename> class _UnaryPred>
                 struct filterT<idx_sequence<T>, _UnaryPred>
                 {
                     using type = idx_sequence<T>;
                 };
 
-                template <concepts::Integral T, T _Tcompared_to_value>
+                template <concepts::PieIntegral T, T _Tcompared_to_value>
                 struct filter_x_compare_toT
                 {
                     template <typename _X>
@@ -259,7 +259,7 @@ namespace cpie
                         _AllT0<typename PopFrontT<List0>::type, typename PopFrontT<List1>::type, _BinaryPred>::type::value>;
                 };
 
-                template <concepts::Integral T0, concepts::Integral T1, typename _BinaryPred>
+                template <concepts::PieIntegral T0, concepts::PieIntegral T1, typename _BinaryPred>
                 struct _AllT0<idx_sequence<T0>, idx_sequence<T1>, _BinaryPred>
                 {
                     using type = std::true_type;

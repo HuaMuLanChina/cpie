@@ -4,7 +4,7 @@
 // #include <cstddef>
 #include <stddef.h>
 #include <functional>
-#include "concept.hpp"
+#include "common_concepts.hpp"
 #include "mpl/common_types.hpp"
 
 namespace cpie
@@ -14,7 +14,7 @@ namespace cpie
 
         namespace idx_seq
         {
-            template <concepts::Integral T, T... Idx>
+            template <concepts::PieIntegral T, T... Idx>
             using idx_sequence = std::integer_sequence<T, Idx...>;
 
             namespace details
@@ -49,7 +49,7 @@ namespace cpie
                 template <typename T0, typename T1>
                 struct concatenateT;
 
-                template <concepts::Integral T, T I, size_t Repeat>
+                template <concepts::PieIntegral T, T I, size_t Repeat>
                 struct repeatT;
 
                 template <typename List, size_t N>
@@ -73,7 +73,7 @@ namespace cpie
                 template <typename _List, template <typename> class _UnaryPred>
                 struct filterT;
 
-                template <concepts::Integral T, T _Tcompared_to_value>
+                template <concepts::PieIntegral T, T _Tcompared_to_value>
                 struct filter_x_compare_toT;
 
                 // template <typename...>
@@ -138,7 +138,7 @@ namespace cpie
             template <typename List, template <typename> class UnaryPred>
             using filter = typename details::filterT<List, UnaryPred>::type;
 
-            template <concepts::Integral T, T _Tcompared_to_value>
+            template <concepts::PieIntegral T, T _Tcompared_to_value>
             using filter_x_compare_to = details::filter_x_compare_toT<T, _Tcompared_to_value>;
 
             template <typename List>
@@ -156,7 +156,7 @@ namespace cpie
             template <typename List0, typename List1>
             using concatenate_t = typename details::concatenateT<List0, List1>::type;
 
-            template <concepts::Integral T, t_dimension I, size_t NumOfRepeats>
+            template <concepts::PieIntegral T, t_dimension I, size_t NumOfRepeats>
             using repeat_t = typename details::repeatT<T, I, NumOfRepeats>::type;
 
             /// @brief BinaryPred each of List0,List1 pair if all fullfill BinaryPred 比较空序列总是返回true
@@ -176,7 +176,7 @@ namespace cpie
             template <typename T>
             constexpr bool is_idx_sequence_v = false;
 
-            template <concepts::Integral T, T... Idx>
+            template <concepts::PieIntegral T, T... Idx>
             constexpr bool is_idx_sequence_v<idx_sequence<T, Idx...>> = true;
 
             /// @brief 合法的shape每个索引不等于0,索引不能为空

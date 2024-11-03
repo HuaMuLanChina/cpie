@@ -39,7 +39,7 @@ namespace cpie::mpl::linalg
                            get<0>(t0) * get<1>(t1) - get<1>(t0) * get<0>(t1)});
             }
 
-            template <concepts::Arr T0, typename T1>
+            template <concepts::PieArr T0, typename T1>
             inline static constexpr auto result(const T0 &t0, const T1 &t1)
             {
                 using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
