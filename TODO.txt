@@ -1,2 +1,4 @@
 +mpl::range
 +mpl::rangeIndices
+
+linalg solve svd inverse ?
