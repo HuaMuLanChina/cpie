@@ -1,4 +1,5 @@
 +mpl::range
 +mpl::rangeIndices
-
+slice use minus axis
+operator | curry
 linalg solve svd inverse ?
