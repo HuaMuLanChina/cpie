@@ -12,21 +12,16 @@ namespace cpie::mpl
         template <typename Data_Type, Data_Type _From, Data_Type _To, Data_Type _Step>
         class arange;
 
-        struct make_exp_arange
-        {
-            template <typename Data_Type, Data_Type _From, Data_Type _To, Data_Type _Step>
-            constexpr static auto make_view();
-        };
     } // namespace views
 
     template <typename Data_Type, Data_Type _From, Data_Type _To, Data_Type _Step>
-    constexpr auto x_arange();
+    _NODISCARD constexpr auto x_arange();
 
     template <typename Data_Type, Data_Type _From, Data_Type _To>
-    constexpr auto x_arange();
+    _NODISCARD constexpr auto x_arange();
 
     template <typename Data_Type, Data_Type _To>
-    constexpr auto x_arange();
+    _NODISCARD constexpr auto x_arange();
 
     namespace traits
     {

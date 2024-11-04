@@ -22,6 +22,7 @@
 #define PIE_MPL_NO_INIT(T) static_assert(sizeof(T)==0);
 #define PIE_MPL_NOT_IMPLIMENTED(T) PIE_MPL_NO_INIT(T)
 #define _NODISCARD [[nodiscard]]
+#define _MAYBE_UNUSED [[maybe_unused]]
 
 namespace cpie
 {

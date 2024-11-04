@@ -21,7 +21,7 @@ namespace cpie::mpl::views
     using to_Tensor_t = typename details::to_TensorT<T, Order>::type;
 
     template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T>
-    constexpr auto to_tensor(const T &);
+    _NODISCARD constexpr auto to_tensor(const T &);
 
     // template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T, typename F = to_tensor<Order, T>>
     // auto operator|(T &&, F);

@@ -18,16 +18,16 @@ namespace cpie::mpl
     } // namespace views
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto v_T(const _TensorLike &t);
+    _NODISCARD constexpr auto v_T(const _TensorLike &t);
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto x_T(const _TensorLike &t);
+    _NODISCARD constexpr auto x_T(const _TensorLike &t);
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto v_MT(const _TensorLike &t);
+    _NODISCARD constexpr auto v_MT(const _TensorLike &t);
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto x_MT(const _TensorLike &t);
+    _NODISCARD constexpr auto x_MT(const _TensorLike &t);
 
     namespace traits
     {

@@ -42,16 +42,16 @@ namespace cpie::mpl
     } // namespace views
 
     template <typename Sel, concepts::PieTensorLike T>
-    constexpr auto v_sub(T &v);
+    _NODISCARD constexpr auto v_sub(T &v);
 
     template <t_dimension... Sel, concepts::PieTensorLike T>
-    constexpr auto v_sub(T &v);
+    _NODISCARD constexpr auto v_sub(T &v);
 
     template <typename Sel, concepts::PieTensorLike T>
-    constexpr auto x_sub(const T &v);
+    _NODISCARD constexpr auto x_sub(const T &v);
 
     template <t_dimension... Sel, concepts::PieTensorLike T>
-    constexpr auto x_sub(const T &v);
+    _NODISCARD constexpr auto x_sub(const T &v);
 
     namespace traits
     {

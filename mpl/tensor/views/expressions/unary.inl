@@ -38,17 +38,12 @@ namespace cpie::mpl
             const _TensorLike &_oprand;
         };
 
-        template <typename _TensorLike, typename _UnaryOp>
-        constexpr auto make_exp_unary::make_view(const _TensorLike &t, _UnaryOp unaryF)
-        {
-            return unary<_TensorLike, _UnaryOp>(t, unaryF);
-        }
     } // namespace views
 
     template <concepts::PieTensorLike _TensorLike, typename _UnaryOp>
     constexpr auto x_unary(const _TensorLike &t, _UnaryOp unaryF)
     {
-        return views::make_exp_unary::template make_view(t, unaryF);
+        return views::unary<_TensorLike, _UnaryOp>(t, unaryF);
     }
 
     template <template <typename> class _TUnaryOp, concepts::PieTensorLike _TensorLike>

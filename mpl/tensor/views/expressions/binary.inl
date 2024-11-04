@@ -48,17 +48,12 @@ namespace cpie::mpl
             const _TensorLike1 &_oprand1;
         };
 
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        constexpr auto make_exp_binary::make_view(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF)
-        {
-            return binary(t0, t1, binaryF);
-        }
     } // namespace views
 
     template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
     constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF)
     {
-        return views::make_exp_binary::template make_view(t0, t1, binaryF);
+        return views::binary(t0, t1, binaryF);
     }
 
     template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>

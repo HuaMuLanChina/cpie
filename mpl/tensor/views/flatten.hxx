@@ -31,10 +31,10 @@ namespace cpie::mpl
     } // namespace views
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto v_flatten(_TensorLike &v);
+    _NODISCARD constexpr auto v_flatten(_TensorLike &v);
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto x_flatten(const _TensorLike &v);
+    _NODISCARD constexpr auto x_flatten(const _TensorLike &v);
 
     namespace traits
     {

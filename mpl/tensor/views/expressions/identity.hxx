@@ -11,18 +11,16 @@ namespace cpie::mpl
         template <typename Data_Type, concepts::PieShape _Tshape, int Offset>
         class identity;
 
-        struct make_exp_identity
-        {
-            template <typename Data_Type, typename _Tshape, int Offset>
-            constexpr static auto make_view();
-        };
     } // namespace views
 
-    template <typename Data_Type, t_dimension... Indices>
-    constexpr auto x_identity();
+    template <typename Data_Type, typename _Tshape, int Offset = 0>
+    _NODISCARD constexpr auto x_identity();
 
-    template <typename Data_Type, typename _Tshape, int Offset>
-    constexpr auto x_identity();
+    template <typename Data_Type, t_dimension... Indices>
+    _NODISCARD constexpr auto x_identity();
+
+    template <typename Data_Type, int Offset = 0, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_identity_like(_MAYBE_UNUSED const _TensorLike &);
 
     namespace traits
     {

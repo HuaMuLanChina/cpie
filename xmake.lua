@@ -40,5 +40,6 @@ target("cpie-test")
         "test/to_tensorT.cpp",
         "test/op_arg_argmaxT.cpp",
         "test/op_linalg_normT.cpp",
-        "test/op_logic_allcloseT.cpp"
+        "test/op_logic_allcloseT.cpp",
+        "test/exp_constantsT.cpp"
         )

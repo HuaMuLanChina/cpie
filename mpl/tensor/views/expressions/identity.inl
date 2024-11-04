@@ -44,23 +44,24 @@ namespace cpie::mpl
             }
         };
 
-        template <typename Data_Type, typename _Tshape, int Offset>
-        constexpr auto make_exp_identity::make_view()
-        {
-            return identity<Data_Type, _Tshape, Offset>();
-        };
     } // namespace views
-
-    template <typename Data_Type, t_dimension... Indices>
-    constexpr auto x_identity()
-    {
-        return views::make_exp_identity::make_view<Data_Type, shape_idx::shape<Indices...>, 0>();
-    };
 
     template <typename Data_Type, typename _Tshape, int Offset>
     constexpr auto x_identity()
     {
-        return views::make_exp_identity::make_view<Data_Type, _Tshape, Offset>();
+        return views::identity<Data_Type, _Tshape, Offset>();
+    }
+
+    template <typename Data_Type, t_dimension... Indices>
+    constexpr auto x_identity()
+    {
+        return x_identity<Data_Type, shape_idx::shape<Indices...>, 0>();
+    };
+
+    template <typename Data_Type, int Offset, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_identity_like(_MAYBE_UNUSED const _TensorLike &)
+    {
+        return x_identity<Data_Type, dimension_t<_TensorLike>, Offset>();
     }
 
     namespace traits

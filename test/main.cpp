@@ -29,6 +29,7 @@
 #include "op_arg_argmaxT.hpp"
 #include "op_logic_allcloseT.hpp"
 #include "op_linalg_normT.hpp"
+#include "exp_constantsT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -49,7 +50,6 @@ int main(int argc, char *arg[])
     test_min();
     test_flatten();
     test_view_sub();
-    test_exp_identity();
     test_exp_binary();
     test_to_tensor();
     test_shape_view();
@@ -62,5 +62,7 @@ int main(int argc, char *arg[])
     test_slice();
     test_op_logic_allclose();
     test_math_alg_norm();
+    test_exp_constants();
+    test_exp_identity();
     test_compiler_macro();
 }

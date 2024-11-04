@@ -29,10 +29,10 @@ namespace cpie::mpl
     } // namespace views
 
     template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-    constexpr auto v_concat(_TensorLike0 &, _TensorLike1 &);
+    _NODISCARD constexpr auto v_concat(_TensorLike0 &, _TensorLike1 &);
 
     template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-    constexpr auto cv_concat(const _TensorLike0 &, const _TensorLike1 &);
+    _NODISCARD constexpr auto cv_concat(const _TensorLike0 &, const _TensorLike1 &);
 
     namespace traits
     {

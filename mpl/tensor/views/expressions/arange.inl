@@ -23,17 +23,12 @@ namespace cpie::mpl
             }
         };
 
-        template <typename Data_Type, Data_Type _From, Data_Type _To, Data_Type _Step>
-        constexpr auto make_exp_arange::make_view()
-        {
-            return arange<Data_Type, _From, _To, _Step>();
-        };
     } // namespace views
 
     template <typename Data_Type, Data_Type _From, Data_Type _To, Data_Type _Step>
     constexpr auto x_arange()
     {
-        return views::make_exp_arange::make_view<Data_Type, _From, _To, _Step>();
+        return views::arange<Data_Type, _From, _To, _Step>();
     };
 
     template <typename Data_Type, Data_Type _From, Data_Type _To>

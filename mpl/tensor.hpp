@@ -15,3 +15,4 @@
 #include "mpl/tensor/views/expressions/unary.hpp"
 #include "mpl/tensor/views/expressions/identity.hpp"
 #include "mpl/tensor/views/expressions/arange.hpp"
+#include "mpl/tensor/views/expressions/constants.hpp"
