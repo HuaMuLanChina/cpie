@@ -1,5 +1,6 @@
 +mpl::range
 +mpl::rangeIndices
-slice use minus axis
+arithm operator overload for tensorlike
+slice use minus indices
 operator | curry
 linalg solve svd inverse ?

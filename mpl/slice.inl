@@ -43,6 +43,42 @@ namespace cpie::mpl::views::shape_slc::details
         }
     };
 
+    template <typename _Tslice>
+    struct is_default_sliceT : std::false_type
+    {
+    };
+
+    template <>
+    struct is_default_sliceT<slice_defaultT> : std::true_type
+    {
+    };
+
+    template <typename _Tslice>
+    struct is_signed_sliceT : std::false_type
+    {
+    };
+
+    template <t_aselect _From, t_aselect _To, t_astep _Step>
+    struct is_signed_sliceT<sliceT<std::integral_constant<t_aselect, _From>,
+                                   std::integral_constant<t_aselect, _To>,
+                                   std::integral_constant<t_astep, _Step>>> : std::true_type
+    {
+    };
+
+    template <t_aselect _From>
+    struct is_signed_sliceT<sliceT<std::integral_constant<t_aselect, _From>,
+                                   void,
+                                   void>> : std::true_type
+    {
+    };
+
+    template <t_aselect... _Indices>
+    struct is_signed_sliceT<sliceT<idx_seq::idx_sequence<t_aselect, _Indices...>,
+                                   void,
+                                   void>> : std::true_type
+    {
+    };
+
     template <typename _Tsliceslist>
     struct is_contiguousT : std::false_type
     {
@@ -65,6 +101,7 @@ namespace cpie::mpl::views::shape_slc::details
     {
     };
 
+    //-----------------------------------------------------
     template <t_dimension... Idx>
     struct idx_2_slicesT
     {
@@ -90,10 +127,32 @@ namespace cpie::mpl::views::shape_slc::details
         using type = type_list::typelist<_slice>;
     };
 
-    template <typename Ishape>
-    struct select_2_slicesT
+    template <t_aselect... Idx>
+    struct Idx_2_slicesT;
+
+    template <t_aselect IHead, t_aselect... ITails>
+    struct Idx_2_slicesT<IHead, ITails...>
     {
+        using _slice = sliceT<
+            std::integral_constant<t_aselect, IHead>,
+            std::integral_constant<t_aselect, IHead + 1>,
+            std::integral_constant<t_astep, 1>>;
+        using type = type_list::push_front_t<typename Idx_2_slicesT<ITails...>::type, _slice>;
     };
+
+    template <t_aselect ILast>
+    struct Idx_2_slicesT<ILast>
+    {
+        using _slice = sliceT<
+            std::integral_constant<t_aselect, ILast>,
+            std::integral_constant<t_aselect, ILast + 1>,
+            std::integral_constant<t_astep, 1>>;
+        using type = type_list::typelist<_slice>;
+    };
+    //-----------------------------------------------------
+
+    template <typename Ishape>
+    struct select_2_slicesT;
 
     template <t_dimension... Idx>
     struct select_2_slicesT<shape_idx::select<Idx...>>
@@ -101,6 +160,16 @@ namespace cpie::mpl::views::shape_slc::details
         using type = typename idx_2_slicesT<Idx...>::type;
     };
 
+    template <typename Ishape>
+    struct aselect_2_slicesT;
+
+    template <t_aselect... Idx>
+    struct aselect_2_slicesT<shape_idx::aselect<Idx...>>
+    {
+        using type = typename Idx_2_slicesT<Idx...>::type;
+    };
+
+    //-----------------------------------------------------
     template <typename Tshape, typename Tselect>
     struct slice_selectT
     {
@@ -110,12 +179,30 @@ namespace cpie::mpl::views::shape_slc::details
     };
 
     template <typename Tshape, typename Tselect>
+    struct slice_aselectT
+    {
+        using _fronts = typename aselect_2_slicesT<Tselect>::type;
+        using _backs = type_list::repeat_t<slice_defaultT, Tshape::size() - Tselect::size()>;
+        using type = type_list::concatenate_t<_fronts, _backs>;
+    };
+    //-----------------------------------------------------
+
+    template <typename Tshape, typename Tselect>
     struct slice_select_rT
     {
         using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - Tselect::size()>;
         using _backs = typename select_2_slicesT<Tselect>::type;
         using type = type_list::concatenate_t<_fronts, _backs>;
     };
+
+    template <typename Tshape, typename Taselect>
+    struct slice_aselect_rT
+    {
+        using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - Taselect::size()>;
+        using _backs = typename aselect_2_slicesT<Taselect>::type;
+        using type = type_list::concatenate_t<_fronts, _backs>;
+    };
+    //-----------------------------------------------------
 
     template <typename Tshape, t_dimension... Iselect>
     struct slice_idxT
@@ -125,6 +212,15 @@ namespace cpie::mpl::views::shape_slc::details
         using type = type_list::concatenate_t<_fronts, _backs>;
     };
 
+    template <typename Tshape, t_aselect... Iselect>
+    struct slice_IdxT
+    {
+        using _fronts = typename Idx_2_slicesT<Iselect...>::type;
+        using _backs = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iselect)>;
+        using type = type_list::concatenate_t<_fronts, _backs>;
+    };
+    //-----------------------------------------------------
+
     template <typename Tshape, t_dimension... Iselect>
     struct slice_idx_rT
     {
@@ -133,6 +229,15 @@ namespace cpie::mpl::views::shape_slc::details
         using type = type_list::concatenate_t<_fronts, _backs>;
     };
 
+    template <typename Tshape, t_aselect... Iaselect>
+    struct slice_Idx_rT
+    {
+        using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iaselect)>;
+        using _backs = typename Idx_2_slicesT<Iaselect...>::type;
+        using type = type_list::concatenate_t<_fronts, _backs>;
+    };
+
+    //-----------------------------------------------------
     template <typename Tshape, typename _Tslices>
     struct slice_shapeT
     {
@@ -189,7 +294,7 @@ namespace cpie::mpl::views::shape_slc::details
                             _Tslice_tails...>>
     {
         using _nextshape = shape_idx::shape<_Tshape_tails...>;
-        using _nextslice = type_list::typelist<sliceT<_Tslice_tails...>>;
+        using _nextslice = type_list::typelist<_Tslice_tails...>;
         using _backs = signed_slice2real_sliceT<_nextshape, _nextslice>::type;
         using _slice = sliceT<std::integral_constant<t_dimension, (_From >= 0) ? _From : _Tshape_head + _From>,
                               std::integral_constant<t_dimension, (_To >= 0) ? _To : _Tshape_head + _To>,
@@ -206,6 +311,8 @@ namespace cpie::mpl::views::shape_slc::details
             std::integral_constant<t_aselect, _To>,
             std::integral_constant<t_astep, _Step>>>>
     {
+        constexpr static t_dimension From = (_From >= 0) ? _From : _Tshape_head + _From;
+        constexpr static t_dimension To = (_To >= 0) ? _To : _Tshape_head + _To;
         using _slice = sliceT<std::integral_constant<t_dimension, (_From >= 0) ? _From : _Tshape_head + _From>,
                               std::integral_constant<t_dimension, (_To >= 0) ? _To : _Tshape_head + _To>,
                               std::integral_constant<t_astep, _Step>>;
@@ -219,7 +326,7 @@ namespace cpie::mpl::views::shape_slc::details
         type_list::typelist<slice_defaultT, _Tslice_tails...>>
     {
         using _nextshape = shape_idx::shape<_Tshape_tails...>;
-        using _nextslice = type_list::typelist<sliceT<_Tslice_tails...>>;
+        using _nextslice = type_list::typelist<_Tslice_tails...>;
         using _backs = signed_slice2real_sliceT<_nextshape, _nextslice>::type;
         using type = type_list::push_front_t<_backs, slice_defaultT>;
     };
@@ -244,7 +351,7 @@ namespace cpie::mpl::views::shape_slc::details
                             _Tslice_tails...>>
     {
         using _nextshape = shape_idx::shape<_Tshape_tails...>;
-        using _nextslice = type_list::typelist<sliceT<_Tslice_tails...>>;
+        using _nextslice = type_list::typelist<_Tslice_tails...>;
         using _backs = signed_slice2real_sliceT<_nextshape, _nextslice>::type;
         using _seq = idx_seq::idx_sequence<t_dimension, ((_Indices >= 0) ? _Indices : _Tshape_head + _Indices)...>;
         using _slice = sliceT<_seq, void, void>;
@@ -275,7 +382,7 @@ namespace cpie::mpl::views::shape_slc::details
                             _Tslice_tails...>>
     {
         using _nextshape = shape_idx::shape<_Tshape_tails...>;
-        using _nextslice = type_list::typelist<sliceT<_Tslice_tails...>>;
+        using _nextslice = type_list::typelist<_Tslice_tails...>;
         using _backs = signed_slice2real_sliceT<_nextshape, _nextslice>::type;
         using _cont = std::integral_constant<t_dimension, (_From >= 0 ? _From : _Tshape_head + _From)>;
         using _slice = sliceT<_cont, void, void>;

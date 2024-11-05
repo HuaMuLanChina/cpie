@@ -30,6 +30,7 @@
 #include "op_logic_allcloseT.hpp"
 #include "op_linalg_normT.hpp"
 #include "exp_constantsT.hpp"
+#include "sliceT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -64,5 +65,6 @@ int main(int argc, char *arg[])
     test_exp_constants();
     test_exp_identity();
     test_view_slice();
+    test_slice();
     test_compiler_macro();
 }
