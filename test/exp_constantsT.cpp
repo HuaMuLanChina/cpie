@@ -8,13 +8,13 @@ using namespace cpie::mpl;
 
 namespace exp_constantsT_test_data
 {
-    const static int v0 = 0;
-    const static int v1 = 4;
+    constexpr int v0 = 0;
+    constexpr int v1 = 4;
 
-    const static float v2 = 5.f;
-    const static float v3 = 7.8f;
+    constexpr float v2 = 5.f;
+    constexpr float v3 = 7.8f;
 
-    const static double v4 = 45.5;
+    constexpr double v4 = 45.5;
 
     using t_shape23 = shape_idx::shape<2, 3>;
     using t_shape234 = shape_idx::shape<2, 3, 4>;
