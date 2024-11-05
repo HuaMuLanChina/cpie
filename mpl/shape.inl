@@ -14,16 +14,34 @@ namespace cpie
         {
             namespace details
             {
-                template <t_dimension... _Tindices>
-                struct is_empty_indicesT
-                {
-                    static constexpr bool value = sizeof...(_Tindices) == 0;
-                };
+                // template <t_dimension... _Tindices>
+                // struct is_empty_indicesT
+                // {
+                //     static constexpr bool value = sizeof...(_Tindices) == 0;
+                // };
 
                 template <typename _Tshape, t_axis AXIS>
                 struct axisT
                 {
                     constexpr static int value = AXIS >= 0 ? AXIS : _Tshape::size() + AXIS;
+                };
+
+                template <typename _Tshape, typename _Taselect>
+                struct asel2selT;
+
+                template <typename _Tshape, t_axis aHead, t_axis... aIndices>
+                struct asel2selT<_Tshape, aselect<aHead, aIndices...>>
+                {
+                    using _front = front_t<_Tshape>;
+                    using _backs = pop_front_t<_Tshape>;
+                    using type = push_front_t<typename asel2selT<_backs, aselect<aIndices...>>::type, (aHead >= 0) ? aHead : _front::value + aHead>;
+                };
+
+                template <typename _Tshape, t_axis aHead>
+                struct asel2selT<_Tshape, aselect<aHead>>
+                {
+                    using _front = front_t<_Tshape>;
+                    using type = select<(aHead >= 0) ? aHead : _front::value + aHead>;
                 };
 
                 template <concepts::PieShape _Tshape>

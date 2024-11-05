@@ -98,6 +98,9 @@ void test_shape()
                 static_assert((axis_v<shp, 0> == 0));
                 static_assert((axis_v<shp, 1> == 1));
                 static_assert((axis_v<shp, 2> == 2));
+                static_assert(std::is_same_v<shape_idx::select<1, 1, 1>, asel2sel_t<shape<2, 3, 4>, aselect<-1, -2, 1>>>);
+                static_assert(std::is_same_v<shape_idx::select<1, 2, 1>, asel2sel_t<shape<2, 3, 4>, aselect<-1, 2, 1>>>);
+                static_assert(std::is_same_v<shape_idx::select<0, 2, 1>, asel2sel_t<shape<2, 3, 4>, aselect<-2, 2, 1>>>);
                 static_assert(details::prodT<shp>::value == prod_value);
                 static_assert(prod_v<shp> == prod_value);
                 static_assert(prod_v<shape<6>> == 6);

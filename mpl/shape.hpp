@@ -63,6 +63,9 @@ namespace cpie
                 template <typename _Tshape, t_axis AXIS>
                 struct axisT;
 
+                template <typename _Tshape, typename _Taselect>
+                struct asel2selT;
+
                 template <concepts::PieShape _Tshape>
                 // shape<> decay_t to shape<1> is not allowed
                 struct decayT;
@@ -122,13 +125,21 @@ namespace cpie
             /// @brief shape use indices to represent a numpy like shape;
             /// @tparam _Tindices indices at least have one index  empty indices makes no sense but have zero length idx_sequence
             template <t_dimension... _Tindices>
-                requires(!details::is_empty_indicesT<_Tindices...>::value)
+                requires(sizeof...(_Tindices) != 0)
             using shape = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
             /// @brief 对shape进行选择时的索引数组,类型和shape一样用于代码中语义区分
             template <t_dimension... _Tindices>
-                requires(!details::is_empty_indicesT<_Tindices...>::value)
+                requires(sizeof...(_Tindices) != 0)
             using select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
+
+            /// @brief 对shape进行选择时的索引数组,类型和shape一样用于代码中语义区分
+            template <t_axis... _Tindices>
+                requires(sizeof...(_Tindices) != 0)
+            using aselect = idx_seq::idx_sequence<t_axis, _Tindices...>;
+
+            template <typename _Tshape, typename _Taselect>
+            using asel2sel_t = details::asel2selT<_Tshape, _Taselect>::type;
 
             template <concepts::PieShape _Tshape, t_axis AXIS>
             inline constexpr int axis_v = details::axisT<_Tshape, AXIS>::value;
