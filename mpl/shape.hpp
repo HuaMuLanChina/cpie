@@ -134,9 +134,9 @@ namespace cpie
             using select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
             /// @brief 对shape进行选择时的索引数组,类型和shape一样用于代码中语义区分
-            template <t_axis... _Tindices>
+            template <t_aselect... _Tindices>
                 requires(sizeof...(_Tindices) != 0)
-            using aselect = idx_seq::idx_sequence<t_axis, _Tindices...>;
+            using aselect = idx_seq::idx_sequence<t_aselect, _Tindices...>;
 
             template <typename _Tshape, typename _Taselect>
             using asel2sel_t = details::asel2selT<_Tshape, _Taselect>::type;

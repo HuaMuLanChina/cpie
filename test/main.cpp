@@ -52,17 +52,17 @@ int main(int argc, char *arg[])
     test_view_sub();
     test_exp_binary();
     test_to_tensor();
-    test_shape_view();
+    test_view_shape();
     test_exp_transpose();
     test_argmax();
     test_accumulate();
     test_shape();
     test_concatenate();
     test_exp_arange();
-    test_slice();
     test_op_logic_allclose();
     test_math_alg_norm();
     test_exp_constants();
     test_exp_identity();
+    test_view_slice();
     test_compiler_macro();
 }

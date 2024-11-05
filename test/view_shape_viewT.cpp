@@ -13,7 +13,7 @@ namespace shape_viewT_test_data
 
 } // namespace tensorT_test_data
 
-void test_shape_view()
+void test_view_shape()
 {
     using namespace shape_viewT_test_data;
     using namespace cpie::mpl::views::shape_slc;

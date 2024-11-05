@@ -37,6 +37,9 @@ namespace cpie::mpl::views::shape_slc
         template <typename Tshape, typename _Tslices>
         struct slice_shapeT;
 
+        template <typename Tshape, typename _Tslices>
+        struct signed_slice2real_sliceT;
+
         /*!
         \brief 对Tshape进行Tslices切片后进行Tselect访问 map_slice_i_2_base_i_t::type是相对于原数据的Tselect
         \details
@@ -92,8 +95,8 @@ namespace cpie::mpl::views::shape_slc
     \tparam To >0
     \tparam Step >0
     */
-    template <t_dimension From, t_dimension To, t_dimension Step>
-    using lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, Step>>;
+    template <t_dimension From, t_dimension To, int Step>
+    using lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, Step>>;
 
     /*!
     \brief array[From:To:1,0:2] result shape (N,2) ,N = (_To - _From)
@@ -102,7 +105,7 @@ namespace cpie::mpl::views::shape_slc
     \tparam To
     */
     template <t_dimension From, t_dimension To>
-    using lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_dimension, 1>>;
+    using lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, 1>>;
 
     /*!
     \brief array[From,0:2] result shape (2)
@@ -118,7 +121,7 @@ namespace cpie::mpl::views::shape_slc
     \tparam From
     */
     template <t_dimension From>
-    using lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_dimension, 1>>;
+    using lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_astep, 1>>;
 
     /*!
     \brief array[:,0:2] result shape (N,2) N=array.shape()[0]

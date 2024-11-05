@@ -1,2 +1,2 @@
 #pragma once
-void test_shape_view();
+void test_view_shape();

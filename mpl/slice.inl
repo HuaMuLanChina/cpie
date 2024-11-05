@@ -3,18 +3,18 @@
 
 namespace cpie::mpl::views::shape_slc::details
 {
-    template <t_dimension _From, t_dimension _To, t_dimension _Step>
-    struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_dimension, _Step>>
+    template <t_dimension _From, t_dimension _To, t_astep _Step>
+    struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_astep, _Step>>
     {
         static constexpr bool is_contiguous = false;
         _NODISCARD static constexpr size_t size() noexcept
         {
-            return (_To - _From - 1) / _Step + 1;
+            return _Step > 0 ? (_To - _From - 1) / _Step + 1 : (_From - _To - 1) / (-_Step) + 1;
         }
     };
 
     template <t_dimension _From, t_dimension _To>
-    struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_dimension, 1>>
+    struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_astep, 1>>
     {
         static constexpr bool is_contiguous = true;
         _NODISCARD static constexpr size_t size() noexcept
@@ -76,7 +76,7 @@ namespace cpie::mpl::views::shape_slc::details
         using _slice = sliceT<
             std::integral_constant<t_dimension, IHead>,
             std::integral_constant<t_dimension, IHead + 1>,
-            std::integral_constant<t_dimension, 1>>;
+            std::integral_constant<t_astep, 1>>;
         using type = type_list::push_front_t<typename idx_2_slicesT<ITails...>::type, _slice>;
     };
 
@@ -86,7 +86,7 @@ namespace cpie::mpl::views::shape_slc::details
         using _slice = sliceT<
             std::integral_constant<t_dimension, ILast>,
             std::integral_constant<t_dimension, ILast + 1>,
-            std::integral_constant<t_dimension, 1>>;
+            std::integral_constant<t_astep, 1>>;
         using type = type_list::typelist<_slice>;
     };
 
@@ -175,6 +175,124 @@ namespace cpie::mpl::views::shape_slc::details
         using type = idx_seq::idx_sequence<t_dimension>;
     };
 
+    template <typename Tshape, typename _Tslices>
+    struct signed_slice2real_sliceT;
+
+    template <t_dimension _Tshape_head, t_dimension... _Tshape_tails,
+              t_aselect _From, t_aselect _To, t_astep _Step, typename... _Tslice_tails>
+    struct signed_slice2real_sliceT<
+        shape_idx::shape<_Tshape_head, _Tshape_tails...>,
+        type_list::typelist<sliceT<
+                                std::integral_constant<t_aselect, _From>,
+                                std::integral_constant<t_aselect, _To>,
+                                std::integral_constant<t_astep, _Step>>,
+                            _Tslice_tails...>>
+    {
+        using _nextshape = shape_idx::shape<_Tshape_tails...>;
+        using _nextslice = type_list::typelist<sliceT<_Tslice_tails...>>;
+        using _backs = signed_slice2real_sliceT<_nextshape, _nextslice>::type;
+        using _slice = sliceT<std::integral_constant<t_dimension, (_From >= 0) ? _From : _Tshape_head + _From>,
+                              std::integral_constant<t_dimension, (_To >= 0) ? _To : _Tshape_head + _To>,
+                              std::integral_constant<t_astep, _Step>>;
+        using type = type_list::push_front_t<_backs, _slice>;
+    };
+
+    template <t_dimension _Tshape_head,
+              t_aselect _From, t_aselect _To, t_astep _Step>
+    struct signed_slice2real_sliceT<
+        shape_idx::shape<_Tshape_head>,
+        type_list::typelist<sliceT<
+            std::integral_constant<t_aselect, _From>,
+            std::integral_constant<t_aselect, _To>,
+            std::integral_constant<t_astep, _Step>>>>
+    {
+        using _slice = sliceT<std::integral_constant<t_dimension, (_From >= 0) ? _From : _Tshape_head + _From>,
+                              std::integral_constant<t_dimension, (_To >= 0) ? _To : _Tshape_head + _To>,
+                              std::integral_constant<t_astep, _Step>>;
+        using type = type_list::typelist<_slice>;
+    };
+
+    template <t_dimension _Tshape_head, t_dimension... _Tshape_tails,
+              typename... _Tslice_tails>
+    struct signed_slice2real_sliceT<
+        shape_idx::shape<_Tshape_head, _Tshape_tails...>,
+        type_list::typelist<slice_defaultT, _Tslice_tails...>>
+    {
+        using _nextshape = shape_idx::shape<_Tshape_tails...>;
+        using _nextslice = type_list::typelist<sliceT<_Tslice_tails...>>;
+        using _backs = signed_slice2real_sliceT<_nextshape, _nextslice>::type;
+        using type = type_list::push_front_t<_backs, slice_defaultT>;
+    };
+
+    template <t_dimension _Tshape_head>
+    struct signed_slice2real_sliceT<
+        shape_idx::shape<_Tshape_head>,
+        type_list::typelist<slice_defaultT>>
+    {
+        using type = type_list::typelist<slice_defaultT>;
+    };
+
+    template <t_dimension _Tshape_head, t_dimension... _Tshape_tails,
+              t_aselect... _Indices,
+              typename... _Tslice_tails>
+    struct signed_slice2real_sliceT<
+        shape_idx::shape<_Tshape_head, _Tshape_tails...>,
+        type_list::typelist<sliceT<
+                                idx_seq::idx_sequence<t_aselect, _Indices...>,
+                                void,
+                                void>,
+                            _Tslice_tails...>>
+    {
+        using _nextshape = shape_idx::shape<_Tshape_tails...>;
+        using _nextslice = type_list::typelist<sliceT<_Tslice_tails...>>;
+        using _backs = signed_slice2real_sliceT<_nextshape, _nextslice>::type;
+        using _seq = idx_seq::idx_sequence<t_dimension, ((_Indices >= 0) ? _Indices : _Tshape_head + _Indices)...>;
+        using _slice = sliceT<_seq, void, void>;
+        using type = type_list::push_front_t<_backs, _slice>;
+    };
+
+    template <t_dimension _Tshape_head,
+              t_aselect... _Indices>
+    struct signed_slice2real_sliceT<
+        shape_idx::shape<_Tshape_head>,
+        type_list::typelist<sliceT<
+            idx_seq::idx_sequence<t_aselect, _Indices...>,
+            void,
+            void>>>
+    {
+        using _seq = idx_seq::idx_sequence<t_dimension, ((_Indices >= 0) ? _Indices : _Tshape_head + _Indices)...>;
+        using _slice = sliceT<_seq, void, void>;
+        using type = type_list::typelist<_slice>;
+    };
+
+    template <t_dimension _Tshape_head, t_dimension... _Tshape_tails,
+              t_aselect _From,
+              typename... _Tslice_tails>
+    struct signed_slice2real_sliceT<
+        shape_idx::shape<_Tshape_head, _Tshape_tails...>,
+        type_list::typelist<sliceT<
+                                std::integral_constant<t_aselect, _From>, void, void>,
+                            _Tslice_tails...>>
+    {
+        using _nextshape = shape_idx::shape<_Tshape_tails...>;
+        using _nextslice = type_list::typelist<sliceT<_Tslice_tails...>>;
+        using _backs = signed_slice2real_sliceT<_nextshape, _nextslice>::type;
+        using _cont = std::integral_constant<t_dimension, (_From >= 0 ? _From : _Tshape_head + _From)>;
+        using _slice = sliceT<_cont, void, void>;
+        using type = type_list::push_front_t<_backs, _slice>;
+    };
+
+    template <t_dimension _Tshape_head,
+              t_aselect _From>
+    struct signed_slice2real_sliceT<
+        shape_idx::shape<_Tshape_head>,
+        type_list::typelist<sliceT<std::integral_constant<t_aselect, _From>, void, void>>>
+    {
+        using _cont = std::integral_constant<t_dimension, (_From >= 0 ? _From : _Tshape_head + _From)>;
+        using _slice = sliceT<_cont, void, void>;
+        using type = type_list::typelist<_slice>;
+    };
+
     /*!
     \brief 对Tshape进行Tslices切片后进行Tselect访问 map_slice_i_2_base_i_t::type是相对于原数据的Tselect
     \details
@@ -205,14 +323,14 @@ namespace cpie::mpl::views::shape_slc::details
 
     template <
         t_dimension _Tshape_head, t_dimension... _Tshape_tails,
-        t_dimension _From, t_dimension _To, t_dimension _Step, typename... _Tslice_tails,
+        t_dimension _From, t_dimension _To, t_astep _Step, typename... _Tslice_tails,
         t_dimension _Tslect_head, t_dimension... _Tslect_tails, size_t axis>
     struct map_slice_select_2_base_selectT<
         shape_idx::shape<_Tshape_head, _Tshape_tails...>,
         type_list::typelist<sliceT<
                                 std::integral_constant<t_dimension, _From>,
                                 std::integral_constant<t_dimension, _To>,
-                                std::integral_constant<t_dimension, _Step>>,
+                                std::integral_constant<t_astep, _Step>>,
                             _Tslice_tails...>,
         shape_idx::select<_Tslect_head, _Tslect_tails...>, axis>
     //_Tshape_head > _Tslect_head
@@ -227,14 +345,14 @@ namespace cpie::mpl::views::shape_slc::details
 
     template <
         t_dimension _Tshape_head,
-        t_dimension _From, t_dimension _To, t_dimension _Step,
+        t_dimension _From, t_dimension _To, t_astep _Step,
         t_dimension _Tslect_head>
     struct map_slice_select_2_base_selectT<
         shape_idx::shape<_Tshape_head>,
         type_list::typelist<sliceT<
             std::integral_constant<t_dimension, _From>,
             std::integral_constant<t_dimension, _To>,
-            std::integral_constant<t_dimension, _Step>>>,
+            std::integral_constant<t_astep, _Step>>>,
         shape_idx::select<_Tslect_head>, 0>
     //_Tshape_head > _Tslect_head
     {
@@ -314,8 +432,7 @@ namespace cpie::mpl::views::shape_slc::details
         typename _Tselect, size_t axis>
     struct map_slice_select_2_base_selectT<
         _Tshape,
-        type_list::typelist<sliceT<
-                                std::integral_constant<t_dimension, _From>, void, void>,
+        type_list::typelist<sliceT<std::integral_constant<t_dimension, _From>, void, void>,
                             _Tslice_tails...>,
         _Tselect, axis>
     {

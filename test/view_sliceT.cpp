@@ -51,37 +51,11 @@ static void test_static()
     static_assert(std::is_same_v<lranges_from_select_r<shape_idx::shape<3, 4, 5, 6>, shape_idx::select<1, 2>>, typelist<lrange0, lrange0, lrange1<1>, lrange1<2>>>);
 }
 
-void test_slice()
+void test_view_slice()
 {
     using namespace sliceT_test_data;
     using namespace views;
-    // view range
-    // {
-    //     T213 a(da0);
-    //     auto v = a.trange();
-    //     std::cout << type_name<decltype(v)::value_type> << std::endl;
-    //     // decltype(v)::pointer;
-    //     // decltype(v)::reference;
-    //     decltype(v)::reference t0 = *v.begin();
-    //     std::cout << typeid(t0).name() << std::endl;
-    //     std::cout << t0.get<0>() << t0.get<1>() << t0.get<2>() << std::endl;
-    //     assert(t0.get<0>() == i0);
-    //     assert(t0.get<1>() == i1);
-    //     assert(t0.get<2>() == i2);
 
-    //     auto &t1 = *(v.begin() += 1);
-    //     std::cout << typeid(t1).name() << std::endl;
-    //     assert(t1.get<0>() == i3);
-    //     assert(t1.get<1>() == i4);
-    //     assert(t1.get<2>() == i5);
-
-    //     t0.set<1>(add[3]);
-    //     t1.set<1>(add[3]);
-    //     assert(t0.get<1>() == add[3]);
-    //     assert(t1.get<1>() == add[3]);
-    //     assert(&(t0.get<0>()) == &(a.get<0>()));
-    //     assert(&(t1.get<0>()) == &(a.get<3>()));
-    // }
     // contiguous
     {
         using namespace shape_slc;
@@ -128,6 +102,84 @@ void test_slice()
         static_assert(is_contiguous<s11>::value);
     }
 
+    //step < 0
+    {
+        /*(4,2,3)  slices  (1,1)
+            +++     +++
+            +++     +++
+
+            +++     +++
+            +++     +++
+
+            +++     +--     +--
+            +++     +--     +!-   ! is at (2,1,1)
+
+            +++     +++
+            +++     +++
+        */
+        using namespace shape_slc;
+        using shape = shape_idx::shape<4, 2, 3>;
+        using slices = lranges<lidx1<2>, lrange0, lrange3<2, 0, -1>>;
+        using result_shape = slice_shape_t<shape, slices>;
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<2, 2>>);
+        using slice_select = shape_idx::select<1, 1>;
+        using map_sel = map_slice_i_2_base_i_t<shape, slices, slice_select>;
+        using test_map_sel = shape_idx::select<2, 1, 1>;
+        static_assert(std::is_same_v<map_sel, test_map_sel>);
+    }
+
+    //step < 0
+    {
+        /*(4,2,3)  slices  (1,1)
+            +++     +++
+            +++     +++
+
+            +++     +++
+            +++     ---     -!-
+
+            +++     +++
+            +++     ---           ! is at (1,1,1)
+
+            +++     +++
+            +++     +++
+        */
+        using namespace shape_slc;
+        using shape = shape_idx::shape<4, 2, 3>;
+        using slices = lranges<lrange3<2, 0, -1>, lidx1<1>, lrange0>;
+        using result_shape = slice_shape_t<shape, slices>;
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<2, 3>>);
+        using slice_select = shape_idx::select<1, 1>;
+        using map_sel = map_slice_i_2_base_i_t<shape, slices, slice_select>;
+        using test_map_sel = shape_idx::select<1, 1, 1>;
+        static_assert(std::is_same_v<map_sel, test_map_sel>);
+    }
+
+    //step < 0
+    {
+        /*(4,2,3)  slices  (1,1)
+            +++     +++
+            +++     +++
+
+            +++     +++
+            +++     +--     -!-
+
+            +++     +++
+            +++     +--           ! is at (1,1,1)
+
+            +++     +++
+            +++     +++
+        */
+        using namespace shape_slc;
+        using shape = shape_idx::shape<4, 2, 3>;
+        using slices = lranges<lrange3<2, 0, -1>, lidx1<1>, lrange3<2, 0, -1>>;
+        using result_shape = slice_shape_t<shape, slices>;
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<2, 2>>);
+        using slice_select = shape_idx::select<1, 1>;
+        using map_sel = map_slice_i_2_base_i_t<shape, slices, slice_select>;
+        using test_map_sel = shape_idx::select<1, 1, 1>;
+        static_assert(std::is_same_v<map_sel, test_map_sel>);
+    }
+
     {
         /*(4,2,3)  slices  (1,1)
             +++     +++
@@ -144,13 +196,13 @@ void test_slice()
         */
         using namespace shape_slc;
         using shape = shape_idx::shape<4, 2, 3>;
-        using slices = lranges<lidx1<2>,lrange0,lrange2<1,3>>;
-        using result_shape = slice_shape_t<shape,slices>;
-        static_assert(std::is_same_v<result_shape,shape_idx::shape<2,2>>);
-        using slice_select = shape_idx::select<1,1>;
-        using map_sel = map_slice_i_2_base_i_t<shape,slices,slice_select>;
-        using test_map_sel = shape_idx::select<2,1,2>;
-        static_assert(std::is_same_v<map_sel,test_map_sel>);
+        using slices = lranges<lidx1<2>, lrange0, lrange2<1, 3>>;
+        using result_shape = slice_shape_t<shape, slices>;
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<2, 2>>);
+        using slice_select = shape_idx::select<1, 1>;
+        using map_sel = map_slice_i_2_base_i_t<shape, slices, slice_select>;
+        using test_map_sel = shape_idx::select<2, 1, 2>;
+        static_assert(std::is_same_v<map_sel, test_map_sel>);
     }
 
     {
@@ -170,13 +222,13 @@ void test_slice()
 
         using namespace shape_slc;
         using shape = shape_idx::shape<4, 2, 3>;
-        using slices = lranges<lidx1<2>,lidx1<0>,lrange2<1,3>>;
-        using result_shape = slice_shape_t<shape,slices>;
-        static_assert(std::is_same_v<result_shape,shape_idx::shape<2>>);
+        using slices = lranges<lidx1<2>, lidx1<0>, lrange2<1, 3>>;
+        using result_shape = slice_shape_t<shape, slices>;
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<2>>);
         using slice_select = shape_idx::select<1>;
-        using map_sel = map_slice_i_2_base_i_t<shape,slices,slice_select>;
-        using test_map_sel = shape_idx::select<2,0,2>;
-        static_assert(std::is_same_v<map_sel,test_map_sel>);
+        using map_sel = map_slice_i_2_base_i_t<shape, slices, slice_select>;
+        using test_map_sel = shape_idx::select<2, 0, 2>;
+        static_assert(std::is_same_v<map_sel, test_map_sel>);
     }
 
     {
@@ -187,7 +239,7 @@ void test_slice()
             +++     +--     +!-
             +++     +++
 
-            +++     +--     
+            +++     +--
             +++     +++             ! is at (1,0,1)
 
             +++     +--
@@ -195,13 +247,13 @@ void test_slice()
         */
         using namespace shape_slc;
         using shape = shape_idx::shape<4, 2, 3>;
-        using slices = lranges<lrange0,lidx1<0>,lrange2<1,3>>;
-        using result_shape = slice_shape_t<shape,slices>;
-        static_assert(std::is_same_v<result_shape,shape_idx::shape<4,2>>);
-        using slice_select = shape_idx::select<1,0>;
-        using map_sel = map_slice_i_2_base_i_t<shape,slices,slice_select>;
-        using test_map_sel = shape_idx::select<1,0,1>;
-        static_assert(std::is_same_v<map_sel,test_map_sel>);
+        using slices = lranges<lrange0, lidx1<0>, lrange2<1, 3>>;
+        using result_shape = slice_shape_t<shape, slices>;
+        static_assert(std::is_same_v<result_shape, shape_idx::shape<4, 2>>);
+        using slice_select = shape_idx::select<1, 0>;
+        using map_sel = map_slice_i_2_base_i_t<shape, slices, slice_select>;
+        using test_map_sel = shape_idx::select<1, 0, 1>;
+        static_assert(std::is_same_v<map_sel, test_map_sel>);
     }
 
     {
@@ -209,10 +261,10 @@ void test_slice()
             +++     +++
             +++     +++
 
-            +++     +++     
+            +++     +++
             +++     +++
 
-            +++     +-+     +!+    
+            +++     +-+     +!+
             +++     +++             ! is at (2,0,1)
 
             +++     +++
@@ -221,13 +273,13 @@ void test_slice()
 
         using namespace shape_slc;
         using shape = shape_idx::shape<4, 2, 3>;
-        using slices = lranges<lidx1<2>,lidx1<0>,lidx1<1>>;
-        using result_shape = slice_shape_t<shape,slices>;
-        static_assert(std::is_same_v<result_shape,idx_seq::idx_sequence<t_dimension,1>>);
+        using slices = lranges<lidx1<2>, lidx1<0>, lidx1<1>>;
+        using result_shape = slice_shape_t<shape, slices>;
+        static_assert(std::is_same_v<result_shape, idx_seq::idx_sequence<t_dimension, 1>>);
         using slice_select = shape_idx::select<0>;
-        using map_sel = map_slice_i_2_base_i_t<shape,slices,slice_select>;
-        using test_map_sel = shape_idx::select<2,0,1>;
-        static_assert(std::is_same_v<map_sel,test_map_sel>);
+        using map_sel = map_slice_i_2_base_i_t<shape, slices, slice_select>;
+        using test_map_sel = shape_idx::select<2, 0, 1>;
+        static_assert(std::is_same_v<map_sel, test_map_sel>);
     }
     // v_slice view
     {
@@ -461,7 +513,7 @@ void test_slice()
         auto view = v_slice<slices23>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices23>>);
-        static_assert(std::is_same_v<dimension_t<T>, shape_idx::shape<2,3>>);
+        static_assert(std::is_same_v<dimension_t<T>, shape_idx::shape<2, 3>>);
         alg::inplace_shape_broadcasting_op<std::plus>(view, 3);
         auto F = [&](auto i)
         {

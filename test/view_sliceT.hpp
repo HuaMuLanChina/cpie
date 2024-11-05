@@ -1,3 +1,3 @@
 #pragma once
 
-void test_slice();
+void test_view_slice();
