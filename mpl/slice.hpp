@@ -142,11 +142,11 @@ namespace cpie::mpl::views::shape_slc
     \tparam To >0
     \tparam Step >0
     */
-    template <t_dimension From, t_dimension To, t_astep Step>
-    using lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, Step>>;
-
     template <t_aselect From, t_aselect To, t_astep Step>
-    using Lrange3 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, To>, std::integral_constant<t_astep, Step>>;
+    using lrange3 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, To>, std::integral_constant<t_astep, Step>>;
+
+    template <t_dimension From, t_dimension To, t_astep Step>
+    using _lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, Step>>;
 
     /*!
     \brief array[From:To:1,0:2] result shape (N,2) ,N = (_To - _From)
@@ -154,33 +154,33 @@ namespace cpie::mpl::views::shape_slc
     \tparam From
     \tparam To
     */
-    template <t_dimension From, t_dimension To>
-    using lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, 1>>;
-
     template <t_aselect From, t_aselect To>
-    using Lrange2 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, To>, std::integral_constant<t_astep, 1>>;
+    using lrange2 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, To>, std::integral_constant<t_astep, 1>>;
+
+    template <t_dimension From, t_dimension To>
+    using _lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, 1>>;
 
     /*!
     \brief array[From,0:2] result shape (2)
     \details slicing
     \tparam From
     */
-    template <t_dimension From>
-    using lidx1 = details::sliceT<std::integral_constant<t_dimension, From>, void, void>;
-
     template <t_aselect From>
-    using Lidx1 = details::sliceT<std::integral_constant<t_aselect, From>, void, void>;
+    using lidx1 = details::sliceT<std::integral_constant<t_aselect, From>, void, void>;
+
+    template <t_dimension From>
+    using _lidx1 = details::sliceT<std::integral_constant<t_dimension, From>, void, void>;
 
     /*!
     \brief array[From:From+1:1,0:2] result shape (1,2)
     \details no slicing
     \tparam From
     */
-    template <t_dimension From>
-    using lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_astep, 1>>;
-
     template <t_aselect From>
-    using Lrange1 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, From + 1>, std::integral_constant<t_astep, 1>>;
+    using lrange1 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, From + 1>, std::integral_constant<t_astep, 1>>;
+
+    template <t_dimension From>
+    using _lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_astep, 1>>;
 
     /*!
     \brief array[:,0:2] result shape (N,2) N=array.shape()[0]
@@ -188,7 +188,6 @@ namespace cpie::mpl::views::shape_slc
     \tparam From
     */
     using lrange0 = details::slice_defaultT;
-    using Lrange0 = details::slice_defaultT;
 
     /*!
     \brief array[[idx0,idx1,idx2],0:2] result shape (3,2);
@@ -197,11 +196,11 @@ namespace cpie::mpl::views::shape_slc
     \tparam To
     \tparam Step
     */
-    template <t_dimension... idx>
-    using lrangeN = details::sliceT<idx_seq::idx_sequence<t_dimension, idx...>, void, void>;
-
     template <t_aselect... idx>
-    using LrangeN = details::sliceT<idx_seq::idx_sequence<t_aselect, idx...>, void, void>;
+    using lrangeN = details::sliceT<idx_seq::idx_sequence<t_aselect, idx...>, void, void>;
+
+    template <t_dimension... idx>
+    using _lrangeN = details::sliceT<idx_seq::idx_sequence<t_dimension, idx...>, void, void>;
 
     //-----------------------------------------//-----------------------------------------
     template <typename... slices>

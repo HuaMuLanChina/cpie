@@ -429,10 +429,10 @@ namespace cpie::mpl::views::shape_slc::details
     template <typename Tshape, typename Tslices, typename Tselect, size_t axis>
     struct map_slice_select_2_base_selectT
     {
-        using unsigned_slices = std::conditional_t<is_signed_slicesT<Tslices>::type::value, signed_slice2real_sliceT<Tshape, Tslices>, common::identity_type<Tslices>>::type;
-        using slice_result_shape = slice_shapeT<Tshape, unsigned_slices>::type;
-        using unsigned_select = std::conditional_t<idx_seq::is_aselect_seq_v<Tselect>, shape_idx::asel2sel<slice_result_shape, Tselect>, common::identity_type<Tselect>>::type;
-        using type = map_slice_select_2_base_selectT<Tshape, unsigned_slices, unsigned_select, axis>::type;
+        // using unsigned_slices = std::conditional_t<is_signed_slicesT<Tslices>::type::value, signed_slice2real_sliceT<Tshape, Tslices>, common::identity_type<Tslices>>::type;
+        // using slice_result_shape = slice_shapeT<Tshape, unsigned_slices>::type;
+        // using unsigned_select = std::conditional_t<idx_seq::is_aselect_seq_v<Tselect>, shape_idx::asel2sel<slice_result_shape, Tselect>, common::identity_type<Tselect>>::type;
+        // using type = map_slice_select_2_base_selectT<Tshape, unsigned_slices, unsigned_select, axis>::type;
     };
 
     template <
