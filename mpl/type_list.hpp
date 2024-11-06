@@ -28,7 +28,7 @@ namespace cpie
                 template <typename List, typename T>
                 struct PushBackT;
 
-                template<typename List>
+                template <typename List>
                 struct IsEmptyT;
 
                 template <typename List, int N>
@@ -40,10 +40,19 @@ namespace cpie
                 template <typename T, size_t Repeat>
                 struct repeatT;
 
-                template<typename List, template<typename X, typename Y> class F, typename I, bool = IsEmptyT<List>::value>
+                template <typename List, template <typename T> class MetaFun, bool Empty = IsEmptyT<List>::value>
+                struct transformT;
+
+                template <typename List, template <typename X, typename Y> class F, typename I, bool = IsEmptyT<List>::value>
                 struct accumulateT;
 
-                template<typename T>
+                template <typename List>
+                struct allT;
+
+                template <typename List>
+                struct anyT;
+
+                template <typename T>
                 struct accumulate_funcT;
             }
 
@@ -57,13 +66,13 @@ namespace cpie
             using front_t = typename details::FrontT<List>::type;
 
             template <typename List, typename T>
-            using push_front_t = typename details::PushFrontT<List,T>::type;
+            using push_front_t = typename details::PushFrontT<List, T>::type;
 
             template <typename List>
             using pop_front_t = typename details::PopFrontT<List>::type;
 
             template <typename List, typename T>
-            using push_back_t = typename details::PushBackT<List,T>::type;
+            using push_back_t = typename details::PushBackT<List, T>::type;
 
             template <typename List>
             using is_empty_v = typename details::IsEmptyT<List>::value;
@@ -74,23 +83,32 @@ namespace cpie
             template <typename List0, typename List1>
             using concatenate_t = typename details::concatenateT<List0, List1>::type;
 
-            template<typename T, size_t N>
+            template <typename T, size_t N>
             using repeat_t = typename details::repeatT<T, N>::type;
 
-            template<typename List, template<typename X, typename Y> class F, typename I>
+            template <typename List, template <typename T> class MetaFun>
+            using transform_t = typename details::transformT<List, MetaFun>::type;
+
+            template <typename List, template <typename X, typename Y> class F, typename I>
             using accumulate = typename details::accumulateT<List, F, I>::type;
 
-            template<typename T>
+            template <typename List>
+            using all_t = typename details::allT<List>::type;
+
+            template <typename List>
+            using any_t = typename details::anyT<List>::type;
+
+            template <typename T>
             using accumulate_func = details::accumulate_funcT<T>;
-            
+
         } // namespace TypeList
 
         namespace concepts
         {
-            template<typename List>
+            template <typename List>
             concept PieTypeList = type_list::is_list_v<List>;
         } // namespace concepts
-        
+
     } // namespace mpl
 } // namespace cpie
 

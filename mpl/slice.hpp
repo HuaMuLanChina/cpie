@@ -19,6 +19,9 @@ namespace cpie::mpl::views::shape_slc
         template <typename _Tslice>
         struct is_signed_sliceT;
 
+        template <typename List>
+        struct is_signed_slicesT;
+
         template <typename _Tsliceslist>
         struct is_contiguousT;
 
@@ -33,22 +36,13 @@ namespace cpie::mpl::views::shape_slc
         template <typename Ishape>
         struct select_2_slicesT;
 
-        template <typename Ishape>
-        struct aselect_2_slicesT;
-
         //-----------------------------------------
         template <typename Tshape, typename Tselect>
         struct slice_selectT;
 
-        template <typename Tshape, typename Tselect>
-        struct slice_aselectT;
-
         //-----------------------------------------
         template <typename Tshape, typename Tselect>
         struct slice_select_rT;
-
-        template <typename Tshape, typename Tselect>
-        struct slice_aselect_rT;
 
         //-----------------------------------------
         template <typename Tshape, t_dimension... Iselect>
@@ -67,10 +61,10 @@ namespace cpie::mpl::views::shape_slc
         //-----------------------------------------
 
         template <typename Tshape, typename _Tslices>
-        struct slice_shapeT;
-
-        template <typename Tshape, typename _Tslices>
         struct signed_slice2real_sliceT;
+
+        template <typename Tshape, typename _Tslices, bool is_signed = is_signed_slicesT<_Tslices>::type::value>
+        struct slice_shapeT;
 
         /*!
         \brief 对Tshape进行Tslices切片后进行Tselect访问 map_slice_i_2_base_i_t::type是相对于原数据的Tselect
@@ -102,10 +96,22 @@ namespace cpie::mpl::views::shape_slc
     } // namespace details
 
     template <typename _Tslice>
-    constexpr bool is_default_slice_v = details::is_default_sliceT<_Tslice>::value;
+    using is_default_slice_t = details::is_default_sliceT<_Tslice>::type;
 
     template <typename _Tslice>
-    constexpr bool is_signed_slice_v = details::is_signed_sliceT<_Tslice>::value;
+    constexpr bool is_default_slice_v = is_default_slice_t<_Tslice>::value;
+
+    template <typename _Tslice>
+    using is_signed_slice_t = details::is_signed_sliceT<_Tslice>::type;
+
+    template <typename _Tslice>
+    constexpr bool is_signed_slice_v = is_signed_slice_t<_Tslice>::value;
+
+    template <typename List>
+    using is_signed_slices_t = typename details::is_signed_slicesT<List>::type;
+
+    template <typename List>
+    constexpr bool is_signed_slices_v = is_signed_slices_t<List>::value;
 
     template <typename _Tsliceslist>
     using is_contiguous = typename details::is_contiguousT<_Tsliceslist>::type;
@@ -194,6 +200,10 @@ namespace cpie::mpl::views::shape_slc
     template <t_dimension... idx>
     using lrangeN = details::sliceT<idx_seq::idx_sequence<t_dimension, idx...>, void, void>;
 
+    template <t_aselect... idx>
+    using LrangeN = details::sliceT<idx_seq::idx_sequence<t_aselect, idx...>, void, void>;
+
+    //-----------------------------------------//-----------------------------------------
     template <typename... slices>
     using lranges = type_list::typelist<slices...>;
 
@@ -210,8 +220,6 @@ namespace cpie::mpl::views::shape_slc
     //-----------------------------------------//-----------------------------------------
     template <typename Tselect>
     using _lranges_of_range1_from_select = typename details::select_2_slicesT<Tselect>::type;
-    template <typename Taselect>
-    using _lranges_of_range1_from_aselect = typename details::aselect_2_slicesT<Taselect>::type;
     //-----------------------------------------//-----------------------------------------
 
     /*!
@@ -230,8 +238,6 @@ namespace cpie::mpl::views::shape_slc
     template <typename Tshape, typename Tselect>
     using lranges_from_select = typename details::slice_selectT<Tshape, Tselect>::type;
 
-    template <typename Tshape, typename Tselect>
-    using lranges_from_aselect = typename details::slice_aselectT<Tshape, Tselect>::type;
     //-----------------------------------------//-----------------------------------------
 
     /*!
@@ -249,9 +255,6 @@ namespace cpie::mpl::views::shape_slc
     //-----------------------------------------//-----------------------------------------
     template <typename Tshape, typename Tselect>
     using lranges_from_select_r = typename details::slice_select_rT<Tshape, Tselect>::type;
-
-    template <typename Tshape, typename Tselect>
-    using lranges_from_aselect_r = typename details::slice_aselect_rT<Tshape, Tselect>::type;
 
     // namespace traits
     // {

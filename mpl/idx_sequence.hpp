@@ -179,6 +179,18 @@ namespace cpie
             template <concepts::PieIntegral T, T... Idx>
             constexpr bool is_idx_sequence_v<idx_sequence<T, Idx...>> = true;
 
+            template <typename T>
+            constexpr bool is_dimension_seq_v = false;
+
+            template <t_dimension... Idx>
+            constexpr bool is_dimension_seq_v<idx_sequence<t_dimension, Idx...>> = true;
+
+            template <typename T>
+            constexpr bool is_aselect_seq_v = false;
+
+            template <t_aselect... Idx>
+            constexpr bool is_aselect_seq_v<idx_sequence<t_aselect, Idx...>> = true;
+
             /// @brief 合法的shape每个索引不等于0,索引不能为空
             template <typename _Tshape>
             using is_valid_shape_t = std::conditional_t<!is_empty_v<_Tshape>, all_t<_Tshape, repeat_t<t_dimension, 0, _Tshape::size()>, std::not_equal_to>, std::false_type>;
@@ -195,10 +207,6 @@ namespace cpie
                 common::false_type_helper<>>::type;
 
             /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空
-            // template <typename _Tselect, typename _Tshape>
-            // constexpr bool is_valid_select_v = is_valid_shape_v<_Tshape> &&
-            //                                    all_v<_Tselect, repeat_t<t_dimension, 0, _Tselect::size()>, std::greater_equal> &&
-            //                                    all_v<_Tselect, _Tshape, std::less>;
             template <typename _Tselect, typename _Tshape>
             constexpr bool is_valid_select_v = is_valid_select_t<_Tselect, _Tshape>::value;
         } // namespace idx_seq

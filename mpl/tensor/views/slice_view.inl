@@ -1,4 +1,4 @@
-
+#include "mpl/slice.hpp"
 #include "mpl/utls/shape_format.hpp"
 #include "VIEW_DEFINATION.HXX"
 
@@ -93,13 +93,25 @@ namespace cpie
         template <typename _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto v_slice(_TensorLike &v)
         {
-            return views::slice_view<_TensorLike, _TslicesList>(v);
+            if constexpr (views::shape_slc::is_signed_slices_v<_TslicesList>)
+            {
+                using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
+                return views::slice_view<_TensorLike, unsigned_slice>(v);
+            }
+            else
+                return views::slice_view<_TensorLike, _TslicesList>(v);
         }
 
         template <typename _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto x_slice(const _TensorLike &v)
         {
-            return views::const_slice_view<_TensorLike, _TslicesList>(v);
+            if constexpr (views::shape_slc::is_signed_slices_v<_TslicesList>)
+            {
+                using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
+                return views::const_slice_view<_TensorLike, unsigned_slice>(v);
+            }
+            else
+                return views::const_slice_view<_TensorLike, _TslicesList>(v);
         }
 
         namespace traits

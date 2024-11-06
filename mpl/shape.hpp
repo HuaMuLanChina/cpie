@@ -139,7 +139,10 @@ namespace cpie
             using aselect = idx_seq::idx_sequence<t_aselect, _Tindices...>;
 
             template <typename _Tshape, typename _Taselect>
-            using asel2sel_t = details::asel2selT<_Tshape, _Taselect>::type;
+            using asel2sel = details::asel2selT<_Tshape, _Taselect>;
+
+            template <typename _Tshape, typename _Taselect>
+            using asel2sel_t = asel2sel<_Tshape, _Taselect>::type;
 
             template <concepts::PieShape _Tshape, t_axis AXIS>
             inline constexpr int axis_v = details::axisT<_Tshape, AXIS>::value;

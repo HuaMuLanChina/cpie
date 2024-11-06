@@ -77,6 +77,7 @@ void test_view_slice()
         auto to_v = v_slice<slices>(s423);
         assert((get<slectI>(to_v)) == (get<mapI>(s423)));
     }
+
     // v_slice view use lrange0/default_slice
     {
         T423 s423(row_major);

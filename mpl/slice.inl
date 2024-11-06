@@ -1,5 +1,6 @@
 #include "shape.hpp"
 #include "type_list.hpp"
+#include "mpl/common_types.hpp"
 
 namespace cpie::mpl::views::shape_slc::details
 {
@@ -44,39 +45,51 @@ namespace cpie::mpl::views::shape_slc::details
     };
 
     template <typename _Tslice>
-    struct is_default_sliceT : std::false_type
+    struct is_default_sliceT
     {
+        using type = std::false_type;
     };
 
     template <>
-    struct is_default_sliceT<slice_defaultT> : std::true_type
+    struct is_default_sliceT<slice_defaultT>
     {
+        using type = std::true_type;
     };
 
     template <typename _Tslice>
-    struct is_signed_sliceT : std::false_type
+    struct is_signed_sliceT : is_default_sliceT<_Tslice>
     {
     };
 
     template <t_aselect _From, t_aselect _To, t_astep _Step>
     struct is_signed_sliceT<sliceT<std::integral_constant<t_aselect, _From>,
                                    std::integral_constant<t_aselect, _To>,
-                                   std::integral_constant<t_astep, _Step>>> : std::true_type
+                                   std::integral_constant<t_astep, _Step>>>
     {
+        using type = std::true_type;
     };
 
     template <t_aselect _From>
     struct is_signed_sliceT<sliceT<std::integral_constant<t_aselect, _From>,
                                    void,
-                                   void>> : std::true_type
+                                   void>>
     {
+        using type = std::true_type;
     };
 
     template <t_aselect... _Indices>
     struct is_signed_sliceT<sliceT<idx_seq::idx_sequence<t_aselect, _Indices...>,
                                    void,
-                                   void>> : std::true_type
+                                   void>>
     {
+        using type = std::true_type;
+    };
+
+    template <typename List>
+    struct is_signed_slicesT
+    {
+        using _is_signed = type_list::transform_t<List, is_signed_sliceT>;
+        using type = type_list::all_t<_is_signed>;
     };
 
     template <typename _Tsliceslist>
@@ -160,11 +173,8 @@ namespace cpie::mpl::views::shape_slc::details
         using type = typename idx_2_slicesT<Idx...>::type;
     };
 
-    template <typename Ishape>
-    struct aselect_2_slicesT;
-
     template <t_aselect... Idx>
-    struct aselect_2_slicesT<shape_idx::aselect<Idx...>>
+    struct select_2_slicesT<shape_idx::aselect<Idx...>>
     {
         using type = typename Idx_2_slicesT<Idx...>::type;
     };
@@ -178,13 +188,6 @@ namespace cpie::mpl::views::shape_slc::details
         using type = type_list::concatenate_t<_fronts, _backs>;
     };
 
-    template <typename Tshape, typename Tselect>
-    struct slice_aselectT
-    {
-        using _fronts = typename aselect_2_slicesT<Tselect>::type;
-        using _backs = type_list::repeat_t<slice_defaultT, Tshape::size() - Tselect::size()>;
-        using type = type_list::concatenate_t<_fronts, _backs>;
-    };
     //-----------------------------------------------------
 
     template <typename Tshape, typename Tselect>
@@ -195,13 +198,6 @@ namespace cpie::mpl::views::shape_slc::details
         using type = type_list::concatenate_t<_fronts, _backs>;
     };
 
-    template <typename Tshape, typename Taselect>
-    struct slice_aselect_rT
-    {
-        using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - Taselect::size()>;
-        using _backs = typename aselect_2_slicesT<Taselect>::type;
-        using type = type_list::concatenate_t<_fronts, _backs>;
-    };
     //-----------------------------------------------------
 
     template <typename Tshape, t_dimension... Iselect>
@@ -238,48 +234,6 @@ namespace cpie::mpl::views::shape_slc::details
     };
 
     //-----------------------------------------------------
-    template <typename Tshape, typename _Tslices>
-    struct slice_shapeT
-    {
-    };
-
-    template <typename Tshape, typename _Tslice_head, typename... _Tslice_tails>
-    struct slice_shapeT<Tshape, type_list::typelist<_Tslice_head, _Tslice_tails...>>
-    {
-        using _recursive = typename slice_shapeT<idx_seq::pop_front_t<Tshape>, type_list::typelist<_Tslice_tails...>>::type;
-        using type = shape_idx::push_front_t<_recursive, _Tslice_head::size()>;
-    };
-
-    /*!
-    \brief specialize for sliceT<std::integral_constant<t_dimension, _From>, void, void>
-    */
-    template <typename Tshape, t_dimension _From, typename... _Tslice_tails>
-    struct slice_shapeT<Tshape, type_list::typelist<sliceT<std::integral_constant<t_dimension, _From>, void, void>, _Tslice_tails...>>
-    {
-        using _type = typename slice_shapeT<idx_seq::pop_front_t<Tshape>, type_list::typelist<_Tslice_tails...>>::type;
-        using type = std::conditional_t<std::is_same_v<idx_seq::idx_sequence<t_dimension>, _type>, shape_idx::shape<1>, _type>;
-    };
-
-    /*!
-    \brief specialize for slice_default to select all elements as it is was;
-    \details slicing
-    \tparam _Tshape_head
-    \tparam _Tshape_tails
-    \tparam _Tslice_tails
-    */
-    template <t_dimension _Tshape_head, t_dimension... _Tshape_tails, typename... _Tslice_tails>
-    struct slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_head, _Tshape_tails...>, type_list::typelist<slice_defaultT, _Tslice_tails...>>
-    {
-        using _recursive = typename slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_tails...>, type_list::typelist<_Tslice_tails...>>::type;
-        using type = shape_idx::push_front_t<_recursive, _Tshape_head>;
-    };
-
-    template <>
-    struct slice_shapeT<idx_seq::idx_sequence<t_dimension>, type_list::typelist<>>
-    {
-        using type = idx_seq::idx_sequence<t_dimension>;
-    };
-
     template <typename Tshape, typename _Tslices>
     struct signed_slice2real_sliceT;
 
@@ -400,6 +354,53 @@ namespace cpie::mpl::views::shape_slc::details
         using type = type_list::typelist<_slice>;
     };
 
+    template <typename Tshape, typename _Tslices, bool is_signed>
+    struct slice_shapeT;
+
+    template <typename Tshape, typename _Tslices>
+    struct slice_shapeT<Tshape, _Tslices, true>
+    {
+        using unsigned_slices = signed_slice2real_sliceT<Tshape, _Tslices>::type;
+        using type = slice_shapeT<Tshape, unsigned_slices, false>::type;
+    };
+
+    template <typename Tshape, typename _Tslice_head, typename... _Tslice_tails>
+    struct slice_shapeT<Tshape, type_list::typelist<_Tslice_head, _Tslice_tails...>, false>
+    {
+        using _recursive = typename slice_shapeT<idx_seq::pop_front_t<Tshape>, type_list::typelist<_Tslice_tails...>, false>::type;
+        using type = shape_idx::push_front_t<_recursive, _Tslice_head::size()>;
+    };
+
+    /*!
+    \brief specialize for sliceT<std::integral_constant<t_dimension, _From>, void, void>
+    */
+    template <typename Tshape, t_dimension _From, typename... _Tslice_tails>
+    struct slice_shapeT<Tshape, type_list::typelist<sliceT<std::integral_constant<t_dimension, _From>, void, void>, _Tslice_tails...>, false>
+    {
+        using _type = typename slice_shapeT<idx_seq::pop_front_t<Tshape>, type_list::typelist<_Tslice_tails...>, false>::type;
+        using type = std::conditional_t<std::is_same_v<idx_seq::idx_sequence<t_dimension>, _type>, shape_idx::shape<1>, _type>;
+    };
+
+    /*!
+    \brief specialize for slice_default to select all elements as it is was;
+    \details slicing
+    \tparam _Tshape_head
+    \tparam _Tshape_tails
+    \tparam _Tslice_tails
+    */
+    template <t_dimension _Tshape_head, t_dimension... _Tshape_tails, typename... _Tslice_tails>
+    struct slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_head, _Tshape_tails...>, type_list::typelist<slice_defaultT, _Tslice_tails...>, false>
+    {
+        using _recursive = typename slice_shapeT<idx_seq::idx_sequence<t_dimension, _Tshape_tails...>, type_list::typelist<_Tslice_tails...>, false>::type;
+        using type = shape_idx::push_front_t<_recursive, _Tshape_head>;
+    };
+
+    template <>
+    struct slice_shapeT<idx_seq::idx_sequence<t_dimension>, type_list::typelist<>, false>
+    {
+        using type = idx_seq::idx_sequence<t_dimension>;
+    };
+
     /*!
     \brief 对Tshape进行Tslices切片后进行Tselect访问 map_slice_i_2_base_i_t::type是相对于原数据的Tselect
     \details
@@ -426,7 +427,13 @@ namespace cpie::mpl::views::shape_slc::details
     \tparam axis
     */
     template <typename Tshape, typename Tslices, typename Tselect, size_t axis>
-    struct map_slice_select_2_base_selectT;
+    struct map_slice_select_2_base_selectT
+    {
+        using unsigned_slices = std::conditional_t<is_signed_slicesT<Tslices>::type::value, signed_slice2real_sliceT<Tshape, Tslices>, common::identity_type<Tslices>>::type;
+        using slice_result_shape = slice_shapeT<Tshape, unsigned_slices>::type;
+        using unsigned_select = std::conditional_t<idx_seq::is_aselect_seq_v<Tselect>, shape_idx::asel2sel<slice_result_shape, Tselect>, common::identity_type<Tselect>>::type;
+        using type = map_slice_select_2_base_selectT<Tshape, unsigned_slices, unsigned_select, axis>::type;
+    };
 
     template <
         t_dimension _Tshape_head, t_dimension... _Tshape_tails,

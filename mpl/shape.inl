@@ -286,6 +286,17 @@ namespace cpie
                     return b;
                 }
             };
+
+            template <t_aselect... _Tindices>
+            struct type_name<shape_idx::aselect<_Tindices...>>
+            {
+                inline constexpr static const std::string name()
+                {
+                    const std::string a = (... + (utls::itos<_Tindices>() + ","));
+                    const std::string b = "(" + a.substr(0, a.size() - 1) + ")";
+                    return b;
+                }
+            };
         }
     } // namespace mpl
 } // namespace cpie

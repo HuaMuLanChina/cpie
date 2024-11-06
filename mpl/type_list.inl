@@ -1,5 +1,6 @@
 
 #include <type_traits>
+#include "mpl/common_types.hpp"
 
 namespace cpie
 {
@@ -97,6 +98,20 @@ namespace cpie
                     using type = typelist<>;
                 };
 
+                template <typename List, template <typename T> class MetaFun, bool Empty>
+                struct transformT;
+
+                template <typename List, template <typename T> class MetaFun>
+                struct transformT<List, MetaFun, false> : public PushFrontT<typename transformT<typename PopFrontT<List>::type, MetaFun>::type, typename MetaFun<typename FrontT<List>::type>::type>
+                {
+                };
+
+                template <typename List, template <typename T> class MetaFun>
+                struct transformT<List, MetaFun, true>
+                {
+                    using type = List;
+                };
+
                 template <typename List, template <typename X, typename Y> class F, typename I, bool IsEmpty>
                 struct accumulateT;
 
@@ -110,6 +125,19 @@ namespace cpie
                 {
                     using type = I;
                 };
+
+                template <typename... _Tbool_consts>
+                struct allT<typelist<_Tbool_consts...>>
+                {
+                    using type = common::all<_Tbool_consts...>::type;
+                };
+
+                template <typename... _Tbool_consts>
+                struct anyT<typelist<_Tbool_consts...>>
+                {
+                    using type = common::any<_Tbool_consts...>::type;
+                };
+                
 
                 template <typename T>
                 struct accumulate_funcT
