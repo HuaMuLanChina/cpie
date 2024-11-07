@@ -90,28 +90,30 @@ namespace cpie
 
         } // namespace views
 
-        template <typename _TslicesList, concepts::PieTensorLike _TensorLike>
+        template <concepts::PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto v_slice(_TensorLike &v)
         {
-            if constexpr (views::shape_slc::is_signed_slices_v<_TslicesList>)
-            {
-                using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
-                return views::slice_view<_TensorLike, unsigned_slice>(v);
-            }
-            else
-                return views::slice_view<_TensorLike, _TslicesList>(v);
+            return views::slice_view<_TensorLike, _TslicesList>(v);
         }
 
-        template <typename _TslicesList, concepts::PieTensorLike _TensorLike>
+        template <concepts::PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto x_slice(const _TensorLike &v)
         {
-            if constexpr (views::shape_slc::is_signed_slices_v<_TslicesList>)
-            {
-                using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
-                return views::const_slice_view<_TensorLike, unsigned_slice>(v);
-            }
-            else
-                return views::const_slice_view<_TensorLike, _TslicesList>(v);
+            return views::const_slice_view<_TensorLike, _TslicesList>(v);
+        }
+
+        template <concepts::PieAlrange _TslicesList, concepts::PieTensorLike _TensorLike>
+        constexpr auto v_aslice(_TensorLike &v)
+        {
+            using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
+            return v_slice<unsigned_slice>(v);
+        }
+
+        template <concepts::PieAlrange _TslicesList, concepts::PieTensorLike _TensorLike>
+        constexpr auto x_aslice(const _TensorLike &v)
+        {
+            using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
+            return x_slice<unsigned_slice>(v);
         }
 
         namespace traits

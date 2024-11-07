@@ -4,9 +4,6 @@
 #include "view_sliceT.hpp"
 #include "mpl/slice.hpp"
 #include "mpl/tensor.hpp"
-// #include "mpl/tensor/tensor.hpp"
-// #include "mpl/tensor/views/shape_view.hpp"
-// #include "mpl/tensor/views/slice_view.hpp"
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/algorithm/broadcasting.hpp"
 #include "mpl/math.hpp"
@@ -42,12 +39,12 @@ void test_view_slice()
     using namespace sliceT_test_data;
     using namespace views;
 
-    // v_slice view
+    // v_aslice view
     {
         using testShape = shape_idx::shape<4, 2, 3>;
-        using slc131 = shape_slc::lrange2<1, 3>;
-        using slc123 = shape_slc::lrange3<1, 2, 3>;
-        using slc0221 = shape_slc::lrangeN<0, 2, 2, 1>;
+        using slc131 = shape_slc::alrange2<1, 3>;
+        using slc123 = shape_slc::alrange3<1, 2, 3>;
+        using slc0221 = shape_slc::alrangeN<0, 2, 2, 1>;
 
         using slices = shape_slc::lranges<slc131, slc123, slc0221>;
         using unsigned_slices = shape_slc::signed2real_t<testShape, slices>;
@@ -56,7 +53,7 @@ void test_view_slice()
         using slectI = shape_idx::shape<1, 0, 2>;
         // Tshape = <4,2,3> Tslices = <1,3,1>,<1,2,3>,[0,2,2,1] to slice_shape_t<slices>::type=shape<2,1,4> with Tselect = <1,0,2>  select Tshape with <2,1,2>
         //[0,1,2,3]               [0,1]                 [0,1,2]         Tshape   shape range [0,4) [0,2) [0,3)
-        //  [1,2]=v_slice<1,3,1>      [1]=v_slice<1,2,3>  as[0,2,2,1]       sliced range
+        //  [1,2]=v_aslice<1,3,1>      [1]=v_aslice<1,2,3>  as[0,2,2,1]       sliced range
         //     1                     0                       2          Tselect = <1,0,2>
         //     *=2                   *=1                     *=2
         // shape_slc::details::map_shape_2_sliceT<testShape, slices, slectI>::_Off;
@@ -68,21 +65,21 @@ void test_view_slice()
         using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, unsigned_slices, slectI>;
         T423 s423(row_major);
 
-        auto sview = v_slice<slices>(s423);
+        auto sview = v_aslice<slices>(s423);
         float sv102 = get<slectI>(sview);
         float s212 = get<mapI>(s423);
         // std::cout << sv102 << ":" << s212 << std::endl;
         assert((get<slectI>(sview)) == (get<mapI>(s423)));
 
-        auto to_v = v_slice<slices>(s423);
+        auto to_v = v_aslice<slices>(s423);
         assert((get<slectI>(to_v)) == (get<mapI>(s423)));
     }
 
     {
         using testShape = shape_idx::shape<4, 2, 3>;
-        using slc131 = shape_slc::lrange2<1, -1>;
-        using slc123 = shape_slc::lrange3<1, 2, 3>;
-        using slc0221 = shape_slc::lrangeN<0, -1, -1, 1>;
+        using slc131 = shape_slc::alrange2<1, -1>;
+        using slc123 = shape_slc::alrange3<1, 2, 3>;
+        using slc0221 = shape_slc::alrangeN<0, -1, -1, 1>;
 
         using slices = shape_slc::lranges<slc131, slc123, slc0221>;
         using u_slices = shape_slc::signed2real_t<testShape, slices>;
@@ -90,32 +87,32 @@ void test_view_slice()
         using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, u_slices, slectI>;
         T423 s423(row_major);
 
-        auto sview = v_slice<slices>(s423);
+        auto sview = v_aslice<slices>(s423);
         float sv102 = get<slectI>(sview);
         float s212 = get<mapI>(s423);
         assert((get<slectI>(sview)) == (get<mapI>(s423)));
 
-        auto to_v = v_slice<slices>(s423);
+        auto to_v = v_aslice<slices>(s423);
         assert((get<slectI>(to_v)) == (get<mapI>(s423)));
     }
 
-    // v_slice view use lrange0/default_slice
+    // v_aslice view use lrange0/default_slice
     {
         T423 s423(row_major);
         using testShape = shape_idx::shape<4, 2, 3>;
-        using slc131 = shape_slc::lrange2<1, 3>;
-        using slc0221 = shape_slc::lrangeN<0, 2, 2, 1>;
+        using slc131 = shape_slc::alrange2<1, 3>;
+        using slc0221 = shape_slc::alrangeN<0, 2, 2, 1>;
         using slices = shape_slc::lranges<slc131, shape_slc::lrange0, slc0221>;
         using u_slices = shape_slc::signed2real_t<testShape, slices>;
 
         static_assert(shape_idx::equal_v<shape_slc::slice_shape_t<testShape, slices>, shape_idx::shape<2, 2, 4>>);
-        auto sview = v_slice<slices>(s423);
+        auto sview = v_aslice<slices>(s423);
 
         {
             using slectI = shape_idx::shape<1, 0, 2>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, u_slices, slectI>;
             assert((get<slectI>(sview)) == (get<mapI>(s423)));
-            auto to_v = v_slice<slices>(s423);
+            auto to_v = v_aslice<slices>(s423);
             static_assert(!is_expression_v<decltype(to_v)>);
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));
         }
@@ -124,7 +121,7 @@ void test_view_slice()
             using slectI = shape_idx::shape<1, 1, 2>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, u_slices, slectI>;
             assert((get<slectI>(sview)) == (get<mapI>(s423)));
-            auto to_v = v_slice<slices>(s423);
+            auto to_v = v_aslice<slices>(s423);
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));
         }
 
@@ -132,31 +129,31 @@ void test_view_slice()
             using slectI = shape_idx::shape<0, 0, 0>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, u_slices, slectI>;
             assert((get<slectI>(sview)) == (get<mapI>(s423)));
-            auto to_v = v_slice<slices>(s423);
+            auto to_v = v_aslice<slices>(s423);
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));
         }
     }
-    // v_slice v_slice view
+    // v_aslice v_aslice view
     {
 
         T423 s423(row_major);
         using testShape = shape_idx::shape<4, 2, 3>;
-        using slc131 = shape_slc::lrange2<1, 3>;
-        using slc0221 = shape_slc::lrangeN<0, 2, 2, 1>;
+        using slc131 = shape_slc::alrange2<1, 3>;
+        using slc0221 = shape_slc::alrangeN<0, 2, 2, 1>;
         using slices = shape_slc::lranges<slc131, shape_slc::lrange0, slc0221>;
         using u_slices = shape_slc::signed2real_t<testShape, slices>;
         using slice_shape224 = shape_slc::slice_shape_t<testShape, slices>;
 
-        auto sview = v_slice<slices>(s423);
-        using sslices = shape_slc::lranges<shape_slc::lrange0, shape_slc::lrange1<0>, shape_slc::lrange2<1, 3>>;
+        auto sview = v_aslice<slices>(s423);
+        using sslices = shape_slc::lranges<shape_slc::lrange0, shape_slc::alrange1<0>, shape_slc::alrange2<1, 3>>;
         using u_sslices = shape_slc::signed2real_t<dimension_t<decltype(sview)>, sslices>;
-        auto ss_view = v_slice<sslices>(sview);
-        auto css_view = x_slice<sslices>(sview);
+        auto ss_view = v_aslice<sslices>(sview);
+        auto css_view = x_aslice<sslices>(sview);
         {
             using slectI = shape_idx::shape<1, 0, 1>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, u_slices, slectI>;
             assert((get<slectI>(sview)) == (get<mapI>(s423)));
-            auto to_v = v_slice<slices>(s423);
+            auto to_v = v_aslice<slices>(s423);
             assert((get<slectI>(to_v)) == (get<mapI>(s423)));
             set<slectI>(ss_view, 6.0f);
             using mapII = shape_slc::map_slice_i_2_base_i_t<slice_shape224, u_sslices, slectI>;
@@ -167,31 +164,31 @@ void test_view_slice()
             assert((get<mapII>(sview)) == 6.0f);
         }
     }
-    // v_slice view traits
+    // v_aslice view traits
     {
         using namespace shape_slc;
         const float tf = 4.0f;
         T423 t423(one_24);
-        using slices = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
+        using slices = lranges<alrange2<2, 4>, alrange1<0>, alrange2<0, 3>>;
         using u_slices = shape_slc::signed2real_t<dimension_t<T423>, slices>;
-        auto view = v_slice<slices>(t423);
+        auto view = v_aslice<slices>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices>>);
         traits::access<T, 0>::set(view, tf);
         assert((traits::access<T, 0>::get(view) == tf));
         static_assert(std::is_same_v<value_type_t<T>, float>);
     }
-    // v_slice view
+    // v_aslice view
     {
         using T2223 = tensor<float, shape_idx::shape<2, 2, 2, 3>>;
         T2223 s2223(row_major);
         using testshape = dimension_t<T2223>;
-        using slices = shape_slc::lranges<shape_slc::lrange2<0, 2>, shape_slc::lrangeN<1, 1, 1>, shape_slc::lrangeN<0, 0, 0>, shape_slc::lrange2<1, 3>>;
+        using slices = shape_slc::lranges<shape_slc::alrange2<0, 2>, shape_slc::alrangeN<1, 1, 1>, shape_slc::alrangeN<0, 0, 0>, shape_slc::alrange2<1, 3>>;
         using u_slices = shape_slc::signed2real_t<testshape, slices>;
         using selectI = shape_idx::shape<0, 0, 0, 0>;
         using mapI = shape_slc::map_slice_i_2_base_i_t<testshape, u_slices, selectI>;
 
-        auto v = v_slice<slices>(s2223);
+        auto v = v_aslice<slices>(s2223);
         assert((get<selectI>(v)) == (get<mapI>(s2223)));
     }
     // slice_view math  inplace_element_wise_op tensor + slice_view 确定计算结果
@@ -199,9 +196,9 @@ void test_view_slice()
         using namespace shape_slc;
         T423 t423(one_24);
         T213 ele0(da0);
-        using slices = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
+        using slices = lranges<alrange2<2, 4>, alrange1<0>, alrange2<0, 3>>;
         using u_slices = shape_slc::signed2real_t<dimension_t<T423>, slices>;
-        auto view = v_slice<slices>(t423);
+        auto view = v_aslice<slices>(t423);
 
         alg::inplace_element_wise_op<std::plus>(ele0, view);
         assert((ele0.get<0>() == da0[0] + 1));
@@ -216,9 +213,9 @@ void test_view_slice()
         using namespace shape_slc;
         T423 t423(one_24);
         T213 ele0(da0);
-        using slices = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
+        using slices = lranges<alrange2<2, 4>, alrange1<0>, alrange2<0, 3>>;
         using u_slices = shape_slc::signed2real_t<dimension_t<T423>, slices>;
-        auto view = v_slice<slices>(t423);
+        auto view = v_aslice<slices>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices>>);
         alg::inplace_element_wise_op<std::plus>(view, ele0);
@@ -240,9 +237,9 @@ void test_view_slice()
         using namespace shape_slc;
         T423 t423(one_24);
         T213 ele0(da0);
-        using slices = lranges<lrange2<2, 4>, lidx1<0>, lrange2<0, 3>>;
+        using slices = lranges<alrange2<2, 4>, alidx1<0>, alrange2<0, 3>>;
         using u_slices = shape_slc::signed2real_t<dimension_t<T423>, slices>;
-        auto view = v_slice<slices>(t423);
+        auto view = v_aslice<slices>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices>>);
         alg::inplace_element_wise_op<std::plus>(view, ele0);
@@ -264,9 +261,9 @@ void test_view_slice()
         using namespace shape_slc;
         T423 t423(one_24);
         T213 ele0(da0);
-        using slices = lranges<lrange2<-2, 4>, lidx1<0>, lrange2<0, 3>>;
+        using slices = lranges<alrange2<-2, 4>, alidx1<0>, alrange2<0, 3>>;
         using u_slices = shape_slc::signed2real_t<dimension_t<T423>, slices>;
-        auto view = v_slice<slices>(t423);
+        auto view = v_aslice<slices>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices>>);
         alg::inplace_element_wise_op<std::plus>(view, ele0);
@@ -289,9 +286,9 @@ void test_view_slice()
         using namespace shape_slc;
         T423 t423(one_24);
         T3 ele0(vv0);
-        using slices213 = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
+        using slices213 = lranges<alrange2<2, 4>, alrange1<0>, alrange2<0, 3>>;
         using u_slices213 = shape_slc::signed2real_t<dimension_t<T423>, slices213>;
-        auto view = v_slice<slices213>(t423);
+        auto view = v_aslice<slices213>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
         alg::inplace_shape_broadcasting_op<std::plus>(view, ele0);
@@ -308,9 +305,9 @@ void test_view_slice()
     {
         using namespace shape_slc;
         T423 t423(one_24);
-        using slices213 = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
+        using slices213 = lranges<alrange2<2, 4>, alrange1<0>, alrange2<0, 3>>;
         using u_slices213 = shape_slc::signed2real_t<dimension_t<T423>, slices213>;
-        auto view = v_slice<slices213>(t423);
+        auto view = v_aslice<slices213>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
         alg::inplace_shape_broadcasting_op<std::plus>(view, 3);
@@ -326,9 +323,9 @@ void test_view_slice()
     {
         using namespace shape_slc;
         T423 t423(one_24);
-        using slices23 = lranges<lrange2<2, 4>, lidx1<0>, lrange2<0, 3>>;
+        using slices23 = lranges<alrange2<2, 4>, alidx1<0>, alrange2<0, 3>>;
         using u_slices23 = shape_slc::signed2real_t<dimension_t<T423>, slices23>;
-        auto view = v_slice<slices23>(t423);
+        auto view = v_aslice<slices23>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices23>>);
         static_assert(std::is_same_v<dimension_t<T>, shape_idx::shape<2, 3>>);
@@ -345,9 +342,9 @@ void test_view_slice()
     {
         using namespace shape_slc;
         T423 t423(one_24);
-        using slices213 = lranges<lrange2<2, 4>, lrange1<0>, lrange2<0, 3>>;
+        using slices213 = lranges<alrange2<2, 4>, alrange1<0>, alrange2<0, 3>>;
         using u_slices213 = shape_slc::signed2real_t<dimension_t<T423>, slices213>;
-        auto view = v_slice<slices213>(t423);
+        auto view = v_aslice<slices213>(t423);
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices213>>);
         alg::inplace_shape_broadcasting_op<functional::binary::pick_2nd>(view, 6);

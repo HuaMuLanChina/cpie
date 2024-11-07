@@ -33,6 +33,8 @@ namespace cpie::mpl
 
     }
 
+    //-------------------------------------------------------------------------------------------
+
     template <t_dimension K, typename T>
         requires((shape_idx::prod_v<dimension_t<T>>) > K)
     decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
@@ -47,12 +49,37 @@ namespace cpie::mpl
         return traits::access<T, K...>::get(p);
     }
 
-    template <typename IdxSeq, typename T>
-        requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value))
+    template <concepts::PieDimensionSeq Tselect, typename T>
+        requires(Tselect::size() > 1 ? concepts::PieSelect<Tselect, dimension_t<T>> : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<Tselect>::value))
     decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
-        return traits::access_by_seq<T, IdxSeq>::get(p);
+        return traits::access_by_seq<T, Tselect>::get(p);
     }
+
+    //-------------------------------------------------------------------------------------------
+
+    template <t_aselect K, typename T>
+    decltype(auto) constexpr aget(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    {
+        constexpr t_dimension real_K = (K >= 0) ? K : K + shape_idx::prod_v<dimension_t<T>>;
+        return get<real_K>(p);
+    }
+
+    template <t_aselect... K, typename T>
+        requires(sizeof...(K) > 1)
+    decltype(auto) constexpr aget(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    {
+        using Taselect = shape_idx::aselect<K...>;
+        return get<shape_idx::asel2sel_t<dimension_t<T>, Taselect>>(p);
+    }
+
+    template <concepts::PieAselectSeq Taselect, typename T>
+    decltype(auto) constexpr aget(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    {
+        return get<shape_idx::asel2sel_t<dimension_t<T>, Taselect>>(p);
+    }
+
+    //-------------------------------------------------------------------------------------------
 
     template <t_dimension K, typename T>
         requires((shape_idx::prod_v<dimension_t<T>>) > K)
@@ -68,11 +95,34 @@ namespace cpie::mpl
         traits::access<T, K...>::set(p, v);
     }
 
-    template <typename IdxSeq, typename T>
+    template <concepts::PieDimensionSeq IdxSeq, typename T>
         requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value))
     void set(T &p, const value_type_t<T> &v)
     {
         traits::access_by_seq<T, IdxSeq>::set(p, v);
+    }
+
+    //-------------------------------------------------------------------------------------------
+
+    template <t_aselect K, typename T>
+    void aset(T &p, const value_type_t<T> &v)
+    {
+        constexpr t_dimension real_K = (K >= 0) ? K : K + shape_idx::prod_v<dimension_t<T>>;
+        set<real_K>(p, v);
+    }
+
+    template <t_aselect... K, typename T>
+        requires(sizeof...(K) > 1)
+    void aset(T &p, const value_type_t<T> &v)
+    {
+        using Taselect = shape_idx::aselect<K...>;
+        set<Taselect>(p, v);
+    }
+
+    template <concepts::PieAselectSeq IdxSeq, typename T>
+    void aset(T &p, const value_type_t<T> &v)
+    {
+        set<shape_idx::asel2sel_t<dimension_t<T>, IdxSeq>>(p, v);
     }
 } /*end cpie::mpl*/
 
