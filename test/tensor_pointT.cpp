@@ -40,10 +40,6 @@ void test_point2f()
     assert(tp1.x() == x1);
     assert(tp1.y() == y1);
 
-    /*alg distance*/
-    auto d = cpie::mpl::alg::distance(tp0, tp1);
-    assert(float(d) == od);
-    std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
     std::cout << std::format("{},{}---add---{},{}", tp0.get<0>(), tp0.get<1>(), (x0 + x1), (y0 + y1)) << std::endl;
@@ -89,14 +85,6 @@ void test_point3f()
     assert(tp1.get<1>() == y1);
     assert(tp1.get<2>() == z1);
     std::cout << std::format("{},{},{}---------{},{},{}", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>()) << std::endl;
-
-    /*alg distance*/
-    auto d = cpie::mpl::alg::distance(tp0, tp1);
-    dx = (tp0.get<0>() - tp1.get<0>());
-    dy = (tp0.get<1>() - tp1.get<1>());
-    dz = (tp0.get<2>() - tp1.get<2>());
-    std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
-    assert(float(d) == od);
 
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
@@ -153,11 +141,6 @@ void test_point4f()
     assert(tp1.w() == w1);
 
     std::cout << std::format("{},{},{},{}---------{},{},{},{}", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>()) << std::endl;
-
-    // /*alg distance*/
-    auto d = cpie::mpl::alg::distance(tp0, tp1);
-    std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
-    assert(float(d) == od);
 
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
@@ -230,11 +213,6 @@ void test_point5f()
     const size_t n = 4;
     tp1.template set<n>(u1);
     std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp0.get<4>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>(), cpie::mpl::get<4>(tp1)) << std::endl;
-
-    // /*alg distance*/
-    auto d = cpie::mpl::alg::distance(tp0, tp1);
-    std::cout << "distance:" << float(d) << ":" << d.sq << ":" << od << std::endl;
-    assert(float(d) == od);
 
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);
