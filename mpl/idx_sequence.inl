@@ -1,4 +1,6 @@
 
+#include "type_list.hpp"
+
 namespace cpie::mpl::idx_seq
 {
     /*
@@ -190,7 +192,7 @@ namespace cpie::mpl::idx_seq
         };
 
         template <typename List, size_t N, typename List::value_type Val>
-        struct SetNth
+        struct SetNthT
         {
             using _fronts = typename PushBackT<typename NFrontT<List, N>::type, Val>::type;
             using _backs = typename NBackT<List, List::size() - N - 1>::type;
@@ -198,17 +200,46 @@ namespace cpie::mpl::idx_seq
         };
 
         template <typename List, size_t N>
-        struct RemoveNth
+        struct RemoveNthT
         {
             using _fronts = typename NFrontT<List, N>::type;
             using _backs = typename NBackT<List, List::size() - N - 1>::type;
             using type = typename concatenateT<_fronts, _backs>::type;
         };
 
-        template <typename _List, template <typename> class _UnaryPred>
+        template <typename List>
+        struct SumT;
+
+        template <concepts::PieIntegral T, T... Idx>
+        struct SumT<idx_sequence<T, Idx...>>
+        {
+            using type = std::integral_constant<T, (... + Idx)>;
+        };
+
+        template <typename List, typename List::value_type Value>
+        struct CountValueT;
+
+        template <concepts::PieIntegral T, T... Idx, T Value>
+        struct CountValueT<idx_sequence<T, Idx...>, Value>
+        {
+            using _is_value = idx_sequence<T, (Idx == Value ? 1 : 0)...>;
+            using type = std::integral_constant<T, SumT<_is_value>::type::value>;
+        };
+
+        template <typename List>
+        struct IsUniqueT;
+
+        template <concepts::PieIntegral T, T... Idx>
+        struct IsUniqueT<idx_sequence<T, Idx...>>
+        {
+            using _unq = idx_sequence<T, CountValueT<idx_sequence<T, Idx...>, Idx>::type::value...>;
+            using type = std::bool_constant<CountValueT<_unq, 1>::type::value == idx_sequence<T, Idx...>::size()>;
+        };
+
+        template <typename _List, template <typename _List::value_type> class _UnaryPred>
         struct filterT;
 
-        template <concepts::PieIntegral T, T... Idx, template <typename> class _UnaryPred>
+        template <concepts::PieIntegral T, T... Idx, template <T> class _UnaryPred>
         struct filterT<idx_sequence<T, Idx...>, _UnaryPred>
         {
             using _list = idx_sequence<T, Idx...>;
@@ -216,34 +247,25 @@ namespace cpie::mpl::idx_seq
             using _tails = typename PopFrontT<_list>::type;
             using _remains = typename filterT<_tails, _UnaryPred>::type;
             using type = std::conditional_t<
-                _UnaryPred<_front>::value,
+                _UnaryPred<_front::value>::type::value,
                 _remains,
                 typename PushFrontT<_remains, _front::value>::type>;
         };
 
-        template <concepts::PieIntegral T, template <typename> class _UnaryPred>
+        template <concepts::PieIntegral T, template <T> class _UnaryPred>
         struct filterT<idx_sequence<T>, _UnaryPred>
         {
             using type = idx_sequence<T>;
         };
 
-        template <concepts::PieIntegral T, T _Tcompared_to_value>
-        struct filter_x_compare_toT
+        template <typename List, template <typename List::value_type> class UnaryPred>
+        struct allT;
+
+        template <concepts::PieIntegral T, T... Idx, template <T> class UnaryPred>
+        struct allT<idx_sequence<T, Idx...>, UnaryPred>
         {
-            template <typename _X>
-            struct is_equal_to : std::bool_constant<(_X::value == _Tcompared_to_value)>
-            {
-            };
-
-            template <typename _X>
-            struct is_greate_than : std::bool_constant<(_X::value > _Tcompared_to_value)>
-            {
-            };
-
-            template <typename _X>
-            struct is_less_than : std::bool_constant<(_X::value < _Tcompared_to_value)>
-            {
-            };
+            using _bool_types = type_list::typelist<typename UnaryPred<Idx>::type...>;
+            using type = type_list::all_t<_bool_types>;
         };
 
         template <typename List0, typename List1, typename _BinaryPred>
@@ -270,7 +292,7 @@ namespace cpie::mpl::idx_seq
         };
 
         template <typename List0, typename List1, template <typename> class BinaryPred>
-        struct AllT
+        struct All2T
         {
             using type = std::conditional_t<
                 List0::size() == List1::size(),

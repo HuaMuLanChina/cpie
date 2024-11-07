@@ -26,6 +26,9 @@ namespace cpie
                     constexpr static int value = AXIS >= 0 ? AXIS : _Tshape::size() + AXIS;
                 };
 
+                template <typename _Tshape, typename _Tashape>
+                struct auto_reshapeT;
+
                 template <typename _Tshape, typename _Taselect>
                 struct asel2selT;
 
@@ -49,7 +52,7 @@ namespace cpie
                 struct decayT
                 {
                     // shape<1>,shape<1,1,1,1> decay_t to shape<1>
-                    using _decayed_type = filter<_Tshape, filter_x_compare_to<t_dimension, 1>::is_equal_to>;
+                    using _decayed_type = filter<_Tshape, common::x_compare_to<t_dimension, 1>::is_equal_to>;
                     using type = std::conditional_t<is_empty_v<_decayed_type>, shape<1>, _decayed_type>;
                 };
 
@@ -109,7 +112,7 @@ namespace cpie
                 {
                     using _d0 = typename decayT<_Tshape0>::type;
                     using _d1 = typename decayT<_Tshape1>::type;
-                    using type = idx_seq::details::AllT<_d0, _d1, std::equal_to>::type;
+                    using type = idx_seq::details::All2T<_d0, _d1, std::equal_to>::type;
                 };
 
                 template <>
@@ -178,7 +181,7 @@ namespace cpie
                 struct is_coveredT
                 {
 
-                    using type = std::bool_constant<((_Tshape0::size() >= _Tshape1::size()) && all_v<pop_nfront_t<_Tshape0, _Tshape0::size() - _Tshape1::size()>, _Tshape1, std::greater_equal>)>;
+                    using type = std::bool_constant<((_Tshape0::size() >= _Tshape1::size()) && all2_v<pop_nfront_t<_Tshape0, _Tshape0::size() - _Tshape1::size()>, _Tshape1, std::greater_equal>)>;
                 };
 
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>

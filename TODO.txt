@@ -1,6 +1,4 @@
-+mpl::range
-+mpl::rangeIndices
 arithm operator overload for tensorlike
-slice use minus indices
 operator | curry
-linalg solve svd inverse ?
+idx_seq::all2 need refine
+linalg solve svd inverse ?  waiting for std::linalg

@@ -1,5 +1,6 @@
 // #include <functiona
 #include "mpl/common_defines.hpp"
+#include "mpl/common_types.hpp"
 #include "mpl/idx_sequence.hpp"
 #include "idx_sequenceT.hpp"
 
@@ -85,9 +86,21 @@ void test_Idx()
             static_assert(equal_v<set_nth_t<T, 2, 5>, idx_sequence<t_dimension, i0, i1, 5, i3>>);
             static_assert(equal_v<remove_nth_t<T, 2>, idx_sequence<t_dimension, i0, i1, i3>>);
             static_assert(equal_v<remove_nth_t<T, 3>, idx_sequence<t_dimension, i0, i1, i2>>);
-            // static_assert(equal_v<nfront_t<T,5>,idx_sequence<t_dimension,i0,i1,i2,i3>>);
-            static_assert(equal_v<filter<T, filter_x_compare_to<t_dimension, 1>::is_equal_to>, idx_sequence<t_dimension, i0, i2, i3>>);
-            static_assert(equal_v<filter<T, filter_x_compare_to<t_dimension, 2>::is_greate_than>, idx_sequence<t_dimension, i0, i1, i2>>);
+            static_assert((sum_v<idx_sequence<t_dimension, i0, i1, i2, i3>> == (i0 + i1 + i2 + i3)));
+            static_assert((count_value_v<idx_sequence<t_dimension, i1, i2, i3>, i0> == 0));
+            static_assert((count_value_v<idx_sequence<t_dimension, i0, i1, i2, i3>, i0> == 1));
+            static_assert((count_value_v<idx_sequence<t_dimension, i0, i0, i2, i3>, i0> == 2));
+            static_assert((count_value_v<idx_sequence<t_dimension, i0, i0, i0, i3>, i0> == 3));
+            static_assert(is_unqiue_v<idx_sequence<t_dimension, i0, i1, i2, i3>>);
+            static_assert(!is_unqiue_v<idx_sequence<t_dimension, i0, i0, i2, i3>>);
+            static_assert(!is_unqiue_v<idx_sequence<t_dimension, i0, i0, i0, i3>>);
+            static_assert(!is_unqiue_v<idx_sequence<t_dimension, i0, i0, i0, i0>>);
+            static_assert(!all_v<idx_sequence<t_dimension, i0, i1, i2, i3>,cpie::mpl::common::x_compare_to<t_dimension,i1>::is_equal_to>);
+            static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>,cpie::mpl::common::x_compare_to<t_dimension,i1>::is_equal_to>);
+            static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>,cpie::mpl::common::x_compare_to<t_dimension,i0>::is_greate_than>);
+            static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>,cpie::mpl::common::x_compare_to<t_dimension,i2>::is_less_than>);
+            static_assert(equal_v<filter<T, cpie::mpl::common::x_compare_to<t_dimension, 1>::is_equal_to>, idx_sequence<t_dimension, i0, i2, i3>>);
+            static_assert(equal_v<filter<T, cpie::mpl::common::x_compare_to<t_dimension, 2>::is_greate_than>, idx_sequence<t_dimension, i0, i1, i2>>);
             static_assert(details::IsEmptyT<N0>::value);
             static_assert(!details::IsEmptyT<T>::value);
             static_assert(is_empty_v<N0>);
@@ -113,23 +126,23 @@ void test_Idx()
             // details::AllT<T, TR, std::less>::type;
             // details::AllT<T, TR, std::equal_to>::type;
 
-            static_assert(all_v<T, TR, std::equal_to>);
-            static_assert(!all_v<T, TR, std::less>);
-            static_assert(all_v<T, TR, std::less_equal>);
-            static_assert(!all_v<T, TR, std::greater>);
-            static_assert(all_v<T, TR, std::greater_equal>);
+            static_assert(all2_v<T, TR, std::equal_to>);
+            static_assert(!all2_v<T, TR, std::less>);
+            static_assert(all2_v<T, TR, std::less_equal>);
+            static_assert(!all2_v<T, TR, std::greater>);
+            static_assert(all2_v<T, TR, std::greater_equal>);
 
-            static_assert(all_v<N0, N0, std::equal_to>);
-            static_assert(all_v<N0, N0, std::less>);
-            static_assert(all_v<N0, N0, std::less_equal>);
-            static_assert(all_v<N0, N0, std::greater>);
-            static_assert(all_v<N0, N0, std::greater_equal>);
+            static_assert(all2_v<N0, N0, std::equal_to>);
+            static_assert(all2_v<N0, N0, std::less>);
+            static_assert(all2_v<N0, N0, std::less_equal>);
+            static_assert(all2_v<N0, N0, std::greater>);
+            static_assert(all2_v<N0, N0, std::greater_equal>);
 
-            static_assert(!all_v<N0, TR, std::equal_to>);
-            static_assert(!all_v<T, N0, std::less>);
-            static_assert(!all_v<N0, TR, std::less_equal>);
-            static_assert(!all_v<T, N0, std::greater>);
-            static_assert(!all_v<T, N0, std::greater_equal>);
+            static_assert(!all2_v<N0, TR, std::equal_to>);
+            static_assert(!all2_v<T, N0, std::less>);
+            static_assert(!all2_v<N0, TR, std::less_equal>);
+            static_assert(!all2_v<T, N0, std::greater>);
+            static_assert(!all2_v<T, N0, std::greater_equal>);
         } // namespace mpl
     } // namespace name
 }

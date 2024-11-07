@@ -98,18 +98,13 @@ namespace cpie
                     using type = typelist<>;
                 };
 
-                template <typename List, template <typename T> class MetaFun, bool Empty>
+                template <typename List, template <typename T> class MetaFun>
                 struct transformT;
 
-                template <typename List, template <typename T> class MetaFun>
-                struct transformT<List, MetaFun, false> : public PushFrontT<typename transformT<typename PopFrontT<List>::type, MetaFun>::type, typename MetaFun<typename FrontT<List>::type>::type>
+                template <typename... Types, template <typename T> class MetaFun>
+                struct transformT<typelist<Types...>, MetaFun>
                 {
-                };
-
-                template <typename List, template <typename T> class MetaFun>
-                struct transformT<List, MetaFun, true>
-                {
-                    using type = List;
+                    using type = typelist<typename MetaFun<Types>::type...>;
                 };
 
                 template <typename List, template <typename X, typename Y> class F, typename I, bool IsEmpty>
@@ -137,7 +132,6 @@ namespace cpie
                 {
                     using type = common::any<_Tbool_consts...>::type;
                 };
-                
 
                 template <typename T>
                 struct accumulate_funcT

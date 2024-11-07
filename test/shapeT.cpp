@@ -43,14 +43,14 @@ void test_shape()
 
                 static_assert(equal_v<T, TR>);
 
-                static_assert(all_v<T, TR, std::equal_to>);
-                static_assert(!all_v<T, TR, std::less>);
-                static_assert(all_v<T, TR, std::less_equal>);
-                static_assert(!all_v<T, TR, std::greater>);
-                static_assert(all_v<T, TR, std::greater_equal>);
+                static_assert(all2_v<T, TR, std::equal_to>);
+                static_assert(!all2_v<T, TR, std::less>);
+                static_assert(all2_v<T, TR, std::less_equal>);
+                static_assert(!all2_v<T, TR, std::greater>);
+                static_assert(all2_v<T, TR, std::greater_equal>);
                 static_assert(equal_v<to_max_selection_idx<shape<1, 2, 3>>, shape<0, 1, 2>>);
-                static_assert(all_v<shape<1, 2, 3>, shape<0, 0, 0>, std::not_equal_to>);
-                static_assert(!all_v<shape<1, 0, 3>, shape<0, 0, 0>, std::not_equal_to>);
+                static_assert(all2_v<shape<1, 2, 3>, shape<0, 0, 0>, std::not_equal_to>);
+                static_assert(!all2_v<shape<1, 0, 3>, shape<0, 0, 0>, std::not_equal_to>);
                 static_assert(is_valid_shape_v<shape<1, 23>>);
                 static_assert(!is_valid_shape_v<shape<1, 0>>);
                 using valid = idx_seq::is_valid_shape_t<idx_seq::idx_sequence<t_dimension>>;
