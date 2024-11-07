@@ -419,6 +419,7 @@ void test_tensor()
         assert(idx == 18);
         set<1, 1, 2>(t0, 3.0f);
         assert((get<1, 1, 2>(t0)) == 3.0f);
+        assert((aget<-1, 1, -2>(t0)) == 3.0f);
 
         set<shape_idx::shape<1, 1, 2>>(t0, 5.0f);
         assert((get<shape_idx::shape<1, 1, 2>>(t0)) == 5.0f);
@@ -426,7 +427,9 @@ void test_tensor()
         // using linear add.
         t0.set<18>(5.0f);
         assert((t0.get<18>()) == 5.0f);
+        assert((aget<-6>(t0)) == 5.0f);
         assert((t0.get<17>()) == 111.0f);
+        assert((aget<-7>(t0)) == 111.0f);
 
         set<shape_idx::shape<18>>(t0, 7.0f);
         assert((get<shape_idx::shape<18>>(t0)) == 7.0f);
@@ -459,6 +462,7 @@ void test_tensor()
         T213 add0(da0);
         T213 add1(da1);
         assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));
+        assert((traits::access<T213, 4>::get(add0) == cpie::mpl::aget<-2>(add0)));
     }
 
     test_name();

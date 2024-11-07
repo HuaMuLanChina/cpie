@@ -81,9 +81,10 @@ void test_view_slice()
         using slc123 = shape_slc::alrange3<1, 2, 3>;
         using slc0221 = shape_slc::alrangeN<0, -1, -1, 1>;
 
-        using slices = shape_slc::lranges<slc131, slc123, slc0221>;
+        using slices = shape_slc::lranges<slc131, slc123, slc0221>;//shape<2,1,4>
         using u_slices = shape_slc::signed2real_t<testShape, slices>;
-        using slectI = shape_idx::shape<1, 0, 2>;
+        using slectI = shape_idx::select<1, 0, 2>;
+        using aslectI = shape_idx::aselect<-1, 0, -2>;
         using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, u_slices, slectI>;
         T423 s423(row_major);
 
@@ -91,9 +92,11 @@ void test_view_slice()
         float sv102 = get<slectI>(sview);
         float s212 = get<mapI>(s423);
         assert((get<slectI>(sview)) == (get<mapI>(s423)));
+        assert((aget<aslectI>(sview)) == (get<mapI>(s423)));
 
         auto to_v = v_aslice<slices>(s423);
         assert((get<slectI>(to_v)) == (get<mapI>(s423)));
+        assert((aget<aslectI>(to_v)) == (get<mapI>(s423)));
     }
 
     // v_aslice view use lrange0/default_slice
