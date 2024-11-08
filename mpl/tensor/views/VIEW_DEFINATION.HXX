@@ -57,6 +57,12 @@
     {                                                               \
     };
 
+#define CPIE_EXP_TRAITS_DEFINE_IS_CONTIGUOUS(DEC_CLS, DEC_TEMPLATE_ARGS) \
+    template <DEC_TEMPLATE_ARGS>                                         \
+    struct is_contiguous<DEC_CLS> : std::false_type                      \
+    {                                                                    \
+    };
+
 #define CPIE_VIEW_TRAITS_DEFINE_IS_VIEW(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS>                                                   \
     struct is_view<DEC_CLS> : std::true_type                                       \
@@ -260,6 +266,7 @@ need 1 more after CPIE_VIEW_TRAITS_DEFINE CPIE_VIEW_TRAITS_DEFINE defines is_con
 #define CPIE_EXP_TRAITS_DEFINE_KS(DEC_CLS, DEC_TEMPLATE_ARGS, REPR)    \
     CPIE_EXP_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, DEC_TEMPLATE_ARGS)  \
     CPIE_EXP_TRAITS_DEFINE_IS_CONST(DEC_CLS, DEC_TEMPLATE_ARGS)        \
+    CPIE_EXP_TRAITS_DEFINE_IS_CONTIGUOUS(DEC_CLS, DEC_TEMPLATE_ARGS)   \
     CPIE_EXP_TRAITS_DEFINE_IS_VIEW(DEC_CLS, DEC_TEMPLATE_ARGS)         \
     CPIE_EXP_TRAITS_DEFINE_DIMENSION(DEC_CLS, DEC_TEMPLATE_ARGS)       \
     CPIE_EXP_TRAITS_DEFINE_VALUE_TYPE(DEC_CLS, DEC_TEMPLATE_ARGS)      \
@@ -281,6 +288,7 @@ need 1 more after CPIE_VIEW_TRAITS_DEFINE CPIE_VIEW_TRAITS_DEFINE defines is_con
 #define CPIE_EXP_TRAITS_DEFINE_K(DEC_CLS, DEC_TEMPLATE_ARGS, REPR)     \
     CPIE_EXP_TRAITS_DEFINE_IS_TENSOR_LIKE(DEC_CLS, DEC_TEMPLATE_ARGS)  \
     CPIE_EXP_TRAITS_DEFINE_IS_CONST(DEC_CLS, DEC_TEMPLATE_ARGS)        \
+    CPIE_EXP_TRAITS_DEFINE_IS_CONTIGUOUS(DEC_CLS, DEC_TEMPLATE_ARGS)   \
     CPIE_EXP_TRAITS_DEFINE_IS_VIEW(DEC_CLS, DEC_TEMPLATE_ARGS)         \
     CPIE_EXP_TRAITS_DEFINE_DIMENSION(DEC_CLS, DEC_TEMPLATE_ARGS)       \
     CPIE_EXP_TRAITS_DEFINE_VALUE_TYPE(DEC_CLS, DEC_TEMPLATE_ARGS)      \

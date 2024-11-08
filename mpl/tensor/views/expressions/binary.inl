@@ -64,11 +64,7 @@ namespace cpie::mpl
 
     namespace traits
     {
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        struct is_contiguous<binary<_TensorLike0, _TensorLike1, _BinaryOp>> : std::false_type
-        {
-        };
-
+        
         CPIE_EXP_TRAITS_DEFINE_KS_T3(binary, _TensorLike0, _TensorLike1, _BinaryOp, binary)
 
     } // namespace traits

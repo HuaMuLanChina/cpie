@@ -10,8 +10,8 @@ using namespace cpie::mpl;
 namespace operator_arithm_test_data
 {
     static const int i0 = 1, i1 = 2, i2 = 3, i3 = 4, i4 = 5, i5 = 6;
-    static const float da0[6] = {i0, i1, i2, i3, i4, i5};
-    static const float da1[6] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
+    static const std::array<float, 6> da0 = {i0, i1, i2, i3, i4, i5};
+    static const std::array<float, 6> da1 = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
     static const float add[6] = {i0 * 3, i1 * 3, i2 * 3, i3 * 3, i4 * 3, i5 * 3};
     static const float sub[6] = {-i0, -i1, -i2, -i3, -i4, -i5};
     static const float mul[6] = {i0 * i0 * 2, i1 *i1 * 2, i2 *i2 * 2, i3 *i3 * 2, i4 *i4 * 2, i5 *i5 * 2};

@@ -6,7 +6,9 @@ namespace cpie::mpl
     namespace traits
     {
         template <typename T>
-        struct is_view;
+        struct is_view : std::false_type
+        {
+        };
     }
 
     template <typename T>

@@ -27,10 +27,16 @@ namespace cpie
                 std::fill(_value, _value + (... * Dim), v);
             }
 
-            template <concepts::PieView T>
+            template <concepts::PieTensorLike T>
             constexpr explicit tensor(const T &v)
             {
-                alg::inplace_element_wise_op<functional::binary::pick_2nd>(*this, v);
+                if constexpr (is_contiguous_v<T>)
+                {
+                    const value_type *p = &(get<0>(v));
+                    std::copy(p, p + (... * Dim), _value);
+                }
+                else
+                    alg::inplace_element_wise_op<functional::binary::pick_2nd>(*this, v);
             }
 
             constexpr explicit tensor(const tensor &v) = default;
@@ -38,6 +44,12 @@ namespace cpie
             constexpr explicit tensor(const Data_Type (&arr)[(... * Dim)])
             {
                 std::copy(arr, arr + (... * Dim), _value);
+            }
+
+            constexpr explicit tensor(const std::array<Data_Type, (... * Dim)> &arr)
+            {
+                auto addr = arr.data();
+                std::copy(addr, addr + (... * Dim), _value);
             }
 
             /// @brief Get use a flattened linear address K

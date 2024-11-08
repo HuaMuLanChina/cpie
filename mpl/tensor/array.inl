@@ -215,7 +215,7 @@ namespace cpie::mpl
             inline constexpr static const std::string name()
             {
                 // return "Array" + type_name<dimension_t<_T>>;
-                return "const" + type_name<_Arr[N]>::name();
+                return "const " +type_name<_Arr[N]>::name();
             }
         };
 

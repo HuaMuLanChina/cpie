@@ -1,5 +1,4 @@
 arithm operator overload for tensorlike
-adapt std::array;
 operator | curry
 linalg solve svd inverse ?  waiting for std::linalg
 is bijective/unqiue for slice lrangeN

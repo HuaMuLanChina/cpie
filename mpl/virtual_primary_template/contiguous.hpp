@@ -8,13 +8,15 @@ namespace cpie
         namespace traits
         {
             template <typename T>
-            struct is_contiguous;
+            struct is_contiguous : std::false_type
+            {
+            };
         }
 
-        template<typename T>
+        template <typename T>
         bool constexpr is_contiguous_v = traits::is_contiguous<T>::value;
 
     } /*end mpl*/
 } /*end cpie*/
 
-#endif//CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DATA_PTR_HPP
+#endif // CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DATA_PTR_HPP

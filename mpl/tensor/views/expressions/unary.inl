@@ -55,11 +55,6 @@ namespace cpie::mpl
     namespace traits
     {
 
-        template <typename _TensorLike, typename _UnaryOp>
-        struct is_contiguous<unary<_TensorLike, _UnaryOp>> : std::false_type
-        {
-        };
-
         CPIE_EXP_TRAITS_DEFINE_KS_T2(unary, _TensorLike, _UnaryOp, unary)
 
     } // namespace traits
