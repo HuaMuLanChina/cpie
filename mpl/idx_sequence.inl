@@ -291,6 +291,19 @@ namespace cpie::mpl::idx_seq
             using type = _AllT0<List0, List1, BinaryPred<_exact_type>>::type;
         };
 
+        template <concepts::PieIntegral T0, T0... Idx0, concepts::PieIntegral T1, T1... Idx1, template <T0, T1> class BinaryPred>
+        struct all2T<idx_sequence<T0, Idx0...>, idx_sequence<T1, Idx1...>, BinaryPred>
+        {
+            using _bool_list = type_list::typelist<typename BinaryPred<Idx0, Idx1>::type...>;
+            using type = type_list::all_t<_bool_list>;
+        };
+
+        template <concepts::PieIntegral T0, concepts::PieIntegral T1, template <T0, T1> class BinaryPred>
+        struct all2T<idx_sequence<T0>, idx_sequence<T1>, BinaryPred>
+        {
+            using type = std::true_type;
+        };
+
         template <typename List0, typename List1, template <typename> class BinaryPred>
         struct All2T
         {
@@ -298,6 +311,15 @@ namespace cpie::mpl::idx_seq
                 List0::size() == List1::size(),
                 _AllT1<List0, List1, BinaryPred>,
                 common::false_type_helper<>>::type;
+        };
+
+        template <typename List0, typename List1>
+        struct is_fit_in_rangeT;
+
+        template <concepts::PieIntegral T0, T0... Idx0, concepts::PieIntegral T1, T1... Idx1>
+        struct is_fit_in_rangeT<idx_sequence<T0, Idx0...>, idx_sequence<T1, Idx1...>>
+        {
+            using type = std::bool_constant<((Idx0 >= 0) && ...) && ((Idx0 < Idx1) && ...)>;
         };
 
     } // namespace details

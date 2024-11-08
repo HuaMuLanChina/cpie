@@ -84,8 +84,15 @@ namespace cpie::mpl
             template <typename List, template <typename List::value_type> class UnaryPred>
             struct allT;
 
+            template <typename List0, typename List1, template <typename List0::value_type, typename List1::value_type> class BinaryPred>
+            struct all2T;
+
             template <typename List0, typename List1, template <typename> class BinaryPred>
             struct All2T;
+
+            template <typename List0, typename List1>
+            struct is_fit_in_rangeT;
+
         } // namespace details
 
         template <typename T>
@@ -174,7 +181,8 @@ namespace cpie::mpl
         constexpr bool is_empty_v = is_empty_t<List>::value;
 
         template <typename List0, typename List1>
-        constexpr bool equal_v = details::All2T<List0, List1, std::equal_to>::type::value;
+            requires(List0::size() == List1::size())
+        constexpr bool equal_v = details::all2T<List0, List1, common::x_compare_to_x<typename List0::value_type, typename List1::value_type>::template equal_to>::type::value;
 
         template <typename List0, typename List1>
         using concatenate_t = typename details::concatenateT<List0, List1>::type;
@@ -192,14 +200,16 @@ namespace cpie::mpl
         /// @tparam List0 idx_sequence type
         /// @tparam List1 idx_sequence type
         /// @tparam BinaryPred Pred function
-        template <typename List0, typename List1, template <typename> class BinaryPred>
-        using all2_t = details::All2T<List0, List1, BinaryPred>::type;
+        template <typename List0, typename List1, template <typename List0::value_type, typename List1::value_type> class BinaryPred>
+            requires(List0::size() == List1::size())
+        using all2_t = details::all2T<List0, List1, BinaryPred>::type;
 
         /// @brief BinaryPred each of List0,List1 pair if all fullfill BinaryPred 比较空序列总是返回true
         /// @tparam List0 idx_sequence type
         /// @tparam List1 idx_sequence type
         /// @tparam BinaryPred Pred function
-        template <typename List0, typename List1, template <typename> class BinaryPred>
+        template <typename List0, typename List1, template <typename List0::value_type, typename List1::value_type> class BinaryPred>
+            requires(List0::size() == List1::size())
         inline constexpr bool all2_v = all2_t<List0, List1, BinaryPred>::value;
 
         template <typename T>
@@ -222,17 +232,20 @@ namespace cpie::mpl
 
         /// @brief 合法的shape每个索引不等于0,索引不能为空
         template <typename _Tshape>
-        using is_valid_shape_t = std::conditional_t<!is_empty_v<_Tshape>, all2_t<_Tshape, repeat_t<t_dimension, 0, _Tshape::size()>, std::not_equal_to>, std::false_type>;
+        using is_valid_shape_t = std::conditional_t<!is_empty_v<_Tshape>, all_t<_Tshape, common::x_compare_to<t_dimension, 0>::greater>, std::false_type>;
 
         /// @brief 合法的shape每个索引不等于0,索引不能为空
         template <typename _Tshape>
         constexpr bool is_valid_shape_v = is_valid_shape_t<_Tshape>::value;
 
+        template <typename List0, typename List1>
+        using is_fit_in_range = typename details::is_fit_in_rangeT<List0, List1>;
+
         /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空
         template <typename _Tselect, typename _Tshape>
         using is_valid_select_t = typename std::conditional_t<
-            is_valid_shape_v<_Tshape>,
-            common::all<all2_t<_Tselect, repeat_t<t_dimension, 0, _Tselect::size()>, std::greater_equal>, all2_t<_Tselect, _Tshape, std::less>>,
+            _Tselect::size() == _Tshape::size(),
+            is_fit_in_range<_Tselect, _Tshape>,
             common::false_type_helper<>>::type;
 
         /// @brief 合法的选取每个索引大于等于0,且小于shape的每个索引,索引不能为空

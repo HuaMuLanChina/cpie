@@ -90,7 +90,10 @@ namespace cpie::mpl
         using accumulate = typename details::accumulateT<List, F, I>::type;
 
         template <typename List>
-        using all_t = typename details::allT<List>::type;
+        using all = details::allT<List>;
+
+        template <typename List>
+        using all_t = typename all<List>::type;
 
         template <typename List>
         using any_t = typename details::anyT<List>::type;

@@ -52,7 +52,7 @@ namespace cpie
                 struct decayT
                 {
                     // shape<1>,shape<1,1,1,1> decay_t to shape<1>
-                    using _decayed_type = filter<_Tshape, common::x_compare_to<t_dimension, 1>::is_equal_to>;
+                    using _decayed_type = filter<_Tshape, common::x_compare_to<t_dimension, 1>::equal_to>;
                     using type = std::conditional_t<is_empty_v<_decayed_type>, shape<1>, _decayed_type>;
                 };
 
@@ -181,7 +181,7 @@ namespace cpie
                 struct is_coveredT
                 {
 
-                    using type = std::bool_constant<((_Tshape0::size() >= _Tshape1::size()) && all2_v<pop_nfront_t<_Tshape0, _Tshape0::size() - _Tshape1::size()>, _Tshape1, std::greater_equal>)>;
+                    using type = std::bool_constant<((_Tshape0::size() >= _Tshape1::size()) && all2_v<pop_nfront_t<_Tshape0, _Tshape0::size() - _Tshape1::size()>, _Tshape1, common::x_compare_to_x<t_dimension, t_dimension>::greater_equal>)>;
                 };
 
                 template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>

@@ -1,4 +1,3 @@
 arithm operator overload for tensorlike
 operator | curry
-idx_seq::all2 need refine
 linalg solve svd inverse ?  waiting for std::linalg

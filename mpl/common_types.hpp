@@ -11,16 +11,34 @@ namespace cpie::mpl::common
         using type = T;
     };
 
+    template <bool v>
+    struct bool_constant_type
+    {
+        using type = std::bool_constant<v>;
+    };
+
     template <typename... _Tbool_consts>
     struct all
     {
         using type = std::bool_constant<(_Tbool_consts::value && ...)>;
     };
 
+    template <>
+    struct all<>
+    {
+        using type = std::false_type;
+    };
+
     template <typename... _Tbool_consts>
     struct any
     {
         using type = std::bool_constant<(_Tbool_consts::value || ...)>;
+    };
+
+    template <>
+    struct any<>
+    {
+        using type = std::false_type;
     };
 
     template <typename...>
@@ -39,31 +57,37 @@ namespace cpie::mpl::common
     struct x_compare_to
     {
         template <X _X>
-        struct is_equal_to
+        struct equal_to
         {
             using type = std::bool_constant<(_X == _Tcompared_to_value)>;
         };
 
         template <X _X>
-        struct is_greate_than
+        struct not_equal_to
+        {
+            using type = std::bool_constant<(_X != _Tcompared_to_value)>;
+        };
+
+        template <X _X>
+        struct greater
         {
             using type = std::bool_constant<(_X > _Tcompared_to_value)>;
         };
 
         template <X _X>
-        struct is_gteq_than
+        struct greater_equal
         {
             using type = std::bool_constant<(_X >= _Tcompared_to_value)>;
         };
 
         template <X _X>
-        struct is_less_than
+        struct less
         {
             using type = std::bool_constant<(_X < _Tcompared_to_value)>;
         };
 
         template <X _X>
-        struct is_lseq_than
+        struct less_equal
         {
             using type = std::bool_constant<(_X <= _Tcompared_to_value)>;
         };
@@ -73,31 +97,37 @@ namespace cpie::mpl::common
     struct x_compare_to_x
     {
         template <X _X, Y _Y>
-        struct is_equal_to
+        struct equal_to
         {
             using type = std::bool_constant<(_X == _Y)>;
         };
 
         template <X _X, Y _Y>
-        struct is_greate_than
+        struct not_equal_to
+        {
+            using type = std::bool_constant<(_X != _Y)>;
+        };
+
+        template <X _X, Y _Y>
+        struct greater
         {
             using type = std::bool_constant<(_X > _Y)>;
         };
 
         template <X _X, Y _Y>
-        struct is_gteq_than
+        struct greater_equal
         {
             using type = std::bool_constant<(_X >= _Y)>;
         };
 
         template <X _X, Y _Y>
-        struct is_less_than
+        struct less
         {
             using type = std::bool_constant<(_X < _Y)>;
         };
 
         template <X _X, Y _Y>
-        struct is_lseq_than
+        struct less_equal
         {
             using type = std::bool_constant<(_X <= _Y)>;
         };
