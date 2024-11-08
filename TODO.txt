@@ -1,4 +1,5 @@
 arithm operator overload for tensorlike
+restruce virtual_primary_template to hxx inl for compile conflict when inclue in common_concepts.hpp
 operator | curry
 linalg solve svd inverse ?  waiting for std::linalg
 is bijective/unqiue for slice lrangeN
