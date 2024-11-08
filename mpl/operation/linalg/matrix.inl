@@ -8,7 +8,7 @@ namespace cpie::mpl::linalg
 {
     namespace details
     {
-
+        //TO DO use accumulate...
         template <typename _Tl, typename _Tr>
         struct _matrix_multiply
         {

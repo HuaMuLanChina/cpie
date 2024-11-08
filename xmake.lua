@@ -42,5 +42,6 @@ target("cpie-test")
         "test/op_linalg_normT.cpp",
         "test/op_logic_allcloseT.cpp",
         "test/sliceT.cpp",
-        "test/exp_constantsT.cpp"
+        "test/exp_constantsT.cpp",
+        "test/operator_arithmT.cpp"
         )

@@ -31,6 +31,7 @@
 #include "op_linalg_normT.hpp"
 #include "exp_constantsT.hpp"
 #include "sliceT.hpp"
+#include "operator_arithmT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -66,5 +67,6 @@ int main(int argc, char *arg[])
     test_exp_identity();
     test_view_slice();
     test_slice();
+    test_operator_arithm();
     test_compiler_macro();
 }
