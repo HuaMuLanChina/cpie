@@ -90,37 +90,12 @@ namespace cpie
             {
                 inline constexpr static const char *value = "LL";
             };
-
-
-            // template <typename T>
-            // std::string type_name<T> :: name()
-            // {
-            //     return _type_name<T>::value;
-            // };
-
-            // template <typename T>
-            // struct type_name<const T>
-            // {
-            //     static std::string name()
-            //     {
-            //         return "const" + type_name<T>::name();
-            //     }
-            // };
-
-            // template <typename T>
-            // struct type_name<T&>
-            // {
-            //     static std::string name()
-            //     {
-            //         return type_name<T>::name() + "&";
-            //     }
-            // };
         }
 
         template <typename T>
-        inline std::string get_type_name(T&&) 
+        inline std::string get_type_name(const T &) 
         {
-            return traits::type_name<std::remove_cvref_t<T>>::name();
+            return traits::type_name<T>::name();
         }
     } /*end mpl*/
 } /*end cpie*/

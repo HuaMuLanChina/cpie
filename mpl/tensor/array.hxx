@@ -4,11 +4,11 @@
 #include <type_traits>
 #include <iostream>
 
-#define TRAITS_DECLARE0(X)              \
+#define TRAITS_DECLARE0(X)             \
     template <typename _Arr, size_t N> \
     struct X<_Arr[N]>;
 
-#define TRAITS_DECLARE1(X)                                                                \
+#define TRAITS_DECLARE1(X)             \
     template <typename _Arr, size_t N> \
     struct X<const _Arr[N]>;
 
@@ -16,51 +16,48 @@
     TRAITS_DECLARE0(X)    \
     TRAITS_DECLARE1(X)
 
-namespace cpie
+namespace cpie::mpl
 {
-    namespace mpl
+    namespace shape_idx
     {
-        namespace shape_idx
+        namespace details
         {
-            namespace details
-            {
-                template <typename T>
-                struct shape_from_arrayT;
-            } // namespace details
-
             template <typename T>
-            using shape_from_array = typename details::shape_from_arrayT<T>::type;
-        } // namespace shape
+            struct shape_from_arrayT;
+        } // namespace details
 
-        namespace traits
-        {
-            TRAITS_DECLARE(is_tensor_like)
-            TRAITS_DECLARE(is_const)
-            TRAITS_DECLARE(is_contiguous)
-            TRAITS_DECLARE(is_view)
-            TRAITS_DECLARE(dimension)
-            TRAITS_DECLARE(value_type)
-            TRAITS_DECLARE(type_name)
-            TRAITS_DECLARE(repr)
+        template <typename T>
+        using shape_from_array = typename details::shape_from_arrayT<T>::type;
+    } // namespace shape
 
-            template <typename _Arr, size_t N, t_dimension... K>
-                requires(sizeof...(K) > 1) && (dimension_t<_Arr[N]>::size() == sizeof...(K))
-            struct access<_Arr[N], K...>;
+    namespace traits
+    {
+        TRAITS_DECLARE(is_tensor_like)
+        TRAITS_DECLARE(is_const)
+        TRAITS_DECLARE(is_contiguous)
+        TRAITS_DECLARE(is_view)
+        TRAITS_DECLARE(dimension)
+        TRAITS_DECLARE(value_type)
+        TRAITS_DECLARE(type_name)
+        TRAITS_DECLARE(repr)
 
-            template <typename _Arr, size_t N, t_dimension K>
-                requires(shape_idx::prod_v<dimension_t<_Arr[N]>> > K)
-            struct access<_Arr[N], K>;
+        template <typename _Arr, size_t N, t_dimension... K>
+            requires(sizeof...(K) > 1) && (dimension_t<_Arr[N]>::size() == sizeof...(K))
+        struct access<_Arr[N], K...>;
 
-            template <typename _Arr, size_t N, t_dimension... K>
-                requires(sizeof...(K) > 1) && (dimension_t<_Arr[N]>::size() == sizeof...(K))
-            struct access<const _Arr[N], K...>;
+        template <typename _Arr, size_t N, t_dimension K>
+            requires(shape_idx::prod_v<dimension_t<_Arr[N]>> > K)
+        struct access<_Arr[N], K>;
 
-            template <typename _Arr, size_t N, t_dimension K>
-                requires(shape_idx::prod_v<dimension_t<_Arr[N]>> > K)
-            struct access<const _Arr[N], K>;
-        } // namespace traits
-    } // namespace details
-} // namespace cpie
+        template <typename _Arr, size_t N, t_dimension... K>
+            requires(sizeof...(K) > 1) && (dimension_t<_Arr[N]>::size() == sizeof...(K))
+        struct access<const _Arr[N], K...>;
+
+        template <typename _Arr, size_t N, t_dimension K>
+            requires(shape_idx::prod_v<dimension_t<_Arr[N]>> > K)
+        struct access<const _Arr[N], K>;
+    } // namespace traits
+} // namespace cpie::mpl
 
 #undef TRAITS_DECLARE0
 #undef TRAITS_DECLARE1

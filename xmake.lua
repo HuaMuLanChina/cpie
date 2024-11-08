@@ -43,5 +43,6 @@ target("cpie-test")
         "test/op_logic_allcloseT.cpp",
         "test/sliceT.cpp",
         "test/exp_constantsT.cpp",
+        "test/tensor_std_arrayT.cpp",
         "test/operator_arithmT.cpp"
         )

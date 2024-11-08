@@ -2,6 +2,7 @@
 #include "mpl/tensor/point.hpp"
 #include "mpl/tensor/numeric_scalar_value.hpp"
 #include "mpl/tensor/array.hpp"
+#include "mpl/tensor/stdarray.hpp"
 #include "mpl/tensor/matrix.hpp"
 #include "mpl/tensor/vec.hpp"
 #include "mpl/tensor/views/slice_view.hpp"

@@ -18,14 +18,14 @@ namespace cpie
         }
 
         template <typename T>
-        std::string type_name = traits::type_name<std::remove_cvref_t<T>>::name(); // constexpr 编译期可确定表达式 与 object的“常性”不是一回事
+        std::string type_name = traits::type_name<T>::name(); // constexpr 编译期可确定表达式 与 object的“常性”不是一回事
 
         template <typename T>
-        std::string get_type_name(T&&);
+        std::string get_type_name(const T &);
 
         template <typename T>
         constexpr const char *type_name_full = typeid(T).name();
     } /*end mpl*/
 } /*end cpie*/
 
-#endif//CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TYPE_NAME_HXX
+#endif // CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TYPE_NAME_HXX
