@@ -6,7 +6,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/algorithm/broadcasting.hpp"
-#include "mpl/math.hpp"
+#include "mpl/op_math.hpp"
 #include "mpl/functional.hpp"
 #include "mpl/utls/for_range_i.hpp"
 

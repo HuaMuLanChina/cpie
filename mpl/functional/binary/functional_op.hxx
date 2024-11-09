@@ -26,35 +26,62 @@ namespace cpie::mpl::functional::binary
 
 #pragma region logic
     template <typename _Ty>
-    struct is_great_than;
+    struct greater;
 
     template <typename _Ty>
-    struct is_gteq_than;
+    struct greater_equal;
 
     template <typename _Ty>
-    struct is_less_than;
+    struct less;
 
     template <typename _Ty>
-    struct is_lesseq_than;
+    struct less_equal;
 
     template <concepts::PieArithmetic _Ty>
-    struct is_equal_than;
+    struct equal_to;
+
+    template <concepts::PieArithmetic _Ty>
+    struct not_equal_to;
 
     /*!
     \brief integral ==
     \tparam _Ty
     */
     template <concepts::PieIntegral _Ty>
-    struct is_iequal_than;
+    struct iequal_to;
+
+    /*!
+    \brief integral ==
+    \tparam _Ty
+    */
+    template <concepts::PieIntegral _Ty>
+    struct not_iequal_to;
 
     /*!
     \brief floating point std::abs(_Left - _Right) < std::numeric_limits::epsilon;
     \tparam _Ty
     */
     template <concepts::PieFloating _Ty>
-    struct is_fequal_than;
+    struct fequal_to;
+
+    /*!
+    \brief integral ==
+    \tparam _Ty
+    */
+    template <concepts::PieFloating _Ty>
+    struct not_fequal_to;
 
 #pragma endregion logic
+
+#pragma region bit_wise
+
+    template <typename _Ty>
+    struct bitwise_left_shift;
+
+    template <typename _Ty>
+    struct bitwise_right_shift;
+
+#pragma endregion
 
     template <typename _Ty>
     struct acc_max_format_str_len;

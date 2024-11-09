@@ -4,7 +4,7 @@
 #include <cassert>
 #include "mpl/tensor.hpp"
 #include "mpl/alg.hpp"
-#include "mpl/math.hpp"
+#include "mpl/op_math.hpp"
 #include "mpl/shape.hpp"
 #include "mpl/tensor.hpp"
 #include "mpl/operation/linalg/vec.hpp"

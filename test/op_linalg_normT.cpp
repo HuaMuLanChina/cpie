@@ -2,7 +2,7 @@
 
 #include <cassert>
 #include "mpl/tensor.hpp"
-#include "mpl/math.hpp"
+#include "mpl/op_math.hpp"
 #include "mpl/operation/linalg/norm.hpp"
 
 using namespace cpie::mpl;

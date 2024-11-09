@@ -10,136 +10,215 @@ namespace cpie::mpl::functional::binary
     struct flip
     {
         _Tbinary<_Ty> binary;
-        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr _Ty operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return binary(_Right, _Left);
+            return binary(rhs, lhs);
         }
     };
 
     template <typename _Ty>
     struct pick_1st
     {
-        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr _Ty operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Left;
+            return lhs;
         }
     };
 
     template <typename _Ty>
     struct pick_2nd
     {
-        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr _Ty operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Right;
+            return rhs;
         }
     };
 
     template <typename _Ty>
     struct max
     {
-        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr _Ty operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Left > _Right ? _Left : _Right;
+            return lhs > rhs ? lhs : rhs;
         }
     };
 
     template <typename _Ty>
     struct min
     {
-        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr _Ty operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Left > _Right ? _Right : _Left;
+            return lhs > rhs ? rhs : lhs;
         }
     };
 
     template <typename _Ty>
     struct power
     {
-        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return std::pow(_Left, _Right);
+            return std::pow(lhs, rhs);
         }
     };
 
 #pragma region logic
     template <typename _Ty>
-    struct is_great_than
+    struct greater
     {
-        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Left > _Right;
+            return lhs > rhs;
         }
     };
 
     template <typename _Ty>
-    struct is_gteq_than
+    struct greater_equal
     {
-        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Left >= _Right;
+            return lhs >= rhs;
         }
     };
 
     template <typename _Ty>
-    struct is_less_than
+    struct less
     {
-        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Left < _Right;
+            return lhs < rhs;
         }
     };
 
     template <typename _Ty>
-    struct is_lesseq_than
+    struct less_equal
     {
-        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Left <= _Right;
+            return lhs <= rhs;
         }
     };
 
     template <concepts::PieArithmetic _Ty>
-    struct is_equal_than
+    struct equal_to
     {
-        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
             if constexpr (concepts::PieIntegral<_Ty>)
             {
-                return is_iequal_than<_Ty>{}(_Left, _Right);
+                return iequal_to<_Ty>{}(lhs, rhs);
             }
-            else if constexpr (concepts::PieIntegral<_Ty>)
+            else if constexpr (concepts::PieFloating<_Ty>)
             {
-                return is_fequal_than<_Ty>{}(_Left, _Right);
+                return fequal_to<_Ty>{}(lhs, rhs);
+            }
+        }
+    };
+
+    template <concepts::PieArithmetic _Ty>
+    struct not_equal_to
+    {
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
+        {
+            if constexpr (concepts::PieIntegral<_Ty>)
+            {
+                return not_iequal_to<_Ty>{}(lhs, rhs);
+            }
+            else if constexpr (concepts::PieFloating<_Ty>)
+            {
+                return not_fequal_to<_Ty>{}(lhs, rhs);
             }
         }
     };
 
     template <concepts::PieIntegral _Ty>
-    struct is_iequal_than
+    struct iequal_to
     {
-        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return _Left == _Right;
+            return lhs == rhs;
+        }
+    };
+
+    template <concepts::PieIntegral _Ty>
+    struct not_iequal_to
+    {
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
+        {
+            return lhs != rhs;
         }
     };
 
     template <concepts::PieFloating _Ty>
-    struct is_fequal_than
+    struct fequal_to
     {
-        _NODISCARD constexpr bool operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return std::abs(_Left - _Right) < std::numeric_limits<_Ty>::epsilon;
+            return std::abs(lhs - rhs) < std::numeric_limits<_Ty>::epsilon;
+        }
+    };
+
+    template <concepts::PieFloating _Ty>
+    struct not_fequal_to
+    {
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
+        {
+            return std::abs(lhs - rhs) > std::numeric_limits<_Ty>::epsilon;
         }
     };
 
 #pragma endregion logic
 
+#pragma region bit_wise
+
+    template <typename _Ty>
+    struct bitwise_left_shift
+    {
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
+        {
+            return lhs << rhs;
+        }
+    };
+
+    template <>
+    struct bitwise_left_shift<void>
+    {
+        template <class T, class U>
+        _NODISCARD constexpr auto operator()(T &&lhs, U &&rhs) const
+            -> decltype(std::forward<T>(lhs) << std::forward<U>(rhs))
+
+        {
+            return lhs << rhs;
+        }
+    };
+
+    template <typename _Ty>
+    struct bitwise_right_shift
+    {
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
+        {
+            return lhs >> rhs;
+        }
+    };
+
+    template <>
+    struct bitwise_right_shift<void>
+    {
+        template <class T, class U>
+        _NODISCARD constexpr auto operator()(T &&lhs, U &&rhs) const
+            -> decltype(std::forward<T>(lhs) >> std::forward<U>(rhs))
+        {
+            return lhs >> rhs;
+        }
+    };
+
+#pragma endregion
+
     template <typename _Ty>
     struct acc_max_format_str_len
     {
-        _NODISCARD constexpr _Ty operator()(const _Ty &_Left, const _Ty &_Right) const
+        _NODISCARD constexpr _Ty operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return std::format("{}", _Left).length() < std::format("{}", _Right).length() ? _Right : _Left;
+            return std::format("{}", lhs).length() < std::format("{}", rhs).length() ? rhs : lhs;
         }
     };
 } // namespace cpie::mpl::functional::binary

@@ -3,7 +3,7 @@
 #include <numbers>
 
 #include "tensor_matrixT.hpp"
-#include "mpl/math.hpp"
+#include "mpl/op_math.hpp"
 #include "mpl/tensor.hpp"
 #include "mpl/operation/linalg/matrix.hpp"
 #include "mpl/utls/for_range_i.hpp"

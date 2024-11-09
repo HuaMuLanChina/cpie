@@ -5,7 +5,7 @@
 
 #include "tensor_arrayT.hpp"
 #include "mpl/tensor.hpp"
-#include "mpl/math.hpp"
+#include "mpl/op_math.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
 #define CDA0 {i0, i1, i2, i3, i4, i5}

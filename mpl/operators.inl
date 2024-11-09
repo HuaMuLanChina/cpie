@@ -1,35 +1,139 @@
-#include "mpl/tensor.hpp"
+// #include "mpl/tensor.hpp"
+#include "mpl/op_math.hpp"
+#include "mpl/op_bit.hpp"
 
 namespace cpie::mpl::operators
 {
-    constexpr concepts::PieExp auto operator+(const concepts::PieTensorLike auto &l, const concepts::PieTensorLike auto &r)
+#pragma region Assignment operators
+    /*
+    refer to https://en.cppreference.com/w/cpp/language/operator_assignment
+    addition assignment             T& operator +=(T& lhs, const T2& rhs);
+    subtraction assignment          T& operator -=(T& lhs, const T2& rhs);
+    multiplication assignment       T& operator *=(T& lhs, const T2& rhs);
+    division assignment             T& operator /=(T& lhs, const T2& rhs);
+    remainder assignment            T& operator %=(T& lhs, const T2& rhs);
+    bitwise AND assignment          T& operator &=(T& lhs, const T2& rhs);
+    bitwise OR assignment           T& operator |=(T& lhs, const T2& rhs);
+    bitwise XOR assignment          T& operator ^=(T& lhs, const T2& rhs);
+    bitwise left shift assignment   T& operator <<=(T& lhs, const T2& rhs);
+    bitwise right shift assignment  T& operator >>=(T& lhs, const T2& rhs);
+    */
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator+=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
-        return x_binary<std::plus>(l, r);
-    };
+        return i_add(lhs, rhs);
+    }
 
-    constexpr concepts::PieExp auto operator-(const concepts::PieTensorLike auto &l, const concepts::PieTensorLike auto &r)
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator-=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
-        return x_binary<std::minus>(l, r);
-    };
+        return i_subtract(lhs, rhs);
+    }
 
-    constexpr concepts::PieExp auto operator*(const concepts::PieTensorLike auto &l, const concepts::PieTensorLike auto &r)
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator*=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
-        return x_binary<std::multiplies>(l, r);
-    };
+        return i_multiply(lhs, rhs);
+    }
 
-    constexpr concepts::PieExp auto operator/(const concepts::PieTensorLike auto &l, const concepts::PieTensorLike auto &r)
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator/=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
-        return x_binary<std::divides>(l, r);
-    };
+        return i_divide(lhs, rhs);
+    }
 
-    constexpr concepts::PieExp auto operator%(const concepts::PieTensorLike auto &l, const concepts::PieTensorLike auto &r)
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator%=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
-        return x_binary<std::modulus>(l, r);
-    };
+        return i_mod(lhs, rhs);
+    }
 
-    constexpr concepts::PieExp auto operator-(const concepts::PieTensorLike auto& v)
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator&=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
-        return x_unary<std::negate>(v);
-    };
+        // return i_subtract(lhs, rhs);
+    }
 
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator|=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        // return i_subtract(lhs, rhs);
+    }
+
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator^=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        // return i_subtract(lhs, rhs);
+    }
+
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator<<=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        // return i_subtract(lhs, rhs);
+    }
+
+    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator>>=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        // return i_subtract(lhs, rhs);
+    }
+
+#pragma endregion
+
+#pragma region Arithmetic operators
+    /*
+        refer to https://en.cppreference.com/w/cpp/language/operator_arithmetic
+        Addition                    T operator+(const T& lhs, const T2& rhs);
+        Subtraction                 T operator-(const T& lhs, const T2& rhs);
+        Multiplication              T operator*(const T& lhs, const T2& rhs);
+        Division                    T operator/(const T& lhs, const T2& rhs);
+        Remainder                   T operator%(const T& lhs, const T2& rhs);
+    */
+    inline constexpr concepts::PieExp auto operator+(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_add(lhs, rhs);
+    }
+
+    inline constexpr concepts::PieExp auto operator-(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_subtract(lhs, rhs);
+    }
+
+    inline constexpr concepts::PieExp auto operator*(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_multiply(lhs, rhs);
+    }
+
+    inline constexpr concepts::PieExp auto operator/(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_divide(lhs, rhs);
+    }
+
+    inline constexpr concepts::PieExp auto operator%(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_mod(lhs, rhs);
+    }
+
+    inline constexpr concepts::PieExp auto operator-(const concepts::PieTensorLike auto &lhs)
+    {
+        return x_negative(lhs);
+    }
+
+    _NODISCARD inline constexpr concepts::PieExp auto operator~(const concepts::PieTensorLike auto &lhs)
+    {
+        return x_bitwise_not(lhs);
+    }
+
+    _NODISCARD inline constexpr concepts::PieExp auto operator&(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_bitwise_and(lhs, rhs);
+    }
+
+    _NODISCARD inline constexpr concepts::PieExp auto operator|(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_bitwise_or(lhs, rhs);
+    }
+    _NODISCARD inline constexpr concepts::PieExp auto operator^(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_bitwise_xor(lhs, rhs);
+    }
+    _NODISCARD inline constexpr concepts::PieExp auto operator<<(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_bitwise_left_shift(lhs, rhs);
+    }
+    _NODISCARD inline constexpr concepts::PieExp auto operator>>(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_bitwise_right_shift(lhs, rhs);
+    }
+#pragma endregion
 } // namespace cpie::mpl::operator
