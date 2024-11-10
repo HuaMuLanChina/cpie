@@ -1,4 +1,4 @@
-arithm operator overload for tensorlike
+testing operator
 add short cut function like Pie_add Pie_sub Pie_sin ?
 restruce virtual_primary_template to hxx inl for compile conflict when inclue in common_concepts.hpp
 operator | curry

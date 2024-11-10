@@ -25,8 +25,6 @@ namespace std_array_test_data
 void test_std_arrayT()
 {
     using namespace std_array_test_data;
-    repr(arr);
-    repr(carr);
 
     utls::for_range_i<3>(
         [&](auto i)

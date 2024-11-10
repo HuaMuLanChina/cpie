@@ -24,7 +24,7 @@ namespace cpie::mpl::functional::binary
     template <typename _Ty>
     struct power;
 
-#pragma region logic
+#pragma region pedicate
     template <typename _Ty>
     struct greater;
 
@@ -82,6 +82,9 @@ namespace cpie::mpl::functional::binary
     struct bitwise_right_shift;
 
 #pragma endregion
+
+    template <typename _Ty>
+    struct logical_xor;
 
     template <typename _Ty>
     struct acc_max_format_str_len;

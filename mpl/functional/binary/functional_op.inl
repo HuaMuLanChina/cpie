@@ -61,7 +61,7 @@ namespace cpie::mpl::functional::binary
         }
     };
 
-#pragma region logic
+#pragma region pedicate
     template <typename _Ty>
     struct greater
     {
@@ -212,6 +212,16 @@ namespace cpie::mpl::functional::binary
     };
 
 #pragma endregion
+
+    template <typename _Ty>
+    struct logical_xor
+    {
+        not_iequal_to<_Ty> comp;
+        _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
+        {
+            return comp(lhs, rhs);
+        }
+    };
 
     template <typename _Ty>
     struct acc_max_format_str_len

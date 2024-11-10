@@ -85,4 +85,5 @@ void test_operator_arithm()
                 assert(get<i>(x) == sub[i]);
             });
     }
+
 }
