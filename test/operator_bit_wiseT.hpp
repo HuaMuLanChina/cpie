@@ -1,0 +1,1 @@
+void test_operator_bit_wise();

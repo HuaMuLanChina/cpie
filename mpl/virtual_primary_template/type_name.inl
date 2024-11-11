@@ -93,9 +93,9 @@ namespace cpie
         }
 
         template <typename T>
-        inline std::string get_type_name(const T &) 
+        inline std::string get_type_name(T &&) 
         {
-            return traits::type_name<T>::name();
+            return traits::type_name<std::remove_reference_t<T>>::name();
         }
     } /*end mpl*/
 } /*end cpie*/

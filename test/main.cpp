@@ -32,6 +32,8 @@
 #include "exp_constantsT.hpp"
 #include "sliceT.hpp"
 #include "operator_arithmT.hpp"
+#include "operator_bit_wiseT.hpp"
+#include "operator_logicT.hpp"
 #include "tensor_std_arrayT.hpp"
 
 int main(int argc, char *arg[])
@@ -68,7 +70,9 @@ int main(int argc, char *arg[])
     test_exp_identity();
     test_view_slice();
     test_slice();
-    test_operator_arithm();
     test_std_arrayT();
+    test_operator_arithm();
+    test_operator_bit_wise();
+    test_operator_logic();
     test_compiler_macro();
 }

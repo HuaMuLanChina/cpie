@@ -25,7 +25,7 @@ namespace cpie::mpl
     inline constexpr concepts::PieBoolExp auto x_logical_xor(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
 
-        return x_binary<functional::binary::logical_xor>(lhs, rhs, );
+        return x_binary<functional::binary::logical_xor>(lhs, rhs);
     }
 
     inline constexpr concepts::PieBoolExp auto &i_logical_not(concepts::PieBoolTestalbe auto &arg)
@@ -34,7 +34,7 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieBoolExp auto &i_logical_not(concepts::PieBoolTestalbe auto &arg, const concepts::PieMask auto &mask);
+    inline constexpr concepts::PieBoolExp auto &i_logical_not(concepts::PieBoolTestalbe auto &arg, const concepts::PieMask auto &mask)
     {
         inplace_element_wise_mop<std::logical_not>(arg, mask);
         return arg;

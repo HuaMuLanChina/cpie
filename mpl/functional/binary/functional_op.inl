@@ -153,7 +153,7 @@ namespace cpie::mpl::functional::binary
     {
         _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return std::abs(lhs - rhs) < std::numeric_limits<_Ty>::epsilon;
+            return std::abs(lhs - rhs) < std::numeric_limits<_Ty>::epsilon();
         }
     };
 
@@ -162,7 +162,7 @@ namespace cpie::mpl::functional::binary
     {
         _NODISCARD constexpr bool operator()(const _Ty &lhs, const _Ty &rhs) const
         {
-            return std::abs(lhs - rhs) > std::numeric_limits<_Ty>::epsilon;
+            return std::abs(lhs - rhs) > std::numeric_limits<_Ty>::epsilon();
         }
     };
 

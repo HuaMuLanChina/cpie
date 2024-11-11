@@ -339,7 +339,7 @@ static void shape_broadcasting_op()
 static void test_math()
 {
     std::cout << std::endl;
-    std::cout << "}----test_tensor_math----{" << std::endl;
+    std::cout << "}----test_array_tensor_math----{" << std::endl;
     inplace_element_wise_op();
     shape_broadcasting_op();
 }

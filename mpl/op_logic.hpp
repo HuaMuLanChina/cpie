@@ -1,3 +1,5 @@
+#include "operation/logic/bools.hpp"
+#include "operation/logic/compares.hpp"
 #include "operation/logic/all.hpp"
 #include "operation/logic/any.hpp"
 #include "operation/logic/allclose.hpp"

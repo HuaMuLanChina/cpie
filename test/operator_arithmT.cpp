@@ -19,7 +19,7 @@ namespace operator_arithm_test_data
     static const int int0[6] = {i0, i1, i2, i3, i4, i5};
     static const int int1[6] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
     static const int mod[6] = {0, 0, 0, 0, 0, 0};
-    static const float vv0[3] = {i0, i1, i2};
+
 } // namespace name
 
 void test_operator_arithm()
@@ -32,8 +32,30 @@ void test_operator_arithm()
     auto il = views::to_tensor(int0);
     auto ir = views::to_tensor(int1);
 
+    std::cout << "}-----test_operator_arithm-----{" << std::endl;
+    
+    {
+        auto x = da0 + da1;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == add[i]);
+            });
+    }
+
     {
         auto x = l + r;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == add[i]);
+            });
+    }
+
+    {
+        auto x = views::to_tensor(l);
+        x += r;
+
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -51,7 +73,29 @@ void test_operator_arithm()
     }
 
     {
+        auto x = views::to_tensor(l);
+        x -= r;
+
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == sub[i]);
+            });
+    }
+
+    {
         auto x = l * r;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == mul[i]);
+            });
+    }
+
+    {
+        auto x = views::to_tensor(l);
+        x *= r;
+
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -69,7 +113,29 @@ void test_operator_arithm()
     }
 
     {
+        auto x = views::to_tensor(l);
+        x /= r;
+
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == divd[i]);
+            });
+    }
+
+    {
         auto x = ir % il;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == mod[i]);
+            });
+    }
+
+    {
+        auto x = views::to_tensor(ir);
+        x %= il;
+
         utls::for_range_i<6>(
             [&](auto i)
             {
@@ -86,4 +152,41 @@ void test_operator_arithm()
             });
     }
 
+    {
+        auto x = il << 1;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == int1[i]);
+            });
+    }
+
+    {
+        auto x = views::to_tensor(il);
+        x <<= 1;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == int1[i]);
+            });
+    }
+
+    {
+        auto x = ir >> 1;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == int0[i]);
+            });
+    }
+
+    {
+        auto x = views::to_tensor(ir);
+        x >>= 1;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == int0[i]);
+            });
+    }
 }

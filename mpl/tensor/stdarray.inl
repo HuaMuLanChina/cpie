@@ -61,7 +61,7 @@ namespace cpie::mpl
             using _T = std::array<T, N>;
             using value_type = typename value_type<_T>::type;
 
-            static constexpr _T::reference get(const _T &p)
+            static constexpr _T::const_reference get(const _T &p)
             {
                 return p[K];
             }
@@ -77,7 +77,6 @@ namespace cpie::mpl
         struct access<const std::array<T, N>, K>
         {
             using _T = const std::array<T, N>;
-            using value_type = typename value_type<_T>::type;
 
             static constexpr _T::const_reference get(const _T &p)
             {

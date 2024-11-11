@@ -36,7 +36,7 @@ namespace cpie
                     std::copy(p, p + (... * Dim), _value);
                 }
                 else
-                    alg::inplace_element_wise_op<functional::binary::pick_2nd>(*this, v);
+                    alg::inplace_shape_broadcasting_op<functional::binary::pick_2nd>(*this, v);
             }
 
             constexpr explicit tensor(const tensor &v) = default;

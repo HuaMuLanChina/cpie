@@ -1,6 +1,7 @@
 // #include "mpl/tensor.hpp"
 #include "mpl/op_math.hpp"
 #include "mpl/op_bit.hpp"
+#include "mpl/op_logic.hpp"
 
 namespace cpie::mpl::operators
 {

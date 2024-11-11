@@ -12,8 +12,8 @@ namespace cpie
         }
 
         template <typename T>
-        constexpr void repr(const T&v);
+        constexpr void repr(T &&v);
     }
 }
 
-#endif//DPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_REPR_HXX
+#endif // DPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_REPR_HXX
