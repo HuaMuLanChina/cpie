@@ -18,6 +18,10 @@ namespace operator_logic_test_data
     static const std::array<float, 6> _booltestables = {0, 2, 0, 2, 0, 2};
     static const std::array<float, 6> between = {1, 1, 1, 1, 1, 1};
 
+    using T6 = tensor<float, shape_idx::shape<6>>;
+    static const T6 bt = T6{_booltestables};
+    static const T6 bet = T6{between};
+
 } // namespace name
 
 void test_operator_logic()
@@ -55,6 +59,14 @@ void test_operator_logic()
     }
 
     // compare
+    {
+        auto x = bt == bet;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == false);
+            });
+    }
 
     {
         auto x = booltestables == bools;
@@ -80,6 +92,15 @@ void test_operator_logic()
             [&](auto i)
             {
                 assert(get<i>(x) == bools[i]);
+            });
+    }
+
+    {
+        auto x = bt != bet;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == true);
             });
     }
 
@@ -119,6 +140,15 @@ void test_operator_logic()
     }
 
     {
+        auto x = bt > bet;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == bools[i]);
+            });
+    }
+
+    {
         auto x = x_greater(_booltestables, between);
         utls::for_range_i<6>(
             [&](auto i)
@@ -133,8 +163,44 @@ void test_operator_logic()
     }
 
     {
+        auto x = bt >= bet;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == bools[i]);
+            });
+    }
+
+    {
+        auto x = x_greater_equal(_booltestables, between);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == bools[i]);
+            });
+    }
+
+    {
         auto x = _booltestables >= _booltestables;
         assert(x == true);
+    }
+
+    {
+        auto x = bt >= bt;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == true);
+            });
+    }
+
+    {
+        auto x = x_greater_equal(_booltestables, _booltestables);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == true);
+            });
     }
 
     {
@@ -143,12 +209,66 @@ void test_operator_logic()
     }
 
     {
+        auto x = bt < bet;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == _not[i]);
+            });
+    }
+
+    {
+        auto x = x_less(_booltestables, between);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == _not[i]);
+            });
+    }
+
+    {
         auto x = _booltestables <= between;
         assert(x == true);
     }
 
     {
+        auto x = bt <= bet;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == _not[i]);
+            });
+    }
+
+    {
+        auto x = x_less_equal(_booltestables, between);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == _not[i]);
+            });
+    }
+
+    {
         auto x = _booltestables <= _booltestables;
         assert(x == true);
+    }
+
+    {
+        auto x = bt <= bt;
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == true);
+            });
+    }
+
+    {
+        auto x = x_less_equal(_booltestables, _booltestables);
+        utls::for_range_i<6>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == true);
+            });
     }
 }
