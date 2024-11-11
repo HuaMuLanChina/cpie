@@ -2,6 +2,6 @@
 #define CPIE_MPL_OPERATION_LINALG_MATRIX_HPP
 
 #include "matrix.hxx"
-#include "matrix.inl"
+#include "matrix1.inl"
 
-#endif//CPIE_MPL_OPERATION_LINALG_MATRIX_HPP
+#endif

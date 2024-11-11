@@ -19,4 +19,4 @@ namespace cpie::mpl::linalg
     // inline constexpr auto norm(const T &v);
 } // cpie::mpl::math::linalg
 
-#endif // CPIE_MPL_OPERATION_LINALG_NORM_HXX
+#endif 
