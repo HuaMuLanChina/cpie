@@ -5,3 +5,5 @@ operator | curry
 linalg solve svd inverse ?  waiting for std::linalg
 is bijective/unqiue for slice lrangeN
 remove const_tensor use const tensor;?
+using accumulate on matrix  mul
+using accumulate with initial and numeric_limits on sum max min

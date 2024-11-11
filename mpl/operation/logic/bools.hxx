@@ -11,6 +11,13 @@ namespace cpie::mpl
 
     inline constexpr concepts::PieBoolExp auto &i_logical_not(concepts::PieBoolTestalbe auto &arg);
     inline constexpr concepts::PieBoolExp auto &i_logical_not(concepts::PieBoolTestalbe auto &arg, const concepts::PieMask auto &mask);
+
+    template <typename T = double, T rtol = 1e-05, T atol = 1e-08, bool equal_nan = false>
+    struct isclose_config;
+
+    template <typename Tconfig>
+    _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+
 } // namespace cpie::mpl
 
 #endif

@@ -63,7 +63,7 @@ void test_op_logic_allclose()
     }
 
     {
-        using C = allclose_config<double, 1e-05, 1e-08, true>;
+        using C = isclose_config<double, 1e-05, 1e-08, true>;
         auto x = allclose<C>(d0, d1);
         assert(x == true);
     }

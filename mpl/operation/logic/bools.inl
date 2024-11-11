@@ -2,6 +2,36 @@
 #include "mpl/functional/binary/functional_op.hpp"
 namespace cpie::mpl
 {
+    namespace details
+    {
+        template <typename Tconfig>
+        struct isclostT;
+
+        template <typename T, T rtol, T atol>
+        struct isclostT<isclose_config<T, rtol, atol, false>>
+        {
+            // absolute(a - b) <= (atol + rtol * absolute(b))
+            template <typename _Tu, typename _Tv>
+            _NODISCARD constexpr bool operator()(const _Tu &_Left, const _Tv &_Right) const
+            {
+                return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right));
+            }
+        };
+
+        template <typename T, T rtol, T atol>
+        struct isclostT<isclose_config<T, rtol, atol, true>>
+        {
+            // absolute(a - b) <= (atol + rtol * absolute(b)) and NaN == NaN return true
+            template <typename _Tu, typename _Tv>
+            _NODISCARD constexpr bool operator()(const _Tu &_Left, const _Tv &_Right) const
+            {
+                if (std::isnan(_Left) && std::isnan(_Right))
+                    return true;
+                return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right));
+            }
+        };
+    } // namespace details
+
     /*
         refer to https://en.cppreference.com/w/cpp/utility/functional#Transparent_function_objects
     */
@@ -39,4 +69,11 @@ namespace cpie::mpl
         inplace_element_wise_mop<std::logical_not>(arg, mask);
         return arg;
     }
+
+    template <typename Tconfig>
+    _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    {
+        return x_binary(lhs, rhs,details::isclostT<Tconfig>{});
+    }
+
 } // namespace cpie::mpl
