@@ -2,7 +2,7 @@
 
 #### 介绍
 1.  c++ header only 
-2.  numpy like functional/vectoric computation
+2.  numpy like functional/vectoric language re-reimplementation in c++
 3.  graphic
 
 #### 概念说明
