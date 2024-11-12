@@ -41,3 +41,5 @@ fashion的numpy配fashion的模板元functional,view等
 
 #### 备注
 本项目是在一个大项目分出来的，有些命名和namespace嵌套，应该不影响使用
+#### 相关
+[打开新世界大门？用张量运算再解释矩阵乘法]https://www.bilibili.com/video/BV1WDmbYEErZ/?spm_id_from=333.999.list.card_archive.click&vd_source=f32bae616079ae4b73605b53b1f05a2d
