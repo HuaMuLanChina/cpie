@@ -1,33 +1,7 @@
 #ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DIMENSION_HPP
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DIMENSION_HPP
 
-#include "mpl/common_defines.hpp"
-#include "mpl/idx_sequence.hpp"
+#include "dimension.hxx"
+#include "dimension.inl"
 
-namespace cpie
-{
-    namespace mpl
-    {
-        namespace traits
-        {
-            /*
-                Dimension of point
-            */
-            template <typename T>
-            struct dimension
-            {
-                PIE_MPL_NO_INIT(T)
-            };
-        }
-
-        template <typename T>
-        struct dimension : traits::dimension<std::remove_const_t<T>>
-        {
-        };
-
-        template <typename T>
-        using dimension_t = dimension<T>::type;
-
-    } /*end mpl*/
-} /*end cpie*/
 #endif

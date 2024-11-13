@@ -1,5 +1,5 @@
 
-#include "common_defines.hpp"
+#include "common_defines.hxx"
 #include "idx_sequence.hpp"
 #include "utls/to_string.hpp"
 #include "mpl/virtual_primary_template/type_name.hpp"

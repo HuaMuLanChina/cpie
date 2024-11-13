@@ -1,9 +1,9 @@
 #ifndef CPIE_MPL_ALGORITHM_ACCUMULATE_HXX
 #define CPIE_MPL_ALGORITHM_ACCUMULATE_HXX
 
-#include "mpl/common_defines.hpp"
-#include "mpl/virtual_primary_template.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/common_defines.hxx"
+#include "mpl/virtual_primary_template.hxx"
+#include "mpl/shape.hxx"
 
 namespace cpie
 {

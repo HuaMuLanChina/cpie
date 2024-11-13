@@ -1,3 +1,7 @@
+#include "mpl/virtual_primary_template.hpp"
+#include "mpl/algorithm/accumulate.hpp"
+#include "mpl/shape.hpp"
+
 namespace cpie::mpl::logic
 {
     template <typename T>

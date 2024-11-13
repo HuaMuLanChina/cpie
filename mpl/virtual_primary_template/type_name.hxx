@@ -2,7 +2,7 @@
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TYPE_NAME_HXX
 
 #include <string>
-#include "mpl/common_defines.hpp"
+#include "mpl/common_defines.hxx"
 
 namespace cpie
 {

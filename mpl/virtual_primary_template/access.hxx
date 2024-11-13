@@ -2,10 +2,10 @@
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_ACESSE_HXX
 
 #include <utility>
-#include "value_type.hpp"
-#include "mpl/common_defines.hpp"
+#include "value_type.hxx"
+#include "mpl/common_defines.hxx"
 #include "mpl/shape.hxx"
-#include "dimension.hpp"
+#include "dimension.hxx"
 
 namespace cpie::mpl
 {

@@ -2,7 +2,7 @@
 #define CPIE_MPL_TYPE_LIST_HXX
 
 #include <stddef.h>
-#include "common_defines.hpp"
+#include "common_defines.hxx"
 
 namespace cpie::mpl
 {

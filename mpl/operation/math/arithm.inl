@@ -1,3 +1,5 @@
+#include "mpl/virtual_primary_template.hpp"
+
 namespace cpie::mpl
 {
     inline constexpr concepts::PieExp auto x_add(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)

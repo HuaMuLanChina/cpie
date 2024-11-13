@@ -2,7 +2,7 @@
 #ifndef CPIE_MLP_TENSOR_TENSOR_HXX
 #define CPIE_MLP_TENSOR_TENSOR_HXX
 
-#include "mpl/common_defines.hpp"
+#include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
 #include "mpl/mem_order.hpp"

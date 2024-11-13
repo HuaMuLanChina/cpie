@@ -1,8 +1,8 @@
 #ifndef CPIE_MPL_OPERATION_LINALG_ORDER_HXX
 #define CPIE_MPL_OPERATION_LINALG_ORDER_HXX
 
-#include "mpl/common_defines.hpp"
 #include <type_traits>
+#include "mpl/common_defines.hxx"
 
 namespace cpie::mpl::linalg
 {

@@ -1,6 +1,7 @@
+#include "mpl/virtual_primary_template.hpp"
 #include "mpl/operation/linalg/matrix.hpp"
 
-namespace cpie::mpl::cgraph
+namespace cpie::mpl::cgraphic
 {
     /*!
     \brief building translation matrix

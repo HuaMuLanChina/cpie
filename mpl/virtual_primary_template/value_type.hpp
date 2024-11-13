@@ -1,33 +1,7 @@
 #ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_COORS_TYPE_HPP
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_COORS_TYPE_HPP
 
-#include "mpl/common_defines.hpp"
+#include "value_type.hxx"
+#include "value_type.inl"
 
-namespace cpie
-{
-    namespace mpl
-    {
-        namespace traits
-        {
-            /*
-                data type for point
-            */
-            template <typename T>
-            struct value_type
-            {
-                PIE_MPL_NO_INIT(T)
-            };
-        }
-
-        template <typename T>
-        struct value_type
-        {
-            using _T = std::remove_cvref_t<T>;
-            using type = typename traits::value_type<_T>::type;
-        };
-
-        template <typename T>
-        using value_type_t = value_type<T>::type;
-    } /*end mpl*/
-} /*end cpie*/
 #endif

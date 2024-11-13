@@ -1,3 +1,7 @@
+#include "mpl/virtual_primary_template.hpp"
+#include "mpl/shape.hpp"
+#include "mpl/algorithm/accumulate.hpp"
+
 namespace cpie::mpl::arg
 {
     namespace details

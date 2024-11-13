@@ -1,4 +1,6 @@
 
+#include "mpl/virtual_primary_template.hpp"
+#include "mpl/tensor/matrix.hpp"
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/tensor/vec.hpp"
 #include "mpl/tensor/matrix.hpp"

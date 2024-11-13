@@ -1,5 +1,5 @@
 #include <string>
-#include "../common_defines.hpp"
+#include "../common_defines.hxx"
 
 namespace cpie
 {

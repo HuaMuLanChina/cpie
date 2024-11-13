@@ -1,7 +1,7 @@
 
 #include <type_traits>
 #include <iostream>
-#include "mpl/common_concepts.hpp"
+#include "mpl/common_concepts.hxx"
 #include "mpl/shape.hpp"
 
 namespace cpie::mpl

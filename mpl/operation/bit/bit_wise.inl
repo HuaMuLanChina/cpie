@@ -1,4 +1,5 @@
 #include <functional>
+#include "mpl/virtual_primary_template.hpp"
 #include "mpl/functional.hpp"
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/algorithm/broadcasting.hpp"

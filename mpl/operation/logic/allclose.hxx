@@ -1,10 +1,8 @@
 #ifndef CPIE_MPL_OPERATION_LOGIC_ALLCLOSE_HXX
 #define CPIE_MPL_OPERATION_LOGIC_ALLCLOSE_HXX
 
-#include "mpl/common_defines.hpp"
-#include "mpl/virtual_primary_template.hpp"
-#include "mpl/algorithm/accumulate.hxx"
-#include "mpl/shape.hxx"
+#include "mpl/common_defines.hxx"
+#include "mpl/virtual_primary_template.hxx"
 #include "bools.hxx"
 
 namespace cpie::mpl::logic

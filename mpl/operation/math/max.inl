@@ -1,3 +1,6 @@
+#include "mpl/virtual_primary_template.hpp"
+#include "mpl/shape.hpp"
+#include "mpl/algorithm/accumulate.hpp"
 #include "mpl/functional.hpp"
 
 namespace cpie::mpl::math
@@ -19,13 +22,13 @@ namespace cpie::mpl::math
 
     //---------------------------------------------------------------------------------------------
 
-    template <t_axis  AXIS, bool keepdims, typename T>
+    template <t_axis AXIS, bool keepdims, typename T>
     _NODISCARD inline constexpr auto max(const T &v)
     {
         return alg::accumulate<AXIS, binary::max, keepdims>(v);
     };
 
-    template <t_axis  AXIS, bool keepdims, typename T, typename I>
+    template <t_axis AXIS, bool keepdims, typename T, typename I>
     _NODISCARD inline constexpr auto max(const T &v, const I &initial)
     {
         return alg::accumulate<AXIS, binary::max, keepdims>(v, initial);
@@ -33,14 +36,14 @@ namespace cpie::mpl::math
 
     //---------------------------------------------------------------------------------------------
 
-    template <t_axis  AXIS, bool keepdims, typename T, typename Result>
+    template <t_axis AXIS, bool keepdims, typename T, typename Result>
         requires(std::is_same_v<max_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
     inline constexpr void Max(const T &v, Result &r)
     {
         return alg::Accumulate<AXIS, binary::max, keepdims>(v, r);
     }
 
-    template <t_axis  AXIS, bool keepdims, typename T, typename Result, typename I>
+    template <t_axis AXIS, bool keepdims, typename T, typename Result, typename I>
         requires(std::is_same_v<max_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
     inline constexpr void Max(const T &v, Result &r, const I &initial)
     {
@@ -65,14 +68,14 @@ namespace cpie::mpl::math
 
     //---------------------------------------------------------------------------------------------
 
-    template <t_axis  AXIS, bool keepdims , typename T, concepts::PieMask Tmask>
+    template <t_axis AXIS, bool keepdims, typename T, concepts::PieMask Tmask>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto max_m(const T &v, const Tmask &mask)
     {
         return alg::accumulate_m<AXIS, binary::max, keepdims>(v, mask);
     }
 
-    template <t_axis  AXIS, bool keepdims, typename T, concepts::PieMask Tmask, typename I>
+    template <t_axis AXIS, bool keepdims, typename T, concepts::PieMask Tmask, typename I>
         requires(shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     _NODISCARD inline constexpr auto max_m(const T &v, const Tmask &mask, const I &initial)
     {
@@ -81,7 +84,7 @@ namespace cpie::mpl::math
 
     //---------------------------------------------------------------------------------------------
 
-    template <t_axis  AXIS, bool keepdims , typename T, typename Result, concepts::PieMask Tmask>
+    template <t_axis AXIS, bool keepdims, typename T, typename Result, concepts::PieMask Tmask>
         requires(std::is_same_v<max_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Max_m(const T &v, Result &r, const Tmask &mask)
@@ -89,7 +92,7 @@ namespace cpie::mpl::math
         return alg::Accumulate_m<AXIS, binary::max, keepdims>(v, r, mask);
     }
 
-    template <t_axis  AXIS, bool keepdims, typename T, typename Result, concepts::PieMask Tmask, typename I>
+    template <t_axis AXIS, bool keepdims, typename T, typename Result, concepts::PieMask Tmask, typename I>
         requires(std::is_same_v<max_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Max_m(const T &v, Result &r, const Tmask &mask, const I &initial)

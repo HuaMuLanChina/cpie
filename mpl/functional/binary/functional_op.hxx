@@ -1,8 +1,8 @@
 #ifndef CPIE_MPL_FUNCTIONAL_BINARY_FUNCTIONAL_OP_HXX
 #define CPIE_MPL_FUNCTIONAL_BINARY_FUNCTIONAL_OP_HXX
 
-#include "mpl/common_defines.hpp"
-#include "mpl/common_concepts.hpp"
+#include "mpl/common_defines.hxx"
+#include "mpl/common_concepts.hxx"
 
 namespace cpie::mpl::functional::binary
 {

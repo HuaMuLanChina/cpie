@@ -1,8 +1,8 @@
 #ifndef CPIE_MPL_OPERATION_MATH_ARITHM_HXX
 #define CPIE_MPL_OPERATION_MATH_ARITHM_HXX
 
-#include "mpl/common_defines.hpp"
-#include "mpl/virtual_primary_template.hpp"
+#include "mpl/common_defines.hxx"
+#include "mpl/virtual_primary_template.hxx"
 
 namespace cpie::mpl
 {

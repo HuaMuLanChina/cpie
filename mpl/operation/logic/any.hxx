@@ -1,10 +1,10 @@
 #ifndef CPIE_MPL_OPERATION_LOGIC_ANY_HXX
 #define CPIE_MPL_OPERATION_LOGIC_ANY_HXX
 
-#include "mpl/common_defines.hpp"
-#include "mpl/virtual_primary_template.hpp"
-#include "mpl/algorithm/accumulate.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/common_defines.hxx"
+#include "mpl/virtual_primary_template.hxx"
+#include "mpl/algorithm/accumulate.hxx"
+#include "mpl/shape.hxx"
 
 namespace cpie::mpl::logic
 {

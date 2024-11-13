@@ -1,6 +1,6 @@
 #include "compiler_macroT.hpp"
 
-#include "mpl/common_defines.hpp"
+#include "mpl/common_defines.hxx"
 #include <iostream>
 
 void test_compiler_macro()

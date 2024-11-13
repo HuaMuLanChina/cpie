@@ -1,7 +1,7 @@
 #include <cstddef> //size_t
 #include <iostream>
 #include <string>
-#include "mpl/common_defines.hpp"
+#include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/shape.hpp"
 #include "mpl/algorithm/accumulate.hpp"
