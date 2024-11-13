@@ -1,0 +1,25 @@
+#ifndef CPIE_MPL_CONCEPTS_HXX
+#define CPIE_MPL_CONCEPTS_HXX
+
+#include <type_traits>
+#include "virtual_primary_template/value_type.hxx"
+#include "virtual_primary_template/expression.hxx"
+
+namespace cpie::mpl::concepts
+{
+    template <typename T>
+    concept PieBoolTestalbe = requires(value_type_t<T> e) {
+        (e) == !(!e); // bool(e) == !bool(!e)? refer to https://en.cppreference.com/w/cpp/concepts/boolean-testable
+    };
+
+    template <typename T>
+    concept PieMask = PieBoolTestalbe<T>;
+
+    template <typename T>
+    concept PieBool = std::is_same_v<value_type_t<T>, bool>;
+
+    template <typename T>
+    concept PieBoolExp = PieBool<T> && PieExp<T>;
+} /*end cpie::mpl::concepts*/
+
+#endif // CPIE_MPL_CONCEPTS_HXX

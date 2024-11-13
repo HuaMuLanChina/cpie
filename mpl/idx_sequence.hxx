@@ -85,9 +85,6 @@ namespace cpie::mpl
             template <typename _List, template <typename _List::value_type> class _UnaryPred>
             struct filterT;
 
-            template <concepts::PieIntegral T, T _Tcompared_to_value>
-            struct x_compare_toT;
-
             template <typename List, template <typename List::value_type> class UnaryPred>
             struct allT;
 

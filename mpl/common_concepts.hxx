@@ -4,19 +4,9 @@
 #include <type_traits>
 #include <cstddef>
 
+
 namespace cpie::mpl::concepts
 {
-    // template <typename T>
-    // concept Numeric = std::is_floating_point_v<T>
-    // || std::is_same_v<long long, T>
-    // || std::is_same_v<long, T>
-    // || std::is_same_v<int, T>
-    // || std::is_same_v<short, T>
-    // || std::is_same_v<unsigned long long, T>
-    // || std::is_same_v<unsigned long, T>
-    // || std::is_same_v<unsigned int, T>
-    // || std::is_same_v<unsigned short, T>;
-
     template <typename T>
     concept PieFloating = std::is_floating_point_v<T>;
 
@@ -48,9 +38,6 @@ namespace cpie::mpl::concepts
                           PieMemberPointer<T> &&
                           PieLvalue_Refer<T> &&
                           std::is_null_pointer_v<T>);
-
-    // template <typename T>
-    // concept PieMask = std::is_same_v<value_type_t<T>, bool>;
 
 } // namespace cpie::mpl::concepts
 

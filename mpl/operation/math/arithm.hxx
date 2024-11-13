@@ -3,6 +3,7 @@
 
 #include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hxx"
+#include "mpl/concepts.hxx"
 
 namespace cpie::mpl
 {

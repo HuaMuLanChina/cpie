@@ -3,6 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/compute_order.hxx"
+#include "mpl/concepts.hxx"
 
 namespace cpie::mpl::alg
 {

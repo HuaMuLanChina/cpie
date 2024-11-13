@@ -32,23 +32,25 @@ namespace cpie::mpl
     //-------------------------------------------------------------------------------------------
 
     template <t_dimension K, typename T>
-        requires((shape_idx::prod_v<dimension_t<T>>) > K)
     decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
+        static_assert((shape_idx::prod_v<dimension_t<T>>) > K, "out of linear range");
         return traits::access<T, K>::get(p);
     }
 
     template <t_dimension... K, typename T>
-        requires(concepts::PieSelect<shape_idx::select<K...>, dimension_t<T>> && (sizeof...(K) > 1))
+        requires(sizeof...(K) > 1)
     decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
+        static_assert(concepts::PieSelect<shape_idx::select<K...>, dimension_t<T>>, "not valid selection");
         return traits::access<T, K...>::get(p);
     }
 
     template <concepts::PieDimensionSeq Tselect, typename T>
-        requires(Tselect::size() > 1 ? concepts::PieSelect<Tselect, dimension_t<T>> : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<Tselect>::value))
     decltype(auto) constexpr get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
+        static_assert(Tselect::size() > 1 ? concepts::PieSelect<Tselect, dimension_t<T>> : true, "out of shape range");
+        static_assert(Tselect::size() > 1 ? true : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<Tselect>::value), "out of linear range");
         return traits::access_by_seq<T, Tselect>::get(p);
     }
 
@@ -78,24 +80,26 @@ namespace cpie::mpl
     //-------------------------------------------------------------------------------------------
 
     template <t_dimension K, typename T>
-        requires((shape_idx::prod_v<dimension_t<T>>) > K)
     void set(T &p, const value_type_t<T> &v)
     {
+        static_assert((shape_idx::prod_v<dimension_t<T>>) > K, "out of linear range");
         traits::access<T, K>::set(p, v);
     }
 
     template <t_dimension... K, typename T>
-        requires(concepts::PieSelect<shape_idx::select<K...>, dimension_t<T>> && (sizeof...(K) > 1))
+        requires(sizeof...(K) > 1)
     void set(T &p, const value_type_t<T> &v)
     {
+        static_assert(concepts::PieSelect<shape_idx::select<K...>, dimension_t<T>>, "not valid selection");
         traits::access<T, K...>::set(p, v);
     }
 
-    template <concepts::PieDimensionSeq IdxSeq, typename T>
-        requires(IdxSeq::size() > 1 ? concepts::PieSelect<IdxSeq, dimension_t<T>> : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<IdxSeq>::value))
+    template <concepts::PieDimensionSeq Tselect, typename T>
     void set(T &p, const value_type_t<T> &v)
     {
-        traits::access_by_seq<T, IdxSeq>::set(p, v);
+        static_assert(Tselect::size() > 1 ? concepts::PieSelect<Tselect, dimension_t<T>> : true, "out of shape range");
+        static_assert(Tselect::size() > 1 ? true : ((shape_idx::prod_v<dimension_t<T>>) > shape_idx::front_t<Tselect>::value), "out of linear range");
+        traits::access_by_seq<T, Tselect>::set(p, v);
     }
 
     //-------------------------------------------------------------------------------------------

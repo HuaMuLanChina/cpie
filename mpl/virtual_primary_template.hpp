@@ -4,7 +4,6 @@
 #include "virtual_primary_template/type_name.hpp"
 #include "virtual_primary_template/repr.hpp"
 #include "virtual_primary_template/view.hpp"
-#include "virtual_primary_template/concepts.hpp"
 #include "virtual_primary_template/expression.hpp"
 #include "virtual_primary_template/data_ptr.hpp"
 #include "virtual_primary_template/contiguous.hpp"
