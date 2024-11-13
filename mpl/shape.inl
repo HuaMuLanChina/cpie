@@ -20,12 +20,6 @@ namespace cpie
                 //     static constexpr bool value = sizeof...(_Tindices) == 0;
                 // };
 
-                template <typename _Tshape, t_axis AXIS>
-                struct axisT
-                {
-                    constexpr static int value = AXIS >= 0 ? AXIS : _Tshape::size() + AXIS;
-                };
-
                 template <typename _Tshape, typename _Tashape>
                 struct auto_reshapeT;
 

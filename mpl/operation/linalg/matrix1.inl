@@ -21,6 +21,24 @@ namespace cpie::mpl::linalg
             using compute_type = std::common_type_t<value_type_t<_Tl>, value_type_t<_Tr>>;
             using result_type = tensor<compute_type, result_shape>;
 
+            template <concepts::PieVec _TvecMl, concepts::PieVec _TvecMr>
+            inline static constexpr result_type result(const _TvecMl &l, const _TvecMr &r)
+            {
+                // auto x = x_multiply(l, r);
+                // result_type result = math::sum<0>(x);
+                // return result_type{result};
+                PIE_MPL_NOT_IMPLIMENTED(_TvecMl) // use dot instead;
+            }
+
+            template <concepts::PieVec _TvecM, concepts::PieMatrix _TmatMxN>
+            inline static constexpr result_type result(const _TvecM &l, const _TmatMxN &r)
+            {
+                auto Mx1 = x_reshape<shape_idx::push_back_t<dim_l, 1>>;
+                auto x = x_multiply(Mx1, r);
+                result_type result = math::sum<1>(x);
+                return result_type{result};
+            }
+
             template <concepts::PieMatrix _TmatMxN, concepts::PieVec _TvecN>
             inline static constexpr result_type result(const _TmatMxN &l, const _TvecN &r)
             {
@@ -29,14 +47,14 @@ namespace cpie::mpl::linalg
                 return result_type{result};
             }
 
-            template <concepts::PieMatrix _TmatMxN, concepts::PieMatrix _TmatNxK>
-            inline static constexpr result_type result(const _TmatMxN &l, const _TmatNxK &r)
+            template <typename _TmatXMxN, typename _TmatXNxK>
+            inline static constexpr result_type result(const _TmatXMxN &l, const _TmatXNxK &r)
             {
-                using lTshape = shape_idx::reverse_t<dim_l>;
-                using rshape = dimension_t<_TmatNxK>;
+                using lTshape = shape_idx::transpose_t<dim_l, true>;
+                using xN1Kshape = shape_idx::insert_nth_t<dim_r, -1, 1>;
                 auto NxM = x_MT(l);
                 auto NxMx1 = x_reshape<shape_idx::push_back_t<lTshape, 1>>(NxM);
-                auto Nx1xK = x_reshape<shape_idx::front_t<rshape>::value, 1, shape_idx::back_t<rshape>::value>(r);
+                auto Nx1xK = x_reshape<xN1Kshape>(r);
                 auto x = x_multiply(NxMx1, Nx1xK);
                 result_type result = math::sum<0>(x);
                 return result_type{result};

@@ -31,6 +31,7 @@ namespace cpie::mpl
         // using namespace idx_seq;
         using idx_seq::all2_t;
         using idx_seq::all2_v;
+        using idx_seq::axis_v;
         using idx_seq::back_t;
         using idx_seq::concatenate_t;
         using idx_seq::count_value_t;
@@ -39,6 +40,8 @@ namespace cpie::mpl
         using idx_seq::filter;
         using idx_seq::front_t;
         using idx_seq::idx_sequence;
+        using idx_seq::insert_nth;
+        using idx_seq::insert_nth_t;
         using idx_seq::is_all_zeros_v;
         using idx_seq::is_empty_t;
         using idx_seq::is_empty_v;
@@ -71,9 +74,6 @@ namespace cpie::mpl
         {
             template <t_dimension... _Tindices>
             struct is_empty_indicesT;
-
-            template <typename _Tshape, t_axis AXIS>
-            struct axisT;
 
             template <typename _Tshape, typename _Tashape>
             struct auto_reshapeT;
@@ -163,9 +163,6 @@ namespace cpie::mpl
 
         template <typename _Tshape, typename _Taselect>
         using asel2sel_t = asel2sel<_Tshape, _Taselect>::type;
-
-        template <concepts::PieShape _Tshape, t_axis AXIS>
-        inline constexpr int axis_v = details::axisT<_Tshape, AXIS>::value;
 
         template <t_dimension... _Tindices>
         inline constexpr bool is_empty_indices = details::is_empty_indicesT<_Tindices...>::value;

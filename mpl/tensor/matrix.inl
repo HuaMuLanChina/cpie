@@ -35,6 +35,27 @@ namespace cpie
                 };
 
                 template <typename _Tsl, typename _Tsr>
+                struct result_shape_of_matrix_multiplyT;
+
+                template <t_dimension Idxl, t_dimension Idxr>
+                struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idxl>, shape_idx::shape<Idxr>>
+                {
+                    using type = shape_idx::shape<1>;
+                };
+
+                template <typename _Tsl, t_dimension Idxr>
+                struct result_shape_of_matrix_multiplyT<_Tsl, shape_idx::shape<Idxr>>
+                {
+                    using type = idx_seq::pop_back_t<_Tsl>;
+                };
+
+                template <t_dimension Idxl, typename _Tsr>
+                struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idxl>, _Tsr>
+                {
+                    using type = idx_seq::pop_front_t<_Tsr>;
+                };
+
+                template <typename _Tsl, typename _Tsr>
                 struct result_shape_of_matrix_multiplyT
                 {
                     using type = concatenate_t<idx_seq::pop_back_t<_Tsl>, idx_seq::pop_front_t<_Tsr>>;

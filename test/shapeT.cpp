@@ -28,6 +28,7 @@ void test_shape()
                 static_assert(equal_v<push_back_t<T, 4>, shape<i0, i1, i2, i3, 4>>);
                 static_assert(idx_seq::details::NthT<T, 2>::type::value == i2);
                 static_assert(nth_t<T, 1>::value == i1);
+                static_assert(std::is_same_v<insert_nth_t<T, 1, 9>, shape<i0, 9, i1, i2, i3>>);
                 static_assert(equal_v<idx_seq::details::ReverseT<T>::type, shape<i3, i2, i1, i0>>);
                 static_assert(equal_v<reverse_t<T>, shape<i3, i2, i1, i0>>);
                 static_assert(back_t<T>::value == i3);
@@ -141,6 +142,8 @@ void test_shape()
                 static_assert(equal_v<broadcasting_shape_t<shape<3, 1, 3, 4, 1, 5>, shape<3, 3, 1, 4, 1, 5>>, shape<3, 3, 3, 4, 1, 5>>);
                 static_assert(equal_v<broadcasting_shape_t<shape<3, 1, 3, 4, 1, 5>, shape<4, 1, 5>>, shape<3, 1, 3, 4, 1, 5>>);
                 static_assert(equal_v<broadcasting_shape_t<shape<3, 1, 3, 4, 1, 5>, shape<2, 3, 4, 1, 5>>, shape<3, 2, 3, 4, 1, 5>>);
+                static_assert(!is_shape_broadcasting_v<shape<2>, shape<2, 5>>);
+                static_assert(is_shape_broadcasting_v<shape<1>, shape<1, 5>>);
                 static_assert(is_shape_broadcasting_v<shape<1>, shape<1>>);
                 static_assert(is_shape_broadcasting_v<shape<6>, shape<6>>);
                 static_assert(is_shape_broadcasting_v<shape<5, 6>, shape<5, 6>>);

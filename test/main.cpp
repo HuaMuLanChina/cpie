@@ -39,7 +39,6 @@
 int main(int argc, char *arg[])
 {
     test_Idx();
-    test_matrix();
     test_point();
     test_for_shape_i();
     test_vec();
@@ -74,5 +73,6 @@ int main(int argc, char *arg[])
     test_operator_arithm();
     test_operator_bit_wise();
     test_operator_logic();
+    test_tensor_matrix();
     test_compiler_macro();
 }

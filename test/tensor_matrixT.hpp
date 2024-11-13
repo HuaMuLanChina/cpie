@@ -1,2 +1,2 @@
 #pragma once
-void test_matrix();
+void test_tensor_matrix();

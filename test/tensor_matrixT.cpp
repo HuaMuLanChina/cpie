@@ -42,18 +42,22 @@ static void test_static()
     static_assert(concepts::PieVec2<cpie::mpl::vec2d>);
     static_assert(concepts::PieVec4<cpie::mpl::vec4d>);
 
-    // static_assert(is_shape_can_do_matrix_mult_v<shape<5, 6>, shape<6, 5>>);
-    // static_assert(is_shape_can_do_matrix_mult_v<shape<4, 5, 6>, shape<6, 6, 5>>);
-    // static_assert(is_shape_can_do_matrix_mult_v<shape<5, 6>, shape<6>>);
-    // static_assert(is_shape_can_do_matrix_mult_v<shape<4, 5, 6>, shape<6, 5>>);
-    // static_assert(!is_shape_can_do_matrix_mult_v<shape<5, 7>, shape<6, 5>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<6>, shape<6>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<6>, shape<6, 5>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<5, 6>, shape<6, 5>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<4, 5, 6>, shape<6, 6, 5>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<5, 6>, shape<6>>);
+    static_assert(is_shape_can_do_matrix_mult_v<shape<4, 5, 6>, shape<6, 5>>);
+    static_assert(!is_shape_can_do_matrix_mult_v<shape<5, 7>, shape<6, 5>>);
     static_assert(is_matrix_v<shape<3, 4>>);
     static_assert(is_matrix_v<shape<5, 4>>);
     static_assert(!is_matrix_v<shape<5, 4, 5>>);
-    // static_assert(equal_v<result_shape_of_matrix_multiply<shape<3, 4>, shape<4, 3>>, shape<3, 3>>);
-    // static_assert(equal_v<result_shape_of_matrix_multiply<shape<3, 4>, shape<4>>, shape<3>>);
-    // static_assert(equal_v<result_shape_of_matrix_multiply<shape<5, 6, 3, 4>, shape<4>>, shape<5, 6, 3>>);
-    // static_assert(equal_v<result_shape_of_matrix_multiply<shape<4, 4, 4, 4>, shape<4>>, shape<4, 4, 4>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<4>, shape<4>>, shape<1>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<4>, shape<4, 3>>, shape<3>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<3, 4>, shape<4, 3>>, shape<3, 3>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<3, 4>, shape<4>>, shape<3>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<5, 6, 3, 4>, shape<4>>, shape<5, 6, 3>>);
+    static_assert(equal_v<result_shape_of_matrix_multiply<shape<4, 4, 4, 4>, shape<4>>, shape<4, 4, 4>>);
 
     static_assert(!concepts::PieMatrix4x4<float>);
     static_assert(!concepts::PieMatrix3x3<float>);
@@ -70,7 +74,7 @@ static void test_static()
     static_assert(concepts::PieVec2<float[2]>);
 }
 
-void test_matrix()
+void test_tensor_matrix()
 {
     using namespace matrixT_test_data;
     using namespace views::shape_slc;

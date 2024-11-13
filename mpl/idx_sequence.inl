@@ -11,6 +11,12 @@ namespace cpie::mpl::idx_seq
 
     namespace details
     {
+        template <typename List, t_axis AXIS>
+        struct axisT
+        {
+            constexpr static int value = AXIS >= 0 ? AXIS : List::size() + AXIS;
+        };
+
         template <typename List>
         struct FrontT;
 
@@ -191,11 +197,21 @@ namespace cpie::mpl::idx_seq
             using type = idx_sequence<T>;
         };
 
-        template <typename List, size_t N, typename List::value_type Val>
+        template <typename List, t_axis A, typename List::value_type Val>
         struct SetNthT
         {
+            constexpr static t_dimension N = axisT<List, A>::value;
             using _fronts = typename PushBackT<typename NFrontT<List, N>::type, Val>::type;
             using _backs = typename NBackT<List, List::size() - N - 1>::type;
+            using type = typename concatenateT<_fronts, _backs>::type;
+        };
+
+        template <typename List, t_axis A, typename List::value_type Val>
+        struct InsertNthT
+        {
+            constexpr static t_dimension N = axisT<List, A>::value;
+            using _fronts = typename PushBackT<typename NFrontT<List, N>::type, Val>::type;
+            using _backs = typename NBackT<List, List::size() - N>::type;
             using type = typename concatenateT<_fronts, _backs>::type;
         };
 

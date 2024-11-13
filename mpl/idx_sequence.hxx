@@ -15,6 +15,9 @@ namespace cpie::mpl
 
         namespace details
         {
+            template <typename _Tshape, t_axis AXIS>
+            struct axisT;
+
             template <typename List>
             struct FrontT;
 
@@ -60,8 +63,11 @@ namespace cpie::mpl
             template <typename List, size_t N>
             struct NBackT;
 
-            template <typename List, size_t N, typename List::value_type Val>
+            template <typename List, t_axis A, typename List::value_type Val>
             struct SetNthT;
+
+            template <typename List, t_axis A, typename List::value_type Val>
+            struct InsertNthT;
 
             template <typename List, size_t N>
             struct RemoveNthT;
@@ -95,8 +101,11 @@ namespace cpie::mpl
 
         } // namespace details
 
-        template <typename T>
-        using front_t = typename details::FrontT<T>::type;
+        template <typename List, t_axis AXIS>
+        inline constexpr int axis_v = details::axisT<List, AXIS>::value;
+
+        template <typename List>
+        using front_t = typename details::FrontT<List>::type;
 
         template <typename List, size_t N>
             requires(List::size() >= N)
@@ -120,8 +129,8 @@ namespace cpie::mpl
         template <typename List, int N>
         using nth_t = typename details::NthT<List, N>::type;
 
-        template <typename List, size_t N, typename List::value_type Val>
-        using set_nth_t = typename details::SetNthT<List, N, Val>::type;
+        template <typename List, t_axis A, typename List::value_type Val>
+        using set_nth_t = typename details::SetNthT<List, A, Val>::type;
 
         /// @brief zero based remove Nth element in List
         /// @tparam List idx_sequence type
@@ -129,6 +138,12 @@ namespace cpie::mpl
         template <typename List, int N>
             requires(List::size() > N)
         using remove_nth_t = typename details::RemoveNthT<List, N>::type;
+
+        template <typename List, t_axis A, typename List::value_type Val>
+        using insert_nth = details::InsertNthT<List, A, Val>;
+
+        template <typename List, t_axis A, typename List::value_type Val>
+        using insert_nth_t = typename insert_nth<List, A, Val>::type;
 
         template <typename List>
         using reverse_t = typename details::ReverseT<List>::type;

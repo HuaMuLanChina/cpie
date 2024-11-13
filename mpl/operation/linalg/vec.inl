@@ -1,3 +1,5 @@
+#include "mpl/shape.hpp"
+#include "mpl/tensor/vec.hpp"
 
 namespace cpie::mpl::linalg
 {
@@ -63,12 +65,14 @@ namespace cpie::mpl::linalg
     } // namespace details
 
     template <concepts::PieVec T0, concepts::PieVec T1>
+        requires(std::is_same_v<dimension_t<T0>, dimension_t<T1>>)
     auto dot(const T0 &t0, const T1 &t1)
     {
         return details::_dot_product<value_type_t<T0>, value_type_t<T1>, shape_idx::front_t<dimension_t<T0>>::value - 1>::result(t0, t1);
     }
 
     template <concepts::PieVec T0, concepts::PieVec T1>
+        requires(std::is_same_v<dimension_t<T0>, dimension_t<T1>>)
     auto cross(const T0 &t0, const T1 &t1)
     {
         return details::_cross_product<shape_idx::front_t<dimension_t<T0>>::value>::result(t0, t1);
