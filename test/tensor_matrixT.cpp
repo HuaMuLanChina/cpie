@@ -14,12 +14,15 @@ using namespace cpie::mpl;
 namespace matrixT_test_data
 {
     static const float range[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
-    static const float result[12] = {42, 48, 54, 114, 136, 158, 186, 224, 262};
+    static const float result3x3[12] = {42, 48, 54, 114, 136, 158, 186, 224, 262};
+    static const float result2x2x2[8] = {10, 13, 28, 40, 172, 193, 244, 274};
     static const float vec4f_data[4] = {1, 3, 4, 1};
     static const float result_vec[3] = {14, 50, 86};
     static const float translate_vec[3] = {1, 0, 1};
     static const float translate[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1};
     static const float rotX45[9] = {1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107};
+    using m223 = cpie::mpl::tensor<float, shape_idx::shape<2, 2, 3>>;
+    using m232 = cpie::mpl::tensor<float, shape_idx::shape<2, 3, 2>>;
     using m34 = cpie::mpl::matrix<float, 3, 4>;
     using m43 = cpie::mpl::matrix<float, 4, 3>;
     using m33 = cpie::mpl::matrix<float, 3, 3>;
@@ -81,13 +84,16 @@ void test_tensor_matrix()
 
     m34 a(range);
     m43 b(range);
+
+    m223 m(range);
+    m232 n(range);
     // matrix matrix_multiply (3,4)@(4,3)=(3,3)
     {
         auto c = linalg::matrix_multiply(a, b);
         utls::for_range_i<9>(
             [&](auto i)
             {
-                assert(c.get<i>() == result[i]);
+                assert(c.get<i>() == result3x3[i]);
             });
     }
     // matrix matrix_multiply (3,4)@(3)=(3)
@@ -103,9 +109,19 @@ void test_tensor_matrix()
         // std::cout << std::endl;
     }
 
+    {
+        auto c = linalg::matrix_multiply(m, n);
+        utls::for_range_i<8>(
+            [&](auto i)
+            {
+                assert(c.get<i>() == result2x2x2[i]);
+                // std::cout<< d.get<i>()<<"+";
+            });
+    }
+
     // matrix translate
     {
-        auto id44 = views::to_tensor(x_identity<float,4,4>());
+        auto id44 = views::to_tensor(x_identity<float, 4, 4>());
         using T = decltype(id44);
         {
             vec3f to(translate_vec);

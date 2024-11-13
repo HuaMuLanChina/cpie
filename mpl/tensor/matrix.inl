@@ -55,10 +55,20 @@ namespace cpie
                     using type = idx_seq::pop_front_t<_Tsr>;
                 };
 
+                template <t_dimension Idx0l, t_dimension Idx1l, t_dimension Idx0r, t_dimension Idx1r>
+                struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idx0l, Idx1l>,shape_idx::shape<Idx0r, Idx1r>>
+                {
+                    using type = shape_idx::shape<Idx0l, Idx1r>;
+                };
+
                 template <typename _Tsl, typename _Tsr>
                 struct result_shape_of_matrix_multiplyT
                 {
-                    using type = concatenate_t<idx_seq::pop_back_t<_Tsl>, idx_seq::pop_front_t<_Tsr>>;
+                    using _lfront = shape_idx::pop_nback_t<_Tsl, 2>;
+                    using _rfront = shape_idx::pop_nback_t<_Tsr, 2>;
+                    using _front = shape_idx::broadcasting_shape_t<_lfront, _rfront>;
+                    using _back = result_shape_of_matrix_multiplyT<shape_idx::nback_t<_Tsl, 2>, shape_idx::nback_t<_Tsr, 2>>::type;
+                    using type = concatenate_t<_front, _back>;
                 };
             } // namespace details
         } // namespace shape_idx

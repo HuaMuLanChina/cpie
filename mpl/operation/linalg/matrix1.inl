@@ -56,7 +56,8 @@ namespace cpie::mpl::linalg
                 auto NxMx1 = x_reshape<shape_idx::push_back_t<lTshape, 1>>(NxM);
                 auto Nx1xK = x_reshape<xN1Kshape>(r);
                 auto x = x_multiply(NxMx1, Nx1xK);
-                result_type result = math::sum<0>(x);
+
+                result_type result = math::sum<-3>(x);
                 return result_type{result};
             }
         };

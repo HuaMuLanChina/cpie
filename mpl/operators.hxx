@@ -19,16 +19,16 @@ namespace cpie::mpl::operators
     bitwise left shift assignment   T& operator <<=(T& lhs, const T2& rhs);
     bitwise right shift assignment  T& operator >>=(T& lhs, const T2& rhs);
     */
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator+=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator-=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator*=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator/=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator%=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator&=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator|=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator^=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator<<=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieTensorLike auto &operator>>=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator+=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator-=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator*=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator/=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator%=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator&=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator|=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator^=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator<<=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLike auto &operator>>=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
 #pragma endregion
 
 #pragma region Arithmetic operators
