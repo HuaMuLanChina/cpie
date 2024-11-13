@@ -45,7 +45,11 @@ namespace cpie::mpl
 
     namespace traits
     {
-        using views::arange;
+        template <typename Data_Type, Data_Type _From, Data_Type _To, Data_Type _Step>
+        struct is_bijective<arange<Data_Type, _From, _To, _Step>> : std::true_type
+        {
+        };
+
         CPIE_EXP_TRAITS_DEFINE_K(
             CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS4(arange, CPIE_MACRO_TEMPLATE_ARGS1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS1(_From), CPIE_MACRO_TEMPLATE_ARGS1(_To), CPIE_MACRO_TEMPLATE_ARGS1(_Step)),
             CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(Data_Type), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(Data_Type, _From), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(Data_Type, _To), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(Data_Type, _Step)),

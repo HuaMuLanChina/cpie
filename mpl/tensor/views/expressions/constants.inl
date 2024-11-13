@@ -54,6 +54,11 @@ namespace cpie::mpl
 
     namespace traits
     {
+        template <typename T, T _Value, typename _Tshape>
+        struct is_bijective<constants<T, _Value, _Tshape>> : std::true_type
+        {
+        };
+
         CPIE_EXP_TRAITS_DEFINE_KS(
             CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(constants, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_ARGS1(_Value), CPIE_MACRO_TEMPLATE_ARGS1(_Tshape)),
             CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(T, _Value), CPIE_MACRO_TEMPLATE_ARGS_DEC1(_Tshape)),

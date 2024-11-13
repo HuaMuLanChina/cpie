@@ -1,4 +1,5 @@
 #include "virtual_primary_template/access.hxx"
+#include "virtual_primary_template/bijective.hxx"
 #include "virtual_primary_template/value_type.hxx"
 #include "virtual_primary_template/dimension.hxx"
 #include "virtual_primary_template/type_name.hxx"

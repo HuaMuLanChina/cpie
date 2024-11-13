@@ -154,6 +154,11 @@ namespace cpie
             };
 
             template <typename Data_Type, typename Shape, mem_order order>
+            struct is_bijective<tensor<Data_Type, Shape, order>> : std::true_type
+            {
+            };
+
+            template <typename Data_Type, typename Shape, mem_order order>
             struct is_contiguous<tensor<Data_Type, Shape, order>> : std::true_type
             {
             };
@@ -214,6 +219,11 @@ namespace cpie
 
             template <typename Data_Type, typename Shape, mem_order order>
             struct is_const<Tensor<Data_Type, Shape, order>> : std::false_type
+            {
+            };
+
+            template <typename Data_Type, typename Shape, mem_order order>
+            struct is_bijective<Tensor<Data_Type, Shape, order>> : std::true_type
             {
             };
 

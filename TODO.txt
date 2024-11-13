@@ -1,7 +1,6 @@
 add short cut function like Pie_add Pie_sub Pie_sin ?
-restruce virtual_primary_template to hxx inl for compile conflict when inclue in common_concepts.hpp
 operator | curry
 linalg solve svd inverse ?  waiting for std::linalg
-is bijective/unqiue for slice lrangeN
+is_bijective  no test yet
 remove const_tensor use const tensor;?
 using accumulate with initial and numeric_limits on sum max min

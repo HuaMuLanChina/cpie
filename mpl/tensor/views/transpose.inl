@@ -109,7 +109,22 @@ namespace cpie::mpl
         // using namespace views;
 
         template <typename _TensorLike, bool is_Matrix_T>
+        struct is_bijective<transpose<_TensorLike, is_Matrix_T>> : std::true_type
+        {
+        };
+
+        template <typename _TensorLike, bool is_Matrix_T>
+        struct is_bijective<const_transpose<_TensorLike, is_Matrix_T>> : std::true_type
+        {
+        };
+
+        template <typename _TensorLike, bool is_Matrix_T>
         struct is_contiguous<transpose<_TensorLike, is_Matrix_T>> : std::false_type
+        {
+        };
+
+        template <typename _TensorLike, bool is_Matrix_T>
+        struct is_contiguous<const_transpose<_TensorLike, is_Matrix_T>> : std::false_type
         {
         };
 

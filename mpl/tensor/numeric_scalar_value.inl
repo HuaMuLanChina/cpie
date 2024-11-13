@@ -16,6 +16,14 @@
     {                                                           \
     };                                                          \
     template <>                                                 \
+    struct is_bijective<X> : std::true_type                     \
+    {                                                           \
+    };                                                          \
+    template <>                                                 \
+    struct is_bijective<const X> : std::true_type               \
+    {                                                           \
+    };                                                          \
+    template <>                                                 \
     struct is_contiguous<X> : std::false_type                   \
     {                                                           \
     };                                                          \

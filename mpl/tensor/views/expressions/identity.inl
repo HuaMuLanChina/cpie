@@ -66,6 +66,11 @@ namespace cpie::mpl
 
     namespace traits
     {
+        template <typename Data_Type, typename _Tshape, int Offset>
+        struct is_bijective<identity<Data_Type, _Tshape, Offset>> : std::true_type
+        {
+        };
+
         CPIE_EXP_TRAITS_DEFINE_KS(
             CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(identity, CPIE_MACRO_TEMPLATE_ARGS1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS1(_Tshape), CPIE_MACRO_TEMPLATE_ARGS1(Offset)),
             CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(Data_Type), CPIE_MACRO_TEMPLATE_ARGS_DEC1(_Tshape), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(int, Offset)),

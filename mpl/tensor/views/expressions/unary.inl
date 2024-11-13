@@ -54,6 +54,10 @@ namespace cpie::mpl
 
     namespace traits
     {
+        template <typename _TensorLike, typename _UnaryOp>
+        struct is_bijective<unary<_TensorLike, _UnaryOp>> : is_bijective<_TensorLike>
+        {
+        };
 
         CPIE_EXP_TRAITS_DEFINE_KS_T2(unary, _TensorLike, _UnaryOp, unary)
 

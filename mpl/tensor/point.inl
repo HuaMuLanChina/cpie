@@ -24,28 +24,28 @@ namespace cpie::mpl
         }
 
         template <t_dimension D = Dimension>
-            requires (D==1)
+            requires(D == 1)
         constexpr explicit point(const Data_Type &x)
             : _value{x}
         {
         }
 
         template <t_dimension D = Dimension>
-            requires (D==2)
+            requires(D == 2)
         constexpr explicit point(const Data_Type &x, const Data_Type &y)
             : _value{x, y}
         {
         }
 
         template <t_dimension D = Dimension>
-            requires (D==3)
+            requires(D == 3)
         constexpr explicit point(const Data_Type &x, const Data_Type &y, const Data_Type &z)
             : _value{x, y, z}
         {
         }
 
         template <t_dimension D = Dimension>
-            requires (D==4)
+            requires(D == 4)
         constexpr explicit point(const Data_Type &x, const Data_Type &y, const Data_Type &z, const Data_Type &w)
             : _value{x, y, z, w}
         {
@@ -55,7 +55,7 @@ namespace cpie::mpl
         /// @tparam K coordinate to get
         /// @return the coordinate
         template <t_dimension K>
-            requires (Dimension>K)
+            requires(Dimension > K)
         constexpr Data_Type const &get() const
         {
             return _value[K];
@@ -64,7 +64,7 @@ namespace cpie::mpl
         /// @brief Set a coordinate
         /// @tparam K coordinate to set
         template <t_dimension K>
-            requires (Dimension>K)
+            requires(Dimension > K)
         void set(const Data_Type &v)
         {
             _value[K] = v;
@@ -81,42 +81,42 @@ namespace cpie::mpl
         }
 
         template <t_dimension D = Dimension>
-            requires (D>=2)
+            requires(D >= 2)
         Data_Type const &y() const
         {
             return _value[1];
         }
 
         template <t_dimension D = Dimension>
-            requires (D>=2)
+            requires(D >= 2)
         void y(const Data_Type &v)
         {
             _value[1] = v;
         }
 
         template <t_dimension D = Dimension>
-            requires (D>=3)
+            requires(D >= 3)
         Data_Type const &z() const
         {
             return _value[2];
         }
 
         template <t_dimension D = Dimension>
-            requires (D>=3)
+            requires(D >= 3)
         void z(const Data_Type &v)
         {
             _value[2] = v;
         }
 
         template <t_dimension D = Dimension>
-            requires (D>=4)
+            requires(D >= 4)
         Data_Type const &w() const
         {
             return _value[3];
         }
 
         template <t_dimension D = Dimension>
-            requires (D>=4)
+            requires(D >= 4)
         void w(const Data_Type &v)
         {
             _value[3] = v;
@@ -135,6 +135,11 @@ namespace cpie::mpl
 
         template <typename Data_Type, t_dimension Dimension>
         struct is_const<point<Data_Type, Dimension>> : std::false_type
+        {
+        };
+
+        template <typename Data_Type, t_dimension Dimension>
+        struct is_bijective<point<Data_Type, Dimension>> : std::true_type
         {
         };
 

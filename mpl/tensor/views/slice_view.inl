@@ -120,6 +120,16 @@ namespace cpie
         {
 
             template <typename _TensorLike, typename Tslices>
+            struct is_bijective<slice_view<_TensorLike, Tslices>> : std::bool_constant<is_bijective<_TensorLike>::value && views::shape_slc::is_bijective<Tslices>::value>
+            {
+            };
+
+            template <typename _TensorLike, typename Tslices>
+            struct is_bijective<const_slice_view<_TensorLike, Tslices>> : std::bool_constant<is_bijective<_TensorLike>::value && views::shape_slc::is_bijective<Tslices>::value>
+            {
+            };
+
+            template <typename _TensorLike, typename Tslices>
             struct is_contiguous<slice_view<_TensorLike, Tslices>> : std::bool_constant<is_contiguous<_TensorLike>::value && views::shape_slc::is_contiguous<Tslices>::value>
             {
             };

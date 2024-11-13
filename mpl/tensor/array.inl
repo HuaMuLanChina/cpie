@@ -87,6 +87,16 @@ namespace cpie::mpl
         };
 
         template <typename _Arr, size_t N>
+        struct is_bijective<_Arr[N]> : std::true_type
+        {
+        };
+
+        template <typename _Arr, size_t N>
+        struct is_bijective<const _Arr[N]> : std::true_type
+        {
+        };
+
+        template <typename _Arr, size_t N>
         struct is_contiguous<_Arr[N]> : std::true_type
         {
         };

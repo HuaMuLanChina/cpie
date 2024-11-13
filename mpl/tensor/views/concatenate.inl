@@ -118,6 +118,16 @@ namespace cpie::mpl
     {
         // using namespace views;
         template <typename _TensorLike0, typename _TensorLike1, size_t _AXIS>
+        struct is_bijective<concatenate<_TensorLike0, _TensorLike1, _AXIS>> : std::bool_constant<is_bijective_v<_TensorLike0> && is_bijective_v<_TensorLike1>>
+        {
+        };
+
+        template <typename _TensorLike0, typename _TensorLike1, size_t _AXIS>
+        struct is_bijective<const_concatenate<_TensorLike0, _TensorLike1, _AXIS>> : std::bool_constant<is_bijective_v<_TensorLike0> && is_bijective_v<_TensorLike1>>
+        {
+        };
+
+        template <typename _TensorLike0, typename _TensorLike1, size_t _AXIS>
         struct is_contiguous<concatenate<_TensorLike0, _TensorLike1, _AXIS>> : std::false_type
         {
         };

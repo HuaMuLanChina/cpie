@@ -20,6 +20,7 @@ namespace cpie::mpl
     {
         TRAITS_DECLARE(is_tensor_like)
         TRAITS_DECLARE(is_const)
+        TRAITS_DECLARE(is_bijective)
         TRAITS_DECLARE(is_contiguous)
         TRAITS_DECLARE(is_view)
         TRAITS_DECLARE(dimension)

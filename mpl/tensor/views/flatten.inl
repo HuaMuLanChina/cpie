@@ -82,6 +82,16 @@ namespace cpie::mpl
         // using namespace views;
 
         template <typename _TensorLike>
+        struct is_bijective<flatten_view<_TensorLike>> : is_bijective<_TensorLike>
+        {
+        };
+
+        template <typename _TensorLike>
+        struct is_bijective<const_flatten_view<_TensorLike>> : is_bijective<_TensorLike>
+        {
+        };
+
+        template <typename _TensorLike>
         struct is_contiguous<flatten_view<_TensorLike>> : is_contiguous<_TensorLike>
         {
         };

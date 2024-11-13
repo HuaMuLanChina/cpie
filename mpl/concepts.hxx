@@ -5,6 +5,7 @@
 #include "virtual_primary_template/value_type.hxx"
 #include "virtual_primary_template/expression.hxx"
 
+/*splite with common_concepts for circular reference*/
 namespace cpie::mpl::concepts
 {
     template <typename T>

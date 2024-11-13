@@ -7,6 +7,7 @@ namespace cpie::mpl::views::shape_slc::details
     template <t_dimension _From, t_dimension _To, t_astep _Step>
     struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_astep, _Step>>
     {
+        static constexpr bool is_bijective = true;
         static constexpr bool is_contiguous = false;
         _NODISCARD static constexpr size_t size() noexcept
         {
@@ -17,6 +18,7 @@ namespace cpie::mpl::views::shape_slc::details
     template <t_dimension _From, t_dimension _To>
     struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_astep, 1>>
     {
+        static constexpr bool is_bijective = true;
         static constexpr bool is_contiguous = true;
         _NODISCARD static constexpr size_t size() noexcept
         {
@@ -27,6 +29,7 @@ namespace cpie::mpl::views::shape_slc::details
     template <t_dimension _From>
     struct sliceT<std::integral_constant<t_dimension, _From>, void, void>
     {
+        static constexpr bool is_bijective = true;
         static constexpr bool is_contiguous = true;
         _NODISCARD static constexpr size_t size() noexcept
         {
@@ -37,6 +40,7 @@ namespace cpie::mpl::views::shape_slc::details
     template <t_dimension... _Indices>
     struct sliceT<idx_seq::idx_sequence<t_dimension, _Indices...>, void, void>
     {
+        static constexpr bool is_bijective = false;
         static constexpr bool is_contiguous = false; // to do : is_contigous_sequence ?
         _NODISCARD static constexpr size_t size() noexcept
         {
@@ -129,6 +133,22 @@ namespace cpie::mpl::views::shape_slc::details
         using type = type_list::all_t<_is_unsigned>;
     };
     //-----------------------------------------
+
+    template <typename _Tsliceslist>
+    struct is_bijectiveT : std::false_type
+    {
+    };
+
+    template <typename _Tslices_head, typename... _Tslices_tails>
+    struct is_bijectiveT<type_list::typelist<_Tslices_head, _Tslices_tails...>>
+        : std::bool_constant<
+              _Tslices_head::is_bijective &&
+              type_list::accumulate<
+                  type_list::typelist<_Tslices_tails...>,
+                  type_list::accumulate_func<slice_defaultT>::all,
+                  type_list::accumulate_func<slice_defaultT>::Iall>::value>
+    {
+    };
 
     template <typename _Tsliceslist>
     struct is_contiguousT : std::false_type

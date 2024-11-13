@@ -31,6 +31,10 @@ namespace cpie::mpl::views::shape_slc
         struct is_lrangesT;
 
         //-----------------------------------------
+
+        template <typename _Tsliceslist>
+        struct is_bijectiveT;
+
         template <typename _Tsliceslist>
         struct is_contiguousT;
 
@@ -127,6 +131,9 @@ namespace cpie::mpl::views::shape_slc
 
     template <typename List>
     constexpr bool is_lranges_v = is_lranges_t<List>::value;
+
+    template <typename _Tsliceslist>
+    using is_bijective = typename details::is_bijectiveT<_Tsliceslist>::type;
 
     template <typename _Tsliceslist>
     using is_contiguous = typename details::is_contiguousT<_Tsliceslist>::type;
@@ -303,6 +310,5 @@ namespace cpie::mpl::concepts
     template <typename T>
     concept PieAlrange = views::shape_slc::is_alranges_v<T>;
 } // namespace cpie::mpl::concepts
-
 
 #endif

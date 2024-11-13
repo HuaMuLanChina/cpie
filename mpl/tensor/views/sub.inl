@@ -130,6 +130,16 @@ namespace cpie::mpl
     namespace traits
     {
         template <typename T, typename Sel>
+        struct is_bijective<sub<T, Sel>> : is_bijective<T>
+        {
+        };
+
+        template <typename T, typename Sel>
+        struct is_bijective<const_sub<T, Sel>> : is_bijective<T>
+        {
+        };
+
+        template <typename T, typename Sel>
         struct is_contiguous<sub<T, Sel>> : is_contiguous<T>
         {
         };
