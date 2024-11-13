@@ -5,7 +5,7 @@
 #include <functional>
 #include "common_defines.hxx"
 #include "common_concepts.hxx"
-#include "common_types.hxx"
+#include "common_types.hpp"
 
 namespace cpie::mpl
 {
