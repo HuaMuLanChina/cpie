@@ -73,6 +73,7 @@ void test_view_slice()
 
         auto to_v = v_aslice<slices>(s423);
         assert((get<slectI>(to_v)) == (get<mapI>(s423)));
+        static_assert(!is_bijective_v<decltype(to_v)>);
     }
 
     {
@@ -81,7 +82,7 @@ void test_view_slice()
         using slc123 = shape_slc::alrange3<1, 2, 3>;
         using slc0221 = shape_slc::alrangeN<0, -1, -1, 1>;
 
-        using slices = shape_slc::lranges<slc131, slc123, slc0221>;//shape<2,1,4>
+        using slices = shape_slc::lranges<slc131, slc123, slc0221>; // shape<2,1,4>
         using u_slices = shape_slc::signed2real_t<testShape, slices>;
         using slectI = shape_idx::select<1, 0, 2>;
         using aslectI = shape_idx::aselect<-1, 0, -2>;
@@ -97,6 +98,44 @@ void test_view_slice()
         auto to_v = v_aslice<slices>(s423);
         assert((get<slectI>(to_v)) == (get<mapI>(s423)));
         assert((aget<aslectI>(to_v)) == (get<mapI>(s423)));
+    }
+
+    {
+        using testShape = shape_idx::shape<4, 2, 3>;
+        using slc131 = shape_slc::alrange2<1, -1>;
+        using slc123 = shape_slc::alrange3<1, 2, 3>;
+        using slc0 = shape_slc::alrange0;
+
+        using slices = shape_slc::lranges<slc131, slc123, slc0>; // shape<2,1,3>
+        T423 s423(row_major);
+
+        auto sview = v_aslice<slices>(s423);
+        static_assert(is_bijective_v<decltype(sview)>);
+
+        using slc1 = shape_slc::alrange1<1>;
+        using slc000 = shape_slc::alrangeN<0,0,0>;
+        using sslices = shape_slc::lranges<slc1, slc000, slc0>;
+        auto ssview = v_aslice<sslices>(s423);
+        static_assert(!is_bijective_v<decltype(ssview)>);
+    }
+
+    {
+        using testShape = shape_idx::shape<4, 2, 3>;
+        using slc131 = shape_slc::alrange2<1, -1>;
+        using slc123 = shape_slc::alrange3<1, 2, 3>;
+        using slc0101 = shape_slc::alrangeN<0,1,0,1>;
+
+        using slices = shape_slc::lranges<slc131, slc123, slc0101>; // shape<2,1,4>
+        T423 s423(row_major);
+
+        auto sview = v_aslice<slices>(s423);
+        static_assert(!is_bijective_v<decltype(sview)>);
+
+        using slc1 = shape_slc::alrange1<1>;
+        using slc0 = shape_slc::alrange1<0>;
+        using sslices = shape_slc::lranges<slc1, slc0, slc123>;
+        auto ssview = v_aslice<sslices>(sview);
+        static_assert(!is_bijective_v<decltype(ssview)>);
     }
 
     // v_aslice view use lrange0/default_slice
@@ -148,10 +187,12 @@ void test_view_slice()
         using slice_shape224 = shape_slc::slice_shape_t<testShape, slices>;
 
         auto sview = v_aslice<slices>(s423);
+        static_assert(!is_bijective_v<decltype(sview)>);
         using sslices = shape_slc::lranges<shape_slc::lrange0, shape_slc::alrange1<0>, shape_slc::alrange2<1, 3>>;
         using u_sslices = shape_slc::signed2real_t<dimension_t<decltype(sview)>, sslices>;
         auto ss_view = v_aslice<sslices>(sview);
         auto css_view = x_aslice<sslices>(sview);
+        static_assert(!is_bijective_v<decltype(ss_view)>);
         {
             using slectI = shape_idx::shape<1, 0, 1>;
             using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, u_slices, slectI>;
@@ -180,6 +221,8 @@ void test_view_slice()
         traits::access<T, 0>::set(view, tf);
         assert((traits::access<T, 0>::get(view) == tf));
         static_assert(std::is_same_v<value_type_t<T>, float>);
+        static_assert(is_bijective_v<T423>);
+        static_assert(is_bijective_v<T>);
     }
     // v_aslice view
     {
@@ -193,6 +236,7 @@ void test_view_slice()
 
         auto v = v_aslice<slices>(s2223);
         assert((get<selectI>(v)) == (get<mapI>(s2223)));
+        static_assert(!is_bijective_v<decltype(v)>);
     }
     // slice_view math  inplace_element_wise_op tensor + slice_view 确定计算结果
     {
@@ -222,6 +266,7 @@ void test_view_slice()
         using T = decltype(view);
         static_assert(shape_idx::equal_v<dimension_t<T>, slice_shape_t<dimension_t<T423>, slices>>);
         alg::inplace_element_wise_op<std::plus>(view, ele0);
+        static_assert(is_bijective_v<T>);
         assert((view.get<0>() == da0[0] + 1));
         assert((view.get<1>() == da0[1] + 1));
         assert((view.get<2>() == da0[2] + 1));

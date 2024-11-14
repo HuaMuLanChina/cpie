@@ -4,6 +4,12 @@
 
 namespace cpie::mpl::views::shape_slc::details
 {
+    struct slice_defaultT
+    {
+        static constexpr bool is_bijective = true;
+        static constexpr bool is_contiguous = true;
+    };
+
     template <t_dimension _From, t_dimension _To, t_astep _Step>
     struct sliceT<std::integral_constant<t_dimension, _From>, std::integral_constant<t_dimension, _To>, std::integral_constant<t_astep, _Step>>
     {
@@ -139,14 +145,9 @@ namespace cpie::mpl::views::shape_slc::details
     {
     };
 
-    template <typename _Tslices_head, typename... _Tslices_tails>
-    struct is_bijectiveT<type_list::typelist<_Tslices_head, _Tslices_tails...>>
-        : std::bool_constant<
-              _Tslices_head::is_bijective &&
-              type_list::accumulate<
-                  type_list::typelist<_Tslices_tails...>,
-                  type_list::accumulate_func<slice_defaultT>::all,
-                  type_list::accumulate_func<slice_defaultT>::Iall>::value>
+    template <typename... _Tslices>
+    struct is_bijectiveT<type_list::typelist<_Tslices...>>
+        : std::bool_constant<(_Tslices::is_bijective && ...)>
     {
     };
 

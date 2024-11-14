@@ -210,6 +210,7 @@ namespace cpie::mpl::views::shape_slc
     \tparam From
     */
     using lrange0 = details::slice_defaultT;
+    using alrange0 = details::slice_defaultT;
 
     /*!
     \brief array[[idx0,idx1,idx2],0:2] result shape (3,2);
