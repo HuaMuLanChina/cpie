@@ -15,7 +15,7 @@ namespace cpie::mpl::idx_seq
         template <typename List, t_axis AXIS>
         struct axisT
         {
-            constexpr static int value = AXIS >= 0 ? AXIS : List::size() + AXIS;
+            constexpr static size_t value = AXIS >= 0 ? AXIS : List::size() + AXIS;
         };
 
         template <typename List>
@@ -117,6 +117,15 @@ namespace cpie::mpl::idx_seq
         {
         };
 
+        template <typename List, typename Tother>
+        struct ToTypeT;
+
+        template <concepts::PieIntegral T, T... Idx, typename Tother>
+        struct ToTypeT<idx_sequence<T, Idx...>, Tother>
+        {
+            using type = idx_sequence<Tother, Idx...>;
+        };
+
         template <typename T0, typename T1>
         struct concatenateT
         {
@@ -198,19 +207,34 @@ namespace cpie::mpl::idx_seq
             using type = idx_sequence<T>;
         };
 
-        template <typename List, t_axis A, typename List::value_type Val>
+        template <typename List, typename List::value_type Val, t_axis At>
+        struct FindT : FindT<typename PopFrontT<List>::type, Val, At + 1>
+        {
+        };
+
+        template <concepts::PieIntegral T, T... Tails, T Val, t_axis At>
+        struct FindT<idx_sequence<T, Val, Tails...>, Val, At>
+        {
+            using type = std::integral_constant<t_axis, At>;
+        };
+
+        template <concepts::PieIntegral T, T Val, t_axis At>
+        struct FindT<idx_sequence<T>, Val, At>
+        {
+            using type = std::integral_constant<t_axis, -1>;
+        };
+
+        template <typename List, size_t N, typename List::value_type Val>
         struct SetNthT
         {
-            constexpr static t_dimension N = axisT<List, A>::value;
             using _fronts = typename PushBackT<typename NFrontT<List, N>::type, Val>::type;
             using _backs = typename NBackT<List, List::size() - N - 1>::type;
             using type = typename concatenateT<_fronts, _backs>::type;
         };
 
-        template <typename List, t_axis A, typename List::value_type Val>
+        template <typename List, size_t N, typename List::value_type Val>
         struct InsertNthT
         {
-            constexpr static t_dimension N = axisT<List, A>::value;
             using _fronts = typename PushBackT<typename NFrontT<List, N>::type, Val>::type;
             using _backs = typename NBackT<List, List::size() - N>::type;
             using type = typename concatenateT<_fronts, _backs>::type;

@@ -82,8 +82,11 @@ void test_Idx()
             // static_assert(equal_v<remove_nth_t<T,0>, idx_sequence<t_dimension, i0,i1,i3>>);
 
             static_assert(std::is_same_v<set_nth_t<T, 2, 5>, idx_sequence<t_dimension, i0, i1, 5, i3>>);
+            static_assert(find_t<T, 2>::value == 2);
             static_assert(equal_v<set_nth_t<T, 2, 5>, idx_sequence<t_dimension, i0, i1, 5, i3>>);
             static_assert(equal_v<remove_nth_t<T, 2>, idx_sequence<t_dimension, i0, i1, i3>>);
+            static_assert(equal_v<insert_nth_t<idx_sequence<t_dimension, i0, i1, i3>, 2, i2>, T>);
+            static_assert(equal_v<remove_nth_t<T, -2>, idx_sequence<t_dimension, i0, i1, i3>>);
             static_assert(equal_v<remove_nth_t<T, 3>, idx_sequence<t_dimension, i0, i1, i2>>);
             static_assert((sum_v<idx_sequence<t_dimension, i0, i1, i2, i3>> == (i0 + i1 + i2 + i3)));
             static_assert((count_value_v<idx_sequence<t_dimension, i1, i2, i3>, i0> == 0));
@@ -98,12 +101,13 @@ void test_Idx()
             static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::mpl::common::x_compare_to<t_dimension, i1>::equal_to>);
             static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::mpl::common::x_compare_to<t_dimension, i0>::greater>);
             static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::mpl::common::x_compare_to<t_dimension, i2>::less>);
-            static_assert(equal_v<filter<T, cpie::mpl::common::x_compare_to<t_dimension, 1>::equal_to>, idx_sequence<t_dimension, i0, i2, i3>>);
-            static_assert(equal_v<filter<T, cpie::mpl::common::x_compare_to<t_dimension, 2>::greater>, idx_sequence<t_dimension, i0, i1, i2>>);
+            static_assert(equal_v<filter_t<T, cpie::mpl::common::x_compare_to<t_dimension, 1>::equal_to>, idx_sequence<t_dimension, i0, i2, i3>>);
+            static_assert(equal_v<filter_t<T, cpie::mpl::common::x_compare_to<t_dimension, 2>::greater>, idx_sequence<t_dimension, i0, i1, i2>>);
             static_assert(details::IsEmptyT<N0>::value);
             static_assert(!details::IsEmptyT<T>::value);
             static_assert(is_empty_v<N0>);
             static_assert(!is_empty_v<T>);
+            static_assert(std::is_same_v<to_type_t<T, int>, idx_sequence<int, i0, i1, i2, i3>>);
 
             static_assert(is_all_zeros_v<idx_sequence<t_dimension, 0, 0, 0, 0>>);
             static_assert(!is_all_zeros_v<idx_sequence<t_dimension, 1, 0, 0, 0>>);

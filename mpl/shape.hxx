@@ -18,7 +18,7 @@ namespace cpie::mpl
         concept PieSelect = idx_seq::is_valid_select_v<_Tselect, _Tshape>;
 
         template <typename T>
-        concept PieAshape = idx_seq::is_aselect_seq_v<T> && idx_seq::count_value_v<T, -1> == 1;
+        concept PieAshape = idx_seq::is_aselect_seq_v<T> && idx_seq::count_value_v<T, -1> == 1 && idx_seq::count_value_v<T, 0> == 0;
 
         /// @brief no shape boundary check
         template <typename T>
@@ -37,7 +37,10 @@ namespace cpie::mpl
         using idx_seq::count_value_t;
         using idx_seq::count_value_v;
         using idx_seq::equal_v;
-        using idx_seq::filter;
+        using idx_seq::filter_t;
+        using idx_seq::find;
+        using idx_seq::find_t;
+        using idx_seq::find_v;
         using idx_seq::front_t;
         using idx_seq::idx_sequence;
         using idx_seq::insert_nth;
@@ -72,21 +75,18 @@ namespace cpie::mpl
 
         namespace details
         {
-            template <t_dimension... _Tindices>
-            struct is_empty_indicesT;
-
-            template <typename _Tshape, typename _Tashape>
-            struct auto_reshapeT;
-
             template <typename _Tshape, typename _Taselect>
             struct asel2selT;
 
-            template <concepts::PieShape _Tshape>
+            template <typename _Tshape>
             // shape<> decay_t to shape<1> is not allowed
             struct decayT;
 
-            template <concepts::PieShape _Tshape>
+            template <typename _Tshape>
             struct prodT;
+
+            template <typename _Tshape, typename _Tashape>
+            struct auto_reshapeT;
 
             template <concepts::PieShape _Tshape>
             struct to_max_selection_idxT;
@@ -144,9 +144,9 @@ namespace cpie::mpl
         using shape = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
         /// @brief shape with -1 as one of dims
-        template <t_aselect... _Tindices>
+        template <t_ashape... _Tindices>
             requires(sizeof...(_Tindices) != 0)
-        using ashape = idx_seq::idx_sequence<t_aselect, _Tindices...>;
+        using ashape = idx_seq::idx_sequence<t_ashape, _Tindices...>;
 
         /// @brief select with unsigned index 对shape进行选择时的索引数组,类型和shape一样用于代码中语义区分
         template <t_dimension... _Tindices>
@@ -164,9 +164,6 @@ namespace cpie::mpl
         template <typename _Tshape, typename _Taselect>
         using asel2sel_t = asel2sel<_Tshape, _Taselect>::type;
 
-        template <t_dimension... _Tindices>
-        inline constexpr bool is_empty_indices = details::is_empty_indicesT<_Tindices...>::value;
-
         template <concepts::PieShape S0, concepts::PieShape S1>
         using is_shape_broadcasting_t = details::is_shape_broadcastingT<S0, S1>::type;
 
@@ -179,8 +176,17 @@ namespace cpie::mpl
         template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
         inline constexpr bool shape_equivalent_v = details::shape_equivalentT<_Tshape0, _Tshape1>::type::value;
 
-        template <concepts::PieShape _Tshape>
-        inline constexpr t_dimension prod_v = details::prodT<_Tshape>::value;
+        template <typename _Tshape>
+        using prod_t = details::prodT<_Tshape>::type;
+
+        template <typename _Tshape>
+        inline constexpr auto prod_v = prod_t<_Tshape>::value;
+
+        template <typename _Tshape, typename _Tashape>
+        using auto_reshape = details::auto_reshapeT<_Tshape, _Tashape>;
+
+        template <typename _Tshape, typename _Tashape>
+        using auto_reshape_t = typename auto_reshape<_Tshape, _Tashape>::type;
 
         template <concepts::PieShape _Tshape>
         inline constexpr bool is_shape_1_v = details::is_shape_1_T<_Tshape>::value;

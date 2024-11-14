@@ -28,12 +28,16 @@ namespace cpie
 {
     namespace mpl
     {
-        using t_dimension = size_t;
-        using t_axis = int;
-        using t_real_axis = size_t;
-        using t_ord_num = int;
-        using t_aselect = int; // slice range select index support index<0 signed type
-        using t_astep = int; // slice range steps support step<0 signed type
+        using t_unsigned = size_t;
+        using t_signed = int;
+        //----------------------------------
+        using t_dimension = t_unsigned;
+        using t_axis = t_signed;
+        using t_real_axis = t_unsigned;
+        using t_ord_num = t_signed;
+        using t_aselect = t_signed; // slice range select index support index<0 signed type
+        using t_ashape = t_signed;
+        using t_astep = t_signed; // slice range steps support step<0 signed type
     } // namespace mpl
 } // namespace cpie
 

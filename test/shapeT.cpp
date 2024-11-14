@@ -28,6 +28,7 @@ void test_shape()
                 static_assert(equal_v<push_back_t<T, 4>, shape<i0, i1, i2, i3, 4>>);
                 static_assert(idx_seq::details::NthT<T, 2>::type::value == i2);
                 static_assert(nth_t<T, 1>::value == i1);
+                static_assert(nth_t<T, -3>::value == i1);
                 static_assert(std::is_same_v<insert_nth_t<T, 1, 9>, shape<i0, 9, i1, i2, i3>>);
                 static_assert(equal_v<idx_seq::details::ReverseT<T>::type, shape<i3, i2, i1, i0>>);
                 static_assert(equal_v<reverse_t<T>, shape<i3, i2, i1, i0>>);
@@ -102,9 +103,12 @@ void test_shape()
                 static_assert(std::is_same_v<shape_idx::select<1, 1, 1>, asel2sel_t<shape<2, 3, 4>, aselect<-1, -2, 1>>>);
                 static_assert(std::is_same_v<shape_idx::select<1, 2, 1>, asel2sel_t<shape<2, 3, 4>, aselect<-1, 2, 1>>>);
                 static_assert(std::is_same_v<shape_idx::select<0, 2, 1>, asel2sel_t<shape<2, 3, 4>, aselect<-2, 2, 1>>>);
-                static_assert(details::prodT<shp>::value == prod_value);
+                static_assert(details::prodT<shp>::type::value == prod_value);
                 static_assert(prod_v<shp> == prod_value);
                 static_assert(prod_v<shape<6>> == 6);
+                static_assert(prod_v<ashape<1, 2, 3, -1>> == -6);
+                static_assert(std::is_same_v<auto_reshape_t<shape<12>, ashape<1, 2, 3, -1>>, shape<1, 2, 3, 2>>);
+
                 // static_assert(prod_v<shape<>> == 0);
                 static_assert(is_shape_1_v<shape<1>>);
                 static_assert(!is_shape_1_v<shape<3>>);

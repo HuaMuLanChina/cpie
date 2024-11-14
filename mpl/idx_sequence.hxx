@@ -46,6 +46,9 @@ namespace cpie::mpl
             template <typename List>
             struct IsEmptyT;
 
+            template <typename List, typename Tother>
+            struct ToTypeT;
+
             template <typename T0, typename T1>
             struct concatenateT;
 
@@ -64,10 +67,13 @@ namespace cpie::mpl
             template <typename List, size_t N>
             struct NBackT;
 
-            template <typename List, t_axis A, typename List::value_type Val>
+            template <typename List, typename List::value_type Val, t_axis At = 0>
+            struct FindT;
+
+            template <typename List, size_t A, typename List::value_type Val>
             struct SetNthT;
 
-            template <typename List, t_axis A, typename List::value_type Val>
+            template <typename List, size_t A, typename List::value_type Val>
             struct InsertNthT;
 
             template <typename List, size_t N>
@@ -124,21 +130,30 @@ namespace cpie::mpl
         /// @brief zero based select Nth element in List
         /// @tparam List idx_sequence type
         /// @tparam N
-        template <typename List, int N>
-        using nth_t = typename details::NthT<List, N>::type;
+        template <typename List, t_axis N>
+        using nth_t = typename details::NthT<List, axis_v<List, N>>::type;
 
-        template <typename List, t_axis A, typename List::value_type Val>
-        using set_nth_t = typename details::SetNthT<List, A, Val>::type;
+        template <typename List, typename List::value_type Val>
+        using find = details::FindT<List, Val>;
 
-        /// @brief zero based remove Nth element in List
+        template <typename List, typename List::value_type Val>
+        using find_t = typename find<List, Val>::type;
+
+        template <typename List, typename List::value_type Val>
+        constexpr auto find_v = find_t<List, Val>::value;
+
+        template <typename List, t_axis N, typename List::value_type Val>
+        using set_nth_t = typename details::SetNthT<List, axis_v<List, N>, Val>::type;
+
+        /// @brief remove Nth element in List
         /// @tparam List idx_sequence type
         /// @tparam N
-        template <typename List, int N>
-            requires(List::size() > N)
-        using remove_nth_t = typename details::RemoveNthT<List, N>::type;
+        template <typename List, t_axis N>
+            requires(List::size() > axis_v<List, N>)
+        using remove_nth_t = typename details::RemoveNthT<List, axis_v<List, N>>::type;
 
-        template <typename List, t_axis A, typename List::value_type Val>
-        using insert_nth = details::InsertNthT<List, A, Val>;
+        template <typename List, t_axis N, typename List::value_type Val>
+        using insert_nth = details::InsertNthT<List, axis_v<List, N>, Val>;
 
         template <typename List, t_axis A, typename List::value_type Val>
         using insert_nth_t = typename insert_nth<List, A, Val>::type;
@@ -182,7 +197,7 @@ namespace cpie::mpl
         constexpr bool is_unqiue_v = is_unqiue_t<List>::value;
 
         template <typename List, template <typename List::value_type> class UnaryPred>
-        using filter = typename details::filterT<List, UnaryPred>::type;
+        using filter_t = typename details::filterT<List, UnaryPred>::type;
 
         template <typename List>
         constexpr bool is_all_zeros_v = std::is_same_v<typename details::repeatT<typename List::value_type, 0, List::size()>::type, List>;
@@ -192,6 +207,12 @@ namespace cpie::mpl
 
         template <typename List>
         constexpr bool is_empty_v = is_empty_t<List>::value;
+
+        template <typename List, typename Tother>
+        using to_type = details::ToTypeT<List, Tother>;
+
+        template <typename List, typename Tother>
+        using to_type_t = typename to_type<List, Tother>::type;
 
         template <typename List0, typename List1>
             requires(List0::size() == List1::size())

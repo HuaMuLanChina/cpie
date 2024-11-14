@@ -1,10 +1,8 @@
-
 #include "common_defines.hxx"
+#include "common_types.hpp"
 #include "idx_sequence.hpp"
 #include "utls/to_string.hpp"
 #include "mpl/virtual_primary_template/type_name.hpp"
-
-using namespace std::string_literals;
 
 namespace cpie
 {
@@ -14,15 +12,6 @@ namespace cpie
         {
             namespace details
             {
-                // template <t_dimension... _Tindices>
-                // struct is_empty_indicesT
-                // {
-                //     static constexpr bool value = sizeof...(_Tindices) == 0;
-                // };
-
-                template <typename _Tshape, typename _Tashape>
-                struct auto_reshapeT;
-
                 template <typename _Tshape, typename _Taselect>
                 struct asel2selT;
 
@@ -41,16 +30,16 @@ namespace cpie
                     using type = select<(aHead >= 0) ? aHead : _front::value + aHead>;
                 };
 
-                template <concepts::PieShape _Tshape>
+                template <typename _Tshape>
                 // shape<> decay_t to shape<1> is not allowed
                 struct decayT
                 {
                     // shape<1>,shape<1,1,1,1> decay_t to shape<1>
-                    using _decayed_type = filter<_Tshape, common::x_compare_to<t_dimension, 1>::equal_to>;
+                    using _decayed_type = filter_t<_Tshape, common::x_compare_to<t_dimension, 1>::equal_to>;
                     using type = std::conditional_t<is_empty_v<_decayed_type>, shape<1>, _decayed_type>;
                 };
 
-                template <concepts::PieShape _Tshape>
+                template <typename _Tshape>
                 struct prodT
                 {
                 };
@@ -58,7 +47,20 @@ namespace cpie
                 template <t_dimension... _Tindices>
                 struct prodT<shape<_Tindices...>>
                 {
-                    static constexpr t_dimension value = (... * _Tindices);
+                    using type = std::integral_constant<t_dimension, (... * _Tindices)>;
+                };
+
+                template <t_ashape... _Tindices>
+                struct prodT<ashape<_Tindices...>>
+                {
+                    using type = std::integral_constant<t_ashape, (... * _Tindices)>;
+                };
+
+                template <typename _Tshape, typename _Tashape>
+                struct auto_reshapeT
+                {
+                    using _new_ashape = set_nth_t<_Tashape, find_v<_Tashape, -1>, prodT<_Tshape>::type::value / (-prodT<_Tashape>::type::value)>;
+                    using type = idx_seq::to_type_t<_new_ashape, t_dimension>;
                 };
 
                 template <concepts::PieShape _Tshape>
@@ -123,7 +125,7 @@ namespace cpie
                 struct map_select_2_linearT<_Tshape, select<_FirstI, _Indices...>>
                 {
                     using _remove_first_shape = pop_front_t<_Tshape>;
-                    static constexpr t_dimension value = _FirstI * prodT<_remove_first_shape>::value + map_select_2_linearT<_remove_first_shape, select<_Indices...>>::value;
+                    static constexpr t_dimension value = _FirstI * prodT<_remove_first_shape>::type::value + map_select_2_linearT<_remove_first_shape, select<_Indices...>>::value;
                 };
 
                 template <concepts::PieShape _Tshape, t_dimension _Last>
@@ -136,7 +138,7 @@ namespace cpie
                 struct map_linear_2_selectT
                 {
                     using _remove_first_shape = pop_front_t<_Tshape>;
-                    using type = push_front_t<typename map_linear_2_selectT<_remove_first_shape, I % prodT<_remove_first_shape>::value>::type, I / prodT<_remove_first_shape>::value>;
+                    using type = push_front_t<typename map_linear_2_selectT<_remove_first_shape, I % prodT<_remove_first_shape>::type::value>::type, I / prodT<_remove_first_shape>::type::value>;
                 };
 
                 template <t_dimension idx, t_dimension I>
