@@ -59,7 +59,7 @@ namespace cpie::mpl::graphic
     \ingroup matrix
     \tparam _Tv3 shape<3>
     \tparam _T
-    \param axis 旋转轴
+    \param axis 旋转轴 normalized vector
     \param radian  角度
     */
     template <concepts::PieVec3 _Tv3, concepts::PieArithmetic _T>
@@ -70,7 +70,6 @@ namespace cpie::mpl::graphic
         Data_Type s = sin(radian);
         Data_Type c = cos(radian);
         Data_Type l_c = 1 - c;
-        // result_type result = identity<3>(1.0f);
         result_type result;
         alg::inplace_element_wise_op<functional::binary::pick_2nd>(result, x_identity<float, 3, 3>());
         _set<0, 0>(result, c + l_c * (_get<0>(axis) * _get<0>(axis)));

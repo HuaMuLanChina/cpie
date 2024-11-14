@@ -7,6 +7,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/operation/linalg/matrix.hpp"
 #include "mpl/operation/graphic/matrix.hpp"
+#include "mpl/operation/logic/allclose.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
 using namespace cpie::mpl;
@@ -14,13 +15,13 @@ using namespace cpie::mpl;
 namespace matrixT_test_data
 {
     static const float range[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
-    static const float result3x3[12] = {42, 48, 54, 114, 136, 158, 186, 224, 262};
-    static const float result2x2x2[8] = {10, 13, 28, 40, 172, 193, 244, 274};
+    static const float result3x3[3][3] = {42, 48, 54, 114, 136, 158, 186, 224, 262};
+    static const float result2x2x2[2][2][2] = {10, 13, 28, 40, 172, 193, 244, 274};
     static const float vec4f_data[4] = {1, 3, 4, 1};
     static const float result_vec[3] = {14, 50, 86};
     static const float translate_vec[3] = {1, 0, 1};
-    static const float translate[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1};
-    static const float rotX45[9] = {1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107};
+    static const float translate[4][4] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1};
+    static const float rotX45[3][3] = {1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107};
     using m223 = cpie::mpl::tensor<float, shape_idx::shape<2, 2, 3>>;
     using m232 = cpie::mpl::tensor<float, shape_idx::shape<2, 3, 2>>;
     using m34 = cpie::mpl::matrix<float, 3, 4>;
@@ -90,33 +91,18 @@ void test_tensor_matrix()
     // matrix matrix_multiply (3,4)@(4,3)=(3,3)
     {
         auto c = linalg::matrix_multiply(a, b);
-        utls::for_range_i<9>(
-            [&](auto i)
-            {
-                assert(c.get<i>() == result3x3[i]);
-            });
+        assert(logic::allclose(c, result3x3));
     }
     // matrix matrix_multiply (3,4)@(3)=(3)
     {
         vec4f t0(vec4f_data);
         auto d = linalg::matrix_multiply(a, t0);
-        utls::for_range_i<3>(
-            [&](auto i)
-            {
-                assert(d.get<i>() == result_vec[i]);
-                // std::cout<< d.get<i>()<<"+";
-            });
-        // std::cout << std::endl;
+        assert(logic::allclose(d, result_vec));
     }
 
     {
         auto c = linalg::matrix_multiply(m, n);
-        utls::for_range_i<8>(
-            [&](auto i)
-            {
-                assert(c.get<i>() == result2x2x2[i]);
-                // std::cout<< d.get<i>()<<"+";
-            });
+        assert(logic::allclose(c, result2x2x2));
     }
 
     // matrix translate
@@ -126,36 +112,19 @@ void test_tensor_matrix()
         {
             vec3f to(translate_vec);
             auto trans = graphic::translate(id44, to);
-            utls::for_range_i<4 * 4>(
-                [&](auto i)
-                {
-                    assert(trans.get<i>() == translate[i]);
-                });
+            assert(logic::allclose(trans, translate));
         }
 
         {
             vec4f to0({translate_vec[0], translate_vec[1], translate_vec[2], 1});
             auto trans0 = graphic::translate(id44, to0);
-            utls::for_range_i<4 * 4>(
-                [&](auto i)
-                {
-                    assert(trans0.get<i>() == translate[i]);
-                });
+            assert(logic::allclose(trans0, translate));
         }
 
         {
             vec3f to0({1, 0, 0});
             auto rotate0 = graphic::rotation_from_axis(to0, float((45.0f / 180) * std::numbers::pi));
-            utls::for_range_i<3 * 3>(
-                [&](auto i)
-                {
-                    // assert(rotate0.get<i>() == rotX45[i]);
-                    if ((i + 1) % 3 == 0)
-                        std::cout << rotate0.get<i>() << "," << std::endl;
-                    else
-                        std::cout << rotate0.get<i>() << ",";
-                });
-            std::cout << std::endl;
+            assert(logic::allclose(rotate0, rotX45));
         }
     }
 }
