@@ -134,13 +134,13 @@ namespace cpie::mpl::alg
                         [&](auto... i) //[=] cap by value will make r to const R
                         {
                             using sel = std::conditional_t<keepdims, shape_idx::select<0, i...>, shape_idx::select<i...>>;
-                            using slices = views::shape_slc::lranges<views::shape_slc::lrange0, views::shape_slc::lrange1<i>...>;
+                            using slices = views::shape_slc::_lranges<views::shape_slc::_lrange0, views::shape_slc::_lrange1<i>...>;
                             using mapping_shape = shape_idx::pop_front_t<shape>;
                             using mapping_mask_shape = shape_idx::pop_front_t<mask_shape>;
                             using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i...>>;
-                            using mask_slice = views::shape_slc::lranges_from_select_r<mask_shape, mask_select>;
-                            auto s = v_slice<slices>(v);
-                            auto m_slice = x_slice<mask_slice>(mask);
+                            using mask_slice = views::shape_slc::_lranges_from_select_r<mask_shape, mask_select>;
+                            auto s = _v_slice<slices>(v);
+                            auto m_slice = _x_slice<mask_slice>(mask);
                             auto acc = accumulate_inplaceT<decltype(s), decltype(m_slice), BinaryOp, shape_idx::front_t<shape>::value - 1>::result(s, bop, m_slice);
                             // std::cout << "Hello" << std::endl;
                             set<sel>(r, std::get<1>(acc) ? std::get<0>(acc) : 0); // 整个轴都被mask false掉了就置0
@@ -151,16 +151,16 @@ namespace cpie::mpl::alg
                         [&](auto... i) //[=] cap by value will make r to const R
                         {
                             using sel = std::conditional_t<keepdims, shape_idx::select<0, i...>, shape_idx::select<i...>>;
-                            using slices = views::shape_slc::lranges<views::shape_slc::lrange0, views::shape_slc::lrange1<i>...>;
+                            using slices = views::shape_slc::_lranges<views::shape_slc::_lrange0, views::shape_slc::_lrange1<i>...>;
                             using mapping_shape = shape_idx::pop_front_t<shape>;
                             // // shape::size() > mask_shape::size() 就对mask做padding，前面补1与shape对齐，否者直接用mask因为get的索引不会outshape
                             using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
                             using mapping_mask_shape = shape_idx::pop_nfront_t<padding_mask_shape, padding_mask_shape::size() - sizeof...(i)>;
                             using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i...>>;
-                            using mask_slice = views::shape_slc::lranges_from_select_r<padding_mask_shape, mask_select>;
-                            auto s = v_slice<slices>(v);
+                            using mask_slice = views::shape_slc::_lranges_from_select_r<padding_mask_shape, mask_select>;
+                            auto s = _v_slice<slices>(v);
                             auto padding_mask = x_reshape<padding_mask_shape>(mask);
-                            auto m_slice = x_slice<mask_slice>(padding_mask);
+                            auto m_slice = _x_slice<mask_slice>(padding_mask);
                             auto acc = accumulate_inplaceT<decltype(s), decltype(m_slice), BinaryOp, shape_idx::front_t<shape>::value - 1>::result(s, bop, m_slice);
                             set<sel>(r, std::get<1>(acc) ? std::get<0>(acc) : 0); // 整个轴都被mask false掉了就置0
                         });

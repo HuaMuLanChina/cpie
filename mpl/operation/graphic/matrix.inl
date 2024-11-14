@@ -1,7 +1,7 @@
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/operation/linalg/matrix.hpp"
 
-namespace cpie::mpl::cgraphic
+namespace cpie::mpl::graphic
 {
     /*!
     \brief building translation matrix
@@ -19,7 +19,7 @@ namespace cpie::mpl::cgraphic
         using compute_type = std::common_type_t<Data_Type_mat, Data_Type_vec>;
         using result_type = mat4x4<compute_type>;
         result_type result{m};
-        auto rcol3 = v_slice<lranges<lrange1<3>, lrange2<0, 4>>>(result);
+        auto rcol3 = _v_slice<_lranges<_lrange1<3>, _lrange2<0, 4>>>(result);
         alg::inplace_element_wise_op<functional::binary::pick_2nd>(rcol3, linalg::matrix_multiply(m, t));
         return result_type{result};
     }

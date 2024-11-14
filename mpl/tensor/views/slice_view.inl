@@ -90,30 +90,30 @@ namespace cpie
 
         } // namespace views
 
+        template <concepts::_PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
+        constexpr auto _v_slice(_TensorLike &v)
+        {
+            return views::slice_view<_TensorLike, _TslicesList>(v);
+        }
+
+        template <concepts::_PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
+        constexpr auto _x_slice(const _TensorLike &v)
+        {
+            return views::const_slice_view<_TensorLike, _TslicesList>(v);
+        }
+
         template <concepts::PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto v_slice(_TensorLike &v)
         {
-            return views::slice_view<_TensorLike, _TslicesList>(v);
+            using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
+            return _v_slice<unsigned_slice>(v);
         }
 
         template <concepts::PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
         constexpr auto x_slice(const _TensorLike &v)
         {
-            return views::const_slice_view<_TensorLike, _TslicesList>(v);
-        }
-
-        template <concepts::PieAlrange _TslicesList, concepts::PieTensorLike _TensorLike>
-        constexpr auto v_aslice(_TensorLike &v)
-        {
             using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
-            return v_slice<unsigned_slice>(v);
-        }
-
-        template <concepts::PieAlrange _TslicesList, concepts::PieTensorLike _TensorLike>
-        constexpr auto x_aslice(const _TensorLike &v)
-        {
-            using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
-            return x_slice<unsigned_slice>(v);
+            return _x_slice<unsigned_slice>(v);
         }
 
         namespace traits

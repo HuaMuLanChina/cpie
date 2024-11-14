@@ -109,7 +109,7 @@ namespace cpie::mpl
     }
 
     template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-    constexpr auto cv_concat(const _TensorLike0 &v0, const _TensorLike1 &v1)
+    constexpr auto x_concat(const _TensorLike0 &v0, const _TensorLike1 &v1)
     {
         return views::const_concatenate<_TensorLike0, _TensorLike1, shape_idx::axis_v<dimension_t<_TensorLike0>, _AXIS>>(v0, v1);
     }

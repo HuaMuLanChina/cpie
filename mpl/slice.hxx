@@ -25,10 +25,10 @@ namespace cpie::mpl::views::shape_slc
         //-----------------------------------------
 
         template <typename List>
-        struct is_alrangesT;
+        struct is_lrangesT;
 
         template <typename List>
-        struct is_lrangesT;
+        struct _is_lrangesT;
 
         //-----------------------------------------
 
@@ -59,24 +59,24 @@ namespace cpie::mpl::views::shape_slc
 
         //-----------------------------------------
         template <typename Tshape, t_dimension... Iselect>
-        struct slice_idxT;
+        struct _slice_idxT;
 
         template <typename Tshape, t_aselect... Iselect>
-        struct slice_IdxT;
+        struct slice_idxT;
 
         //-----------------------------------------
         template <typename Tshape, t_dimension... Iselect>
-        struct slice_idx_rT;
+        struct _slice_idx_rT;
 
         template <typename Tshape, t_aselect... Iselect>
-        struct slice_Idx_rT;
+        struct slice_idx_rT;
 
         //-----------------------------------------
 
         template <typename Tshape, typename _Tslices>
         struct signed_slice2real_sliceT;
 
-        template <typename Tshape, typename _Tslices, bool is_signed = is_alrangesT<_Tslices>::type::value>
+        template <typename Tshape, typename _Tslices, bool is_signed = is_lrangesT<_Tslices>::type::value>
         struct slice_shapeT;
 
         /*!
@@ -121,16 +121,16 @@ namespace cpie::mpl::views::shape_slc
     constexpr bool is_signed_slice_v = is_signed_slice_t<_Tslice>::value;
 
     template <typename List>
-    using is_alranges_t = typename details::is_alrangesT<List>::type;
-
-    template <typename List>
-    constexpr bool is_alranges_v = is_alranges_t<List>::value;
-
-    template <typename List>
     using is_lranges_t = typename details::is_lrangesT<List>::type;
 
     template <typename List>
     constexpr bool is_lranges_v = is_lranges_t<List>::value;
+
+    template <typename List>
+    using _is_lranges_t = typename details::_is_lrangesT<List>::type;
+
+    template <typename List>
+    constexpr bool _is_lranges_v = _is_lranges_t<List>::value;
 
     template <typename _Tsliceslist>
     using is_bijective = typename details::is_bijectiveT<_Tsliceslist>::type;
@@ -165,10 +165,10 @@ namespace cpie::mpl::views::shape_slc
     \tparam Step >0
     */
     template <t_aselect From, t_aselect To, t_astep Step>
-    using alrange3 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, To>, std::integral_constant<t_astep, Step>>;
+    using lrange3 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, To>, std::integral_constant<t_astep, Step>>;
 
     template <t_dimension From, t_dimension To, t_astep Step>
-    using lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, Step>>;
+    using _lrange3 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, Step>>;
 
     /*!
     \brief array[From:To:1,0:2] result shape (N,2) ,N = (_To - _From)
@@ -177,10 +177,10 @@ namespace cpie::mpl::views::shape_slc
     \tparam To
     */
     template <t_aselect From, t_aselect To>
-    using alrange2 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, To>, std::integral_constant<t_astep, 1>>;
+    using lrange2 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, To>, std::integral_constant<t_astep, 1>>;
 
     template <t_dimension From, t_dimension To>
-    using lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, 1>>;
+    using _lrange2 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, To>, std::integral_constant<t_astep, 1>>;
 
     /*!
     \brief array[From,0:2] result shape (2)
@@ -188,10 +188,10 @@ namespace cpie::mpl::views::shape_slc
     \tparam From
     */
     template <t_aselect From>
-    using alidx1 = details::sliceT<std::integral_constant<t_aselect, From>, void, void>;
+    using lidx1 = details::sliceT<std::integral_constant<t_aselect, From>, void, void>;
 
     template <t_dimension From>
-    using lidx1 = details::sliceT<std::integral_constant<t_dimension, From>, void, void>;
+    using _lidx1 = details::sliceT<std::integral_constant<t_dimension, From>, void, void>;
 
     /*!
     \brief array[From:From+1:1,0:2] result shape (1,2)
@@ -199,10 +199,10 @@ namespace cpie::mpl::views::shape_slc
     \tparam From
     */
     template <t_aselect From>
-    using alrange1 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, From + 1>, std::integral_constant<t_astep, 1>>;
+    using lrange1 = details::sliceT<std::integral_constant<t_aselect, From>, std::integral_constant<t_aselect, From + 1>, std::integral_constant<t_astep, 1>>;
 
     template <t_dimension From>
-    using lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_astep, 1>>;
+    using _lrange1 = details::sliceT<std::integral_constant<t_dimension, From>, std::integral_constant<t_dimension, From + 1>, std::integral_constant<t_astep, 1>>;
 
     /*!
     \brief array[:,0:2] result shape (N,2) N=array.shape()[0]
@@ -210,7 +210,7 @@ namespace cpie::mpl::views::shape_slc
     \tparam From
     */
     using lrange0 = details::slice_defaultT;
-    using alrange0 = details::slice_defaultT;
+    using _lrange0 = details::slice_defaultT;
 
     /*!
     \brief array[[idx0,idx1,idx2],0:2] result shape (3,2);
@@ -220,31 +220,31 @@ namespace cpie::mpl::views::shape_slc
     \tparam Step
     */
     template <t_aselect... idx>
-    using alrangeN = details::sliceT<idx_seq::idx_sequence<t_aselect, idx...>, void, void>;
+    using lrangeN = details::sliceT<idx_seq::idx_sequence<t_aselect, idx...>, void, void>;
 
     template <t_dimension... idx>
-    using lrangeN = details::sliceT<idx_seq::idx_sequence<t_dimension, idx...>, void, void>;
+    using _lrangeN = details::sliceT<idx_seq::idx_sequence<t_dimension, idx...>, void, void>;
 
     //-----------------------------------------//-----------------------------------------
     template <typename... slices>
-    using alranges = type_list::typelist<slices...>;
+    using lranges = type_list::typelist<slices...>;
 
     template <typename... slices>
-    using lranges = type_list::typelist<slices...>;
+    using _lranges = type_list::typelist<slices...>;
 
     //-----------------------------------------//-----------------------------------------
     template <t_dimension... Idx>
     using _lranges_of_range1_from_idx = typename details::dimension_idx_2_slicesT<Idx...>::type;
 
     template <t_aselect... Idx>
-    using _lranges_of_range1_from_Idx = typename details::aselect_idx_2_slicesT<Idx...>::type;
+    using lranges_of_range1_from_idx = typename details::aselect_idx_2_slicesT<Idx...>::type;
 
     //-----------------------------------------//-----------------------------------------
     template <concepts::PieDimensionSeq Tselect>
     using _lranges_of_range1_from_select = typename details::select_2_slicesT<Tselect>::type;
 
     template <concepts::PieAselectSeq Taselect>
-    using _alranges_of_range1_from_select = typename details::select_2_slicesT<Taselect>::type;
+    using lranges_of_range1_from_select = typename details::select_2_slicesT<Taselect>::type;
     //-----------------------------------------//-----------------------------------------
 
     /*!
@@ -254,10 +254,10 @@ namespace cpie::mpl::views::shape_slc
     \tparam I
     */
     template <typename Tshape, t_dimension... I>
-    using lranges_from_idx = typename details::slice_idxT<Tshape, I...>::type;
+    using _lranges_from_idx = typename details::_slice_idxT<Tshape, I...>::type;
 
     template <typename Tshape, t_aselect... I>
-    using lranges_from_Idx = typename details::slice_IdxT<Tshape, I...>::type;
+    using lranges_from_idx = typename details::slice_idxT<Tshape, I...>::type;
 
     //-----------------------------------------//-----------------------------------------
     template <typename Tshape, typename TselectORaselect>
@@ -272,17 +272,17 @@ namespace cpie::mpl::views::shape_slc
     \tparam I
     */
     template <typename Tshape, t_dimension... I>
-    using lranges_from_idx_r = typename details::slice_idx_rT<Tshape, I...>::type;
+    using _lranges_from_idx_r = typename details::_slice_idx_rT<Tshape, I...>::type;
 
     template <typename Tshape, t_aselect... I>
-    using alranges_from_idx_r = typename details::slice_Idx_rT<Tshape, I...>::type;
+    using lranges_from_idx_r = typename details::slice_idx_rT<Tshape, I...>::type;
 
     //-----------------------------------------//-----------------------------------------
     template <typename Tshape, concepts::PieDimensionSeq Tselect>
-    using lranges_from_select_r = typename details::slice_select_rT<Tshape, Tselect>::type;
+    using _lranges_from_select_r = typename details::slice_select_rT<Tshape, Tselect>::type;
 
     template <typename Tshape, concepts::PieAselectSeq Taselect>
-    using alranges_from_select_r = typename details::slice_select_rT<Tshape, Taselect>::type;
+    using lranges_from_select_r = typename details::slice_select_rT<Tshape, Taselect>::type;
 
     // namespace traits
     // {
@@ -306,10 +306,10 @@ namespace cpie::mpl::views::shape_slc
 namespace cpie::mpl::concepts
 {
     template <typename T>
-    concept PieLrange = views::shape_slc::is_lranges_v<T>;
+    concept _PieLrange = views::shape_slc::_is_lranges_v<T>;
 
     template <typename T>
-    concept PieAlrange = views::shape_slc::is_alranges_v<T>;
+    concept PieLrange = views::shape_slc::is_lranges_v<T>;
 } // namespace cpie::mpl::concepts
 
 #endif

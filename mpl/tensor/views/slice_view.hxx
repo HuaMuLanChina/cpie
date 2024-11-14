@@ -21,17 +21,17 @@ namespace cpie
 
         } // namespace views
 
+        template <concepts::_PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
+        _NODISCARD constexpr auto _v_slice(_TensorLike &v);
+
+        template <concepts::_PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
+        _NODISCARD constexpr auto _x_slice(const _TensorLike &v);
+
         template <concepts::PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
         _NODISCARD constexpr auto v_slice(_TensorLike &v);
 
         template <concepts::PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
         _NODISCARD constexpr auto x_slice(const _TensorLike &v);
-
-        template <concepts::PieAlrange _TslicesList, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto v_aslice(_TensorLike &v);
-
-        template <concepts::PieAlrange _TslicesList, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto x_aslice(const _TensorLike &v);
 
         namespace traits
         {

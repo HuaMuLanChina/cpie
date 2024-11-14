@@ -126,14 +126,14 @@ namespace cpie::mpl::views::shape_slc::details
 
     //-----------------------------------------
     template <typename List>
-    struct is_alrangesT
+    struct is_lrangesT
     {
         using _is_signed = type_list::transform_t<List, is_signed_sliceT>;
         using type = type_list::all_t<_is_signed>;
     };
 
     template <typename List>
-    struct is_lrangesT
+    struct _is_lrangesT
     {
         using _is_unsigned = type_list::transform_t<List, is_unsigned_sliceT>;
         using type = type_list::all_t<_is_unsigned>;
@@ -260,7 +260,7 @@ namespace cpie::mpl::views::shape_slc::details
     //-----------------------------------------------------
 
     template <typename Tshape, t_dimension... Iselect>
-    struct slice_idxT
+    struct _slice_idxT
     {
         using _fronts = typename dimension_idx_2_slicesT<Iselect...>::type;
         using _backs = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iselect)>;
@@ -268,7 +268,7 @@ namespace cpie::mpl::views::shape_slc::details
     };
 
     template <typename Tshape, t_aselect... Iselect>
-    struct slice_IdxT
+    struct slice_idxT
     {
         using _fronts = typename aselect_idx_2_slicesT<Iselect...>::type;
         using _backs = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iselect)>;
@@ -277,7 +277,7 @@ namespace cpie::mpl::views::shape_slc::details
     //-----------------------------------------------------
 
     template <typename Tshape, t_dimension... Iselect>
-    struct slice_idx_rT
+    struct _slice_idx_rT
     {
         using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iselect)>;
         using _backs = typename dimension_idx_2_slicesT<Iselect...>::type;
@@ -285,7 +285,7 @@ namespace cpie::mpl::views::shape_slc::details
     };
 
     template <typename Tshape, t_aselect... Iaselect>
-    struct slice_Idx_rT
+    struct slice_idx_rT
     {
         using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - sizeof...(Iaselect)>;
         using _backs = typename aselect_idx_2_slicesT<Iaselect...>::type;
@@ -488,7 +488,7 @@ namespace cpie::mpl::views::shape_slc::details
     template <typename Tshape, typename Tslices, typename Tselect, size_t axis>
     struct map_slice_select_2_base_selectT
     {
-        // using unsigned_slices = std::conditional_t<is_alrangesT<Tslices>::type::value, signed_slice2real_sliceT<Tshape, Tslices>, common::identity_type<Tslices>>::type;
+        // using unsigned_slices = std::conditional_t<is_lrangesT<Tslices>::type::value, signed_slice2real_sliceT<Tshape, Tslices>, common::identity_type<Tslices>>::type;
         // using slice_result_shape = slice_shapeT<Tshape, unsigned_slices>::type;
         // using unsigned_select = std::conditional_t<idx_seq::is_aselect_seq_v<Tselect>, shape_idx::asel2sel<slice_result_shape, Tselect>, common::identity_type<Tselect>>::type;
         // using type = map_slice_select_2_base_selectT<Tshape, unsigned_slices, unsigned_select, axis>::type;

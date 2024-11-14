@@ -5,7 +5,7 @@
 #include "mpl/virtual_primary_template.hxx"
 #include "mpl/operation/linalg/matrix.hxx"
 
-namespace cpie::mpl::cgraphic
+namespace cpie::mpl::graphic
 {
     /*!
         \brief building translation matrix

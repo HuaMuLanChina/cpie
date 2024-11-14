@@ -62,7 +62,7 @@ namespace cpie::mpl::arg
                 utls::for_shape_i<for_shape>(
                     [&](auto... i)
                     {
-                        using slices = views::shape_slc::lranges_from_idx<shape, i...>;
+                        using slices = views::shape_slc::_lranges_from_idx<shape, i...>;
                         using mapping_shape = shape_idx::pop_nback_t<shape, shape::size() - sizeof...(i)>;
                         using mask_shape = dimension_t<Tmask>;
                         // shape::size() > mask_shape::size() 就对mask做padding，前面补1与shape对齐，否者直接用mask因为get的索引不会outshape
@@ -83,7 +83,7 @@ namespace cpie::mpl::arg
                 utls::for_shape_i<for_shape>(
                     [&](auto... i)
                     {
-                        using slices = views::shape_slc::lranges_from_idx<shape, i...>;
+                        using slices = views::shape_slc::_lranges_from_idx<shape, i...>;
                         auto s = x_sub<i...>(v);
                         auto rslice = v_sub<i...>(r);
                         argmax_along_axisT<decltype(s), decltype(rslice), CompF, bool, keepdims, 0>::apply(s, rslice);
@@ -112,13 +112,13 @@ namespace cpie::mpl::arg
                         [&](auto... i) //[=] cap by value will make r to const R
                         {
                             using sel = std::conditional_t<keepdims, shape_idx::select<0, i...>, shape_idx::select<i...>>;
-                            using slices = views::shape_slc::lranges<views::shape_slc::lrange0, views::shape_slc::lrange1<i>...>;
+                            using slices = views::shape_slc::_lranges<views::shape_slc::_lrange0, views::shape_slc::_lrange1<i>...>;
                             using mapping_shape = shape_idx::pop_front_t<shape>;
                             using mapping_mask_shape = shape_idx::pop_front_t<mask_shape>;
                             using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i...>>;
-                            using mask_slice = views::shape_slc::lranges_from_select_r<mask_shape, mask_select>;
-                            auto s = x_slice<slices>(v);
-                            auto m_slice = x_slice<mask_slice>(mask);
+                            using mask_slice = views::shape_slc::_lranges_from_select_r<mask_shape, mask_select>;
+                            auto s = _x_slice<slices>(v);
+                            auto m_slice = _x_slice<mask_slice>(mask);
                             auto argmax = std::get<0>(argmaxT<decltype(s), CompF, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, CompF{}, m_slice));
                             cpie::mpl::set<sel>(r, argmax);
                         });
@@ -130,16 +130,16 @@ namespace cpie::mpl::arg
                         [&](auto... i) //[=] cap by value will make r to const R
                         {
                             using sel = std::conditional_t<keepdims, shape_idx::select<0, i...>, shape_idx::select<i...>>;
-                            using slices = views::shape_slc::lranges<views::shape_slc::lrange0, views::shape_slc::lrange1<i>...>;
+                            using slices = views::shape_slc::_lranges<views::shape_slc::_lrange0, views::shape_slc::_lrange1<i>...>;
                             using mapping_shape = shape_idx::pop_front_t<shape>;
                             // // shape::size() > mask_shape::size() 就对mask做padding，前面补1与shape对齐，否者直接用mask因为get的索引不会outshape
                             using padding_mask_shape = typename std::conditional_t<(shape::size() > mask_shape::size()), shape_idx::details::alignr_paddingT<shape, mask_shape>, dimension<Tmask>>::type;
                             using mapping_mask_shape = shape_idx::pop_nfront_t<padding_mask_shape, padding_mask_shape::size() - sizeof...(i)>;
                             using mask_select = shape_idx::broadcasting_correspondence_t<mapping_mask_shape, mapping_shape, shape_idx::select<i...>>;
-                            using mask_slice = views::shape_slc::lranges_from_select_r<padding_mask_shape, mask_select>;
-                            auto s = x_slice<slices>(v);
+                            using mask_slice = views::shape_slc::_lranges_from_select_r<padding_mask_shape, mask_select>;
+                            auto s = _x_slice<slices>(v);
                             auto padding_mask = x_reshape<padding_mask_shape>(mask);
-                            auto m_slice = x_slice<mask_slice>(padding_mask);
+                            auto m_slice = _x_slice<mask_slice>(padding_mask);
                             auto argmax = std::get<0>(argmaxT<decltype(s), CompF, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, CompF{}, m_slice));
                             // static_assert(!std::is_const_v<decltype(r)>);
                             set<sel>(r, argmax);
@@ -159,8 +159,8 @@ namespace cpie::mpl::arg
                         [&](auto... i)
                         {
                             using sel = std::conditional_t<keepdims, shape_idx::select<0, i...>, shape_idx::select<i...>>;
-                            using slices = views::shape_slc::lranges<views::shape_slc::lrange0, views::shape_slc::lrange1<i>...>;
-                            auto s = x_slice<slices>(v);
+                            using slices = views::shape_slc::_lranges<views::shape_slc::_lrange0, views::shape_slc::_lrange1<i>...>;
+                            auto s = _x_slice<slices>(v);
                             auto argmax = std::get<0>(argmaxT<decltype(s), CompF, bool, shape_idx::front_t<shape>::value - 1>::result(s, CompF{}));
                             set<sel>(r, argmax);
                         });
