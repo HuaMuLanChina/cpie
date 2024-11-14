@@ -39,7 +39,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == add[i]);
+                assert(_get<i>(x) == add[i]);
             });
     }
 
@@ -48,7 +48,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == add[i]);
+                assert(_get<i>(x) == add[i]);
             });
     }
 
@@ -59,7 +59,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == add[i]);
+                assert(_get<i>(x) == add[i]);
             });
     }
 
@@ -68,7 +68,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == sub[i]);
+                assert(_get<i>(x) == sub[i]);
             });
     }
 
@@ -79,7 +79,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == sub[i]);
+                assert(_get<i>(x) == sub[i]);
             });
     }
 
@@ -88,7 +88,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == mul[i]);
+                assert(_get<i>(x) == mul[i]);
             });
     }
 
@@ -99,7 +99,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == mul[i]);
+                assert(_get<i>(x) == mul[i]);
             });
     }
 
@@ -108,7 +108,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == divd[i]);
+                assert(_get<i>(x) == divd[i]);
             });
     }
 
@@ -119,7 +119,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == divd[i]);
+                assert(_get<i>(x) == divd[i]);
             });
     }
 
@@ -128,7 +128,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == mod[i]);
+                assert(_get<i>(x) == mod[i]);
             });
     }
 
@@ -139,7 +139,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == mod[i]);
+                assert(_get<i>(x) == mod[i]);
             });
     }
 
@@ -148,7 +148,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == sub[i]);
+                assert(_get<i>(x) == sub[i]);
             });
     }
 
@@ -157,7 +157,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == int1[i]);
+                assert(_get<i>(x) == int1[i]);
             });
     }
 
@@ -167,7 +167,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == int1[i]);
+                assert(_get<i>(x) == int1[i]);
             });
     }
 
@@ -176,7 +176,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == int0[i]);
+                assert(_get<i>(x) == int0[i]);
             });
     }
 
@@ -186,7 +186,7 @@ void test_operator_arithm()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(x) == int0[i]);
+                assert(_get<i>(x) == int0[i]);
             });
     }
 }

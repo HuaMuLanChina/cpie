@@ -41,7 +41,7 @@ namespace cpie::mpl::graphic
         using Data_Type_vec = value_type_t<_T3>;
         using compute_type = std::common_type_t<Data_Type_mat, Data_Type_vec>;
         using result_type = mat4x4<compute_type>;
-        vec<Data_Type_vec, 4> v4({get<0>(v3), get<1>(v3), get<2>(v3), 1});
+        vec<Data_Type_vec, 4> v4({_get<0>(v3), _get<1>(v3), _get<2>(v3), 1});
         return translate(m, v4);
     }
 
@@ -73,17 +73,17 @@ namespace cpie::mpl::graphic
         // result_type result = identity<3>(1.0f);
         result_type result;
         alg::inplace_element_wise_op<functional::binary::pick_2nd>(result, x_identity<float, 3, 3>());
-        set<0, 0>(result, c + l_c * (get<0>(axis) * get<0>(axis)));
-        set<0, 1>(result, l_c * get<0>(axis) * get<1>(axis) - s * get<2>(axis));
-        set<0, 2>(result, s * get<1>(axis) + l_c * get<0>(axis) * get<2>(axis));
+        _set<0, 0>(result, c + l_c * (_get<0>(axis) * _get<0>(axis)));
+        _set<0, 1>(result, l_c * _get<0>(axis) * _get<1>(axis) - s * _get<2>(axis));
+        _set<0, 2>(result, s * _get<1>(axis) + l_c * _get<0>(axis) * _get<2>(axis));
 
-        set<1, 0>(result, s * get<2>(axis) + l_c * get<0>(axis) * get<1>(axis));
-        set<1, 1>(result, c + l_c * (get<1>(axis) * get<1>(axis)));
-        set<1, 2>(result, l_c * get<1>(axis) * get<2>(axis) - s * get<0>(axis));
+        _set<1, 0>(result, s * _get<2>(axis) + l_c * _get<0>(axis) * _get<1>(axis));
+        _set<1, 1>(result, c + l_c * (_get<1>(axis) * _get<1>(axis)));
+        _set<1, 2>(result, l_c * _get<1>(axis) * _get<2>(axis) - s * _get<0>(axis));
 
-        set<2, 0>(result, l_c * get<0>(axis) * get<2>(axis) - s * get<1>(axis));
-        set<2, 1>(result, s * get<0>(axis) + l_c * get<1>(axis) * get<2>(axis));
-        set<2, 2>(result, c + l_c * (get<2>(axis) * get<2>(axis)));
+        _set<2, 0>(result, l_c * _get<0>(axis) * _get<2>(axis) - s * _get<1>(axis));
+        _set<2, 1>(result, s * _get<0>(axis) + l_c * _get<1>(axis) * _get<2>(axis));
+        _set<2, 2>(result, c + l_c * (_get<2>(axis) * _get<2>(axis)));
         return result_type{result};
     }
 }

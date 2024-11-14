@@ -25,8 +25,8 @@ void test_for_shape_i()
         utls::for_shape_i<dimension_t<T>>(
             [&](auto... i)
             {
-                assert((get<i...>(t) == row_major[shape_idx::map_indices_2_linear_v<dimension_t<T>, i...>]));
-                std::cout << get<i...>(t) << ":";
+                assert((_get<i...>(t) == row_major[shape_idx::map_indices_2_linear_v<dimension_t<T>, i...>]));
+                std::cout << _get<i...>(t) << ":";
             });
         std::cout << std::endl;
     }

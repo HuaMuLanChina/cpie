@@ -40,7 +40,7 @@ void test_exp_binary()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(bin) == add[i]);
+                assert(_get<i>(bin) == add[i]);
             });
     }
 
@@ -49,7 +49,7 @@ void test_exp_binary()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(bin) == add[i]);
+                assert(_get<i>(bin) == add[i]);
             });
     }
 
@@ -58,7 +58,7 @@ void test_exp_binary()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(bin) == sub[i]);
+                assert(_get<i>(bin) == sub[i]);
             });
     }
 
@@ -68,7 +68,7 @@ void test_exp_binary()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(bin) == da0[i] + 4);
+                assert(_get<i>(bin) == da0[i] + 4);
             });
     }
 
@@ -79,7 +79,7 @@ void test_exp_binary()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(bin) == row_major[i] + da0[i % 6]);
+                assert(_get<i>(bin) == row_major[i] + da0[i % 6]);
             });
     }
 }

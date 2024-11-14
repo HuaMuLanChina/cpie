@@ -47,13 +47,13 @@ namespace cpie::mpl::alg
                 auto pre_value = accumulateT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask);
                 bool is_initialized = std::get<1>(pre_value);
                 if (!is_initialized)
-                    return std::tuple<value_type_t<T>, bool>(get<Idx>(v), get<msel>(mask));
-                return get<msel>(mask) ? std::tuple<value_type_t<T>, bool>(op(get<Idx>(v), std::get<0>(pre_value)), true) : pre_value;
+                    return std::tuple<value_type_t<T>, bool>(_get<Idx>(v), _get<msel>(mask));
+                return _get<msel>(mask) ? std::tuple<value_type_t<T>, bool>(op(_get<Idx>(v), std::get<0>(pre_value)), true) : pre_value;
             }
 
             inline static constexpr auto result(const T &v, BinaryOpF op)
             {
-                return op(get<Idx>(v), accumulateT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op));
+                return op(_get<Idx>(v), accumulateT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op));
             }
         };
 
@@ -64,12 +64,12 @@ namespace cpie::mpl::alg
 
             inline static constexpr auto result(const T &v, BinaryOpF op, const Tmask &mask)
             {
-                return std::tuple<value_type_t<T>, bool>(get<0>(v), get<0>(mask));
+                return std::tuple<value_type_t<T>, bool>(_get<0>(v), _get<0>(mask));
             }
 
             inline static constexpr auto result(const T &v, BinaryOpF op)
             {
-                return get<0>(v);
+                return _get<0>(v);
             }
         };
 
@@ -148,7 +148,7 @@ namespace cpie::mpl::alg
                 if constexpr (shape::size() == 1)
                 {
                     auto acc = accumulateT<T, Tmask, BinaryOp, shape_idx::front_t<shape>::value - 1>::result(v, bop, mask);
-                    set<0>(r, std::get<1>(acc) ? std::get<0>(acc) : 0); // 整个轴都被mask false掉了就置0
+                    _set<0>(r, std::get<1>(acc) ? std::get<0>(acc) : 0); // 整个轴都被mask false掉了就置0
                 }
                 else if constexpr (shape::size() == mask_shape::size())
                 {
@@ -164,7 +164,7 @@ namespace cpie::mpl::alg
                             auto s = _x_slice<slices>(v);
                             auto m_slice = _x_slice<mask_slice>(mask);
                             auto acc = accumulateT<decltype(s), decltype(m_slice), BinaryOp, shape_idx::front_t<shape>::value - 1>::result(s, bop, m_slice);
-                            set<sel>(r, std::get<1>(acc) ? std::get<0>(acc) : 0); // 整个轴都被mask false掉了就置0
+                            _set<sel>(r, std::get<1>(acc) ? std::get<0>(acc) : 0); // 整个轴都被mask false掉了就置0
                         });
                 }
                 else
@@ -183,7 +183,7 @@ namespace cpie::mpl::alg
                             auto padding_mask = x_reshape<padding_mask_shape>(mask);
                             auto m_slice = _x_slice<mask_slice>(padding_mask);
                             auto acc = accumulateT<decltype(s), decltype(m_slice), BinaryOp, shape_idx::front_t<shape>::value - 1>::result(s, bop, m_slice);
-                            set<sel>(r, std::get<1>(acc) ? std::get<0>(acc) : 0); // 整个轴都被mask false掉了就置0
+                            _set<sel>(r, std::get<1>(acc) ? std::get<0>(acc) : 0); // 整个轴都被mask false掉了就置0
                         });
             }
 

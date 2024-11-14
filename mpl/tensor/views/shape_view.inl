@@ -22,7 +22,7 @@ namespace cpie
                 /// @return the data at K
                 CPIE_VIEW_TENSOR_K_GET_DECLARE
                 {
-                    return cpie::mpl::get<K>(_value);
+                    return cpie::mpl::_get<K>(_value);
                 }
 
                 /// @brief Use indices K to select data
@@ -30,21 +30,21 @@ namespace cpie
                 /// @return the data at K
                 CPIE_VIEW_TENSOR_KS_GET_DECLARE
                 {
-                    return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
+                    return cpie::mpl::_get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
                 }
 
                 /// @brief Set use a flattened linear address K
                 /// @tparam K  to get
                 CPIE_VIEW_TENSOR_K_SET_DECLARE
                 {
-                    cpie::mpl::set<K>(_value, v);
+                    cpie::mpl::_set<K>(_value, v);
                 }
 
                 /// @brief Use indices K to select data
                 /// @tparam K indices
                 CPIE_VIEW_TENSOR_KS_SET_DECLARE
                 {
-                    cpie::mpl::set<shape_idx::map_indices_2_linear_v<shape, K...>>(_value, v);
+                    cpie::mpl::_set<shape_idx::map_indices_2_linear_v<shape, K...>>(_value, v);
                 }
 
             private:

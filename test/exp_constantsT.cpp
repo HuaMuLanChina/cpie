@@ -37,7 +37,7 @@ void test_exp_constants()
         utls::for_shape_i<shape>(
             [&](auto... i)
             {
-                assert(get<i...>(x) == v0);
+                assert(_get<i...>(x) == v0);
             });
     }
 
@@ -51,7 +51,7 @@ void test_exp_constants()
         utls::for_shape_i<shape>(
             [&](auto... i)
             {
-                assert(get<i...>(x) == v0);
+                assert(_get<i...>(x) == v0);
             });
     }
 
@@ -64,7 +64,7 @@ void test_exp_constants()
         utls::for_shape_i<shape>(
             [&](auto... i)
             {
-                assert(get<i...>(x) == v1);
+                assert(_get<i...>(x) == v1);
             });
     }
 
@@ -77,7 +77,7 @@ void test_exp_constants()
         utls::for_shape_i<shape>(
             [&](auto... i)
             {
-                assert(get<i...>(x) == v2);
+                assert(_get<i...>(x) == v2);
             });
     }
 
@@ -90,7 +90,7 @@ void test_exp_constants()
         utls::for_shape_i<shape>(
             [&](auto... i)
             {
-                assert(get<i...>(x) == v3);
+                assert(_get<i...>(x) == v3);
             });
     }
 
@@ -103,7 +103,7 @@ void test_exp_constants()
         utls::for_shape_i<shape>(
             [&](auto... i)
             {
-                assert(get<i...>(x) == v4);
+                assert(_get<i...>(x) == v4);
             });
     }
 

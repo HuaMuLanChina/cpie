@@ -64,7 +64,7 @@ void test_concatenate()
         utls::for_range_i<12>(
             [&](auto i)
             {
-                assert(get<i>(cv) == concat213by213aixs1[i]);
+                assert(_get<i>(cv) == concat213by213aixs1[i]);
             });
     }
 
@@ -76,7 +76,7 @@ void test_concatenate()
         utls::for_range_i<12>(
             [&](auto i)
             {
-                assert(get<i>(v) == concat213by213aixs1[i]);
+                assert(_get<i>(v) == concat213by213aixs1[i]);
             });
     }
 
@@ -90,7 +90,7 @@ void test_concatenate()
         utls::for_range_i<12>(
             [&](auto i)
             {
-                assert(get<i>(v) == concat213by213aixs0[i]);
+                assert(_get<i>(v) == concat213by213aixs0[i]);
             });
     }
 
@@ -105,7 +105,7 @@ void test_concatenate()
         utls::for_range_i<12>(
             [&](auto i)
             {
-                assert(get<i>(v) == concat213by213aixs2[i]);
+                assert(_get<i>(v) == concat213by213aixs2[i]);
             });
     }
 
@@ -118,7 +118,7 @@ void test_concatenate()
         utls::for_range_i<shape_idx::prod_v<dimension_t<decltype(cvc)>>>(
             [&](auto i)
             {
-                assert(get<i>(cvc) == concat213by213by213aixs1[i]);
+                assert(_get<i>(cvc) == concat213by213by213aixs1[i]);
             });
     }
 }

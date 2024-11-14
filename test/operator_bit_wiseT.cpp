@@ -36,7 +36,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x1);
+                assert(_get<i>(x) == x1);
             });
     }
 
@@ -47,7 +47,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x1);
+                assert(_get<i>(x) == x1);
             });
     }
 
@@ -57,7 +57,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x2);
+                assert(_get<i>(x) == x2);
             });
     }
 
@@ -68,7 +68,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x2);
+                assert(_get<i>(x) == x2);
             });
     }
 
@@ -78,7 +78,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x3);
+                assert(_get<i>(x) == x3);
             });
     }
 
@@ -89,7 +89,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x3);
+                assert(_get<i>(x) == x3);
             });
     }
 
@@ -99,7 +99,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x4);
+                assert(_get<i>(x) == x4);
             });
     }
 
@@ -110,7 +110,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x4);
+                assert(_get<i>(x) == x4);
             });
     }
 
@@ -120,7 +120,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(get<i>(x) == x5);
+                assert(_get<i>(x) == x5);
             });
     }
 }

@@ -22,7 +22,7 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_EXP_TENSOR_K_GET_DECLARE
             {
-                return _op(cpie::mpl::get<K>(_oprand));
+                return _op(cpie::mpl::_get<K>(_oprand));
             }
 
             /// @brief Use indices K to select data
@@ -30,7 +30,7 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_EXP_TENSOR_KS_GET_DECLARE
             {
-                return _op(cpie::mpl::get<K...>(_oprand));
+                return _op(cpie::mpl::_get<K...>(_oprand));
             }
 
         private:

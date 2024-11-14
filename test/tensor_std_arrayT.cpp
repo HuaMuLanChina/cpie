@@ -29,15 +29,15 @@ void test_std_arrayT()
     utls::for_range_i<3>(
         [&](auto i)
         {
-            assert(get<i>(arr) == arr[i]);
+            assert(_get<i>(arr) == arr[i]);
         });
 
     utls::for_range_i<3>(
         [&](auto i)
         {
-            assert(get<i>(carr) == carr[i]);
+            assert(_get<i>(carr) == carr[i]);
         });
 
-    set<0>(arr, 5);
-    assert(get<0>(arr) == 5);
+    _set<0>(arr, 5);
+    assert(_get<0>(arr) == 5);
 };

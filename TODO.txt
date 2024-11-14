@@ -3,7 +3,7 @@ remove const_tensor use const tensor; 不能返回 const tensor in return;
 using accumulate with initial and numeric_limits on sum max min
 -----------------------------------------------------------------------
 transpose enhance  swapaxis moveaxis 
-reshape enhance expandim
+reshape enhance expandim -1 shape
 add short cut function like Pie_add Pie_sub Pie_sin ?
 operator | curry
 linalg solve svd inverse ?  waiting for std::linalg

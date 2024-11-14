@@ -37,17 +37,16 @@ void test_exp_transpose()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(t432) == a432T[i]);
+                assert(_get<i>(t432) == a432T[i]);
             });
     }
 
-    std::cout << "}---------test_exp_transpose---------{" << std::endl;
     {
         auto t432 = x_MT(arr);
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(t432) == a432MT[i]);
+                assert(_get<i>(t432) == a432MT[i]);
             });
     }
 
@@ -57,27 +56,25 @@ void test_exp_transpose()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(t342) == a342T[i]);
+                assert(_get<i>(t342) == a342T[i]);
             });
     }
 
     {
-        std::cout << std::endl;
         auto t32 = x_T(arr23);
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(t32) == a32[i]);
+                assert(_get<i>(t32) == a32[i]);
             });
     }
 
     {
-        std::cout << std::endl;
         auto t32 = x_MT(arr23);
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(t32) == a32[i]);
+                assert(_get<i>(t32) == a32[i]);
             });
     }
 
@@ -86,7 +83,7 @@ void test_exp_transpose()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(t6) == arr6[i]);
+                assert(_get<i>(t6) == arr6[i]);
             });
     }
 
@@ -95,7 +92,7 @@ void test_exp_transpose()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(get<i>(t6) == arr6[i]);
+                assert(_get<i>(t6) == arr6[i]);
             });
     }
 }

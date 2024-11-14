@@ -20,10 +20,10 @@ namespace cpie::mpl::arg
                 bool is_initialized = std::get<2>(pre_value);
 
                 if (!is_initialized)
-                    return std::tuple<t_dimension, value_type_t<T>, bool>(Idx, get<Idx>(v), get<msel>(mask));
+                    return std::tuple<t_dimension, value_type_t<T>, bool>(Idx, _get<Idx>(v), _get<msel>(mask));
 
-                if (get<msel>(mask))
-                    return op(get<Idx>(v), std::get<1>(pre_value)) ? std::tuple<t_dimension, value_type_t<T>, bool>(Idx, get<Idx>(v), true) : pre_value;
+                if (_get<msel>(mask))
+                    return op(_get<Idx>(v), std::get<1>(pre_value)) ? std::tuple<t_dimension, value_type_t<T>, bool>(Idx, _get<Idx>(v), true) : pre_value;
                 else
                     return pre_value;
             }
@@ -31,7 +31,7 @@ namespace cpie::mpl::arg
             inline static constexpr auto result(const T &v, CompF op)
             {
                 auto pre_value = argmaxT<T, CompF, Tmask, Idx - 1>::result(v, op);
-                return op(get<Idx>(v), std::get<1>(pre_value)) ? std::tuple<t_dimension, value_type_t<T>>(Idx, get<Idx>(v)) : pre_value;
+                return op(_get<Idx>(v), std::get<1>(pre_value)) ? std::tuple<t_dimension, value_type_t<T>>(Idx, _get<Idx>(v)) : pre_value;
             }
         };
 
@@ -41,12 +41,12 @@ namespace cpie::mpl::arg
             using shape = dimension_t<T>;
             inline static constexpr auto result(const T &v, CompF op, const Tmask &mask)
             {
-                return std::tuple<t_dimension, value_type_t<T>, bool>(0, get<0>(v), get<0>(mask));
+                return std::tuple<t_dimension, value_type_t<T>, bool>(0, _get<0>(v), _get<0>(mask));
             }
 
             inline static constexpr auto result(const T &v, CompF op)
             {
-                return std::tuple<t_dimension, value_type_t<T>>(0, get<0>(v));
+                return std::tuple<t_dimension, value_type_t<T>>(0, _get<0>(v));
             }
         };
 
@@ -104,7 +104,7 @@ namespace cpie::mpl::arg
                 if constexpr (shape::size() == 1)
                 {
                     auto argmax = std::get<0>(argmaxT<T, CompF, Tmask, shape_idx::prod_v<shape> - 1>::result(v, CompF{}, mask));
-                    set<0>(r, argmax);
+                    _set<0>(r, argmax);
                 }
                 else if constexpr (shape::size() == mask_shape::size())
                 {
@@ -120,7 +120,7 @@ namespace cpie::mpl::arg
                             auto s = _x_slice<slices>(v);
                             auto m_slice = _x_slice<mask_slice>(mask);
                             auto argmax = std::get<0>(argmaxT<decltype(s), CompF, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, CompF{}, m_slice));
-                            cpie::mpl::set<sel>(r, argmax);
+                            cpie::mpl::_set<sel>(r, argmax);
                         });
                 }
                 else
@@ -142,7 +142,7 @@ namespace cpie::mpl::arg
                             auto m_slice = _x_slice<mask_slice>(padding_mask);
                             auto argmax = std::get<0>(argmaxT<decltype(s), CompF, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, CompF{}, m_slice));
                             // static_assert(!std::is_const_v<decltype(r)>);
-                            set<sel>(r, argmax);
+                            _set<sel>(r, argmax);
                         });
                 }
             }
@@ -152,7 +152,7 @@ namespace cpie::mpl::arg
                 if constexpr (shape::size() == 1)
                 {
                     auto argmax = std::get<0>(argmaxT<T, CompF, bool, shape_idx::prod_v<shape> - 1>::result(v, CompF{}));
-                    set<0>(r, argmax);
+                    _set<0>(r, argmax);
                 }
                 else
                     utls::for_shape_i<compute_shape>(
@@ -162,7 +162,7 @@ namespace cpie::mpl::arg
                             using slices = views::shape_slc::_lranges<views::shape_slc::_lrange0, views::shape_slc::_lrange1<i>...>;
                             auto s = _x_slice<slices>(v);
                             auto argmax = std::get<0>(argmaxT<decltype(s), CompF, bool, shape_idx::front_t<shape>::value - 1>::result(s, CompF{}));
-                            set<sel>(r, argmax);
+                            _set<sel>(r, argmax);
                         });
             }
         };

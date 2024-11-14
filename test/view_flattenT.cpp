@@ -28,7 +28,7 @@ void test_flatten()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(f2134) == row_major[i]);
+                assert(_get<i>(f2134) == row_major[i]);
             });
     }
 
@@ -38,11 +38,11 @@ void test_flatten()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(f2134) == row_major[i]);
+                assert(_get<i>(f2134) == row_major[i]);
             });
 
-        set<12>(f2134, 3);
-        assert(get<12>(f2134) == 3);
+        _set<12>(f2134, 3);
+        assert(_get<12>(f2134) == 3);
     }
 
     {
@@ -51,7 +51,7 @@ void test_flatten()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(f234) == row_major[i]);
+                assert(_get<i>(f234) == row_major[i]);
             });
     }
 
@@ -61,7 +61,7 @@ void test_flatten()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(f324) == row_major[i]);
+                assert(_get<i>(f324) == row_major[i]);
             });
     }
 }

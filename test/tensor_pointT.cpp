@@ -183,10 +183,10 @@ void test_point5f()
     assert(tp1.get<3>() == 0.5f);
     assert(tp1.get<4>() == 3.0f);
     /*get set*/
-    std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp0.get<4>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>(), cpie::mpl::get<4>(tp1)) << std::endl;
+    std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp0.get<4>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>(), cpie::mpl::_get<4>(tp1)) << std::endl;
     std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", x0, y0, z0, w0, u0, x1, y1, z1, w1, u1) << std::endl;
     // tp0.set<0>(x0);
-    cpie::mpl::set<0>(tp0, x0);
+    cpie::mpl::_set<0>(tp0, x0);
     tp0.set<1>(y0);
     tp0.set<2>(z0);
     tp0.set<3>(w0);
@@ -212,7 +212,7 @@ void test_point5f()
 
     const size_t n = 4;
     tp1.template set<n>(u1);
-    std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp0.get<4>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>(), cpie::mpl::get<4>(tp1)) << std::endl;
+    std::cout << std::format("{},{},{},{},{}---------{},{},{},{},{}", tp0.get<0>(), tp0.get<1>(), tp0.get<2>(), tp0.get<3>(), tp0.get<4>(), tp1.get<0>(), tp1.get<1>(), tp1.get<2>(), tp1.get<3>(), cpie::mpl::_get<4>(tp1)) << std::endl;
 
     /*inplace add*/
     cpie::mpl::alg::inplace_element_wise_op<std::plus>(tp0, tp1);

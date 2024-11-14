@@ -28,7 +28,7 @@ namespace cpie::mpl
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using sel0 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape0>;
                 using sel1 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape1>;
-                return _op(cpie::mpl::get<sel0>(_oprand0), cpie::mpl::get<sel1>(_oprand1));
+                return _op(cpie::mpl::_get<sel0>(_oprand0), cpie::mpl::_get<sel1>(_oprand1));
             }
 
             /// @brief Use indices K to select data
@@ -39,7 +39,7 @@ namespace cpie::mpl
                 using sel = shape_idx::select<K...>;
                 using sel0 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape0>;
                 using sel1 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape1>;
-                return _op(cpie::mpl::get<sel0>(_oprand0), cpie::mpl::get<sel1>(_oprand1));
+                return _op(cpie::mpl::_get<sel0>(_oprand0), cpie::mpl::_get<sel1>(_oprand1));
             }
 
         private:

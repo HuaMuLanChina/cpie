@@ -87,12 +87,12 @@ static void s_b_o_213f_213f()
         // concepts::Dimensional<T213>;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", (type_name<T213>), (type_name<T213>)) << std::endl;
 
-        assert(get<i0>(add0) == add[0]);
-        assert(get<i1>(add0) == add[1]);
-        assert(get<i2>(add0) == add[2]);
-        assert(get<i3>(add0) == add[3]);
-        assert(get<i4>(add0) == add[4]);
-        assert(get<i5>(add0) == add[5]);
+        assert(_get<i0>(add0) == add[0]);
+        assert(_get<i1>(add0) == add[1]);
+        assert(_get<i2>(add0) == add[2]);
+        assert(_get<i3>(add0) == add[3]);
+        assert(_get<i4>(add0) == add[4]);
+        assert(_get<i5>(add0) == add[5]);
     }
 }
 
@@ -106,12 +106,12 @@ static void s_b_o_213f_1f()
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, type_name<T1>) << std::endl;
 
-        assert(get<i0>(bro2) == (da0[0] + i5));
-        assert(get<i1>(bro2) == (da0[1] + i5));
-        assert(get<i2>(bro2) == (da0[2] + i5));
-        assert(get<i3>(bro2) == (da0[3] + i5));
-        assert(get<i4>(bro2) == (da0[4] + i5));
-        assert(get<i5>(bro2) == (da0[5] + i5));
+        assert(_get<i0>(bro2) == (da0[0] + i5));
+        assert(_get<i1>(bro2) == (da0[1] + i5));
+        assert(_get<i2>(bro2) == (da0[2] + i5));
+        assert(_get<i3>(bro2) == (da0[3] + i5));
+        assert(_get<i4>(bro2) == (da0[4] + i5));
+        assert(_get<i5>(bro2) == (da0[5] + i5));
     }
 }
 
@@ -124,12 +124,12 @@ static void s_b_o_213f_scalar()
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", (type_name<T213>), get_type_name(i5)) << std::endl;
 
-        assert(get<i0>(bro2) == (da0[0] + i5));
-        assert(get<i1>(bro2) == (da0[1] + i5));
-        assert(get<i2>(bro2) == (da0[2] + i5));
-        assert(get<i3>(bro2) == (da0[3] + i5));
-        assert(get<i4>(bro2) == (da0[4] + i5));
-        assert(get<i5>(bro2) == (da0[5] + i5));
+        assert(_get<i0>(bro2) == (da0[0] + i5));
+        assert(_get<i1>(bro2) == (da0[1] + i5));
+        assert(_get<i2>(bro2) == (da0[2] + i5));
+        assert(_get<i3>(bro2) == (da0[3] + i5));
+        assert(_get<i4>(bro2) == (da0[4] + i5));
+        assert(_get<i5>(bro2) == (da0[5] + i5));
     }
 }
 
@@ -143,12 +143,12 @@ static void s_b_o_213f_3f_vec3f()
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, get_type_name(v1)) << std::endl;
 
-        assert(get<i0>(bro1) == (da0[0] + i0));
-        assert(get<i1>(bro1) == (da0[1] + i1));
-        assert(get<i2>(bro1) == (da0[2] + i2));
-        assert(get<i3>(bro1) == (da0[3] + i0));
-        assert(get<i4>(bro1) == (da0[4] + i1));
-        assert(get<i5>(bro1) == (da0[5] + i2));
+        assert(_get<i0>(bro1) == (da0[0] + i0));
+        assert(_get<i1>(bro1) == (da0[1] + i1));
+        assert(_get<i2>(bro1) == (da0[2] + i2));
+        assert(_get<i3>(bro1) == (da0[3] + i0));
+        assert(_get<i4>(bro1) == (da0[4] + i1));
+        assert(_get<i5>(bro1) == (da0[5] + i2));
     }
 }
 
@@ -162,12 +162,12 @@ static void s_b_o_213f_3f()
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro0), get_type_name(v0)) << std::endl;
 
-        assert(get<i0>(bro0) == (da0[0] + i0));
-        assert(get<i1>(bro0) == (da0[1] + i1));
-        assert(get<i2>(bro0) == (da0[2] + i2));
-        assert(get<i3>(bro0) == (da0[3] + i0));
-        assert(get<i4>(bro0) == (da0[4] + i1));
-        assert(get<i5>(bro0) == (da0[5] + i2));
+        assert(_get<i0>(bro0) == (da0[0] + i0));
+        assert(_get<i1>(bro0) == (da0[1] + i1));
+        assert(_get<i2>(bro0) == (da0[2] + i2));
+        assert(_get<i3>(bro0) == (da0[3] + i0));
+        assert(_get<i4>(bro0) == (da0[4] + i1));
+        assert(_get<i5>(bro0) == (da0[5] + i2));
     }
 }
 
@@ -180,7 +180,7 @@ static void s_b_o_1f_1f()
         alg::inplace_shape_broadcasting_op<std::plus>(scalar0, scalar1);
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar0), get_type_name(scalar1)) << std::endl;
-        assert((get<i0>(scalar0)) == (i5 + i5));
+        assert((_get<i0>(scalar0)) == (i5 + i5));
     }
 }
 
@@ -193,7 +193,7 @@ static void s_b_o_1f_1d()
         alg::inplace_shape_broadcasting_op<std::plus>(scalar3, scalar4);
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(scalar4)) << std::endl;
-        assert((get<i0>(scalar3)) == (i5 + i5));
+        assert((_get<i0>(scalar3)) == (i5 + i5));
     }
 }
 
@@ -205,7 +205,7 @@ static void s_b_o_1f_scalar()
         alg::inplace_shape_broadcasting_op<std::plus>(scalar3, i5);
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(i5)) << std::endl;
-        assert((get<i0>(scalar3)) == (i5 + i5));
+        assert((_get<i0>(scalar3)) == (i5 + i5));
     }
 }
 
@@ -219,12 +219,12 @@ static void i_e_w_o_213f_213f()
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(add0), get_type_name(add1)) << std::endl;
 
-        assert(get<i0>(add0) == add[0]);
-        assert(get<i1>(add0) == add[1]);
-        assert(get<i2>(add0) == add[2]);
-        assert(get<i3>(add0) == add[3]);
-        assert(get<i4>(add0) == add[4]);
-        assert(get<i5>(add0) == add[5]);
+        assert(_get<i0>(add0) == add[0]);
+        assert(_get<i1>(add0) == add[1]);
+        assert(_get<i2>(add0) == add[2]);
+        assert(_get<i3>(add0) == add[3]);
+        assert(_get<i4>(add0) == add[4]);
+        assert(_get<i5>(add0) == add[5]);
     }
 }
 
@@ -237,7 +237,7 @@ static void i_e_w_o_1f_1f()
         alg::inplace_element_wise_op<std::plus>(scalar0, scalar1);
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(scalar0), get_type_name(scalar1)) << std::endl;
-        assert((get<i0>(scalar0)) == (i5 + i5));
+        assert((_get<i0>(scalar0)) == (i5 + i5));
     }
 }
 
@@ -250,12 +250,12 @@ static void i_s_b_o_213f_scalar()
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro), get_type_name(2)) << std::endl;
 
-        assert(get<i0>(bro) == (da0[0] + 2));
-        assert(get<i1>(bro) == (da0[1] + 2));
-        assert(get<i2>(bro) == (da0[2] + 2));
-        assert(get<i3>(bro) == (da0[3] + 2));
-        assert(get<i4>(bro) == (da0[4] + 2));
-        assert(get<i5>(bro) == (da0[5] + 2));
+        assert(_get<i0>(bro) == (da0[0] + 2));
+        assert(_get<i1>(bro) == (da0[1] + 2));
+        assert(_get<i2>(bro) == (da0[2] + 2));
+        assert(_get<i3>(bro) == (da0[3] + 2));
+        assert(_get<i4>(bro) == (da0[4] + 2));
+        assert(_get<i5>(bro) == (da0[5] + 2));
     }
 }
 
@@ -270,12 +270,12 @@ static void s_b_o_213f_1d()
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", get_type_name(bro), get_type_name(scalar4)) << std::endl;
 
-        assert(get<i0>(bro) == (da0[0] + 2));
-        assert(get<i1>(bro) == (da0[1] + 2));
-        assert(get<i2>(bro) == (da0[2] + 2));
-        assert(get<i3>(bro) == (da0[3] + 2));
-        assert(get<i4>(bro) == (da0[4] + 2));
-        assert(get<i5>(bro) == (da0[5] + 2));
+        assert(_get<i0>(bro) == (da0[0] + 2));
+        assert(_get<i1>(bro) == (da0[1] + 2));
+        assert(_get<i2>(bro) == (da0[2] + 2));
+        assert(_get<i3>(bro) == (da0[3] + 2));
+        assert(_get<i4>(bro) == (da0[4] + 2));
+        assert(_get<i5>(bro) == (da0[5] + 2));
     }
 }
 
@@ -288,7 +288,7 @@ static void i_e_w_o_1f_1d()
         alg::inplace_element_wise_op<std::plus>(scalar3, scalar4);
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_element_wise_op<std::plus>({}, {})", get_type_name(scalar3), get_type_name(scalar4)) << std::endl;
-        assert((get<i0>(scalar3)) == (i5 + i5));
+        assert((_get<i0>(scalar3)) == (i5 + i5));
     }
 }
 
@@ -299,12 +299,12 @@ static void i_e_w_o_neg()
     alg::inplace_element_wise_op<std::negate>(bro);
     std::cout << std::endl;
     std::cout << std::format("alg::inplace_element_wise_op<std::negate>({})", get_type_name(bro)) << std::endl;
-    assert(get<i0>(bro) == (-da0[0]));
-    assert(get<i1>(bro) == (-da0[1]));
-    assert(get<i2>(bro) == (-da0[2]));
-    assert(get<i3>(bro) == (-da0[3]));
-    assert(get<i4>(bro) == (-da0[4]));
-    assert(get<i5>(bro) == (-da0[5]));
+    assert(_get<i0>(bro) == (-da0[0]));
+    assert(_get<i1>(bro) == (-da0[1]));
+    assert(_get<i2>(bro) == (-da0[2]));
+    assert(_get<i3>(bro) == (-da0[3]));
+    assert(_get<i4>(bro) == (-da0[4]));
+    assert(_get<i5>(bro) == (-da0[5]));
 }
 
 static void inplace_element_wise_op()
@@ -367,23 +367,23 @@ void test_array()
         T234 t0{0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
         auto idx = cpie::mpl::shape_idx::map_indices_2_linear_v<dimension_t<T234>, 1, 1, 2>;
         assert(idx == 18);
-        set<1, 1, 2>(t0, 3.0f);
-        assert((get<1, 1, 2>(t0)) == 3.0f);
+        _set<1, 1, 2>(t0, 3.0f);
+        assert((_get<1, 1, 2>(t0)) == 3.0f);
         // using linear add.
-        set<18>(t0, 5.0f);
-        assert((get<18>(t0)) == 5.0f);
-        assert((get<17>(t0)) == 111.0f);
+        _set<18>(t0, 5.0f);
+        assert((_get<18>(t0)) == 5.0f);
+        assert((_get<17>(t0)) == 111.0f);
 
         T213 bro = DA0;
-        // get<i1>(bro);
+        // _get<i1>(bro);
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert((get<i>(bro) == da0[i]));
+                assert((_get<i>(bro) == da0[i]));
             });
 
         {
-            // traits get set....
+            // traits _get _set....
             using namespace cpie::mpl;
             {
                 traits::access<T234, 18>::set(t0, 99.0f);
@@ -402,7 +402,7 @@ void test_array()
         {
             T213 add0 = {da0[0], da0[1], da0[2], da0[3], da0[4], da0[5]};
             T213 add1 = {da1[0], da1[1], da1[2], da1[3], da1[4], da1[5]};
-            assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));
+            assert((traits::access<T213, 4>::get(add0) == cpie::mpl::_get<4>(add0)));
         }
     }
 

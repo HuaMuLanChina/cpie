@@ -120,7 +120,7 @@ void test_sum()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(sum) == sum234_axis1[i]);
+                assert(_get<i>(sum) == sum234_axis1[i]);
             });
     }
 
@@ -132,7 +132,7 @@ void test_sum()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(sum) == sum234_axis1[i]);
+                assert(_get<i>(sum) == sum234_axis1[i]);
             });
     }
 
@@ -146,7 +146,7 @@ void test_sum()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(r) == sum234_axis1[i]);
+                assert(_get<i>(r) == sum234_axis1[i]);
             });
     }
 
@@ -161,7 +161,7 @@ void test_sum()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(r) == sum234_axis1[i]);
+                assert(_get<i>(r) == sum234_axis1[i]);
             });
     }
 
@@ -176,7 +176,7 @@ void test_sum()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(r) == sum234_axis1[i]);
+                assert(_get<i>(r) == sum234_axis1[i]);
             });
         delete p;
     }
@@ -204,7 +204,7 @@ void test_sum()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(sum) == sum234_axis1_mask4[i]);
+                assert(_get<i>(sum) == sum234_axis1_mask4[i]);
             });
     }
 
@@ -216,7 +216,7 @@ void test_sum()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(sum) == sum234_axis1_mask4[i]);
+                assert(_get<i>(sum) == sum234_axis1_mask4[i]);
             });
     }
 
@@ -231,7 +231,7 @@ void test_sum()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(get<i>(r) == sum234_axis1_mask4[i]);
+                assert(_get<i>(r) == sum234_axis1_mask4[i]);
             });
         delete p;
     }

@@ -24,7 +24,7 @@ void test_exp_identity()
         utls::for_range_i<18>(
             [&](auto i)
             {
-                assert(get<i>(x) == i233[i]);
+                assert(_get<i>(x) == i233[i]);
             });
     }
 
@@ -33,7 +33,7 @@ void test_exp_identity()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(x) == i243[i]);
+                assert(_get<i>(x) == i243[i]);
             });
     }
 
@@ -42,7 +42,7 @@ void test_exp_identity()
         utls::for_range_i<18>(
             [&](auto i)
             {
-                assert(get<i>(x) == i233_off1[i]);
+                assert(_get<i>(x) == i233_off1[i]);
             });
     }
 
@@ -51,7 +51,7 @@ void test_exp_identity()
         utls::for_range_i<18>(
             [&](auto i)
             {
-                assert(get<i>(x) == i233_offm1[i]);
+                assert(_get<i>(x) == i233_offm1[i]);
             });
     }
 
@@ -60,7 +60,7 @@ void test_exp_identity()
         utls::for_range_i<18>(
             [&](auto i)
             {
-                assert(get<i>(x) == i233_offm2[i]);
+                assert(_get<i>(x) == i233_offm2[i]);
             });
     }
 
@@ -69,7 +69,7 @@ void test_exp_identity()
         utls::for_range_i<18>(
             [&](auto i)
             {
-                assert(get<i>(x) == 0);
+                assert(_get<i>(x) == 0);
             });
     }
 
@@ -81,7 +81,7 @@ void test_exp_identity()
         utls::for_range_i<18>(
             [&](auto i)
             {
-                assert(get<i>(x) == i233[i]);
+                assert(_get<i>(x) == i233[i]);
             });
     }
 }

@@ -89,11 +89,11 @@ static void test_identity()
     utls::for_range_i<5>(
         [&](auto i)
         {
-            assert((get<i, i, i, 0, 0>(i5) == 4));
-            assert((get<i, i, i, 1, 1>(i5) == 4));
-            assert((get<i, i, i, 2, 2>(i5) == 4));
-            assert((get<i, i, i, 3, 3>(i5) == 4));
-            assert((get<i, i, i, 4, 4>(i5) == 4));
+            assert((_get<i, i, i, 0, 0>(i5) == 4));
+            assert((_get<i, i, i, 1, 1>(i5) == 4));
+            assert((_get<i, i, i, 2, 2>(i5) == 4));
+            assert((_get<i, i, i, 3, 3>(i5) == 4));
+            assert((_get<i, i, i, 4, 4>(i5) == 4));
         });
     std::cout << std::endl;
 }
@@ -125,7 +125,7 @@ static void s_b_o_2223f_213f()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(get<i>(op0) == t2223addt213[i]);
+                assert(_get<i>(op0) == t2223addt213[i]);
             });
     }
 }
@@ -417,25 +417,25 @@ void test_tensor()
         T t0(row_major);
         auto idx = cpie::mpl::shape_idx::map_indices_2_linear_v<T::shape, 1, 1, 2>;
         assert(idx == 18);
-        set<1, 1, 2>(t0, 3.0f);
-        assert((get<1, 1, 2>(t0)) == 3.0f);
-        assert((aget<-1, 1, -2>(t0)) == 3.0f);
+        _set<1, 1, 2>(t0, 3.0f);
+        assert((_get<1, 1, 2>(t0)) == 3.0f);
+        assert((get<-1, 1, -2>(t0)) == 3.0f);
 
-        set<shape_idx::shape<1, 1, 2>>(t0, 5.0f);
-        assert((get<shape_idx::shape<1, 1, 2>>(t0)) == 5.0f);
+        _set<shape_idx::shape<1, 1, 2>>(t0, 5.0f);
+        assert((_get<shape_idx::shape<1, 1, 2>>(t0)) == 5.0f);
 
         // using linear add.
         t0.set<18>(5.0f);
         assert((t0.get<18>()) == 5.0f);
-        assert((aget<-6>(t0)) == 5.0f);
+        assert((get<-6>(t0)) == 5.0f);
         assert((t0.get<17>()) == 111.0f);
-        assert((aget<-7>(t0)) == 111.0f);
+        assert((get<-7>(t0)) == 111.0f);
 
-        set<shape_idx::shape<18>>(t0, 7.0f);
-        assert((get<shape_idx::shape<18>>(t0)) == 7.0f);
-        assert((get<shape_idx::shape<17>>(t0)) == 111.0f);
+        _set<shape_idx::shape<18>>(t0, 7.0f);
+        assert((_get<shape_idx::shape<18>>(t0)) == 7.0f);
+        assert((_get<shape_idx::shape<17>>(t0)) == 111.0f);
 
-        // traits get set....
+        // traits _get _set....
         using namespace cpie::mpl;
         {
             traits::access<T, 18>::set(t0, 99.0f);
@@ -445,7 +445,7 @@ void test_tensor()
             // numeric_scalar_value
             assert((traits::access<float, 0>::get(5)) == 5);
             assert((traits::access<float, 1>::get(5)) == 5);
-            assert((get<0>(5)) == 5);
+            assert((_get<0>(5)) == 5);
 
             // shape<1> scalar
             using T1 = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<1>>;
@@ -461,8 +461,8 @@ void test_tensor()
         static_assert(shape_idx::prod_v<shape> == 6);
         T213 add0(da0);
         T213 add1(da1);
-        assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));
-        assert((traits::access<T213, 4>::get(add0) == cpie::mpl::aget<-2>(add0)));
+        assert((traits::access<T213, 4>::get(add0) == cpie::mpl::_get<4>(add0)));
+        assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<-2>(add0)));
     }
 
     test_name();

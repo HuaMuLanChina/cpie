@@ -13,18 +13,18 @@ namespace cpie::mpl::alg
             inline static constexpr auto result(T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
                 auto pre_value = accumulate_with_initial_inplaceT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask, initial);
-                bool masked = get<msel>(mask);
-                auto cur_value = masked ? op(get<Idx>(v), pre_value) : pre_value;
+                bool masked = _get<msel>(mask);
+                auto cur_value = masked ? op(_get<Idx>(v), pre_value) : pre_value;
                 if (masked)
-                    set<Idx>(v, cur_value);
+                    _set<Idx>(v, cur_value);
                 return cur_value;
             }
 
             inline static constexpr auto result(T &v, BinaryOpF op, const value_type_t<T> &initial)
             {
                 auto pre_value = accumulate_with_initial_inplaceT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, initial);
-                auto cur_value = op(get<Idx>(v), pre_value);
-                set<Idx>(v, cur_value);
+                auto cur_value = op(_get<Idx>(v), pre_value);
+                _set<Idx>(v, cur_value);
                 return cur_value;
             }
         };
@@ -35,15 +35,15 @@ namespace cpie::mpl::alg
 
             inline static constexpr auto result(T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
-                auto cur_value = get<0>(mask) ? op(get<0>(v), initial) : initial;
-                set<0>(v, cur_value);
+                auto cur_value = _get<0>(mask) ? op(_get<0>(v), initial) : initial;
+                _set<0>(v, cur_value);
                 return cur_value;
             }
 
             inline static constexpr auto result(T &v, BinaryOpF op, const value_type_t<T> &initial)
             {
-                auto cur_value = op(get<0>(v), initial);
-                set<0>(v, cur_value);
+                auto cur_value = op(_get<0>(v), initial);
+                _set<0>(v, cur_value);
                 return cur_value;
             }
         };
