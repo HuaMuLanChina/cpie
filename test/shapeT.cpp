@@ -108,6 +108,8 @@ void test_shape()
                 static_assert(prod_v<shape<6>> == 6);
                 static_assert(prod_v<ashape<1, 2, 3, -1>> == -6);
                 static_assert(std::is_same_v<auto_reshape_t<shape<12>, ashape<1, 2, 3, -1>>, shape<1, 2, 3, 2>>);
+                static_assert(std::is_same_v<auto_reshape_t<shape<3, 4>, ashape<1, 2, 3, -1>>, shape<1, 2, 3, 2>>);
+                static_assert(std::is_same_v<auto_reshape_t<shape<3, 4>, ashape<1, 2, -1, 3>>, shape<1, 2, 2, 3>>);
 
                 // static_assert(prod_v<shape<>> == 0);
                 static_assert(is_shape_1_v<shape<1>>);

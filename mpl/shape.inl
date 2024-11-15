@@ -59,8 +59,9 @@ namespace cpie
                 template <typename _Tshape, typename _Tashape>
                 struct auto_reshapeT
                 {
-                    using _new_ashape = set_nth_t<_Tashape, find_v<_Tashape, -1>, prodT<_Tshape>::type::value / (-prodT<_Tashape>::type::value)>;
-                    using type = idx_seq::to_type_t<_new_ashape, t_dimension>;
+                    constexpr static t_axis _pos = find_v<_Tashape, -1>;
+                    using _new_ashape = set_nth_t<_Tashape, _pos, prodT<_Tshape>::type::value / (-prodT<_Tashape>::type::value)>;
+                    using type = std::conditional_t<_pos == -1, idx_seq::to_type_t<_Tashape, t_dimension>, idx_seq::to_type_t<_new_ashape, t_dimension>>;
                 };
 
                 template <concepts::PieShape _Tshape>

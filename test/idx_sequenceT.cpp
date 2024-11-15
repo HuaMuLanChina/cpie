@@ -1,4 +1,4 @@
-// #include <functiona
+#include "mpl/common_defines.hxx"
 #include "mpl/common_types.hpp"
 #include "mpl/idx_sequence.hpp"
 #include "idx_sequenceT.hpp"
@@ -89,6 +89,7 @@ void test_Idx()
             static_assert(equal_v<remove_nth_t<T, -2>, idx_sequence<t_dimension, i0, i1, i3>>);
             static_assert(equal_v<remove_nth_t<T, 3>, idx_sequence<t_dimension, i0, i1, i2>>);
             static_assert((sum_v<idx_sequence<t_dimension, i0, i1, i2, i3>> == (i0 + i1 + i2 + i3)));
+            static_assert((count_value_v<idx_sequence<int, -1, i2, i3>, -1> == 1));
             static_assert((count_value_v<idx_sequence<t_dimension, i1, i2, i3>, i0> == 0));
             static_assert((count_value_v<idx_sequence<t_dimension, i0, i1, i2, i3>, i0> == 1));
             static_assert((count_value_v<idx_sequence<t_dimension, i0, i0, i2, i3>, i0> == 2));

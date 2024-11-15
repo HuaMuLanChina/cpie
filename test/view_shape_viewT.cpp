@@ -1,6 +1,7 @@
 #include "view_shape_viewT.hpp"
 #include <cassert>
 #include "mpl/tensor.hpp"
+#include "mpl/op_logic.hpp"
 
 using namespace cpie::mpl;
 
@@ -23,6 +24,8 @@ void test_view_shape()
     auto t243 = v_reshape<shape243>(t);
     auto tt243 = v_reshape<2, 4, 3>(t);
     auto ct243 = x_reshape<shape243>(t);
+    auto _ct243 = x_reshape<shape_idx::ashape<2, -1, 3>>(t);
+    assert(logic::allclose(ct243, _ct243));
     auto ctt243 = x_reshape<2, 4, 3>(t);
     assert(_get<6>(t) == _get<6>(t243));
     assert(_get<6>(t) == _get<6>(ct243));
@@ -95,7 +98,7 @@ void test_view_shape()
             {
                 assert(_get<i>(t243) == _get<i>(reshape_view_slice));
             });
-        
+
         static_assert(std::is_same_v<shape_idx::shape<1, 4, 3>, dimension_t<decltype(reshape_view_slice)>>);
         static_assert(is_contiguous_v<decltype(reshape_view_slice)>);
         static_assert(is_view_v<decltype(reshape_view_slice)>);
@@ -124,9 +127,9 @@ void test_view_shape()
         float arr[2][3][4] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
         auto r423 = v_reshape<shape_idx::shape<4, 2, 3>>(arr);
         static_assert(std::is_same_v<shape_idx::shape<4, 2, 3>, decltype(r423)::shape>);
-        assert((_get<0,1,2>(r423)==11));
-        _set<0,1,2>(r423,6.0f);
-        assert((_get<0,1,2>(r423)==6));
+        assert((_get<0, 1, 2>(r423) == 11));
+        _set<0, 1, 2>(r423, 6.0f);
+        assert((_get<0, 1, 2>(r423) == 6));
         // repr(r423);
         using s0 = _lrange1<0>;
         using slices = _lranges<s0, _lrange0, _lrange0>;
@@ -136,6 +139,8 @@ void test_view_shape()
         static_assert(is_view_v<decltype(sl)>);
         static_assert(!is_const_v<decltype(sl)>);
         auto r32 = v_reshape<shape_idx::shape<3, 2>>(sl);
+        auto _r32 = v_reshape<shape_idx::ashape<3, -1>>(sl);
+        assert(logic::allclose(r32, _r32));
         // repr(r32);
         static_assert(is_contiguous_v<decltype(r32)>);
         static_assert(is_view_v<decltype(r32)>);

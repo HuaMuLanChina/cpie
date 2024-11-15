@@ -11,11 +11,11 @@ namespace cpie::mpl
     namespace concepts
     {
         template <typename T>
-        concept PieShape = idx_seq::is_valid_shape_v<T> && idx_seq::is_idx_sequence_v<T>;
+        concept PieShape = idx_seq::is_dimension_seq_v<T> && idx_seq::is_valid_shape_v<T>;
 
         /// @brief shape boundary check
         template <typename _Tselect, typename _Tshape>
-        concept PieSelect = idx_seq::is_valid_select_v<_Tselect, _Tshape>;
+        concept PieSelect = idx_seq::is_dimension_seq_v<_Tselect> && idx_seq::is_dimension_seq_v<_Tshape> && idx_seq::is_valid_select_v<_Tselect, _Tshape>;
 
         template <typename T>
         concept PieAshape = idx_seq::is_aselect_seq_v<T> && idx_seq::count_value_v<T, -1> == 1 && idx_seq::count_value_v<T, 0> == 0;

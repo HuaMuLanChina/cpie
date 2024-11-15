@@ -78,11 +78,27 @@ namespace cpie
             return views::shape_view<_TensorLike, _Tshape>(v);
         }
 
+        template <concepts::PieAshape _Tashape, concepts::PieTensorLike _TensorLike>
+        _NODISCARD constexpr auto v_reshape(_TensorLike &v)
+        {
+            using refshape = dimension_t<_TensorLike>;
+            return v_reshape<shape_idx::auto_reshape_t<refshape, _Tashape>>(v);
+        };
+
         template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-        constexpr auto v_reshape(_TensorLike &v)
+        constexpr auto _v_reshape(_TensorLike &v)
         {
             return v_reshape<shape_idx::shape<Indices...>>(v);
         }
+
+        template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
+        _NODISCARD constexpr auto v_reshape(_TensorLike &v)
+        {
+            using ashape = shape_idx::ashape<Indices...>;
+            using refshape = dimension_t<_TensorLike>;
+            using shape = shape_idx::auto_reshape_t<refshape, ashape>;
+            return v_reshape<shape>(v);
+        };
 
         template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         constexpr auto x_reshape(const _TensorLike &v)
@@ -90,10 +106,26 @@ namespace cpie
             return views::const_shape_view<_TensorLike, _Tshape>(v);
         }
 
-        template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+        template <concepts::PieAshape _Tashape, concepts::PieTensorLike _TensorLike>
         constexpr auto x_reshape(const _TensorLike &v)
         {
+            using refshape = dimension_t<_TensorLike>;
+            return x_reshape<shape_idx::auto_reshape_t<refshape, _Tashape>>(v);
+        }
+
+        template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+        constexpr auto _x_reshape(const _TensorLike &v)
+        {
             return x_reshape<shape_idx::shape<Indices...>>(v);
+        }
+
+        template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
+        constexpr auto x_reshape(const _TensorLike &v)
+        {
+            using ashape = shape_idx::ashape<Indices...>;
+            using refshape = dimension_t<_TensorLike>;
+            using shape = shape_idx::auto_reshape_t<refshape, ashape>;
+            return x_reshape<shape>(v);
         }
 
         namespace traits

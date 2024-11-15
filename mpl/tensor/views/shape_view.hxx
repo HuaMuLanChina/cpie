@@ -39,13 +39,25 @@ namespace cpie
         template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         _NODISCARD constexpr auto v_reshape(_TensorLike &v);
 
+        template <concepts::PieAshape _Tshape, concepts::PieTensorLike _TensorLike>
+        _NODISCARD constexpr auto v_reshape(_TensorLike &v);
+
         template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+        _NODISCARD constexpr auto _v_reshape(_TensorLike &v);
+
+        template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
         _NODISCARD constexpr auto v_reshape(_TensorLike &v);
 
         template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
         _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
 
+        template <concepts::PieAshape _Tshape, concepts::PieTensorLike _TensorLike>
+        _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
+
         template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+        _NODISCARD constexpr auto _x_reshape(const _TensorLike &v);
+
+        template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
         _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
 
         namespace traits
