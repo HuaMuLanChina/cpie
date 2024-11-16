@@ -111,6 +111,9 @@ namespace cpie::mpl
         template <typename List>
         using front_t = typename details::FrontT<List>::type;
 
+        template <typename List>
+        constexpr auto front_v = front_t<List>::value;
+
         template <typename List, size_t N>
             requires(List::size() >= N)
         using nfront_t = typename details::NFrontT<List, N>::type;
@@ -163,6 +166,9 @@ namespace cpie::mpl
 
         template <typename List>
         using back_t = typename details::BackT<List>::type;
+
+        template <typename List>
+        constexpr auto back_v = back_t<List>::value;
 
         template <typename List, size_t N>
             requires(List::size() >= N)

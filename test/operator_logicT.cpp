@@ -35,7 +35,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == _inot[i]);
+                assert(static_cast<int>(_get<i>(x)) == _inot[i]);
                 assert(_get<i>(x) == _not[i]);
             });
     }

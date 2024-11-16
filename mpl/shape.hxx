@@ -33,6 +33,7 @@ namespace cpie::mpl
         using idx_seq::all2_v;
         using idx_seq::axis_v;
         using idx_seq::back_t;
+        using idx_seq::back_v;
         using idx_seq::concatenate_t;
         using idx_seq::count_value_t;
         using idx_seq::count_value_v;
@@ -42,7 +43,8 @@ namespace cpie::mpl
         using idx_seq::find_t;
         using idx_seq::find_v;
         using idx_seq::front_t;
-        using idx_seq::idx_sequence;
+        using idx_seq::front_v;
+        // using idx_seq::idx_sequence;
         using idx_seq::insert_nth;
         using idx_seq::insert_nth_t;
         using idx_seq::is_all_zeros_v;
@@ -87,6 +89,12 @@ namespace cpie::mpl
 
             template <typename _Tshape, typename _Tashape>
             struct auto_reshapeT;
+
+            template <typename _Taselect, size_t SZ>
+            struct ashape_axis2shape_axisT;
+
+            template <typename _Tshape, typename _Tselect, size_t Axis = 0>
+            struct expand_dimT;
 
             template <concepts::PieShape _Tshape>
             struct to_max_selection_idxT;
@@ -184,6 +192,18 @@ namespace cpie::mpl
 
         template <typename _Tshape, typename _Tashape>
         using auto_reshape = details::auto_reshapeT<_Tshape, _Tashape>;
+
+        template <typename _Taselect, size_t SZ>
+        using ashape_axis2shape_axis = details::ashape_axis2shape_axisT<_Taselect, SZ>;
+
+        template <typename _Tshape, typename _Tselect>
+        using expand_dim = details::expand_dimT<_Tshape, _Tselect>;
+
+        template <typename _Tshape, typename _Tselect>
+        using expand_dim_t = typename expand_dim<_Tshape, _Tselect>::type;
+
+        template <typename _Taselect, size_t SZ>
+        using ashape_axis2shape_axis_t = typename ashape_axis2shape_axis<_Taselect, SZ>::type;
 
         template <typename _Tshape, typename _Tashape>
         using auto_reshape_t = typename auto_reshape<_Tshape, _Tashape>::type;

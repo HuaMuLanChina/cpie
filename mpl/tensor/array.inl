@@ -53,7 +53,7 @@ namespace cpie::mpl
             template <typename T>
             struct shape_from_arrayT
             {
-                using type = idx_sequence<t_dimension>;
+                using type = idx_seq::idx_sequence<t_dimension>;
             };
 
             template <typename _Arr, size_t N>
