@@ -6,69 +6,94 @@
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
 
-namespace cpie
+namespace cpie::mpl
 {
-    namespace mpl
+    namespace views
     {
-        namespace views
-        {
-            /*!
-            \brief shape_view
-            \details shape_view have same linear address with source tensor like data T
-            \ingroup tensor
-            \tparam _TensorLike source tensor like data to view
-            \tparam _Tshape new shape
-            */
-            template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
-                requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
-            class shape_view;
+        /*!
+        \brief shape_view
+        \details shape_view have same linear address with source tensor like data T
+        \ingroup tensor
+        \tparam _TensorLike source tensor like data to view
+        \tparam _Tshape new shape
+        */
+        template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
+            requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
+        class shape_view;
 
-            /*!
-            \brief const_shape_view only for read
-            \details shape_view have same linear address with source tensor like data T
-            \ingroup tensor
-            \tparam _TensorLike source tensor like data to view
-            \tparam _Tshape new shape
-            */
-            template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
-                requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
-            class const_shape_view;
+        /*!
+        \brief const_shape_view only for read
+        \details shape_view have same linear address with source tensor like data T
+        \ingroup tensor
+        \tparam _TensorLike source tensor like data to view
+        \tparam _Tshape new shape
+        */
+        template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
+            requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
+        class const_shape_view;
 
-        } // namespace views
+    } // namespace views
 
-        template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto v_reshape(_TensorLike &v);
+    namespace traits
+    {
+        using views::const_shape_view;
+        using views::shape_view;
 
-        template <concepts::PieAshape _Tshape, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto v_reshape(_TensorLike &v);
+        CPIE_VIEW_TRAITS_DECLARE_KS_T2(shape_view, _TensorLike, _Tshape)
 
-        template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto _v_reshape(_TensorLike &v);
+    } // namespace traits
 
-        template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto v_reshape(_TensorLike &v);
+    //---------------------------------reshape---------------------------------
 
-        template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
+    template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_reshape(_TensorLike &v);
 
-        template <concepts::PieAshape _Tshape, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
+    template <concepts::PieAshape _Tshape, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_reshape(_TensorLike &v);
 
-        template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto _x_reshape(const _TensorLike &v);
+    template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto _v_reshape(_TensorLike &v);
 
-        template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-        _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
+    template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_reshape(_TensorLike &v);
 
-        namespace traits
-        {
-            using views::const_shape_view;
-            using views::shape_view;
+    template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
 
-            CPIE_VIEW_TRAITS_DECLARE_KS_T2(shape_view, _TensorLike, _Tshape)
+    template <concepts::PieAshape _Tshape, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
 
-        } // namespace traits
-    }
+    template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto _x_reshape(const _TensorLike &v);
+
+    template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
+
+    //---------------------------------expand_dims---------------------------------
+
+    template <concepts::PieAxisSelect _Tselect, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v);
+
+    template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v);
+
+    template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto _v_expand_dims(_TensorLike &v);
+
+    template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v);
+
+    template <concepts::PieAxisSelect _Tselect, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v);
+
+    template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v);
+
+    template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto _x_expand_dims(_TensorLike &v);
+
+    template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v);
 }
 
 #endif // CPIE_MPL_TENSOR_VIEWS_SHAPE_VIEW_HXX

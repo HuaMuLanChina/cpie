@@ -14,7 +14,7 @@ namespace shape_viewT_test_data
 
 } // namespace tensorT_test_data
 
-void test_view_shape()
+static void test_reshape()
 {
     using namespace shape_viewT_test_data;
     using namespace cpie::mpl::views::shape_slc;
@@ -149,4 +149,36 @@ void test_view_shape()
         auto s2 = _v_slice<_lranges<_lrange1<1>, _lrange0>>(r32);
         // repr(s2);
     }
+}
+
+static void test_expand_dims()
+{
+    using namespace shape_viewT_test_data;
+
+    {
+        auto x = x_expand_dims<1, 2>(row_major);
+        using test_shape = dimension_t<decltype(row_major)>;
+        using expand_shape = dimension_t<decltype(x)>;
+        using expected_expand_shape = shape_idx::shape<24, 1, 1>;
+        static_assert(std::is_same_v<expand_shape, expected_expand_shape>);
+        utls::for_range_i<24>(
+            [&](auto i)
+            {
+                assert(_get<i>(x) == row_major[i]);
+            });
+    }
+
+    {
+        auto t = views::to_tensor(row_major);
+        auto x = v_expand_dims<1, 2>(t);
+        _set<5>(x, 9);
+        assert((_get<5, 0, 0>(x)) == _get<5>(t));
+        assert(_get<5>(x) == _get<5>(t));
+    }
+}
+
+void test_view_shape()
+{
+    test_reshape();
+    test_expand_dims();
 }

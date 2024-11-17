@@ -28,6 +28,9 @@ namespace cpie::mpl
             template <typename List>
             struct PopFrontT;
 
+            template <typename List, template <typename List::value_type> class UntilPred>
+            struct PopFrontUntilT;
+
             template <typename List, typename List::value_type Back>
             struct PushBackT;
 
@@ -42,6 +45,9 @@ namespace cpie::mpl
 
             template <typename List>
             struct PopBackT;
+
+            template <typename List, template <typename List::value_type> class UntilPred>
+            struct PopBackUntilT;
 
             template <typename List>
             struct IsEmptyT;
@@ -75,6 +81,12 @@ namespace cpie::mpl
 
             template <typename List, size_t A, typename List::value_type Val>
             struct InsertNthT;
+
+            template <typename List, typename List::value_type Val>
+            struct InsertSortedT;
+
+            template <typename List>
+            struct InsertSortT;
 
             template <typename List, size_t N>
             struct RemoveNthT;
@@ -124,6 +136,12 @@ namespace cpie::mpl
         template <typename List>
         using pop_front_t = typename details::PopFrontT<List>::type;
 
+        template <typename List, template <typename List::value_type> class UntilPred>
+        using pop_front_until = details::PopFrontUntilT<List, UntilPred>;
+
+        template <typename List, template <typename List::value_type> class UntilPred>
+        using pop_front_until_t = typename pop_front_until<List, UntilPred>::type;
+
         template <typename List, size_t N>
         using pop_nfront_t = typename details::NPopFrontT<List, N>::type;
 
@@ -161,6 +179,18 @@ namespace cpie::mpl
         template <typename List, t_axis A, typename List::value_type Val>
         using insert_nth_t = typename insert_nth<List, A, Val>::type;
 
+        template <typename List, typename List::value_type Val>
+        using insert_sorted = details::InsertSortedT<List, Val>;
+
+        template <typename List, typename List::value_type Val>
+        using insert_sorted_t = typename insert_sorted<List, Val>::type;
+
+        template <typename List>
+        using insert_sort = details::InsertSortT<List>;
+
+        template <typename List>
+        using insert_sort_t = typename insert_sort<List>::type;
+
         template <typename List>
         using reverse_t = typename details::ReverseT<List>::type;
 
@@ -176,6 +206,12 @@ namespace cpie::mpl
 
         template <typename List>
         using pop_back_t = typename details::PopBackT<List>::type;
+
+        template <typename List, template <typename List::value_type> class UntilPred>
+        using pop_back_until = details::PopBackUntilT<List, UntilPred>;
+
+        template <typename List, template <typename List::value_type> class UntilPred>
+        using pop_back_until_t = typename pop_back_until<List, UntilPred>::type;
 
         template <typename List, size_t N>
             requires(List::size() >= N)

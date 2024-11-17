@@ -45,6 +45,21 @@ namespace cpie::mpl::idx_seq
             using type = idx_sequence<T, Tails...>;
         };
 
+        template <typename List, template <typename List::value_type> class UntilPred>
+        struct PopFrontUntilT
+        {
+            using type = std::conditional_t<
+                UntilPred<FrontT<List>::type::value>::type::value,
+                common::identity_type<List>,
+                PopFrontUntilT<typename PopFrontT<List>::type, UntilPred>>::type;
+        };
+
+        template <typename T, template <T> class UntilPred>
+        struct PopFrontUntilT<idx_sequence<T>, UntilPred>
+        {
+            using type = idx_sequence<T>;
+        };
+
         template <typename List, typename List::value_type Back>
         struct PushBackT;
 
@@ -105,6 +120,21 @@ namespace cpie::mpl::idx_seq
         struct PopBackT
         {
             using type = typename ReverseT<typename PopFrontT<typename ReverseT<List>::type>::type>::type;
+        };
+
+        template <typename List, template <List::value_type> class UntilPred>
+        struct PopBackUntilT
+        {
+            using type = std::conditional_t<
+                UntilPred<BackT<List>::type::value>::type::value,
+                common::identity_type<List>,
+                PopBackUntilT<typename PopBackT<List>::type, UntilPred>>::type;
+        };
+
+        template <typename T, template <T> class UntilPred>
+        struct PopBackUntilT<idx_sequence<T>, UntilPred>
+        {
+            using type = idx_sequence<T>;
         };
 
         template <typename List>
@@ -238,6 +268,25 @@ namespace cpie::mpl::idx_seq
             using _fronts = typename PushBackT<typename NFrontT<List, N>::type, Val>::type;
             using _backs = typename NBackT<List, List::size() - N>::type;
             using type = typename concatenateT<_fronts, _backs>::type;
+        };
+
+        template <typename List, typename List::value_type Val>
+        struct InsertSortedT
+        {
+            using _front = PopBackUntilT<List, common::x_compare_to<typename List::value_type, Val>::template less_equal>::type;
+            using _back = PopFrontUntilT<List, common::x_compare_to<typename List::value_type, Val>::template greater>::type;
+            using type = typename concatenateT<push_back_t<_front, Val>, _back>::type;
+        };
+
+        template <typename List>
+        struct InsertSortT : InsertSortedT<typename InsertSortT<typename PopFrontT<List>::type>::type, FrontT<List>::type::value>
+        {
+        };
+
+        template <typename T, T Val>
+        struct InsertSortT<idx_sequence<T, Val>>
+        {
+            using type = idx_sequence<T, Val>;
         };
 
         template <typename List, size_t N>

@@ -17,12 +17,20 @@ namespace cpie::mpl
         template <typename _Tselect, typename _Tshape>
         concept PieSelect = idx_seq::is_dimension_seq_v<_Tselect> && idx_seq::is_dimension_seq_v<_Tshape> && idx_seq::is_valid_select_v<_Tselect, _Tshape>;
 
+        /// @brief unsigned indices to select operation axis;
+        template <typename _Tselect>
+        concept PieAxisSelect = idx_seq::is_dimension_seq_v<_Tselect>;
+
         template <typename T>
         concept PieAshape = idx_seq::is_aselect_seq_v<T> && idx_seq::count_value_v<T, -1> == 1 && idx_seq::count_value_v<T, 0> == 0;
 
         /// @brief no shape boundary check
         template <typename T>
         concept PieAselect = PieAselectSeq<T>;
+
+        /// @brief signed indices to select operation axis;
+        template <typename T>
+        concept PieAxisAselect = PieAselectSeq<T>;
 
     } // namespace concepts
 
@@ -47,6 +55,10 @@ namespace cpie::mpl
         // using idx_seq::idx_sequence;
         using idx_seq::insert_nth;
         using idx_seq::insert_nth_t;
+        using idx_seq::insert_sort;
+        using idx_seq::insert_sort_t;
+        using idx_seq::insert_sorted;
+        using idx_seq::insert_sorted_t;
         using idx_seq::is_all_zeros_v;
         using idx_seq::is_empty_t;
         using idx_seq::is_empty_v;
@@ -61,7 +73,11 @@ namespace cpie::mpl
         using idx_seq::nfront_t;
         using idx_seq::nth_t;
         using idx_seq::pop_back_t;
+        using idx_seq::pop_back_until;
+        using idx_seq::pop_back_until_t;
         using idx_seq::pop_front_t;
+        using idx_seq::pop_front_until;
+        using idx_seq::pop_front_until_t;
         using idx_seq::pop_nback_t;
         using idx_seq::pop_nfront_t;
         using idx_seq::push_back_t;
@@ -94,7 +110,7 @@ namespace cpie::mpl
             struct ashape_axis2shape_axisT;
 
             template <typename _Tshape, typename _Tselect, size_t Axis = 0>
-            struct expand_dimT;
+            struct expand_dimsT;
 
             template <concepts::PieShape _Tshape>
             struct to_max_selection_idxT;
@@ -196,14 +212,20 @@ namespace cpie::mpl
         template <typename _Taselect, size_t SZ>
         using ashape_axis2shape_axis = details::ashape_axis2shape_axisT<_Taselect, SZ>;
 
-        template <typename _Tshape, typename _Tselect>
-        using expand_dim = details::expand_dimT<_Tshape, _Tselect>;
-
-        template <typename _Tshape, typename _Tselect>
-        using expand_dim_t = typename expand_dim<_Tshape, _Tselect>::type;
-
         template <typename _Taselect, size_t SZ>
         using ashape_axis2shape_axis_t = typename ashape_axis2shape_axis<_Taselect, SZ>::type;
+
+        /// @brief expand dimension with 1
+        /// @tparam _Tshape
+        /// @tparam _Tselect must be sorted first using insert_sort_t;
+        template <typename _Tshape, typename _Tselect>
+        using expand_dims = details::expand_dimsT<_Tshape, _Tselect>;
+
+        /// @brief expand dimension with 1
+        /// @tparam _Tshape
+        /// @tparam _Tselect must be sorted first using insert_sort_t;
+        template <typename _Tshape, typename _Tselect>
+        using expand_dims_t = typename expand_dims<_Tshape, _Tselect>::type;
 
         template <typename _Tshape, typename _Tashape>
         using auto_reshape_t = typename auto_reshape<_Tshape, _Tashape>::type;

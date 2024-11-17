@@ -110,8 +110,9 @@ void test_shape()
                 static_assert(std::is_same_v<auto_reshape_t<shape<12>, ashape<1, 2, 3, -1>>, shape<1, 2, 3, 2>>);
                 static_assert(std::is_same_v<auto_reshape_t<shape<3, 4>, ashape<1, 2, 3, -1>>, shape<1, 2, 3, 2>>);
                 static_assert(std::is_same_v<auto_reshape_t<shape<3, 4>, ashape<1, 2, -1, 3>>, shape<1, 2, 2, 3>>);
-                static_assert(std::is_same_v<ashape_axis2shape_axis_t<aselect<0, 3, -2, 4>, 6>, select<0, 3, 4, 4>>);
-                static_assert(std::is_same_v<expand_dim_t<shape<2, 3, 4>, select<1, 4>>, shape<2, 1, 3, 4, 1>>);
+                static_assert(std::is_same_v<ashape_axis2shape_axis_t<aselect<0, 3, -2, 4>, 6>, shape_idx::select<0, 3, 4, 4>>);
+                static_assert(std::is_same_v<expand_dims_t<shape<2, 3, 4>, shape_idx::select<1, 4>>, shape<2, 1, 3, 4, 1>>);
+                static_assert(std::is_same_v<expand_dims_t<shape<2, 3, 4>, insert_sort_t<shape_idx::select<4, 1>>>, shape<2, 1, 3, 4, 1>>);
 
                 // static_assert(prod_v<shape<>> == 0);
                 static_assert(is_shape_1_v<shape<1>>);

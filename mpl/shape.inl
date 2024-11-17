@@ -72,43 +72,25 @@ namespace cpie::mpl
             };
 
             template <typename _Tshape, typename _Tselect, size_t Axis>
-            struct expand_dimT
+            struct expand_dimsT
             {
                 using type = std::conditional_t<
                     front_v<_Tselect> == Axis,
-                    push_front_t<typename expand_dimT<_Tshape, pop_front_t<_Tselect>, Axis + 1>::type, 1>,
-                    push_front_t<typename expand_dimT<pop_front_t<_Tshape>, _Tselect, Axis + 1>::type, front_v<_Tshape>>>;
+                    push_front_t<typename expand_dimsT<_Tshape, pop_front_t<_Tselect>, Axis + 1>::type, 1>,
+                    push_front_t<typename expand_dimsT<pop_front_t<_Tshape>, _Tselect, Axis + 1>::type, front_v<_Tshape>>>;
             };
 
-            // template <t_dimension Head, t_dimension... Tails, t_dimension sHead, t_dimension... sTails, size_t Axis>
-            // struct expand_dimT<idx_seq::idx_sequence<t_dimension, Head, Tails...>, idx_seq::idx_sequence<t_dimension, sHead, sTails...>, Axis>
-            // {
-            //     using type = std::conditional_t<
-            //         sHead == Axis,
-            //         push_front_t<typename expand_dimT<idx_seq::idx_sequence<t_dimension, Head, Tails...>, idx_seq::idx_sequence<t_dimension, sTails...>, Axis + 1>::type, 1>,
-            //         push_front_t<typename expand_dimT<idx_seq::idx_sequence<t_dimension, Tails...>, idx_seq::idx_sequence<t_dimension, sHead, sTails...>, Axis + 1>::type, Head>>;
-            // };
-
             template <t_dimension... Indices, size_t Axis>
-            struct expand_dimT<idx_seq::idx_sequence<t_dimension, Indices...>, idx_seq::idx_sequence<t_dimension>, Axis>
+            struct expand_dimsT<idx_seq::idx_sequence<t_dimension, Indices...>, idx_seq::idx_sequence<t_dimension>, Axis>
             {
                 using type = idx_seq::idx_sequence<t_dimension, Indices...>;
             };
 
             template <t_dimension... sIndices, size_t Axis>
-            struct expand_dimT<idx_seq::idx_sequence<t_dimension>, idx_seq::idx_sequence<t_dimension, sIndices...>, Axis>
+            struct expand_dimsT<idx_seq::idx_sequence<t_dimension>, idx_seq::idx_sequence<t_dimension, sIndices...>, Axis>
             {
                 using type = repeat_t<1, sizeof...(sIndices)>;
             };
-
-            // template <t_dimension Head, t_dimension sHead, size_t Axis>
-            // struct expand_dimT<idx_seq::idx_sequence<t_dimension, Head>, idx_seq::idx_sequence<t_dimension, sHead>, Axis>
-            // {
-            //     using type = std::conditional_t<
-            //         sHead == Axis,
-            //         idx_seq::idx_sequence<t_dimension, 1, Head>,
-            //         idx_seq::idx_sequence<t_dimension, Head, 1>>;
-            // };
 
             template <concepts::PieShape _Tshape>
             struct to_max_selection_idxT
