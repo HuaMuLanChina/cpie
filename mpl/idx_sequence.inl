@@ -262,6 +262,22 @@ namespace cpie::mpl::idx_seq
             using type = typename concatenateT<_fronts, _backs>::type;
         };
 
+        template <typename List, typename NList, typename NVal>
+        struct SetNValT;
+
+        template <typename List, size_t NHead, size_t... NTails, typename List::value_type VHead, typename List::value_type... VTails>
+        struct SetNValT<List, idx_sequence<size_t, NHead, NTails...>, idx_sequence<typename List::value_type, VHead, VTails...>>
+        {
+            using _changed = SetNthT<List, NHead, VHead>::type;
+            using type = SetNValT<_changed, idx_sequence<size_t, NTails...>, idx_sequence<typename List::value_type, VTails...>>::type;
+        };
+
+        template <typename List>
+        struct SetNValT<List, idx_sequence<size_t>, idx_sequence<typename List::value_type>>
+        {
+            using type = List;
+        };
+
         template <typename List, size_t N, typename List::value_type Val>
         struct InsertNthT
         {
@@ -295,6 +311,16 @@ namespace cpie::mpl::idx_seq
             using _fronts = typename NFrontT<List, N>::type;
             using _backs = typename NBackT<List, List::size() - N - 1>::type;
             using type = typename concatenateT<_fronts, _backs>::type;
+        };
+
+        template <typename List, typename _From, typename _To>
+        struct RepositionT;
+
+        template <typename List, size_t... _fIndices, typename _To>
+        struct RepositionT<List, idx_sequence<size_t, _fIndices...>, _To>
+        {
+            using _vals = idx_sequence<typename List::value_type, NthT<List, _fIndices>::type::value...>;
+            using type = set_nval_t<List, _To, _vals>;
         };
 
         template <typename List>

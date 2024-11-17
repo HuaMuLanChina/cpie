@@ -84,6 +84,8 @@ namespace cpie::mpl
         using idx_seq::push_front_t;
         using idx_seq::remove_nth_t;
         using idx_seq::reverse_t;
+        using idx_seq::reposition;
+        using idx_seq::reposition_t;
         using idx_seq::set_nth_t;
         using idx_seq::sum_t;
         using idx_seq::sum_v;
