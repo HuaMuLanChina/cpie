@@ -5,4 +5,5 @@ using accumulate with initial and numeric_limits on sum max min
 transpose enhance  swapaxis moveaxis 
 add short cut function like x_sin ?
 operator | curry
+reverse slice?
 linalg solve svd inverse ?  waiting for std::linalg
