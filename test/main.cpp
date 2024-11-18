@@ -35,6 +35,8 @@
 #include "operator_bit_wiseT.hpp"
 #include "operator_logicT.hpp"
 #include "tensor_std_arrayT.hpp"
+#include "view_moveaxisT.hpp"
+#include "typelistT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -74,5 +76,7 @@ int main(int argc, char *arg[])
     test_operator_bit_wise();
     test_operator_logic();
     test_tensor_matrix();
+    test_view_moveaxis();
+    test_type_list();
     test_compiler_macro();
 }

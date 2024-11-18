@@ -167,7 +167,7 @@ namespace cpie::mpl
     template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto v_expand_dims(_TensorLike &v)
     {
-        using select = shape_idx::ashape_axis2shape_axis_t<_Tselect, dimension_t<_TensorLike>::size()>;
+        using select = shape_idx::aselect_axis2select_axis_t<_Tselect, dimension_t<_TensorLike>::size()>;
         return v_expand_dims<select>(v);
     };
 
@@ -197,7 +197,7 @@ namespace cpie::mpl
     template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto x_expand_dims(_TensorLike &v)
     {
-        using select = shape_idx::ashape_axis2shape_axis_t<_Tselect, dimension_t<_TensorLike>::size()>;
+        using select = shape_idx::aselect_axis2select_axis_t<_Tselect, dimension_t<_TensorLike>::size()>;
         return x_expand_dims<select>(v);
     };
 

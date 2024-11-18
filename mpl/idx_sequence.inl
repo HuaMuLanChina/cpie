@@ -18,6 +18,18 @@ namespace cpie::mpl::idx_seq
             constexpr static size_t value = AXIS >= 0 ? AXIS : List::size() + AXIS;
         };
 
+        template <typename T, T _From, T _To, T _Step, T _Stop>
+        struct rangeT
+        {
+            using type = PushFrontT<typename rangeT<T, (_From + _Step), _To, _Step, _Stop>::type, _From>::type;
+        };
+
+        template <typename T, T _To, T _Step, T _Stop>
+        struct rangeT<T, _Stop, _To, _Step, _Stop>
+        {
+            using type = std::conditional_t<(_Stop < _To), idx_sequence<T, _Stop>, idx_sequence<T>>;
+        };
+
         template <typename List>
         struct FrontT;
 
@@ -138,13 +150,15 @@ namespace cpie::mpl::idx_seq
         };
 
         template <typename List>
-        struct IsEmptyT : std::false_type
+        struct IsEmptyT
         {
+            using type = std::false_type;
         };
 
-        template <concepts::PieIntegral T>
-        struct IsEmptyT<idx_sequence<T>> : std::true_type
+        template <typename T>
+        struct IsEmptyT<idx_sequence<T>>
         {
+            using type = std::true_type;
         };
 
         template <typename List, typename Tother>
@@ -286,6 +300,25 @@ namespace cpie::mpl::idx_seq
             using type = typename concatenateT<_fronts, _backs>::type;
         };
 
+        template <typename List, typename NPairs>
+        struct InsertNValT;
+
+        template <typename List, size_t HIndix, size_t... Indices, typename List::value_type HVals, typename List::value_type... Vals>
+        struct InsertNValT<List, type_list::typelist<
+                                     type_list::typelist<std::integral_constant<size_t, HIndix>, std::integral_constant<typename List::value_type, HVals>>,
+                                     type_list::typelist<std::integral_constant<size_t, Indices>, std::integral_constant<typename List::value_type, Vals>>...>>
+        {
+            using _insertHead = InsertNthT<List, HIndix, HVals>::type;
+            using _npair_tails = type_list::typelist<type_list::typelist<std::integral_constant<size_t, Indices>, std::integral_constant<typename List::value_type, Vals>>...>;
+            using type = InsertNValT<_insertHead, _npair_tails>::type;
+        };
+
+        template <typename List>
+        struct InsertNValT<List, type_list::typelist<>>
+        {
+            using type = List;
+        };
+
         template <typename List, typename List::value_type Val>
         struct InsertSortedT
         {
@@ -313,15 +346,31 @@ namespace cpie::mpl::idx_seq
             using type = typename concatenateT<_fronts, _backs>::type;
         };
 
+        template <typename X, typename Y>
+        struct _idx_sequence_cmp1st
+        {
+            using type = std::bool_constant<(type_list::front_t<X>::value) <= (type_list::front_t<Y>::value)>;
+        };
+
         template <typename List, typename _From, typename _To>
         struct RepositionT;
 
-        template <typename List, size_t... _fIndices, typename _To>
-        struct RepositionT<List, idx_sequence<size_t, _fIndices...>, _To>
+        template <typename List, size_t... _fIndices, size_t... _tIndices>
+        struct RepositionT<List, idx_sequence<size_t, _fIndices...>, idx_sequence<size_t, _tIndices...>>
         {
-            using _vals = idx_sequence<typename List::value_type, NthT<List, _fIndices>::type::value...>;
-            using type = set_nval_t<List, _To, _vals>;
+            using _range = u_range_to_t<List::size()>;
+            using _remains = set_minus_t<_range, idx_sequence<size_t, _fIndices...>>;
+            using _mapping = type_list::typelist<type_list::typelist<std::integral_constant<size_t, _tIndices>, std::integral_constant<size_t, _fIndices>>...>;
+            using _sorted = type_list::insert_sort_t<_mapping, _idx_sequence_cmp1st>;
+            using type = InsertNValT<_remains, _sorted>::type;
         };
+
+        // template <typename List, size_t... _fIndices, typename _To>
+        // struct RepositionT<List, idx_sequence<size_t, _fIndices...>, _To>
+        // {
+        //     using _vals = idx_sequence<typename List::value_type, NthT<List, _fIndices>::type::value...>;
+        //     using type = set_nval_t<List, _To, _vals>;
+        // };
 
         template <typename List>
         struct SumT;
@@ -345,11 +394,64 @@ namespace cpie::mpl::idx_seq
         template <typename List>
         struct IsUniqueT;
 
-        template <concepts::PieIntegral T, T... Idx>
+        template <typename T, T... Idx>
         struct IsUniqueT<idx_sequence<T, Idx...>>
         {
             using _unq = idx_sequence<T, CountValueT<idx_sequence<T, Idx...>, Idx>::type::value...>;
             using type = std::bool_constant<CountValueT<_unq, 1>::type::value == idx_sequence<T, Idx...>::size()>;
+        };
+
+        template <typename List0, typename List1>
+        struct SetUnionT<List0, List1, false>
+        {
+            using _remove_front = PopFrontT<List1>::type;
+            using _front = FrontT<List1>::type;
+            using type = std::conditional_t<
+                is_ele_in_v<List0, _front::value>,
+                SetUnionT<List0, _remove_front>,
+                SetUnionT<typename PushBackT<List0, _front::value>::type, _remove_front>>::type;
+        };
+
+        template <typename List0, typename List1>
+        struct SetUnionT<List0, List1, true>
+        {
+            using type = List0;
+        };
+
+        template <typename List0, typename List1>
+        struct SetIntersectT<List0, List1, false>
+        {
+            using _remove_front = PopFrontT<List1>::type;
+            using _front = FrontT<List1>::type;
+            using _intersect = SetIntersectT<List0, _remove_front>::type;
+            using type = std::conditional_t<
+                is_ele_in_v<List0, _front::value>,
+                typename PushFrontT<_intersect, _front::value>::type,
+                _intersect>;
+        };
+
+        template <typename List0, typename List1>
+        struct SetIntersectT<List0, List1, true>
+        {
+            using type = idx_sequence<typename List0::value_type>;
+        };
+
+        template <typename List0, typename List1>
+        struct SetMinusT<List0, List1, false>
+        {
+            using _remove_front = PopFrontT<List0>::type;
+            using _front = FrontT<List0>::type;
+            using _minus = SetMinusT<_remove_front, List1>::type;
+            using type = std::conditional_t<
+                is_ele_in_v<List1, _front::value>,
+                _minus,
+                typename PushFrontT<_minus, _front::value>::type>;
+        };
+
+        template <typename List0, typename List1>
+        struct SetMinusT<List0, List1, true>
+        {
+            using type = idx_sequence<typename List0::value_type>;
         };
 
         template <typename _List, template <typename _List::value_type> class _UnaryPred>

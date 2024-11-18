@@ -109,7 +109,7 @@ namespace cpie::mpl
             struct auto_reshapeT;
 
             template <typename _Taselect, size_t SZ>
-            struct ashape_axis2shape_axisT;
+            struct aselect_axis2select_axisT;
 
             template <typename _Tshape, typename _Tselect, size_t Axis = 0>
             struct expand_dimsT;
@@ -179,10 +179,20 @@ namespace cpie::mpl
             requires(sizeof...(_Tindices) != 0)
         using select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
+        /// @brief select with unsigned index 对shape axis 进行选择时的索引数组,类型和select一样用于代码中语义区分
+        template <t_dimension... _Tindices>
+            requires(sizeof...(_Tindices) != 0)
+        using axis_select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
+
         /// @brief select with signed index
         template <t_aselect... _Tindices>
             requires(sizeof...(_Tindices) != 0)
         using aselect = idx_seq::idx_sequence<t_aselect, _Tindices...>;
+
+        /// @brief select with unsigned index 对shape axis 进行选择时的索引数组,类型和aselect一样用于代码中语义区分
+        template <t_aselect... _Tindices>
+            requires(sizeof...(_Tindices) != 0)
+        using axis_aselect = idx_seq::idx_sequence<t_aselect, _Tindices...>;
 
         template <typename _Tshape, typename _Taselect>
         using asel2sel = details::asel2selT<_Tshape, _Taselect>;
@@ -212,10 +222,10 @@ namespace cpie::mpl
         using auto_reshape = details::auto_reshapeT<_Tshape, _Tashape>;
 
         template <typename _Taselect, size_t SZ>
-        using ashape_axis2shape_axis = details::ashape_axis2shape_axisT<_Taselect, SZ>;
+        using aselect_axis2select_axis = details::aselect_axis2select_axisT<_Taselect, SZ>;
 
         template <typename _Taselect, size_t SZ>
-        using ashape_axis2shape_axis_t = typename ashape_axis2shape_axis<_Taselect, SZ>::type;
+        using aselect_axis2select_axis_t = typename aselect_axis2select_axis<_Taselect, SZ>::type;
 
         /// @brief expand dimension with 1
         /// @tparam _Tshape

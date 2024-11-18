@@ -12,6 +12,7 @@
 #include "mpl/tensor/views/sub.hpp"
 #include "mpl/tensor/views/to_tensor.hpp"
 #include "mpl/tensor/views/transpose.hpp"
+#include "mpl/tensor/views/moveaxis.hpp"
 #include "mpl/tensor/views/expressions/binary.hpp"
 #include "mpl/tensor/views/expressions/unary.hpp"
 #include "mpl/tensor/views/expressions/identity.hpp"

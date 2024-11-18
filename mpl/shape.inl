@@ -63,10 +63,10 @@ namespace cpie::mpl
             };
 
             template <typename _Taselect, size_t SZ>
-            struct ashape_axis2shape_axisT;
+            struct aselect_axis2select_axisT;
 
             template <t_axis... aIndices, size_t SZ>
-            struct ashape_axis2shape_axisT<aselect<aIndices...>, SZ>
+            struct aselect_axis2select_axisT<aselect<aIndices...>, SZ>
             {
                 using type = select<(aIndices >= 0 ? aIndices : aIndices + SZ)...>;
             };

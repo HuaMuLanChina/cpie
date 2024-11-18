@@ -19,6 +19,9 @@ namespace cpie::mpl
             template <typename _Tshape, t_axis AXIS>
             struct axisT;
 
+            template <typename T, T _From, T _To, T _Step, T _Stop = ((_To - _From) / _Step) * _Step + _From>
+            struct rangeT;
+
             template <typename List>
             struct FrontT;
 
@@ -106,6 +109,15 @@ namespace cpie::mpl
             template <typename List>
             struct IsUniqueT;
 
+            template <typename List0, typename List1, bool = IsEmptyT<List1>::type::value>
+            struct SetUnionT;
+
+            template <typename List0, typename List1, bool = IsEmptyT<List1>::type::value>
+            struct SetIntersectT;
+
+            template <typename List0, typename List1, bool = IsEmptyT<List0>::type::value>
+            struct SetMinusT;
+
             template <typename _List, template <typename _List::value_type> class _UnaryPred>
             struct filterT;
 
@@ -125,6 +137,36 @@ namespace cpie::mpl
 
         template <typename List, t_axis AXIS>
         inline constexpr int axis_v = details::axisT<List, AXIS>::value;
+
+        template <typename T, T _From, T _To, T _Step>
+        using range = details::rangeT<T, _From, _To, _Step>;
+
+        template <typename T, T _From, T _To, T _Step>
+        using range_t = typename range<T, _From, _To, _Step>::type;
+
+        template <size_t _From, size_t _To, size_t _Step>
+        using u_range_t = range_t<size_t, _From, _To, _Step>;
+
+        template <size_t _To>
+        using u_range_to_t = u_range_t<0, _To, 1>;
+
+        template <typename List0, typename List1>
+        using set_union = details::SetUnionT<List0, List1>;
+
+        template <typename List0, typename List1>
+        using set_union_t = typename set_union<List0, List1>::type;
+
+        template <typename List0, typename List1>
+        using set_intersect = details::SetIntersectT<List0, List1>;
+
+        template <typename List0, typename List1>
+        using set_intersect_t = typename set_intersect<List0, List1>::type;
+
+        template <typename List0, typename List1>
+        using set_minus = details::SetMinusT<List0, List1>;
+
+        template <typename List0, typename List1>
+        using set_minus_t = typename set_minus<List0, List1>::type;
 
         template <typename List>
         using front_t = typename details::FrontT<List>::type;
@@ -247,6 +289,9 @@ namespace cpie::mpl
         template <typename List, typename List::value_type Value>
         constexpr typename List::value_type count_value_v = count_value_t<List, Value>::value;
 
+        template <typename List, typename List::value_type Value>
+        constexpr bool is_ele_in_v = count_value_v<List, Value> > 0;
+
         template <typename List>
         using is_unqiue = details::IsUniqueT<List>;
 
@@ -263,7 +308,7 @@ namespace cpie::mpl
         constexpr bool is_all_zeros_v = std::is_same_v<typename details::repeatT<typename List::value_type, 0, List::size()>::type, List>;
 
         template <typename List>
-        using is_empty_t = details::IsEmptyT<List>;
+        using is_empty_t = details::IsEmptyT<List>::type;
 
         template <typename List>
         constexpr bool is_empty_v = is_empty_t<List>::value;

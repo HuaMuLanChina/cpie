@@ -22,8 +22,23 @@ namespace cpie::mpl
             template <typename List>
             struct PopFrontT;
 
+            template <typename List, template <typename> class UntilPred>
+            struct PopFrontUntilT;
+
+            template <typename List>
+            struct ReverseT;
+
+            template <typename List>
+            struct BackT;
+
             template <typename List, typename T>
             struct PushBackT;
+
+            template <typename List>
+            struct PopBackT;
+
+            template <typename List, template <typename> class UntilPred>
+            struct PopBackUntilT;
 
             template <typename List>
             struct IsEmptyT;
@@ -42,6 +57,12 @@ namespace cpie::mpl
 
             template <typename List, template <typename X, typename Y> class F, typename I, bool = IsEmptyT<List>::value>
             struct accumulateT;
+
+            template <typename List, template <typename X, typename Y> class Cmp, typename E, bool = IsEmptyT<List>::value>
+            struct InsertSortedT;
+
+            template <typename List, template <typename X, typename Y> class Cmp, bool = IsEmptyT<List>::value>
+            struct InsertSortT;
 
             template <typename List>
             struct allT;
@@ -68,8 +89,38 @@ namespace cpie::mpl
         template <typename List>
         using pop_front_t = typename details::PopFrontT<List>::type;
 
+        template <typename List, template <typename> class UntilPred>
+        using pop_front_until = details::PopFrontUntilT<List, UntilPred>;
+
+        template <typename List, template <typename> class UntilPred>
+        using pop_front_until_t = typename pop_front_until<List, UntilPred>::type;
+
+        template <typename List>
+        using reverse = details::ReverseT<List>;
+
+        template <typename List>
+        using reverse_t = typename reverse<List>::type;
+
+        template <typename List>
+        using back = details::BackT<List>;
+
+        template <typename List>
+        using back_t = typename back<List>::type;
+
         template <typename List, typename T>
         using push_back_t = typename details::PushBackT<List, T>::type;
+
+        template <typename List>
+        using pop_back = details::PopBackT<List>;
+
+        template <typename List>
+        using pop_back_t = typename pop_back<List>::type;
+
+        template <typename List, template <typename> class UntilPred>
+        using pop_back_until = details::PopBackUntilT<List, UntilPred>;
+
+        template <typename List, template <typename> class UntilPred>
+        using pop_back_until_t = typename pop_back_until<List, UntilPred>::type;
 
         template <typename List>
         using is_empty_v = typename details::IsEmptyT<List>::value;
@@ -88,6 +139,18 @@ namespace cpie::mpl
 
         template <typename List, template <typename X, typename Y> class F, typename I>
         using accumulate = typename details::accumulateT<List, F, I>::type;
+
+        template <typename List, template <typename X, typename Y> class Cmp, typename E>
+        using insert_sorted = details::InsertSortedT<List, Cmp, E>;
+
+        template <typename List, template <typename X, typename Y> class Cmp, typename E>
+        using insert_sorted_t = typename insert_sorted<List, Cmp, E>::type;
+
+        template <typename List, template <typename X, typename Y> class Cmp>
+        using insert_sort = details::InsertSortT<List, Cmp>;
+
+        template <typename List, template <typename X, typename Y> class Cmp>
+        using insert_sort_t = typename insert_sort<List, Cmp>::type;
 
         template <typename List>
         using all = details::allT<List>;

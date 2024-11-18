@@ -53,6 +53,22 @@ namespace cpie::mpl::common
         using type = std::false_type;
     };
 
+    // template <typename T>
+    // struct const_compare_to
+    // {
+    //     template <typename X, typename Y>
+    //     struct equal_to
+    //     {
+    //         using type = std::is_same<X, T>;
+    //     };
+
+    //     template <typename X>
+    //     struct not_equal_to
+    //     {
+    //         using type = std::bool_constant<std::is_same_v<X, T>>;
+    //     };
+    // };
+
     template <typename X, X _Tcompared_to_value>
     struct x_compare_to
     {
