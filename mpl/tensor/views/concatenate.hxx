@@ -11,7 +11,7 @@ namespace cpie::mpl
     {
         namespace details
         {
-            template <typename _T0, typename _T1, t_real_axis _AXIS>
+            template <typename _T0, typename _T1, t_normalized_axis _AXIS>
             struct concatenate_result_shapeT;
         } // namespace details
 
@@ -20,10 +20,10 @@ namespace cpie::mpl
                      shape_idx::equal_v<shape_idx::remove_nth_t<dimension_t<_T0>, shape_idx::axis_v<dimension_t<_T0>, _AXIS>>, shape_idx::remove_nth_t<dimension_t<_T1>, shape_idx::axis_v<dimension_t<_T0>, _AXIS>>>)
         using concatenate_result_shape_t = details::concatenate_result_shapeT<_T0, _T1, shape_idx::axis_v<dimension_t<_T0>, _AXIS>>::type;
 
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_real_axis _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_normalized_axis _AXIS>
         class concatenate;
 
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_real_axis _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_normalized_axis _AXIS>
         class const_concatenate;
 
     } // namespace views

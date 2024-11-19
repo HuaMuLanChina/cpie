@@ -97,8 +97,7 @@ void test_Idx()
         static_assert(equal_v<insert_nth_t<idx_sequence<t_dimension, i0, i1, i3>, 2, i2>, T>);
         static_assert(equal_v<remove_nth_t<T, -2>, idx_sequence<t_dimension, i0, i1, i3>>);
         static_assert(equal_v<remove_nth_t<T, 3>, idx_sequence<t_dimension, i0, i1, i2>>);
-        static_assert(equal_v<reposition_t<T, idx_sequence<t_dimension, i1, i3>, idx_sequence<t_dimension, i3, i1>>, idx_sequence<t_dimension, i0, i3, i2, i1>>);
-        static_assert(equal_v<reposition_t<T, idx_sequence<t_dimension, 0, 2>, idx_sequence<t_dimension, 1, 0>>, idx_sequence<t_dimension, i2, i0, i1, i3>>);
+        static_assert(equal_v<swap_t<T, 0, 2>, idx_sequence<t_dimension, i2, i1, i0, i3>>);
         static_assert((sum_v<idx_sequence<t_dimension, i0, i1, i2, i3>> == (i0 + i1 + i2 + i3)));
         static_assert((count_value_v<idx_sequence<int, -1, i2, i3>, -1> == 1));
         static_assert((count_value_v<idx_sequence<t_dimension, i1, i2, i3>, i0> == 0));

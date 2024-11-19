@@ -33,7 +33,7 @@ namespace cpie
         //----------------------------------
         using t_dimension = t_unsigned;
         using t_axis = t_signed;
-        using t_real_axis = t_unsigned;
+        using t_normalized_axis = t_unsigned;
         using t_ord_num = t_signed;
         using t_aselect = t_signed; // slice range select index support index<0 signed type
         using t_ashape = t_signed;

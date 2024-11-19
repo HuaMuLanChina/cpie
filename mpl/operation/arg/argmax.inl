@@ -50,7 +50,7 @@ namespace cpie::mpl::arg
             }
         };
 
-        template <typename T, typename R, typename CompF, concepts::PieMask Tmask, bool keepdims, t_real_axis R_AXIS>
+        template <typename T, typename R, typename CompF, concepts::PieMask Tmask, bool keepdims, t_normalized_axis R_AXIS>
         struct argmax_along_axisT
         {
             using shape = dimension_t<T>;

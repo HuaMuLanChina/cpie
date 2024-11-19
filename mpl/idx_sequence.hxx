@@ -100,8 +100,8 @@ namespace cpie::mpl
             template <typename List, size_t N>
             struct RemoveNthT;
 
-            template <typename List, typename _From, typename _To>
-            struct RepositionT;
+            template <typename List, size_t N, size_t P>
+            struct SwapT;
 
             template <typename List>
             struct SumT;
@@ -233,11 +233,11 @@ namespace cpie::mpl
             requires(List::size() > axis_v<List, N>)
         using remove_nth_t = typename details::RemoveNthT<List, axis_v<List, N>>::type;
 
-        template <typename _Tref, typename _From, typename _To>
-        using reposition = details::RepositionT<_Tref, _From, _To>;
+        template <typename List, size_t N, size_t P>
+        using swap = details::SwapT<List, N, P>;
 
-        template <typename _Tref, typename _From, typename _To>
-        using reposition_t = typename reposition<_Tref, _From, _To>::type;
+        template <typename List, size_t N, size_t P>
+        using swap_t = typename swap<List, N, P>::type;
 
         template <typename List, t_axis N, typename List::value_type Val>
         using insert_nth = details::InsertNthT<List, axis_v<List, N>, Val>;

@@ -16,7 +16,7 @@ namespace cpie::mpl
 
         } // namespace details
 
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_real_axis _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_normalized_axis _AXIS>
         class concatenate
         {
         private:
@@ -81,7 +81,7 @@ namespace cpie::mpl
             _TensorLike1 &_value1;
         };
 
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_real_axis _AXIS>
+        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, t_normalized_axis _AXIS>
         class const_concatenate
         {
         private:

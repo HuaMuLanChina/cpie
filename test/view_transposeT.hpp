@@ -1,1 +1,1 @@
-void test_exp_transpose();
+void test_view_transpose();

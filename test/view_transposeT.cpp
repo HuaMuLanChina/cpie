@@ -2,6 +2,8 @@
 #include <cassert>
 
 #include "mpl/tensor.hpp"
+#include "mpl/operation/logic/allclose.hpp"
+#include "mpl/operators.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
 using namespace cpie::mpl;
@@ -28,10 +30,9 @@ namespace exp_transposeT_test_data
     using T6 = float[6];
 } // namespace exp_transposeT_test_data
 
-void test_exp_transpose()
+static void test_transpose()
 {
     using namespace exp_transposeT_test_data;
-    std::cout << "}---------test_exp_transpose---------{" << std::endl;
     {
         auto t432 = x_T(arr);
         utls::for_range_i<24>(
@@ -95,4 +96,42 @@ void test_exp_transpose()
                 assert(_get<i>(t6) == arr6[i]);
             });
     }
+}
+
+static void test_moveaxis()
+{
+    using namespace exp_transposeT_test_data;
+    using From = shape_idx::axis_select<0, 1>;
+    using To = shape_idx::axis_select<1, 2>;
+    using moved_shape = shape_idx::shape<4, 2, 3>;
+    const float moved[4][2][3] = {0, 10, 20, 100, 110, 120, 1, 11, 21, 101, 111, 121, 2,
+                                  12, 22, 102, 112, 122, 3, 13, 23, 103, 113, 123};
+
+    {
+        auto x = x_moveaxis<From, To>(arr);
+        utls::for_shape_i<moved_shape>(
+            [&](auto... i)
+            {
+                using sel = shape_idx::select<i...>;
+                assert(_get<sel>(x) == _get<sel>(moved));
+            });
+        using T = decltype(x);
+        static_assert(std::is_same_v<dimension_t<T>, moved_shape>);
+    }
+}
+
+static void test_swap_axis()
+{
+    using namespace exp_transposeT_test_data;
+    using namespace operators;
+    auto x = x_swap_axis<1,2>(arr);
+    auto mt = x_MT(arr);
+    assert(logic::all(x==mt));
+};
+
+void test_view_transpose()
+{
+    std::cout << "}---------test_exp_transpose---------{" << std::endl;
+    test_transpose();
+    test_moveaxis();
 }

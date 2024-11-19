@@ -36,7 +36,7 @@ namespace cpie::mpl::alg
             }
         };
 
-        template <typename T, typename I, typename R, concepts::PieMask Tmask, typename BinaryOp, t_real_axis R_AXIS>
+        template <typename T, typename I, typename R, concepts::PieMask Tmask, typename BinaryOp, t_normalized_axis R_AXIS>
         struct accumulate_axis_with_initialT
         {
             using shape = dimension_t<T>;

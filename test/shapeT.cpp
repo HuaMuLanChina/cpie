@@ -114,12 +114,14 @@ void test_shape()
                 static_assert(std::is_same_v<expand_dims_t<shape<2, 3, 4>, shape_idx::select<1, 4>>, shape<2, 1, 3, 4, 1>>);
                 static_assert(std::is_same_v<expand_dims_t<shape<2, 3, 4>, insert_sort_t<shape_idx::select<4, 1>>>, shape<2, 1, 3, 4, 1>>);
 
-                // static_assert(prod_v<shape<>> == 0);
                 using moveshape = shape<3, 4, 5, 8, 9>;
                 using moved_axis = moveaxis_t<shape_idx::axis_select<0, 2, 4>, shape_idx::axis_select<3, 0, 1>, moveshape::size()>;
                 using moved_shape = shape_idx::shape<5, 9, 4, 3, 8>;
                 static_assert(std::is_same_v<moved_axis, shape_idx::axis_select<2, 4, 1, 0, 3>>);
-                static_assert(std::is_same_v<reorder_t<moveshape,moved_axis>, moved_shape>);
+                static_assert(std::is_same_v<reorder_t<moveshape, moved_axis>, moved_shape>);
+                static_assert(std::is_same_v<swap_axis_t<1, 3, 4>, shape_idx::axis_select<0, 3, 2, 1>>);
+                static_assert(std::is_same_v<axis_transpose_t<4, true>, shape_idx::axis_select<0, 1, 3, 2>>);
+                static_assert(std::is_same_v<axis_transpose_t<4, false>, shape_idx::axis_select<3, 2, 1, 0>>);
                 static_assert(is_shape_1_v<shape<1>>);
                 static_assert(!is_shape_1_v<shape<3>>);
                 static_assert(!is_shape_1_v<shape<1, 2, 1>>);

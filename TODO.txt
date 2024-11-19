@@ -2,9 +2,7 @@ remove const_tensor use const tensor; 不能返回 const tensor in return;
 using accumulate with initial and numeric_limits on sum max min 暂时没问题
 -----------------------------------------------------------------------
 -----------------------------------------------------------------------
-remove moveaxis use transpose
-change idx_seq/shape_idx:: to Uper/Lower case to indicating signed/unsigned axis
-transpose enhance  swapaxis moveaxis 
+change idx_seq/shape_idx:: to Uper/Lower case to indicating signed/unsigned axis ???
 view repeat flip
 add short cut function like x_sin ?
 operator | curry

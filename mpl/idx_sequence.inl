@@ -346,31 +346,12 @@ namespace cpie::mpl::idx_seq
             using type = typename concatenateT<_fronts, _backs>::type;
         };
 
-        template <typename X, typename Y>
-        struct _idx_sequence_cmp1st
+        template <typename List, size_t N, size_t P>
+        struct SwapT
         {
-            using type = std::bool_constant<(type_list::front_t<X>::value) <= (type_list::front_t<Y>::value)>;
+            using _setn = SetNthT<List, N, NthT<List, P>::type::value>::type;
+            using type = SetNthT<_setn, P, NthT<List, N>::type::value>::type;
         };
-
-        template <typename List, typename _From, typename _To>
-        struct RepositionT;
-
-        template <typename List, size_t... _fIndices, size_t... _tIndices>
-        struct RepositionT<List, idx_sequence<size_t, _fIndices...>, idx_sequence<size_t, _tIndices...>>
-        {
-            using _range = u_range_to_t<List::size()>;
-            using _remains = set_minus_t<_range, idx_sequence<size_t, _fIndices...>>;
-            using _mapping = type_list::typelist<type_list::typelist<std::integral_constant<size_t, _tIndices>, std::integral_constant<size_t, _fIndices>>...>;
-            using _sorted = type_list::insert_sort_t<_mapping, _idx_sequence_cmp1st>;
-            using type = InsertNValT<_remains, _sorted>::type;
-        };
-
-        // template <typename List, size_t... _fIndices, typename _To>
-        // struct RepositionT<List, idx_sequence<size_t, _fIndices...>, _To>
-        // {
-        //     using _vals = idx_sequence<typename List::value_type, NthT<List, _fIndices>::type::value...>;
-        //     using type = set_nval_t<List, _To, _vals>;
-        // };
 
         template <typename List>
         struct SumT;

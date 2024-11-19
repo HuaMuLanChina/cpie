@@ -108,6 +108,26 @@ namespace cpie::mpl
                 using type = insert_n_val_t<_remains, _sorted>;
             };
 
+            template <size_t _From, size_t _To, size_t SZ>
+            struct swap_axisT
+            {
+                using _range = u_range_to_t<SZ>;
+                using type = swap_t<_range, _From, _To>;
+            };
+
+            template <size_t SZ, bool is_Matrix_T>
+            struct axis_transposeT
+            {
+                using _range = u_range_to_t<SZ>;
+                using type = std::conditional_t<is_Matrix_T, swap_t<_range, axis_v<_range, -2>, axis_v<_range, -1>>, reverse_t<_range>>;
+            };
+
+            template <bool is_Matrix_T>
+            struct axis_transposeT<1, is_Matrix_T>
+            {
+                using type = axis_select<0>;
+            };
+
             template <typename _Tshape, typename _TAxisSelect>
             struct ReorderT;
 

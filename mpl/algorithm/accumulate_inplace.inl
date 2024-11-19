@@ -51,7 +51,7 @@ namespace cpie::mpl::alg
             }
         };
 
-        template <typename T, typename R, concepts::PieMask Tmask, typename BinaryOp, bool keepdims, t_real_axis R_AXIS>
+        template <typename T, typename R, concepts::PieMask Tmask, typename BinaryOp, bool keepdims, t_normalized_axis R_AXIS>
         struct accumulate_axis_inplaceT
         {
             using shape = dimension_t<T>;

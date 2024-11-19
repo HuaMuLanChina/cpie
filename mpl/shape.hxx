@@ -86,8 +86,6 @@ namespace cpie::mpl
         using idx_seq::push_back_t;
         using idx_seq::push_front_t;
         using idx_seq::remove_nth_t;
-        using idx_seq::reposition;
-        using idx_seq::reposition_t;
         using idx_seq::reverse_t;
         using idx_seq::set_intersect;
         using idx_seq::set_intersect_t;
@@ -98,6 +96,8 @@ namespace cpie::mpl
         using idx_seq::set_union_t;
         using idx_seq::sum_t;
         using idx_seq::sum_v;
+        using idx_seq::swap;
+        using idx_seq::swap_t;
         using idx_seq::u_range_t;
         using idx_seq::u_range_to_t;
 
@@ -125,11 +125,20 @@ namespace cpie::mpl
             template <typename _Tshape, typename _Tselect, size_t Axis = 0>
             struct expand_dimsT;
 
+            //-----------------axis indices begin---------------------------
             template <typename _From, typename _To, size_t SZ>
             struct moveaxisT;
 
+            template <size_t _From, size_t _To, size_t SZ>
+            struct swap_axisT;
+
+            template <size_t SZ, bool is_Matrix_T>
+            struct axis_transposeT;
+
             template <typename _Tshape, typename _TAxisSelect>
             struct ReorderT;
+
+            //-----------------axis indices end---------------------------
 
             template <concepts::PieShape _Tshape>
             struct to_max_selection_idxT;
@@ -261,6 +270,18 @@ namespace cpie::mpl
 
         template <typename _From, typename _To, size_t SZ>
         using moveaxis_t = typename moveaxis<_From, _To, SZ>::type;
+
+        template <size_t _From, size_t _To, size_t SZ>
+        using swap_axis = details::swap_axisT<_From, _To, SZ>;
+
+        template <size_t _From, size_t _To, size_t SZ>
+        using swap_axis_t = typename swap_axis<_From, _To, SZ>::type;
+
+        template <size_t SZ, bool is_Matrix_T>
+        using axis_transpose = details::axis_transposeT<SZ, is_Matrix_T>;
+
+        template <size_t SZ, bool is_Matrix_T>
+        using axis_transpose_t = typename axis_transpose<SZ, is_Matrix_T>::type;
 
         template <typename _Tshape, typename _TAxisSelect>
         using reorder = details::ReorderT<_Tshape, _TAxisSelect>;

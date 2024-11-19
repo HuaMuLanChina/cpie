@@ -46,6 +46,5 @@ target("cpie-test")
         "test/tensor_std_arrayT.cpp",
         "test/operator_arithmT.cpp",
         "test/operator_bit_wiseT.cpp",
-        "test/operator_logicT.cpp",
-        "test/view_moveaxisT.cpp"
+        "test/operator_logicT.cpp"
         )

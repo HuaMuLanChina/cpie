@@ -10,13 +10,14 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <concepts::PieTensorLike _TensorLike, bool is_Matrix_T>
+        template <concepts::PieTensorLike _TensorLike, typename _From, typename _To>
         class transpose;
 
-        template <concepts::PieTensorLike _TensorLike, bool is_Matrix_T>
+        template <concepts::PieTensorLike _TensorLike, typename _From, typename _To>
         class const_transpose;
     } // namespace views
 
+    //------------------------------transpose------------------------------
     template <concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto v_T(const _TensorLike &t);
 
@@ -29,14 +30,33 @@ namespace cpie::mpl
     template <concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto x_MT(const _TensorLike &t);
 
+    //------------------------------moveaxis------------------------------
+    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_moveaxis(const _TensorLike &v);
+
+    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_moveaxis(const _TensorLike &v);
+
+    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_moveaxis(const _TensorLike &v);
+
+    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_moveaxis(const _TensorLike &v);
+
+    //------------------------------swap_axis------------------------------
+
+    template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto v_swap_axis(const _TensorLike &v);
+
+    template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike _TensorLike>
+    _NODISCARD constexpr auto x_swap_axis(const _TensorLike &v);
+
     namespace traits
     {
         using views::const_transpose;
         using views::transpose;
-        CPIE_VIEW_TRAITS_DECLARE_KS(
-            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS2(transpose, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_ARGS1(is_Matrix_T)),
-            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CONST_CLS2(transpose, CPIE_MACRO_TEMPLATE_ARGS1(_TensorLike), CPIE_MACRO_TEMPLATE_ARGS1(is_Matrix_T)),
-            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(_TensorLike), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(bool, is_Matrix_T)))
+
+        CPIE_VIEW_TRAITS_DECLARE_KS_T3(transpose, _TensorLike, _From, _To)
     } // namespace traits
 }
 
