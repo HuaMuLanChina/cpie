@@ -92,6 +92,31 @@ namespace cpie::mpl
                 using type = repeat_t<1, sizeof...(sIndices)>;
             };
 
+            template <typename X, typename Y>
+            struct _idx_sequence_cmp1st
+            {
+                using type = std::bool_constant<(type_list::front_t<X>::value) <= (type_list::front_t<Y>::value)>;
+            };
+
+            template <size_t... _fIndices, size_t... _tIndices, size_t SZ>
+            struct moveaxisT<idx_seq::idx_sequence<size_t, _fIndices...>, idx_seq::idx_sequence<size_t, _tIndices...>, SZ>
+            {
+                using _range = u_range_to_t<SZ>;
+                using _remains = set_minus_t<_range, idx_seq::idx_sequence<size_t, _fIndices...>>;
+                using _mapping = type_list::typelist<type_list::typelist<std::integral_constant<size_t, _tIndices>, std::integral_constant<size_t, _fIndices>>...>;
+                using _sorted = type_list::insert_sort_t<_mapping, _idx_sequence_cmp1st>;
+                using type = insert_n_val_t<_remains, _sorted>;
+            };
+
+            template <typename _Tshape, typename _TAxisSelect>
+            struct ReorderT;
+
+            template <typename _Tshape, size_t... axis_select>
+            struct ReorderT<_Tshape, idx_seq::idx_sequence<size_t, axis_select...>>
+            {
+                using type = idx_seq::idx_sequence<t_dimension, nth_v<_Tshape, axis_select>...>;
+            };
+
             template <concepts::PieShape _Tshape>
             struct to_max_selection_idxT
             {

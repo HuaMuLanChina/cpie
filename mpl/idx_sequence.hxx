@@ -88,6 +88,9 @@ namespace cpie::mpl
             template <typename List, size_t N, typename List::value_type Val>
             struct InsertNthT;
 
+            template <typename List, typename NPairs>
+            struct InsertNValT;
+
             template <typename List, typename List::value_type Val>
             struct InsertSortedT;
 
@@ -202,6 +205,9 @@ namespace cpie::mpl
         template <typename List, t_axis N>
         using nth_t = typename details::NthT<List, axis_v<List, N>>::type;
 
+        template <typename List, t_axis N>
+        constexpr auto nth_v = nth_t<List, axis_v<List, N>>::value;
+
         template <typename List, typename List::value_type Val>
         using find = details::FindT<List, Val>;
 
@@ -235,6 +241,12 @@ namespace cpie::mpl
 
         template <typename List, t_axis N, typename List::value_type Val>
         using insert_nth = details::InsertNthT<List, axis_v<List, N>, Val>;
+
+        template <typename List, typename NPairs>
+        using insert_n_val = details::InsertNValT<List, NPairs>;
+
+        template <typename List, typename NPairs>
+        using insert_n_val_t = typename insert_n_val<List, NPairs>::type;
 
         template <typename List, t_axis A, typename List::value_type Val>
         using insert_nth_t = typename insert_nth<List, A, Val>::type;

@@ -7,10 +7,12 @@ namespace cpie::mpl
         class moveaxis
         {
             using original_shape = dimension_t<_TensorLike>;
+            using move_axis = shape_idx::moveaxis_t<_From, _To, original_shape::size()>;
+            using move_axis_reverse = shape_idx::moveaxis_t<_To, _From, original_shape::size()>;
 
         public:
             using value_type = value_type_t<_TensorLike>;
-            using shape = shape_idx::reposition_t<original_shape, _From, _To>;
+            using shape = shape_idx::reorder_t<original_shape, move_axis>;
 
             constexpr explicit moveaxis(_TensorLike &t) : _value{t}
             {
@@ -22,7 +24,7 @@ namespace cpie::mpl
             CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
-                using orignal_sel = shape_idx::reposition_t<sel, _To, _From>;
+                using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
                 return cpie::mpl::_get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value);
             }
 
@@ -32,7 +34,7 @@ namespace cpie::mpl
             CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
                 using sel = shape_idx::axis_select<K...>;
-                using orignal_sel = shape_idx::reposition_t<sel, _To, _From>;
+                using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
                 return cpie::mpl::_get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value);
             }
 
@@ -41,7 +43,7 @@ namespace cpie::mpl
             CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
-                using orignal_sel = shape_idx::reposition_t<sel, _To, _From>;
+                using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
                 cpie::mpl::_set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value, v);
             }
 
@@ -50,7 +52,7 @@ namespace cpie::mpl
             CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
                 using sel = shape_idx::axis_select<K...>;
-                using orignal_sel = shape_idx::reposition_t<sel, _To, _From>;
+                using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
                 cpie::mpl::_set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value, v);
             }
 

@@ -53,6 +53,8 @@ namespace cpie::mpl
         using idx_seq::front_t;
         using idx_seq::front_v;
         // using idx_seq::idx_sequence;
+        using idx_seq::insert_n_val;
+        using idx_seq::insert_n_val_t;
         using idx_seq::insert_nth;
         using idx_seq::insert_nth_t;
         using idx_seq::insert_sort;
@@ -72,6 +74,7 @@ namespace cpie::mpl
         using idx_seq::nback_t;
         using idx_seq::nfront_t;
         using idx_seq::nth_t;
+        using idx_seq::nth_v;
         using idx_seq::pop_back_t;
         using idx_seq::pop_back_until;
         using idx_seq::pop_back_until_t;
@@ -83,12 +86,20 @@ namespace cpie::mpl
         using idx_seq::push_back_t;
         using idx_seq::push_front_t;
         using idx_seq::remove_nth_t;
-        using idx_seq::reverse_t;
         using idx_seq::reposition;
         using idx_seq::reposition_t;
+        using idx_seq::reverse_t;
+        using idx_seq::set_intersect;
+        using idx_seq::set_intersect_t;
+        using idx_seq::set_minus;
+        using idx_seq::set_minus_t;
         using idx_seq::set_nth_t;
+        using idx_seq::set_union;
+        using idx_seq::set_union_t;
         using idx_seq::sum_t;
         using idx_seq::sum_v;
+        using idx_seq::u_range_t;
+        using idx_seq::u_range_to_t;
 
         template <t_dimension I, size_t Repeat>
         using repeat_t = idx_seq::repeat_t<t_dimension, I, Repeat>;
@@ -113,6 +124,12 @@ namespace cpie::mpl
 
             template <typename _Tshape, typename _Tselect, size_t Axis = 0>
             struct expand_dimsT;
+
+            template <typename _From, typename _To, size_t SZ>
+            struct moveaxisT;
+
+            template <typename _Tshape, typename _TAxisSelect>
+            struct ReorderT;
 
             template <concepts::PieShape _Tshape>
             struct to_max_selection_idxT;
@@ -238,6 +255,18 @@ namespace cpie::mpl
         /// @tparam _Tselect must be sorted first using insert_sort_t;
         template <typename _Tshape, typename _Tselect>
         using expand_dims_t = typename expand_dims<_Tshape, _Tselect>::type;
+
+        template <typename _From, typename _To, size_t SZ>
+        using moveaxis = details::moveaxisT<_From, _To, SZ>;
+
+        template <typename _From, typename _To, size_t SZ>
+        using moveaxis_t = typename moveaxis<_From, _To, SZ>::type;
+
+        template <typename _Tshape, typename _TAxisSelect>
+        using reorder = details::ReorderT<_Tshape, _TAxisSelect>;
+
+        template <typename _Tshape, typename _TAxisSelect>
+        using reorder_t = reorder<_Tshape, _TAxisSelect>::type;
 
         template <typename _Tshape, typename _Tashape>
         using auto_reshape_t = typename auto_reshape<_Tshape, _Tashape>::type;
