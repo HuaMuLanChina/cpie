@@ -140,7 +140,7 @@ static void test_reshape()
         static_assert(!is_const_v<decltype(sl)>);
         auto r32 = v_reshape<shape_idx::shape<3, 2>>(sl);
         auto _r32 = v_Reshape<shape_idx::ashape<3, -1>>(sl);
-        // assert(logic::allclose(r32, _r32));
+        assert(logic::allclose(r32, _r32));
         // repr(r32);
         static_assert(is_contiguous_v<decltype(r32)>);
         static_assert(is_view_v<decltype(r32)>);
@@ -169,6 +169,19 @@ static void test_expand_dims()
     }
 
     {
+        auto x = x_Expand_dims<-2, -1>(row_major);
+        using test_shape = dimension_t<decltype(row_major)>;
+        using expand_shape = dimension_t<decltype(x)>;
+        using expected_expand_shape = shape_idx::shape<24, 1, 1>;
+        static_assert(std::is_same_v<expand_shape, expected_expand_shape>);
+        utls::for_range_i<24>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == row_major[i]);
+            });
+    }
+
+    {
         auto x = x_expand_dims<1, 2>(row_major);
         using test_shape = dimension_t<decltype(row_major)>;
         using expand_shape = dimension_t<decltype(x)>;
@@ -184,6 +197,14 @@ static void test_expand_dims()
     {
         auto t = to_tensor(row_major);
         auto x = v_expand_dims<1, 2>(t);
+        set<5>(x, 9);
+        assert((get<5, 0, 0>(x)) == get<5>(t));
+        assert(get<5>(x) == get<5>(t));
+    }
+
+    {
+        auto t = to_tensor(row_major);
+        auto x = v_Expand_dims<-1, -2>(t);
         set<5>(x, 9);
         assert((get<5, 0, 0>(x)) == get<5>(t));
         assert(get<5>(x) == get<5>(t));
