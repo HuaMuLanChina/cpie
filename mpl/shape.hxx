@@ -19,7 +19,7 @@ namespace cpie::mpl
 
         /// @brief unsigned indices to select operation axis;
         template <typename _Tselect>
-        concept PieAxisSelect = idx_seq::is_dimension_seq_v<_Tselect>;
+        concept PieAxisSelect = idx_seq::is_normalized_axis_seq_v<_Tselect>;
 
         template <typename T>
         concept PieAshape = idx_seq::is_aselect_seq_v<T> && idx_seq::count_value_v<T, -1> == 1 && idx_seq::count_value_v<T, 0> == 0;
@@ -107,7 +107,7 @@ namespace cpie::mpl
         namespace details
         {
             template <typename _Tshape, typename _Taselect>
-            struct asel2selT;
+            struct normalize_selectionT;
 
             template <typename _Tshape>
             // shape<> decay_t to shape<1> is not allowed
@@ -117,10 +117,10 @@ namespace cpie::mpl
             struct prodT;
 
             template <typename _Tshape, typename _Tashape>
-            struct auto_reshapeT;
+            struct normalize_shapeT;
 
             template <typename _Taselect, size_t SZ>
-            struct aselect_axis2select_axisT;
+            struct normalize_axis_selectionT;
 
             template <typename _Tshape, typename _Tselect, size_t Axis = 0>
             struct expand_dimsT;
@@ -137,6 +137,9 @@ namespace cpie::mpl
 
             template <typename _Tshape, typename _TAxisSelect>
             struct ReorderT;
+
+            template <typename _Tshape, typename _Tselect, typename _TAxisSelect>
+            struct flipT;
 
             //-----------------axis indices end---------------------------
 
@@ -206,9 +209,9 @@ namespace cpie::mpl
         using select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
 
         /// @brief select with unsigned index 对shape axis 进行选择时的索引数组,类型和select一样用于代码中语义区分
-        template <t_dimension... _Tindices>
-            requires(sizeof...(_Tindices) != 0)
-        using axis_select = idx_seq::idx_sequence<t_dimension, _Tindices...>;
+        template <t_normalized_axis... _Tindices>
+            // requires(sizeof...(_Tindices) != 0)
+        using axis_select = idx_seq::idx_sequence<t_normalized_axis, _Tindices...>;
 
         /// @brief select with signed index
         template <t_aselect... _Tindices>
@@ -217,14 +220,14 @@ namespace cpie::mpl
 
         /// @brief select with unsigned index 对shape axis 进行选择时的索引数组,类型和aselect一样用于代码中语义区分
         template <t_aselect... _Tindices>
-            requires(sizeof...(_Tindices) != 0)
+            // requires(sizeof...(_Tindices) != 0)
         using axis_aselect = idx_seq::idx_sequence<t_aselect, _Tindices...>;
 
         template <typename _Tshape, typename _Taselect>
-        using asel2sel = details::asel2selT<_Tshape, _Taselect>;
+        using normalize_selection = details::normalize_selectionT<_Tshape, _Taselect>;
 
         template <typename _Tshape, typename _Taselect>
-        using asel2sel_t = asel2sel<_Tshape, _Taselect>::type;
+        using normalize_selection_t = normalize_selection<_Tshape, _Taselect>::type;
 
         template <concepts::PieShape S0, concepts::PieShape S1>
         using is_shape_broadcasting_t = details::is_shape_broadcastingT<S0, S1>::type;
@@ -244,14 +247,11 @@ namespace cpie::mpl
         template <typename _Tshape>
         inline constexpr auto prod_v = prod_t<_Tshape>::value;
 
-        template <typename _Tshape, typename _Tashape>
-        using auto_reshape = details::auto_reshapeT<_Tshape, _Tashape>;
+        template <typename _Taselect, size_t SZ>
+        using normalize_axis_selection = details::normalize_axis_selectionT<_Taselect, SZ>;
 
         template <typename _Taselect, size_t SZ>
-        using aselect_axis2select_axis = details::aselect_axis2select_axisT<_Taselect, SZ>;
-
-        template <typename _Taselect, size_t SZ>
-        using aselect_axis2select_axis_t = typename aselect_axis2select_axis<_Taselect, SZ>::type;
+        using normalize_axis_selection_t = typename normalize_axis_selection<_Taselect, SZ>::type;
 
         /// @brief expand dimension with 1
         /// @tparam _Tshape
@@ -289,8 +289,17 @@ namespace cpie::mpl
         template <typename _Tshape, typename _TAxisSelect>
         using reorder_t = reorder<_Tshape, _TAxisSelect>::type;
 
+        template <typename _Tshape, typename _Tselect, typename _TAxisSelect>
+        using flip = details::flipT<_Tshape, _Tselect, _TAxisSelect>;
+
+        template <typename _Tshape, typename _Tselect, typename _TAxisSelect>
+        using flip_t = typename flip<_Tshape, _Tselect, _TAxisSelect>::type;
+
         template <typename _Tshape, typename _Tashape>
-        using auto_reshape_t = typename auto_reshape<_Tshape, _Tashape>::type;
+        using normalize_shape = details::normalize_shapeT<_Tshape, _Tashape>;
+
+        template <typename _Tshape, typename _Tashape>
+        using normalize_shape_t = typename normalize_shape<_Tshape, _Tashape>::type;
 
         template <concepts::PieShape _Tshape>
         inline constexpr bool is_shape_1_v = details::is_shape_1_T<_Tshape>::value;

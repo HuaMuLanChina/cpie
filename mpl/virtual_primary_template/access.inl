@@ -68,13 +68,13 @@ namespace cpie::mpl
     decltype(auto) constexpr Get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
         using Taselect = shape_idx::aselect<K...>;
-        return get<shape_idx::asel2sel_t<dimension_t<T>, Taselect>>(p);
+        return get<shape_idx::normalize_selection_t<dimension_t<T>, Taselect>>(p);
     }
 
     template <concepts::PieAselectSeq Taselect, typename T>
     decltype(auto) constexpr Get(const T &p) // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
     {
-        return get<shape_idx::asel2sel_t<dimension_t<T>, Taselect>>(p);
+        return get<shape_idx::normalize_selection_t<dimension_t<T>, Taselect>>(p);
     }
 
     //-------------------------------------------------------------------------------------------
@@ -122,6 +122,6 @@ namespace cpie::mpl
     template <concepts::PieAselectSeq IdxSeq, typename T>
     void Set(T &p, const value_type_t<T> &v)
     {
-        set<shape_idx::asel2sel_t<dimension_t<T>, IdxSeq>>(p, v);
+        set<shape_idx::normalize_selection_t<dimension_t<T>, IdxSeq>>(p, v);
     }
 } /*end cpie::mpl*/

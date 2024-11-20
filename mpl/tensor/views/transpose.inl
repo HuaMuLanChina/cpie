@@ -127,8 +127,8 @@ namespace cpie::mpl
     template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto v_moveaxis(const _TensorLike &v)
     {
-        using F = shape_idx::aselect_axis2select_axis_t<_From, _TensorLike::size()>;
-        using T = shape_idx::aselect_axis2select_axis_t<_To, _TensorLike::size()>;
+        using F = shape_idx::normalize_axis_selection_t<_From, _TensorLike::size()>;
+        using T = shape_idx::normalize_axis_selection_t<_To, _TensorLike::size()>;
         return views::transpose<_TensorLike, F, T>(v);
     }
 
@@ -141,8 +141,8 @@ namespace cpie::mpl
     template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto x_moveaxis(const _TensorLike &v)
     {
-        using F = shape_idx::aselect_axis2select_axis_t<_From, _TensorLike::size()>;
-        using T = shape_idx::aselect_axis2select_axis_t<_To, _TensorLike::size()>;
+        using F = shape_idx::normalize_axis_selection_t<_From, _TensorLike::size()>;
+        using T = shape_idx::normalize_axis_selection_t<_To, _TensorLike::size()>;
         return views::const_transpose<_TensorLike, F, T>(v);
     }
 

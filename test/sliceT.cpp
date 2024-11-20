@@ -163,7 +163,7 @@ void test_slice()
         using result_shape = slice_shape_t<shape, slices>;
         static_assert(std::is_same_v<result_shape, shape_idx::shape<2, 3>>);
         using _slice_select = shape_idx::aselect<-1, -2>;
-        using slice_select = shape_idx::asel2sel_t<shape_idx::shape<2, 3>, _slice_select>;
+        using slice_select = shape_idx::normalize_selection_t<shape_idx::shape<2, 3>, _slice_select>;
         using map_sel = map_slice_i_2_base_i_t<shape, slices, slice_select>;
         using test_map_sel = shape_idx::select<1, 1, 1>;
         static_assert(std::is_same_v<map_sel, test_map_sel>);

@@ -490,7 +490,7 @@ namespace cpie::mpl::views::shape_slc::details
     {
         // using unsigned_slices = std::conditional_t<is_lrangesT<Tslices>::type::value, signed_slice2real_sliceT<Tshape, Tslices>, common::identity_type<Tslices>>::type;
         // using slice_result_shape = slice_shapeT<Tshape, unsigned_slices>::type;
-        // using unsigned_select = std::conditional_t<idx_seq::is_aselect_seq_v<Tselect>, shape_idx::asel2sel<slice_result_shape, Tselect>, common::identity_type<Tselect>>::type;
+        // using unsigned_select = std::conditional_t<idx_seq::is_aselect_seq_v<Tselect>, shape_idx::normalize_selection<slice_result_shape, Tselect>, common::identity_type<Tselect>>::type;
         // using type = map_slice_select_2_base_selectT<Tshape, unsigned_slices, unsigned_select, axis>::type;
     };
 

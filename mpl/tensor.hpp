@@ -9,6 +9,7 @@
 #include "mpl/tensor/views/slice_view.hpp"
 #include "mpl/tensor/views/shape_view.hpp"
 #include "mpl/tensor/views/flatten.hpp"
+#include "mpl/tensor/views/flip.hpp"
 #include "mpl/tensor/views/concatenate.hpp"
 #include "mpl/tensor/views/sub.hpp"
 #include "mpl/tensor/views/transpose.hpp"

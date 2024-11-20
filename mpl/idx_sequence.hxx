@@ -202,11 +202,11 @@ namespace cpie::mpl
         /// @brief zero based select Nth element in List
         /// @tparam List idx_sequence type
         /// @tparam N
-        template <typename List, t_axis N>
-        using nth_t = typename details::NthT<List, axis_v<List, N>>::type;
+        template <typename List, size_t N>
+        using nth_t = typename details::NthT<List, N>::type;
 
-        template <typename List, t_axis N>
-        constexpr auto nth_v = nth_t<List, axis_v<List, N>>::value;
+        template <typename List, size_t N>
+        constexpr auto nth_v = nth_t<List, N>::value;
 
         template <typename List, typename List::value_type Val>
         using find = details::FindT<List, Val>;
@@ -217,8 +217,8 @@ namespace cpie::mpl
         template <typename List, typename List::value_type Val>
         constexpr auto find_v = find_t<List, Val>::value;
 
-        template <typename List, t_axis N, typename List::value_type Val>
-        using set_nth_t = typename details::SetNthT<List, axis_v<List, N>, Val>::type;
+        template <typename List, size_t N, typename List::value_type Val>
+        using set_nth_t = typename details::SetNthT<List, N, Val>::type;
 
         template <typename List, typename NList, typename NVal>
         using set_nval = details::SetNValT<List, NList, NVal>;
@@ -229,9 +229,9 @@ namespace cpie::mpl
         /// @brief remove Nth element in List
         /// @tparam List idx_sequence type
         /// @tparam N
-        template <typename List, t_axis N>
-            requires(List::size() > axis_v<List, N>)
-        using remove_nth_t = typename details::RemoveNthT<List, axis_v<List, N>>::type;
+        template <typename List, size_t N>
+            requires(List::size() > N)
+        using remove_nth_t = typename details::RemoveNthT<List, N>::type;
 
         template <typename List, size_t N, size_t P>
         using swap = details::SwapT<List, N, P>;
@@ -239,17 +239,17 @@ namespace cpie::mpl
         template <typename List, size_t N, size_t P>
         using swap_t = typename swap<List, N, P>::type;
 
-        template <typename List, t_axis N, typename List::value_type Val>
-        using insert_nth = details::InsertNthT<List, axis_v<List, N>, Val>;
-
         template <typename List, typename NPairs>
         using insert_n_val = details::InsertNValT<List, NPairs>;
 
         template <typename List, typename NPairs>
         using insert_n_val_t = typename insert_n_val<List, NPairs>::type;
 
-        template <typename List, t_axis A, typename List::value_type Val>
-        using insert_nth_t = typename insert_nth<List, A, Val>::type;
+        template <typename List, size_t N, typename List::value_type Val>
+        using insert_nth = details::InsertNthT<List, N, Val>;
+
+        template <typename List, size_t N, typename List::value_type Val>
+        using insert_nth_t = typename insert_nth<List, N, Val>::type;
 
         template <typename List, typename List::value_type Val>
         using insert_sorted = details::InsertSortedT<List, Val>;
@@ -374,6 +374,12 @@ namespace cpie::mpl
 
         template <t_dimension... Idx>
         constexpr bool is_dimension_seq_v<idx_sequence<t_dimension, Idx...>> = true;
+
+        template <typename T>
+        constexpr bool is_normalized_axis_seq_v = false;
+
+        template <t_dimension... Idx>
+        constexpr bool is_normalized_axis_seq_v<idx_sequence<t_normalized_axis, Idx...>> = true;
 
         template <typename T>
         constexpr bool is_aselect_seq_v = false;

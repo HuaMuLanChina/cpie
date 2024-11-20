@@ -11,18 +11,18 @@ namespace cpie::mpl
         namespace details
         {
             template <typename _Tshape, typename _Taselect>
-            struct asel2selT;
+            struct normalize_selectionT;
 
             template <typename _Tshape, t_axis aHead, t_axis... aIndices>
-            struct asel2selT<_Tshape, aselect<aHead, aIndices...>>
+            struct normalize_selectionT<_Tshape, aselect<aHead, aIndices...>>
             {
                 using _front = front_t<_Tshape>;
                 using _backs = pop_front_t<_Tshape>;
-                using type = push_front_t<typename asel2selT<_backs, aselect<aIndices...>>::type, (aHead >= 0) ? aHead : _front::value + aHead>;
+                using type = push_front_t<typename normalize_selectionT<_backs, aselect<aIndices...>>::type, (aHead >= 0) ? aHead : _front::value + aHead>;
             };
 
             template <typename _Tshape, t_axis aHead>
-            struct asel2selT<_Tshape, aselect<aHead>>
+            struct normalize_selectionT<_Tshape, aselect<aHead>>
             {
                 using _front = front_t<_Tshape>;
                 using type = select<(aHead >= 0) ? aHead : _front::value + aHead>;
@@ -55,7 +55,7 @@ namespace cpie::mpl
             };
 
             template <typename _Tshape, typename _Tashape>
-            struct auto_reshapeT
+            struct normalize_shapeT
             {
                 constexpr static t_axis _pos = find_v<_Tashape, -1>;
                 using _new_ashape = set_nth_t<_Tashape, _pos, prodT<_Tshape>::type::value / (-prodT<_Tashape>::type::value)>;
@@ -63,10 +63,10 @@ namespace cpie::mpl
             };
 
             template <typename _Taselect, size_t SZ>
-            struct aselect_axis2select_axisT;
+            struct normalize_axis_selectionT;
 
             template <t_axis... aIndices, size_t SZ>
-            struct aselect_axis2select_axisT<aselect<aIndices...>, SZ>
+            struct normalize_axis_selectionT<aselect<aIndices...>, SZ>
             {
                 using type = select<(aIndices >= 0 ? aIndices : aIndices + SZ)...>;
             };
@@ -131,10 +131,26 @@ namespace cpie::mpl
             template <typename _Tshape, typename _TAxisSelect>
             struct ReorderT;
 
-            template <typename _Tshape, size_t... axis_select>
-            struct ReorderT<_Tshape, idx_seq::idx_sequence<size_t, axis_select...>>
+            template <typename _Tshape, t_normalized_axis... axis_select>
+            struct ReorderT<_Tshape, idx_seq::idx_sequence<t_normalized_axis, axis_select...>>
             {
                 using type = idx_seq::idx_sequence<t_dimension, nth_v<_Tshape, axis_select>...>;
+            };
+
+            template <typename _Tshape, typename _Tselect, typename _TAxisSelect>
+            struct flipT;
+
+            template <typename _Tshape, typename _Tselect, t_normalized_axis Head, t_normalized_axis... Sel>
+            struct flipT<_Tshape, _Tselect, idx_seq::idx_sequence<t_normalized_axis, Head, Sel...>>
+            {
+                using _flipped = set_nth_t<_Tselect, Head, nth_v<_Tshape, Head> - nth_v<_Tselect, Head> - 1>;
+                using type = flipT<_Tshape, _flipped, idx_seq::idx_sequence<t_normalized_axis, Sel...>>::type;
+            };
+
+            template <typename _Tshape, typename _Tselect>
+            struct flipT<_Tshape, _Tselect, idx_seq::idx_sequence<t_normalized_axis>>
+            {
+                using type = _Tselect;
             };
 
             template <concepts::PieShape _Tshape>

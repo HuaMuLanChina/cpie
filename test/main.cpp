@@ -36,6 +36,7 @@
 #include "operator_logicT.hpp"
 #include "tensor_std_arrayT.hpp"
 #include "typelistT.hpp"
+#include "view_flipT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -76,5 +77,6 @@ int main(int argc, char *arg[])
     test_operator_logic();
     test_tensor_matrix();
     test_type_list();
+    test_view_flip();
     test_compiler_macro();
 }
