@@ -37,6 +37,7 @@
 #include "tensor_std_arrayT.hpp"
 #include "typelistT.hpp"
 #include "view_flipT.hpp"
+#include "view_repeatT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -78,5 +79,6 @@ int main(int argc, char *arg[])
     test_tensor_matrix();
     test_type_list();
     test_view_flip();
+    test_view_repeat();
     test_compiler_macro();
 }

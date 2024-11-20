@@ -126,6 +126,9 @@ void test_shape()
                 static_assert(std::is_same_v<flip_t<shp, shape_idx::select<0, 1, 2>, shape_idx::axis_select<1>>, shape_idx::select<0, 1, 2>>);
                 static_assert(std::is_same_v<flip_t<shp, shape_idx::select<0, 1, 2>, shape_idx::axis_select<0>>, shape_idx::select<1, 1, 2>>);
                 static_assert(std::is_same_v<flip_t<shp, shape_idx::select<0, 1, 2>, shape_idx::axis_select<0,1>>, shape_idx::select<1, 1, 2>>);
+                static_assert(std::is_same_v<repeat_axis_t<shp, shape_idx::shape<1, 2>, 0>, shape_idx::shape<3, 3, 4>>);
+                static_assert(std::is_same_v<repeat_axis_t<shp, shape_idx::shape<2>, 0>, shape_idx::shape<4, 3, 4>>);
+                static_assert(std::is_same_v<repeat_axis_t<shp, shape_idx::shape<1,1,2>, 1>, shape_idx::shape<2, 4, 4>>);
                 static_assert(is_shape_1_v<shape<1>>);
                 static_assert(!is_shape_1_v<shape<3>>);
                 static_assert(!is_shape_1_v<shape<1, 2, 1>>);

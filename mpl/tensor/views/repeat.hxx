@@ -1,7 +1,6 @@
 #ifndef CPIE_MPL_TENSOR_VIEWS_REPEAT_HXX
 #define CPIE_MPL_TENSOR_VIEWS_REPEAT_HXX
 
-#include "mpl/shape.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
 
@@ -9,15 +8,15 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <typename T, typename Repeat, t_normalized_axis _AXIS>
+        template <typename T, typename Repeats, t_normalized_axis _AXIS>
         class repeat_view;
 
-        template <typename T, typename Repeat, t_normalized_axis _AXIS>
+        template <typename T, typename Repeats, t_normalized_axis _AXIS>
         class const_repeat_view;
 
     } // namespace views
 
-    template <t_normalized_axis A, typename Repeat, concepts::PieTensorLike T>
+    template <t_normalized_axis A, typename Repeats, concepts::PieTensorLike T>
     _NODISCARD constexpr auto v_repeat(T &v);
 
     namespace traits
@@ -26,9 +25,9 @@ namespace cpie::mpl
         using views::repeat_view;
 
         CPIE_VIEW_TRAITS_DECLARE_KS(
-            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(repeat_view, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_ARGS1(Repeat), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),
-            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CONST_CLS3(repeat_view, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_ARGS1(Repeat), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),
-            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_ARGS_DEC1(Repeat), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(t_normalized_axis, _AXIS)))
+            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(repeat_view, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_ARGS1(Repeats), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),
+            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CONST_CLS3(repeat_view, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_ARGS1(Repeats), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),
+            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_ARGS_DEC1(Repeats), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(t_normalized_axis, _AXIS)))
 
     } // namespace traits
 }

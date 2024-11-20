@@ -153,6 +153,22 @@ namespace cpie::mpl
                 using type = _Tselect;
             };
 
+            template <typename _Tshape, typename Repeats, t_normalized_axis _AXIS>
+            struct repeat_axisT;
+
+            template <typename _Tshape, size_t R, t_normalized_axis _AXIS>
+            struct repeat_axisT<_Tshape, idx_seq::idx_sequence<size_t, R>, _AXIS>
+            {
+                using type = set_nth_t<_Tshape, _AXIS, nth_v<_Tshape, _AXIS> * R>;
+            };
+
+            template <typename _Tshape, size_t... R, t_normalized_axis _AXIS>
+                requires(sizeof...(R) == nth_v<_Tshape, _AXIS>)
+            struct repeat_axisT<_Tshape, idx_seq::idx_sequence<size_t, R...>, _AXIS>
+            {
+                using type = set_nth_t<_Tshape, _AXIS, (R + ...)>;
+            };
+
             template <concepts::PieShape _Tshape>
             struct to_max_selection_idxT
             {
