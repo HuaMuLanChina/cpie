@@ -20,7 +20,7 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
-                return cpie::mpl::_get<K>(_value);
+                return cpie::mpl::get<K>(_value);
             }
 
             /// @brief Use indices K to select data
@@ -28,21 +28,21 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
-                return cpie::mpl::_get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
+                return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
             }
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
             CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
-                cpie::mpl::_set<K>(_value, v);
+                cpie::mpl::set<K>(_value, v);
             }
 
             /// @brief Use indices K to select data
             /// @tparam K indices
             CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
-                cpie::mpl::_set<shape_idx::map_indices_2_linear_v<shape, K...>>(_value, v);
+                cpie::mpl::set<shape_idx::map_indices_2_linear_v<shape, K...>>(_value, v);
             }
 
         private:
@@ -105,20 +105,20 @@ namespace cpie::mpl
     }
 
     template <concepts::PieAshape _Tashape, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_reshape(_TensorLike &v)
+    _NODISCARD constexpr auto v_Reshape(_TensorLike &v)
     {
         using refshape = dimension_t<_TensorLike>;
         return v_reshape<shape_idx::auto_reshape_t<refshape, _Tashape>>(v);
     };
 
     template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    constexpr auto _v_reshape(_TensorLike &v)
+    constexpr auto v_reshape(_TensorLike &v)
     {
         return v_reshape<shape_idx::shape<Indices...>>(v);
     }
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_reshape(_TensorLike &v)
+    _NODISCARD constexpr auto x_Reshape(_TensorLike &v)
     {
         using ashape = shape_idx::ashape<Indices...>;
         using refshape = dimension_t<_TensorLike>;
@@ -133,20 +133,20 @@ namespace cpie::mpl
     }
 
     template <concepts::PieAshape _Tashape, concepts::PieTensorLike _TensorLike>
-    constexpr auto x_reshape(const _TensorLike &v)
+    constexpr auto x_Reshape(const _TensorLike &v)
     {
         using refshape = dimension_t<_TensorLike>;
         return x_reshape<shape_idx::auto_reshape_t<refshape, _Tashape>>(v);
     }
 
     template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    constexpr auto _x_reshape(const _TensorLike &v)
+    constexpr auto x_reshape(const _TensorLike &v)
     {
         return x_reshape<shape_idx::shape<Indices...>>(v);
     }
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    constexpr auto x_reshape(const _TensorLike &v)
+    constexpr auto x_Reshape(const _TensorLike &v)
     {
         using ashape = shape_idx::ashape<Indices...>;
         using refshape = dimension_t<_TensorLike>;
@@ -165,24 +165,24 @@ namespace cpie::mpl
     };
 
     template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v)
+    _NODISCARD constexpr auto v_Expand_dims(_TensorLike &v)
     {
         using select = shape_idx::aselect_axis2select_axis_t<_Tselect, dimension_t<_TensorLike>::size()>;
         return v_expand_dims<select>(v);
     };
 
     template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto _v_expand_dims(_TensorLike &v)
+    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v)
     {
         using select = shape_idx::select<Indices...>;
         return v_expand_dims<select>(v);
     };
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v)
+    _NODISCARD constexpr auto v_Expand_dims(_TensorLike &v)
     {
         using aselect = shape_idx::aselect<Indices...>;
-        return v_expand_dims<aselect>(v);
+        return v_Expand_dims<aselect>(v);
     };
 
     template <concepts::PieAxisSelect _Tselect, concepts::PieTensorLike _TensorLike>
@@ -195,23 +195,23 @@ namespace cpie::mpl
     };
 
     template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v)
+    _NODISCARD constexpr auto x_Expand_dims(_TensorLike &v)
     {
         using select = shape_idx::aselect_axis2select_axis_t<_Tselect, dimension_t<_TensorLike>::size()>;
         return x_expand_dims<select>(v);
     };
 
     template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto _x_expand_dims(_TensorLike &v)
+    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v)
     {
         using select = shape_idx::select<Indices...>;
         return x_expand_dims<select>(v);
     };
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v)
+    _NODISCARD constexpr auto x_Expand_dims(_TensorLike &v)
     {
         using aselect = shape_idx::aselect<Indices...>;
-        return x_expand_dims<aselect>(v);
+        return x_Expand_dims<aselect>(v);
     };
 }

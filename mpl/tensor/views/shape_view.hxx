@@ -49,25 +49,25 @@ namespace cpie::mpl
     _NODISCARD constexpr auto v_reshape(_TensorLike &v);
 
     template <concepts::PieAshape _Tshape, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_reshape(_TensorLike &v);
+    _NODISCARD constexpr auto v_Reshape(_TensorLike &v);
 
     template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto _v_reshape(_TensorLike &v);
+    _NODISCARD constexpr auto v_reshape(_TensorLike &v);
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_reshape(_TensorLike &v);
+    _NODISCARD constexpr auto v_Reshape(_TensorLike &v);
 
     template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
 
     template <concepts::PieAshape _Tshape, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
+    _NODISCARD constexpr auto x_Reshape(const _TensorLike &v);
 
     template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto _x_reshape(const _TensorLike &v);
+    _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_reshape(const _TensorLike &v);
+    _NODISCARD constexpr auto x_Reshape(const _TensorLike &v);
 
     //---------------------------------expand_dims---------------------------------
 
@@ -75,25 +75,25 @@ namespace cpie::mpl
     _NODISCARD constexpr auto v_expand_dims(_TensorLike &v);
 
     template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v);
+    _NODISCARD constexpr auto v_Expand_dims(_TensorLike &v);
 
     template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto _v_expand_dims(_TensorLike &v);
+    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v);
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v);
+    _NODISCARD constexpr auto v_Expand_dims(_TensorLike &v);
 
     template <concepts::PieAxisSelect _Tselect, concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto x_expand_dims(_TensorLike &v);
 
     template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v);
+    _NODISCARD constexpr auto x_Expand_dims(_TensorLike &v);
 
     template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto _x_expand_dims(_TensorLike &v);
+    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v);
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v);
+    _NODISCARD constexpr auto x_Expand_dims(_TensorLike &v);
 }
 
 #endif // CPIE_MPL_TENSOR_VIEWS_SHAPE_VIEW_HXX

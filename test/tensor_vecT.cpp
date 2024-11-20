@@ -33,7 +33,7 @@ void test_vec()
         utls::for_range_i<3>(
             [&](auto i)
             {
-                assert(_get<i>(c3) == a3crossb3[i]);
+                assert(get<i>(c3) == a3crossb3[i]);
             });
 
         float aaa[] = {a[0], a[1]};

@@ -3,7 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 
-namespace cpie::mpl::views
+namespace cpie::mpl
 {
     namespace details
     {
@@ -26,6 +26,6 @@ namespace cpie::mpl::views
     // template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T, typename F = to_tensor<Order, T>>
     // auto operator|(T &&, F);
 
-} // namespace cpie::mpl::views
+} // namespace cpie::mpl
 
 #endif // CPIE_MPL_TENSOR_VIEWS_TO_TENSOR_HXX

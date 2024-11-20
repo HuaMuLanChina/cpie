@@ -44,7 +44,7 @@ void test_to_tensor()
         T6 t1(da1);
         auto x = x_binary<std::plus>(t0, t1);
         repr(x);
-        auto tx = views::to_tensor(x);
+        auto tx = to_tensor(x);
         repr(tx);
     }
 
@@ -52,7 +52,7 @@ void test_to_tensor()
         T6 t0(da0);
         auto x = x_unary<std::negate>(t0);
         repr(x);
-        // auto tx = x | views::to_tensor;
+        // auto tx = x | to_tensor;
         // repr(tx);
     }
 
@@ -60,8 +60,8 @@ void test_to_tensor()
         using namespace views::shape_slc;
         T423 t423(row_major);
         using slices213 = _lranges<_lrange2<2, 4>, _lrange1<0>, _lrange2<0, 3>>;
-        auto x = _x_slice<slices213>(t423);
+        auto x = x_slice<slices213>(t423);
         repr(x);
-        repr(views::to_tensor(x));
+        repr(to_tensor(x));
     }
 }

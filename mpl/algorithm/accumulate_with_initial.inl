@@ -12,12 +12,12 @@ namespace cpie::mpl::alg
 
             inline static constexpr auto result(const T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
-                return _get<msel>(mask) ? op(_get<Idx>(v), accumulate_with_initialT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask, initial)) : accumulate_with_initialT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask, initial);
+                return get<msel>(mask) ? op(get<Idx>(v), accumulate_with_initialT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask, initial)) : accumulate_with_initialT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, mask, initial);
             }
 
             inline static constexpr auto result(const T &v, BinaryOpF op, const value_type_t<T> &initial)
             {
-                return op(_get<Idx>(v), accumulate_with_initialT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, initial));
+                return op(get<Idx>(v), accumulate_with_initialT<T, Tmask, BinaryOpF, Idx - 1>::result(v, op, initial));
             }
         };
 
@@ -27,12 +27,12 @@ namespace cpie::mpl::alg
 
             inline static constexpr auto result(const T &v, BinaryOpF op, const Tmask &mask, const value_type_t<T> &initial)
             {
-                return _get<0>(mask) ? op(_get<0>(v), initial) : initial;
+                return get<0>(mask) ? op(get<0>(v), initial) : initial;
             }
 
             inline static constexpr auto result(const T &v, BinaryOpF op, const value_type_t<T> &initial)
             {
-                return op(_get<0>(v), initial);
+                return op(get<0>(v), initial);
             }
         };
 

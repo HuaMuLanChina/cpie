@@ -37,9 +37,9 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    return cpie::mpl::_get<sel>(_value0);
+                    return cpie::mpl::get<sel>(_value0);
                 else
-                    return cpie::mpl::_get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1);
+                    return cpie::mpl::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1);
             }
 
             /// @brief Get use a flattened linear address K
@@ -49,9 +49,9 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    return cpie::mpl::_get<K...>(_value0);
+                    return cpie::mpl::get<K...>(_value0);
                 else
-                    return cpie::mpl::_get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1);
+                    return cpie::mpl::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1);
             }
 
             /// @brief Set use a flattened linear address K
@@ -60,9 +60,9 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    cpie::mpl::_set<sel>(_value0, v);
+                    cpie::mpl::set<sel>(_value0, v);
                 else
-                    cpie::mpl::_set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1, v);
+                    cpie::mpl::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1, v);
             }
 
             /// @brief Use indices K to select data
@@ -71,9 +71,9 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    cpie::mpl::_set<K...>(_value0, v);
+                    cpie::mpl::set<K...>(_value0, v);
                 else
-                    cpie::mpl::_set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1, v);
+                    cpie::mpl::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_value1, v);
             }
 
         private:

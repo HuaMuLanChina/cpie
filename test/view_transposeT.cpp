@@ -38,7 +38,7 @@ static void test_transpose()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(_get<i>(t432) == a432T[i]);
+                assert(get<i>(t432) == a432T[i]);
             });
     }
 
@@ -47,7 +47,7 @@ static void test_transpose()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(_get<i>(t432) == a432MT[i]);
+                assert(get<i>(t432) == a432MT[i]);
             });
     }
 
@@ -57,7 +57,7 @@ static void test_transpose()
         utls::for_range_i<24>(
             [&](auto i)
             {
-                assert(_get<i>(t342) == a342T[i]);
+                assert(get<i>(t342) == a342T[i]);
             });
     }
 
@@ -66,7 +66,7 @@ static void test_transpose()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(t32) == a32[i]);
+                assert(get<i>(t32) == a32[i]);
             });
     }
 
@@ -75,7 +75,7 @@ static void test_transpose()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(t32) == a32[i]);
+                assert(get<i>(t32) == a32[i]);
             });
     }
 
@@ -84,7 +84,7 @@ static void test_transpose()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(t6) == arr6[i]);
+                assert(get<i>(t6) == arr6[i]);
             });
     }
 
@@ -93,7 +93,7 @@ static void test_transpose()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(t6) == arr6[i]);
+                assert(get<i>(t6) == arr6[i]);
             });
     }
 }
@@ -113,7 +113,7 @@ static void test_moveaxis()
             [&](auto... i)
             {
                 using sel = shape_idx::select<i...>;
-                assert(_get<sel>(x) == _get<sel>(moved));
+                assert(get<sel>(x) == get<sel>(moved));
             });
         using T = decltype(x);
         static_assert(std::is_same_v<dimension_t<T>, moved_shape>);

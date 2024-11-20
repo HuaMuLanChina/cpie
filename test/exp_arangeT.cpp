@@ -11,7 +11,7 @@ void test_exp_arange()
     {
         std::cout << "x_arange<float, .6f>" << std::endl;
         auto x = x_arange<float, .6f>();
-        assert(_get<0>(x) == 0);
+        assert(get<0>(x) == 0);
         static_assert(std::is_same_v<dimension_t<decltype(x)>, shape_idx::shape<1>>);
     }
 
@@ -19,8 +19,8 @@ void test_exp_arange()
         std::cout << "x_arange<float, 1.6f>" << std::endl;
         auto x = x_arange<float, 1.6f>();
         static_assert(std::is_same_v<dimension_t<decltype(x)>, shape_idx::shape<2>>);
-        assert(_get<0>(x) == 0);
-        assert(_get<1>(x) == 1);
+        assert(get<0>(x) == 0);
+        assert(get<1>(x) == 1);
     }
 
     {
@@ -30,7 +30,7 @@ void test_exp_arange()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == i);
+                assert(get<i>(x) == i);
             });
     }
 
@@ -41,7 +41,7 @@ void test_exp_arange()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == i);
+                assert(get<i>(x) == i);
             });
     }
 
@@ -52,7 +52,7 @@ void test_exp_arange()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == -6 + i * 2);
+                assert(get<i>(x) == -6 + i * 2);
             });
     }
     {
@@ -62,7 +62,7 @@ void test_exp_arange()
         utls::for_range_i<3>(
             [&](auto i)
             {
-                assert(_get<i>(x) == 3 + i * 2);
+                assert(get<i>(x) == 3 + i * 2);
             });
     }
     {
@@ -72,7 +72,7 @@ void test_exp_arange()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == i * 1.);
+                assert(get<i>(x) == i * 1.);
             });
     }
     {
@@ -82,7 +82,7 @@ void test_exp_arange()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == i * 1.);
+                assert(get<i>(x) == i * 1.);
             });
     }
     {
@@ -93,7 +93,7 @@ void test_exp_arange()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == i * 0.1f);
+                assert(get<i>(x) == i * 0.1f);
             });
     }
     {
@@ -104,7 +104,7 @@ void test_exp_arange()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == i * 0.1);
+                assert(get<i>(x) == i * 0.1);
             });
     }
     {
@@ -115,7 +115,7 @@ void test_exp_arange()
         utls::for_range_i<7>(
             [&](auto i)
             {
-                assert(_get<i>(x) == i * 0.1);
+                assert(get<i>(x) == i * 0.1);
             });
     }
     {
@@ -125,7 +125,7 @@ void test_exp_arange()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == i * 0.1);
+                assert(get<i>(x) == i * 0.1);
             });
     }
 }

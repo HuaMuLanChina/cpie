@@ -72,7 +72,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(min) == min234_axis1[i]);
+                assert(get<i>(min) == min234_axis1[i]);
             });
     }
 
@@ -83,7 +83,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(min) == min234_axis1_initial55[i]);
+                assert(get<i>(min) == min234_axis1_initial55[i]);
             });
     }
 
@@ -94,7 +94,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(min) == min234_axis1_initial_vars[i]);
+                assert(get<i>(min) == min234_axis1_initial_vars[i]);
             });
     }
 
@@ -106,7 +106,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(min) == min234_axis1[i]);
+                assert(get<i>(min) == min234_axis1[i]);
             });
     }
 
@@ -120,7 +120,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(r) == min234_axis1[i]);
+                assert(get<i>(r) == min234_axis1[i]);
             });
     }
 
@@ -135,7 +135,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(r) == min234_axis1[i]);
+                assert(get<i>(r) == min234_axis1[i]);
             });
     }
 
@@ -150,7 +150,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(r) == min234_axis1[i]);
+                assert(get<i>(r) == min234_axis1[i]);
             });
         delete p;
     }
@@ -178,7 +178,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(min) == min234_axis1_mask4_initial100[i]);
+                assert(get<i>(min) == min234_axis1_mask4_initial100[i]);
             });
     }
 
@@ -190,7 +190,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(min) == min234_axis1_mask4_initial100[i]);
+                assert(get<i>(min) == min234_axis1_mask4_initial100[i]);
             });
     }
 
@@ -205,7 +205,7 @@ void test_min()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(r) == min234_axis1_mask4_initial100[i]);
+                assert(get<i>(r) == min234_axis1_mask4_initial100[i]);
             });
         delete p;
     }

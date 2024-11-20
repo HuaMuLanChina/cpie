@@ -26,7 +26,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                return cpie::mpl::_get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value);
+                return cpie::mpl::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value);
             }
 
             /// @brief Get a coordinate
@@ -36,7 +36,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::axis_select<K...>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                return cpie::mpl::_get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value);
+                return cpie::mpl::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value);
             }
 
             /// @brief Set a coordinate
@@ -45,7 +45,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                cpie::mpl::_set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value, v);
+                cpie::mpl::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value, v);
             }
 
             /// @brief Set a coordinate
@@ -54,7 +54,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::axis_select<K...>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                cpie::mpl::_set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value, v);
+                cpie::mpl::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value, v);
             }
 
         private:

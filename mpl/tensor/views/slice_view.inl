@@ -40,7 +40,7 @@ namespace cpie
                 {
                     // shape_idx::map_linear_2_select_t<shape, K> linear index K to select index shape(idx_sequence) within shape
                     // map_slice_i_2_base_i_t transform to original select index shape(idx_sequence) within _base_shape;
-                    return cpie::mpl::_get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value);
+                    return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value);
                 }
 
                 /// @brief Get a coordinate
@@ -48,21 +48,21 @@ namespace cpie
                 /// @return the coordinate
                 CPIE_VIEW_TENSOR_KS_GET_DECLARE
                 {
-                    return cpie::mpl::_get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
+                    return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value);
                 }
 
                 /// @brief Set a coordinate
                 /// @tparam K coordinate to set
                 CPIE_VIEW_TENSOR_K_SET_DECLARE
                 {
-                    cpie::mpl::_set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value, v);
+                    cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_value, v);
                 }
 
                 /// @brief Set a coordinate
                 /// @tparam K coordinate to set
                 CPIE_VIEW_TENSOR_KS_SET_DECLARE
                 {
-                    cpie::mpl::_set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value, v);
+                    cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_value, v);
                 }
 
             private:
@@ -91,29 +91,29 @@ namespace cpie
         } // namespace views
 
         template <concepts::_PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
-        constexpr auto _v_slice(_TensorLike &v)
+        constexpr auto v_slice(_TensorLike &v)
         {
             return views::slice_view<_TensorLike, _TslicesList>(v);
         }
 
         template <concepts::_PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
-        constexpr auto _x_slice(const _TensorLike &v)
+        constexpr auto x_slice(const _TensorLike &v)
         {
             return views::const_slice_view<_TensorLike, _TslicesList>(v);
         }
 
         template <concepts::PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
-        constexpr auto v_slice(_TensorLike &v)
+        constexpr auto v_Slice(_TensorLike &v)
         {
             using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
-            return _v_slice<unsigned_slice>(v);
+            return v_slice<unsigned_slice>(v);
         }
 
         template <concepts::PieLrange _TslicesList, concepts::PieTensorLike _TensorLike>
-        constexpr auto x_slice(const _TensorLike &v)
+        constexpr auto x_Slice(const _TensorLike &v)
         {
             using unsigned_slice = views::shape_slc::signed2real_t<dimension_t<_TensorLike>, _TslicesList>;
-            return _x_slice<unsigned_slice>(v);
+            return x_slice<unsigned_slice>(v);
         }
 
         namespace traits

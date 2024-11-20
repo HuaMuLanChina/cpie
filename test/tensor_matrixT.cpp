@@ -107,7 +107,7 @@ void test_tensor_matrix()
 
     // matrix translate
     {
-        auto id44 = views::to_tensor(x_identity<float, 4, 4>());
+        auto id44 = to_tensor(x_identity<float, 4, 4>());
         using T = decltype(id44);
         {
             vec3f to(translate_vec);

@@ -37,7 +37,7 @@ namespace cpie
                     template <typename _TensorLikeResult, typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
                     constexpr static inline void apply(_TensorLikeResult &R, const _TensorLike0 &oprand0, const _TensorLike1 &oprand1, _BinaryOp bop)
                     {
-                        _set<Start>(R, bop(_get<Start>(oprand0), _get<Start>(oprand1)));
+                        set<Start>(R, bop(get<Start>(oprand0), get<Start>(oprand1)));
                         for_range_ib<Start + 1, End>::apply(R, oprand0, oprand1, bop);
                     }
 
@@ -45,7 +45,7 @@ namespace cpie
                     constexpr static inline void apply(_TensorLikeResult &R, const _TensorLike0 &oprand0, const _TensorLike1 &oprand1, const Tmask &mask, _BinaryOp bop)
                     {
                         if (bget<_TensorLike0, Start>(mask))
-                            _set<Start>(R, bop(_get<Start>(oprand0), _get<Start>(oprand1)));
+                            set<Start>(R, bop(get<Start>(oprand0), get<Start>(oprand1)));
                         for_range_ib<Start + 1, End>::apply(R, oprand0, oprand1, mask, bop);
                     }
                 };
@@ -70,15 +70,15 @@ namespace cpie
                     template <typename _TensorLikeResult, typename _TensorLike, typename _BinaryOp>
                     constexpr static inline void apply(_TensorLikeResult &R, const _TensorLike &oprand, _BinaryOp bop)
                     {
-                        _set<Start>(R, bop(_get<Start>(oprand)));
+                        set<Start>(R, bop(get<Start>(oprand)));
                         for_range_iu<Start + 1, End>::apply(R, oprand, bop);
                     }
 
                     template <typename _TensorLikeResult, typename _TensorLike, typename Tmask, typename _BinaryOp>
                     constexpr static inline void apply(_TensorLikeResult &R, const _TensorLike &oprand, const Tmask &mask, _BinaryOp bop)
                     {
-                        if (_get<Start>(mask))
-                            _set<Start>(R, bop(_get<Start>(oprand)));
+                        if (get<Start>(mask))
+                            set<Start>(R, bop(get<Start>(oprand)));
                         for_range_iu<Start + 1, End>::apply(R, oprand, mask, bop);
                     }
                 };

@@ -59,11 +59,11 @@ namespace cpie
                             {
                                 if constexpr (i == Last - 1)
                                 {
-                                    empty += std::format("{:{}}", _get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
+                                    empty += std::format("{:{}}", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
                                 }
                                 else
                                 {
-                                    empty += std::format("{:{}},", _get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
+                                    empty += std::format("{:{}},", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
                                 }
                             });
                         return empty;
@@ -83,11 +83,11 @@ namespace cpie
                         {
                             if constexpr (i == front::value - 1)
                             {
-                                empty += std::format("{:{}}", _get<i>(v), max_len);
+                                empty += std::format("{:{}}", get<i>(v), max_len);
                             }
                             else
                             {
-                                empty += std::format("{:{}},", _get<i>(v), max_len);
+                                empty += std::format("{:{}},", get<i>(v), max_len);
                             }
                         });
                     empty += "]";

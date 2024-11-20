@@ -25,14 +25,14 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
-                return cpie::mpl::_get<K>(_value);
+                return cpie::mpl::get<K>(_value);
             }
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
             CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
-                cpie::mpl::_set<K>(_value, v);
+                cpie::mpl::set<K>(_value, v);
             }
 
         private:

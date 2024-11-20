@@ -12,7 +12,7 @@ namespace cpie::mpl::linalg
             template <typename T0, typename T1>
             inline static constexpr result_type result(const T0 &t0, const T1 &t1)
             {
-                return _get<N>(t0) * _get<N>(t1) + _dot_product<Data_Type0, Data_Type1, N - 1>::result(t0, t1);
+                return get<N>(t0) * get<N>(t1) + _dot_product<Data_Type0, Data_Type1, N - 1>::result(t0, t1);
             }
         };
 
@@ -23,7 +23,7 @@ namespace cpie::mpl::linalg
             template <typename T0, typename T1>
             inline static constexpr result_type result(const T0 &t0, const T1 &t1)
             {
-                return _get<0>(t0) * _get<0>(t1);
+                return get<0>(t0) * get<0>(t1);
             }
         };
 
@@ -36,9 +36,9 @@ namespace cpie::mpl::linalg
             template <typename T0, typename T1>
             inline static constexpr auto result(const T0 &t0, const T1 &t1)
             {
-                return T0({_get<1>(t0) * _get<2>(t1) - _get<2>(t0) * _get<1>(t1),
-                           _get<2>(t0) * _get<0>(t1) - _get<0>(t0) * _get<2>(t1),
-                           _get<0>(t0) * _get<1>(t1) - _get<1>(t0) * _get<0>(t1)});
+                return T0({get<1>(t0) * get<2>(t1) - get<2>(t0) * get<1>(t1),
+                           get<2>(t0) * get<0>(t1) - get<0>(t0) * get<2>(t1),
+                           get<0>(t0) * get<1>(t1) - get<1>(t0) * get<0>(t1)});
             }
 
             template <concepts::PieArr T0, typename T1>
@@ -46,9 +46,9 @@ namespace cpie::mpl::linalg
             {
                 using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
                 using result_type = vec3<compute_type>;
-                return result_type({_get<1>(t0) * _get<2>(t1) - _get<2>(t0) * _get<1>(t1),
-                                    _get<2>(t0) * _get<0>(t1) - _get<0>(t0) * _get<2>(t1),
-                                    _get<0>(t0) * _get<1>(t1) - _get<1>(t0) * _get<0>(t1)});
+                return result_type({get<1>(t0) * get<2>(t1) - get<2>(t0) * get<1>(t1),
+                                    get<2>(t0) * get<0>(t1) - get<0>(t0) * get<2>(t1),
+                                    get<0>(t0) * get<1>(t1) - get<1>(t0) * get<0>(t1)});
             }
         };
 
@@ -58,7 +58,7 @@ namespace cpie::mpl::linalg
             template <typename T0, typename T1>
             inline static constexpr auto result(const T0 &t0, const T1 &t1)
             {
-                return _get<0>(t0) * _get<1>(t1) - _get<1>(t0) * _get<0>(t1);
+                return get<0>(t0) * get<1>(t1) - get<1>(t0) * get<0>(t1);
             }
         };
 

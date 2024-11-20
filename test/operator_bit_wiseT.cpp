@@ -36,18 +36,18 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x1);
+                assert(get<i>(x) == x1);
             });
     }
 
     {
         // x1 = x0 | mask
-        auto x = views::to_tensor(bit_l);
+        auto x = to_tensor(bit_l);
         x |= mask;
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x1);
+                assert(get<i>(x) == x1);
             });
     }
 
@@ -57,18 +57,18 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x2);
+                assert(get<i>(x) == x2);
             });
     }
 
     {
         // x2 = x0 & ~mask;
-        auto x = views::to_tensor(bit_l);
+        auto x = to_tensor(bit_l);
         x &= ~mask;
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x2);
+                assert(get<i>(x) == x2);
             });
     }
 
@@ -78,18 +78,18 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x3);
+                assert(get<i>(x) == x3);
             });
     }
 
     {
         // x3 = x0 & mask
-        auto x = views::to_tensor(bit_l);
+        auto x = to_tensor(bit_l);
         x &= mask;
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x3);
+                assert(get<i>(x) == x3);
             });
     }
 
@@ -99,18 +99,18 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x4);
+                assert(get<i>(x) == x4);
             });
     }
 
     {
         // x4 = x0 ^ mask
-        auto x = views::to_tensor(bit_l);
+        auto x = to_tensor(bit_l);
         x ^= mask;
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x4);
+                assert(get<i>(x) == x4);
             });
     }
 
@@ -120,7 +120,7 @@ void test_operator_bit_wise()
         utls::for_range_i<4>(
             [&](auto i)
             {
-                assert(_get<i>(x) == x5);
+                assert(get<i>(x) == x5);
             });
     }
 }

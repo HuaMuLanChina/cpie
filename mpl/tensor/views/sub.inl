@@ -47,7 +47,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
-                return cpie::mpl::_get<base_sel>(_value);
+                return cpie::mpl::get<base_sel>(_value);
             }
 
             /// @brief Get a coordinate
@@ -57,7 +57,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
-                return cpie::mpl::_get<base_sel>(_value);
+                return cpie::mpl::get<base_sel>(_value);
             }
 
             /// @brief Set a coordinate
@@ -67,7 +67,7 @@ namespace cpie::mpl
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 // using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
                 using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
-                cpie::mpl::_set<base_sel>(_value, v);
+                cpie::mpl::set<base_sel>(_value, v);
             }
 
             /// @brief Set a coordinate
@@ -76,7 +76,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
-                cpie::mpl::_set<base_sel>(_value, v);
+                cpie::mpl::set<base_sel>(_value, v);
             }
 
         private:

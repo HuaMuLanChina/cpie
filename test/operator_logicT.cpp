@@ -35,8 +35,8 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(static_cast<int>(_get<i>(x)) == _inot[i]);
-                assert(_get<i>(x) == _not[i]);
+                assert(static_cast<int>(get<i>(x)) == _inot[i]);
+                assert(get<i>(x) == _not[i]);
             });
     }
 
@@ -45,7 +45,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == false);
+                assert(get<i>(x) == false);
             });
     }
 
@@ -54,7 +54,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == true);
+                assert(get<i>(x) == true);
             });
     }
 
@@ -64,7 +64,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == false);
+                assert(get<i>(x) == false);
             });
     }
 
@@ -73,7 +73,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == true);
+                assert(get<i>(x) == true);
             });
     }
 
@@ -82,7 +82,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == _not[i]);
+                assert(get<i>(x) == _not[i]);
             });
     }
 
@@ -91,7 +91,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == bools[i]);
+                assert(get<i>(x) == bools[i]);
             });
     }
 
@@ -100,7 +100,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == true);
+                assert(get<i>(x) == true);
             });
     }
 
@@ -115,7 +115,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == true);
+                assert(get<i>(x) == true);
             });
     }
 
@@ -130,7 +130,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == false);
+                assert(get<i>(x) == false);
             });
     }
 
@@ -144,7 +144,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == bools[i]);
+                assert(get<i>(x) == bools[i]);
             });
     }
 
@@ -153,7 +153,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == bools[i]);
+                assert(get<i>(x) == bools[i]);
             });
     }
 
@@ -167,7 +167,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == bools[i]);
+                assert(get<i>(x) == bools[i]);
             });
     }
 
@@ -176,7 +176,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == bools[i]);
+                assert(get<i>(x) == bools[i]);
             });
     }
 
@@ -190,7 +190,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == true);
+                assert(get<i>(x) == true);
             });
     }
 
@@ -199,7 +199,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == true);
+                assert(get<i>(x) == true);
             });
     }
 
@@ -213,7 +213,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == _not[i]);
+                assert(get<i>(x) == _not[i]);
             });
     }
 
@@ -222,7 +222,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == _not[i]);
+                assert(get<i>(x) == _not[i]);
             });
     }
 
@@ -236,7 +236,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == _not[i]);
+                assert(get<i>(x) == _not[i]);
             });
     }
 
@@ -245,7 +245,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == _not[i]);
+                assert(get<i>(x) == _not[i]);
             });
     }
 
@@ -259,7 +259,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == true);
+                assert(get<i>(x) == true);
             });
     }
 
@@ -268,7 +268,7 @@ void test_operator_logic()
         utls::for_range_i<6>(
             [&](auto i)
             {
-                assert(_get<i>(x) == true);
+                assert(get<i>(x) == true);
             });
     }
 }

@@ -12,7 +12,7 @@ namespace cpie::mpl
         using ref_shape = dimension_t<Ref>;
         using ref_sel = shape_idx::map_linear_2_select_t<ref_shape, K>;
         using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, ref_shape, ref_sel>;
-        return _get<sel>(p);
+        return get<sel>(p);
     }
 
     template <typename Ref, t_dimension... K, typename T>
@@ -20,14 +20,14 @@ namespace cpie::mpl
     decltype(auto) constexpr bget(const T &p)
     {
         using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, shape_idx::select<K...>>;
-        return _get<sel>(p);
+        return get<sel>(p);
     }
 
     template <typename Ref, typename Select, typename T>
     decltype(auto) constexpr bget(const T &p)
     {
         using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, Select>;
-        return _get<sel>(p);
+        return get<sel>(p);
     }
 
     template <typename Ref, t_dimension K, typename T>
@@ -36,7 +36,7 @@ namespace cpie::mpl
         using ref_shape = dimension_t<Ref>;
         using ref_sel = shape_idx::map_linear_2_select_t<ref_shape, K>;
         using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, ref_shape, ref_sel>;
-        _set<sel>(p, v);
+        set<sel>(p, v);
     }
 
     template <typename Ref, t_dimension... K, typename T>
@@ -44,14 +44,14 @@ namespace cpie::mpl
     void bset(T &p, const value_type_t<T> &v)
     {
         using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, shape_idx::select<K...>>;
-        _set<sel>(p, v);
+        set<sel>(p, v);
     }
 
     template <typename Ref, typename Select, typename T>
     void bset(T &p, const value_type_t<T> &v)
     {
         using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, Select>;
-        _set<sel>(p, v);
+        set<sel>(p, v);
     }
 } // namespace cpie::mpl
 

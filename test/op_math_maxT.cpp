@@ -70,7 +70,7 @@ void test_max()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(max) == max234_axis1[i]);
+                assert(get<i>(max) == max234_axis1[i]);
             });
     }
 
@@ -82,7 +82,7 @@ void test_max()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(max) == max234_axis1[i]);
+                assert(get<i>(max) == max234_axis1[i]);
             });
     }
 
@@ -96,7 +96,7 @@ void test_max()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(r) == max234_axis1[i]);
+                assert(get<i>(r) == max234_axis1[i]);
             });
     }
 
@@ -111,7 +111,7 @@ void test_max()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(r) == max234_axis1[i]);
+                assert(get<i>(r) == max234_axis1[i]);
             });
     }
 
@@ -126,7 +126,7 @@ void test_max()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(r) == max234_axis1[i]);
+                assert(get<i>(r) == max234_axis1[i]);
             });
         delete p;
     }
@@ -154,7 +154,7 @@ void test_max()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(max) == max234_axis1_mask4[i]);
+                assert(get<i>(max) == max234_axis1_mask4[i]);
             });
     }
 
@@ -166,7 +166,7 @@ void test_max()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(max) == max234_axis1_mask4[i]);
+                assert(get<i>(max) == max234_axis1_mask4[i]);
             });
     }
 
@@ -181,7 +181,7 @@ void test_max()
         utls::for_range_i<8>(
             [&](auto i)
             {
-                assert(_get<i>(r) == max234_axis1_mask4[i]);
+                assert(get<i>(r) == max234_axis1_mask4[i]);
             });
         delete p;
     }

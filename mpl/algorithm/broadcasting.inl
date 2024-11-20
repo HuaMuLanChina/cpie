@@ -19,7 +19,7 @@ namespace cpie
                     {
                         return [&, i...](auto... j)
                         {
-                            _set<i...>(p, bop(_get<i...>(p), _get<j...>(v)));
+                            set<i...>(p, bop(get<i...>(p), get<j...>(v)));
                         };
                     });
             }

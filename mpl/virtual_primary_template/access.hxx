@@ -24,50 +24,50 @@ namespace cpie::mpl
     //-------------------------------------------------------------------------------------------
 
     template <t_dimension K, typename T>
-    decltype(auto) constexpr _get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    decltype(auto) constexpr get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
 
     template <t_dimension... K, typename T>
         requires(sizeof...(K) > 1)
-    decltype(auto) constexpr _get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    decltype(auto) constexpr get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
 
     template <concepts::PieDimensionSeq Tselect, typename T>
-    decltype(auto) constexpr _get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    decltype(auto) constexpr get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
 
     //-------------------------------------------------------------------------------------------
 
     template <t_aselect K, typename T>
-    decltype(auto) constexpr get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    decltype(auto) constexpr Get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
 
     template <t_aselect... K, typename T>
         requires(sizeof...(K) > 1)
-    decltype(auto) constexpr get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    decltype(auto) constexpr Get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
 
     template <concepts::PieAselectSeq Taselect, typename T>
-    decltype(auto) constexpr get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
+    decltype(auto) constexpr Get(const T &p); // decltype(auto) keep reference to avoid returned decayed-reference as local to return in calling stack;
 
     //-------------------------------------------------------------------------------------------
 
     template <t_dimension K, typename T>
-    void _set(T &p, const value_type_t<T> &v);
+    void set(T &p, const value_type_t<T> &v);
 
     template <t_dimension... K, typename T>
         requires(sizeof...(K) > 1)
-    void _set(T &p, const value_type_t<T> &v);
+    void set(T &p, const value_type_t<T> &v);
 
     template <concepts::PieDimensionSeq IdxSeq, typename T>
-    void _set(T &p, const value_type_t<T> &v);
+    void set(T &p, const value_type_t<T> &v);
 
     //-------------------------------------------------------------------------------------------
 
     template <t_aselect K, typename T>
-    void set(T &p, const value_type_t<T> &v);
+    void Set(T &p, const value_type_t<T> &v);
 
     template <t_aselect... K, typename T>
         requires(sizeof...(K) > 1)
-    void set(T &p, const value_type_t<T> &v);
+    void Set(T &p, const value_type_t<T> &v);
 
     template <concepts::PieAselectSeq IdxSeq, typename T>
-    void set(T &p, const value_type_t<T> &v);
+    void Set(T &p, const value_type_t<T> &v);
 } /*end cpie::mpl*/
 
 #endif

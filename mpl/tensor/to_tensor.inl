@@ -1,6 +1,6 @@
 #include "mpl/tensor/tensor.hxx"
 
-namespace cpie::mpl::views
+namespace cpie::mpl
 {
     namespace details
     {
@@ -29,4 +29,4 @@ namespace cpie::mpl::views
     // {
     //     return F(std::forward<T>(v));
     // };
-} // namespace cpie::mpl::views
+} // namespace cpie::mpl
