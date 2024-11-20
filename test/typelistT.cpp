@@ -94,14 +94,12 @@ void test_type_list()
     {
         using List = typelist<short, float, int, double, char>;
         using type = insert_sort_t<List, smallsize>;
-        std::cout << sizeof(int) << ":" << sizeof(float) << std::endl;
         static_assert(std::is_same_v<type, typelist<char, short, float, int, double>>);
     }
 
     {
         using List = typelist<int, char, short, double>;
         using type = insert_sort_t<List, smallsize>;
-        std::cout << sizeof(int) << ":" << sizeof(float) << std::endl;
         static_assert(std::is_same_v<type, typelist<char, short, int, double>>);
     }
 }
