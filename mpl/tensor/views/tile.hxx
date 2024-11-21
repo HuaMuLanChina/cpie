@@ -16,13 +16,13 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <typename R, concepts::PieTensorLike T>
+    template <typename Reps, concepts::PieTensorLike T>
     _NODISCARD constexpr auto v_tile(T &v);
 
     template <size_t... R, concepts::PieTensorLike T>
     _NODISCARD constexpr auto v_tile(T &v);
 
-    template <typename R, concepts::PieTensorLike T>
+    template <typename Reps, concepts::PieTensorLike T>
     _NODISCARD constexpr auto x_tile(T &v);
 
     template <size_t... R, concepts::PieTensorLike T>

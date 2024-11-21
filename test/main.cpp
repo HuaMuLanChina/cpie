@@ -38,6 +38,7 @@
 #include "typelistT.hpp"
 #include "view_flipT.hpp"
 #include "view_repeatT.hpp"
+#include "view_tileT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -80,5 +81,6 @@ int main(int argc, char *arg[])
     test_type_list();
     test_view_flip();
     test_view_repeat();
+    test_view_tile();
     test_compiler_macro();
 }

@@ -435,6 +435,13 @@ namespace cpie::mpl::idx_seq
             using type = idx_sequence<typename List0::value_type>;
         };
 
+        template <typename T, T... Idx0, T... Idx1, template <typename> class _MergeOp>
+        struct MergeT<idx_sequence<T, Idx0...>, idx_sequence<T, Idx1...>, _MergeOp>
+        {
+            using _Op = _MergeOp<T>;
+            using type = idx_sequence<T, _Op{}(Idx0, Idx1)...>;
+        };
+
         template <typename _List, template <typename _List::value_type> class _UnaryPred>
         struct filterT;
 

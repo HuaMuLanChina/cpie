@@ -35,6 +35,8 @@ void test_Idx()
         static_assert(std::is_same_v<set_union_t<idx_sequence<t_dimension, 2, 5, 1>, idx_sequence<t_dimension, 2, 3, 4>>, idx_sequence<t_dimension, 2, 5, 1, 3, 4>>);
         static_assert(std::is_same_v<set_intersect_t<idx_sequence<t_dimension, 2, 5, 1>, idx_sequence<t_dimension, 2, 3, 4>>, idx_sequence<t_dimension, 2>>);
         static_assert(std::is_same_v<set_minus_t<idx_sequence<t_dimension, 2, 5, 1>, idx_sequence<t_dimension, 2, 3, 4>>, idx_sequence<t_dimension, 5, 1>>);
+        static_assert(std::is_same_v<merge_t<idx_sequence<t_dimension, 2, 5, 1>, idx_sequence<t_dimension, 2, 3, 4>, std::plus>, idx_sequence<t_dimension, 4, 8, 5>>);
+        static_assert(std::is_same_v<merge_t<idx_sequence<t_dimension, 2, 5, 1>, idx_sequence<t_dimension, 2, 3, 4>, std::multiplies>, idx_sequence<t_dimension, 4, 15, 4>>);
         static_assert(std::is_same_v<range_t<t_dimension, 2, 5, 1>, idx_sequence<t_dimension, 2, 3, 4>>);
         static_assert(std::is_same_v<range_t<t_dimension, 2, 5, 2>, idx_sequence<t_dimension, 2, 4>>);
         static_assert(std::is_same_v<u_range_to_t<5>, idx_sequence<t_dimension, 0, 1, 2, 3, 4>>);

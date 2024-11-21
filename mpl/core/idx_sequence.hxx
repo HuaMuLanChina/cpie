@@ -121,6 +121,9 @@ namespace cpie::mpl
             template <typename List0, typename List1, bool = IsEmptyT<List0>::type::value>
             struct SetMinusT;
 
+            template <typename List0, typename List1, template <typename> class _MergeOp>
+            struct MergeT;
+
             template <typename _List, template <typename _List::value_type> class _UnaryPred>
             struct filterT;
 
@@ -170,6 +173,12 @@ namespace cpie::mpl
 
         template <typename List0, typename List1>
         using set_minus_t = typename set_minus<List0, List1>::type;
+
+        template <typename List0, typename List1, template <typename> class _MergeOp>
+        using merge = details::MergeT<List0, List1, _MergeOp>;
+
+        template <typename List0, typename List1, template <typename> class _MergeOp>
+        using merge_t = typename merge<List0, List1, _MergeOp>::type;
 
         template <typename List>
         using front_t = typename details::FrontT<List>::type;

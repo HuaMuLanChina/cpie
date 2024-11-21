@@ -48,5 +48,6 @@ target("cpie-test")
         "test/operator_bit_wiseT.cpp",
         "test/operator_logicT.cpp",
         "test/view_flipT.cpp",
-        "test/view_repeatT.cpp"
+        "test/view_repeatT.cpp",
+        "test/view_tileT.cpp"
         )

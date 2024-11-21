@@ -71,6 +71,8 @@ namespace cpie::mpl
         using idx_seq::is_valid_select_v;
         using idx_seq::is_valid_shape_t;
         using idx_seq::is_valid_shape_v;
+        using idx_seq::merge;
+        using idx_seq::merge_t;
         using idx_seq::nback_t;
         using idx_seq::nfront_t;
         using idx_seq::nth_t;
@@ -142,14 +144,20 @@ namespace cpie::mpl
             template <typename _Tshape, typename _TAxisSelect>
             struct ReorderT;
 
-            template <typename _Tshape, typename _Tselect, typename _TAxisSelect>
+            template <typename _Tsrc_shape, typename _Tselect, typename _TAxisSelect>
             struct flipT;
 
-            template <typename _Tshape, typename Repeats, t_normalized_axis _AXIS>
+            template <typename _Tsrc_shape, typename Repeats, t_normalized_axis _AXIS>
             struct repeat_axisT;
 
-            template <typename _Tshape, typename _Select, typename Repeats, t_normalized_axis _AXIS, size_t Basis = 0>
+            template <typename _Tsrc_shape, typename _Select, typename Repeats, t_normalized_axis _AXIS, size_t Basis = 0>
             struct repeat_axis_mappingT;
+
+            template <typename _Tsrc_shape, typename _Ttile>
+            struct tile_shapeT;
+
+            template <typename _Tsrc_shape, typename _Select>
+            struct tile_mappingT;
             //-----------------axis indices end---------------------------
 
             template <concepts::PieShape _Tshape>
@@ -320,6 +328,18 @@ namespace cpie::mpl
 
         template <typename _Tshape, typename _Select, typename Repeats, t_normalized_axis _AXIS>
         using repeat_axis_mapping_t = typename repeat_axis_mapping<_Tshape, _Select, Repeats, _AXIS>::type;
+
+        template <typename src_shape, typename _Ttile>
+        using tile_shape = details::tile_shapeT<src_shape, _Ttile>;
+
+        template <typename src_shape, typename _Ttile>
+        using tile_shape_t = typename tile_shape<src_shape, _Ttile>::type;
+
+        template <typename _Tsrc_shape, typename _Select>
+        using tile_mapping = details::tile_mappingT<_Tsrc_shape, _Select>;
+
+        template <typename _Tsrc_shape, typename _Select>
+        using tile_mapping_t = typename tile_mapping<_Tsrc_shape, _Select>::type;
 
         template <typename _Tshape, typename _Tashape>
         using normalize_shape = details::normalize_shapeT<_Tshape, _Tashape>;

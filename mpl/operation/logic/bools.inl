@@ -14,7 +14,8 @@ namespace cpie::mpl
             template <typename _Tu, typename _Tv>
             _NODISCARD constexpr bool operator()(const _Tu &_Left, const _Tv &_Right) const
             {
-                return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right));
+                // return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right));
+                return (_Left > _Right ? _Left - _Right : _Right - _Left) < (atol + rtol * (_Right > 0 ? _Right : -_Right));
             }
         };
 
@@ -27,7 +28,8 @@ namespace cpie::mpl
             {
                 if (std::isnan(_Left) && std::isnan(_Right))
                     return true;
-                return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right));
+                return (_Left > _Right ? _Left - _Right : _Right - _Left) < (atol + rtol * (_Right > 0 ? _Right : -_Right));
+                // return std::abs(_Left - _Right) < (atol + rtol * std::abs(_Right));
             }
         };
     } // namespace details
@@ -73,7 +75,7 @@ namespace cpie::mpl
     template <typename Tconfig>
     _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
-        return x_binary(lhs, rhs,details::isclostT<Tconfig>{});
+        return x_binary(lhs, rhs, details::isclostT<Tconfig>{});
     }
 
 } // namespace cpie::mpl

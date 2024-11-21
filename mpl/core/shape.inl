@@ -147,62 +147,74 @@ namespace cpie::mpl
                 using type = flipT<_Tshape, _flipped, idx_seq::idx_sequence<t_normalized_axis, Sel...>>::type;
             };
 
-            template <typename _Tshape, typename _Tselect>
-            struct flipT<_Tshape, _Tselect, idx_seq::idx_sequence<t_normalized_axis>>
+            template <typename _Tsrc_shape, typename _Tselect>
+            struct flipT<_Tsrc_shape, _Tselect, idx_seq::idx_sequence<t_normalized_axis>>
             {
                 using type = _Tselect;
             };
 
-            template <typename _Tshape, typename Repeats, t_normalized_axis _AXIS>
+            template <typename _Tsrc_shape, typename Repeats, t_normalized_axis _AXIS>
             struct repeat_axisT;
 
-            template <typename _Tshape, size_t R, t_normalized_axis _AXIS>
-            struct repeat_axisT<_Tshape, idx_seq::idx_sequence<size_t, R>, _AXIS>
+            template <typename _Tsrc_shape, size_t R, t_normalized_axis _AXIS>
+            struct repeat_axisT<_Tsrc_shape, idx_seq::idx_sequence<size_t, R>, _AXIS>
             {
-                using type = set_nth_t<_Tshape, _AXIS, nth_v<_Tshape, _AXIS> * R>;
+                using type = set_nth_t<_Tsrc_shape, _AXIS, nth_v<_Tsrc_shape, _AXIS> * R>;
             };
 
-            template <typename _Tshape, size_t HeadR, size_t... R, t_normalized_axis _AXIS>
-                requires(sizeof...(R) + 1 == nth_v<_Tshape, _AXIS>)
-            struct repeat_axisT<_Tshape, idx_seq::idx_sequence<size_t, HeadR, R...>, _AXIS>
+            template <typename _Tsrc_shape, size_t HeadR, size_t... R, t_normalized_axis _AXIS>
+                requires(sizeof...(R) + 1 == nth_v<_Tsrc_shape, _AXIS>)
+            struct repeat_axisT<_Tsrc_shape, idx_seq::idx_sequence<size_t, HeadR, R...>, _AXIS>
             {
-                using type = set_nth_t<_Tshape, _AXIS, (R + ... + HeadR)>;
+                using type = set_nth_t<_Tsrc_shape, _AXIS, (R + ... + HeadR)>;
             };
 
-            template <typename _Tshape, typename _Select, typename Repeats, t_normalized_axis _AXIS, size_t Basis>
+            template <typename _Tsrc_shape, typename _Select, typename Repeats, t_normalized_axis _AXIS, size_t Basis>
             struct repeat_axis_mappingT;
 
-            template <typename _Tshape, typename _Select, size_t R, t_normalized_axis _AXIS, size_t Basis>
-            struct repeat_axis_mappingT<_Tshape, _Select, idx_seq::idx_sequence<size_t, R>, _AXIS, Basis>
+            template <typename _Tsrc_shape, typename _Select, size_t R, t_normalized_axis _AXIS, size_t Basis>
+            struct repeat_axis_mappingT<_Tsrc_shape, _Select, idx_seq::idx_sequence<size_t, R>, _AXIS, Basis>
             {
                 using type = set_nth_t<_Select, _AXIS, Basis>;
-                // using type = std::conditional_t<Basis == 0, set_nth_t<_Select, _AXIS, nth_v<_Select, _AXIS> % nth_v<_Tshape, _AXIS>>, set_nth_t<_Select, _AXIS, Basis>>;
             };
 
-            template <typename _Tshape, typename _Select, size_t HeadR, size_t... R, t_normalized_axis _AXIS, size_t Basis>
-            struct repeat_axis_mappingT<_Tshape, _Select, idx_seq::idx_sequence<size_t, HeadR, R...>, _AXIS, Basis>
+            template <typename _Tsrc_shape, typename _Select, size_t HeadR, size_t... R, t_normalized_axis _AXIS, size_t Basis>
+            struct repeat_axis_mappingT<_Tsrc_shape, _Select, idx_seq::idx_sequence<size_t, HeadR, R...>, _AXIS, Basis>
             {
                 using type = std::conditional_t<(nth_v<_Select, _AXIS> < HeadR),
                                                 set_nth<_Select, _AXIS, Basis>,
-                                                repeat_axis_mappingT<_Tshape, set_nth_t<_Select, _AXIS, nth_v<_Select, _AXIS> - HeadR>, idx_seq::idx_sequence<size_t, R...>, _AXIS, Basis + 1>>::type;
+                                                repeat_axis_mappingT<_Tsrc_shape, set_nth_t<_Select, _AXIS, nth_v<_Select, _AXIS> - HeadR>, idx_seq::idx_sequence<size_t, R...>, _AXIS, Basis + 1>>::type;
+            };
+
+            template <typename _Tsrc_shape, typename _Ttile>
+            struct tile_shapeT
+            {
+                using _tile = std::conditional_t<(_Tsrc_shape::size() > _Ttile::size()), alignr_paddingT<_Tsrc_shape, _Ttile>, common::identity_type<_Ttile>>::type;
+                using _repeat_shape = std::conditional_t<(_Tsrc_shape::size() < _Ttile::size()), alignr_paddingT<_Ttile, _Tsrc_shape>, common::identity_type<_Tsrc_shape>>::type;
+                using type = merge_t<_repeat_shape, _tile, std::multiplies>;
+            };
+
+            template <typename _Tsrc_shape, typename _Select>
+            struct tile_mappingT
+            {
+                using _trim_select = std::conditional_t<(_Tsrc_shape::size() < _Select::size()), alignr_cropT<_Tsrc_shape, _Select>, common::identity_type<_Select>>::type;
+                using type = merge_t<_trim_select, _Tsrc_shape, std::modulus>;
             };
 
             template <concepts::PieShape _Tshape>
-            struct to_max_selection_idxT
+            struct to_max_selection_idxT;
+
+            template <t_dimension... _Tindices>
+            struct to_max_selection_idxT<shape<_Tindices...>>
             {
+                using type = shape<(_Tindices - 1)...>;
             };
 
-            template <t_dimension Head, t_dimension... _Tindices>
-            struct to_max_selection_idxT<shape<Head, _Tindices...>>
-            {
-                using type = push_front_t<typename to_max_selection_idxT<shape<_Tindices...>>::type, Head - 1>;
-            };
-
-            template <t_dimension Last>
-            struct to_max_selection_idxT<shape<Last>>
-            {
-                using type = shape<Last - 1>;
-            };
+            // template <t_dimension Last>
+            // struct to_max_selection_idxT<shape<Last>>
+            // {
+            //     using type = shape<Last - 1>;
+            // };
 
             template <concepts::PieShape _Tshape>
             struct is_shape_1_T : std::false_type
