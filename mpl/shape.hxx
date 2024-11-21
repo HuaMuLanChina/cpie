@@ -91,6 +91,7 @@ namespace cpie::mpl
         using idx_seq::set_intersect_t;
         using idx_seq::set_minus;
         using idx_seq::set_minus_t;
+        using idx_seq::set_nth;
         using idx_seq::set_nth_t;
         using idx_seq::set_union;
         using idx_seq::set_union_t;
@@ -102,7 +103,10 @@ namespace cpie::mpl
         using idx_seq::u_range_to_t;
 
         template <t_dimension I, size_t Repeat>
-        using repeat_t = idx_seq::repeat_t<t_dimension, I, Repeat>;
+        using repeat = idx_seq::repeat<t_dimension, I, Repeat>;
+
+        template <t_dimension I, size_t Repeat>
+        using repeat_t = typename repeat<I, Repeat>::type;
 
         namespace details
         {
@@ -143,6 +147,9 @@ namespace cpie::mpl
 
             template <typename _Tshape, typename Repeats, t_normalized_axis _AXIS>
             struct repeat_axisT;
+
+            template <typename _Tshape, typename _Select, typename Repeats, t_normalized_axis _AXIS, size_t Basis = 0>
+            struct repeat_axis_mappingT;
             //-----------------axis indices end---------------------------
 
             template <concepts::PieShape _Tshape>
@@ -270,7 +277,7 @@ namespace cpie::mpl
         template <typename _From, typename _To, size_t SZ>
         using moveaxis = details::moveaxisT<_From, _To, SZ>;
 
-        //tensor\views\transpose
+        // tensor\views\transpose
         template <typename _From, typename _To, size_t SZ>
         using moveaxis_t = typename moveaxis<_From, _To, SZ>::type;
 
@@ -283,30 +290,36 @@ namespace cpie::mpl
         template <size_t SZ, bool is_Matrix_T>
         using axis_transpose = details::axis_transposeT<SZ, is_Matrix_T>;
 
-        //tensor\views\transpose
+        // tensor\views\transpose
         template <size_t SZ, bool is_Matrix_T>
         using axis_transpose_t = typename axis_transpose<SZ, is_Matrix_T>::type;
 
         template <typename _Tshape, typename _TAxisSelect>
         using reorder = details::ReorderT<_Tshape, _TAxisSelect>;
 
-        //tensor\views\transpose
+        // tensor\views\transpose
         template <typename _Tshape, typename _TAxisSelect>
         using reorder_t = reorder<_Tshape, _TAxisSelect>::type;
 
         template <typename _Tshape, typename _Tselect, typename _TAxisSelect>
         using flip = details::flipT<_Tshape, _Tselect, _TAxisSelect>;
 
-        //tensor\views\flip
+        // tensor\views\flip
         template <typename _Tshape, typename _Tselect, typename _TAxisSelect>
         using flip_t = typename flip<_Tshape, _Tselect, _TAxisSelect>::type;
 
         template <typename _Tshape, typename Repeats, t_normalized_axis _AXIS>
         using repeat_axis = details::repeat_axisT<_Tshape, Repeats, _AXIS>;
 
-        //tensor\views\repeat
+        // tensor\views\repeat
         template <typename _Tshape, typename Repeats, t_normalized_axis _AXIS>
         using repeat_axis_t = typename repeat_axis<_Tshape, Repeats, _AXIS>::type;
+
+        template <typename _Tshape, typename _Select, typename Repeats, t_normalized_axis _AXIS>
+        using repeat_axis_mapping = details::repeat_axis_mappingT<_Tshape, _Select, Repeats, _AXIS>;
+
+        template <typename _Tshape, typename _Select, typename Repeats, t_normalized_axis _AXIS>
+        using repeat_axis_mapping_t = typename repeat_axis_mapping<_Tshape, _Select, Repeats, _AXIS>::type;
 
         template <typename _Tshape, typename _Tashape>
         using normalize_shape = details::normalize_shapeT<_Tshape, _Tashape>;

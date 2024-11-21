@@ -16,8 +16,17 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <t_normalized_axis A, typename Repeats, concepts::PieTensorLike T>
+    template <t_normalized_axis A, typename R, concepts::PieTensorLike T>
     _NODISCARD constexpr auto v_repeat(T &v);
+
+    template <t_normalized_axis A, size_t... R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_repeat(T &v);
+
+    template <t_normalized_axis A, typename R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_repeat(T &v);
+
+    template <t_normalized_axis A, size_t... R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_repeat(T &v);
 
     namespace traits
     {

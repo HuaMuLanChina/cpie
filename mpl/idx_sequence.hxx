@@ -218,7 +218,10 @@ namespace cpie::mpl
         constexpr auto find_v = find_t<List, Val>::value;
 
         template <typename List, size_t N, typename List::value_type Val>
-        using set_nth_t = typename details::SetNthT<List, N, Val>::type;
+        using set_nth = details::SetNthT<List, N, Val>;
+
+        template <typename List, size_t N, typename List::value_type Val>
+        using set_nth_t = typename set_nth<List, N, Val>::type;
 
         template <typename List, typename NList, typename NVal>
         using set_nval = details::SetNValT<List, NList, NVal>;
@@ -339,7 +342,10 @@ namespace cpie::mpl
         using concatenate_t = typename details::concatenateT<List0, List1>::type;
 
         template <concepts::PieIntegral T, t_dimension I, size_t NumOfRepeats>
-        using repeat_t = typename details::repeatT<T, I, NumOfRepeats>::type;
+        using repeat = details::repeatT<T, I, NumOfRepeats>;
+
+        template <concepts::PieIntegral T, t_dimension I, size_t NumOfRepeats>
+        using repeat_t = typename repeat<T, I, NumOfRepeats>::type;
 
         template <typename List, template <typename List::value_type> class UnaryPred>
         using all_t = typename details::allT<List, UnaryPred>::type;

@@ -11,7 +11,7 @@ namespace cpie::mpl
 
         public:
             using value_type = value_type_t<T>;
-            using shape = shape_idx::repeat_axis_t<src_shape, Repeats, _AXIS>::type;
+            using shape = shape_idx::repeat_axis_t<src_shape, Repeats, _AXIS>;
 
             constexpr explicit repeat_view(T &v) : _value{v}
             {
@@ -22,9 +22,9 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
-                using _sel = shape_idx::map_linear_2_select_t<shape, K>;
-                // using sel = shape_idx::flip_t<shape, _sel, AxisSelect>;
-                // return cpie::mpl::get<sel>(_value);
+                using sel = shape_idx::map_linear_2_select_t<shape, K>;
+                using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
+                return cpie::mpl::get<mapping_sel>(_value);
             }
 
             /// @brief Use indices K to select data
@@ -32,25 +32,27 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
-                // using sel = shape_idx::flip_t<shape, shape_idx::select<K...>, AxisSelect>;
-                // return cpie::mpl::get<sel>(_value);
+                using sel = shape_idx::select<K...>;
+                using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
+                return cpie::mpl::get<mapping_sel>(_value);
             }
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
             CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
-                // using _sel = shape_idx::map_linear_2_select_t<shape, K>;
-                // using sel = shape_idx::flip_t<shape, _sel, AxisSelect>;
-                // cpie::mpl::set<sel>(_value, v);
+                using sel = shape_idx::map_linear_2_select_t<shape, K>;
+                using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
+                cpie::mpl::set<mapping_sel>(_value, v);
             }
 
             /// @brief Use indices K to select data
             /// @tparam K indices
             CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
-                // using sel = shape_idx::flip_t<shape, shape_idx::select<K...>, AxisSelect>;
-                // cpie::mpl::set<sel>(_value, v);
+                using sel = shape_idx::select<K...>;
+                using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
+                cpie::mpl::set<mapping_sel>(_value, v);
             }
 
         private:
@@ -77,9 +79,38 @@ namespace cpie::mpl
 
     } // namespace views
 
+    template <t_normalized_axis A, typename R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_repeat(T &v)
+    {
+        using shape = dimension_t<T>;
+        using Repeats = std::conditional_t<R::size() == 1, shape_idx::repeat_t<shape_idx::front_v<R>, shape_idx::nth_v<shape, A>>, R>;
+        return views::repeat_view<T, Repeats, A>(v);
+    }
+
+    template <t_normalized_axis A, size_t... R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_repeat(T &v)
+    {
+        using Repeats = idx_seq::idx_sequence<size_t, R...>;
+        return v_repeat<A, Repeats>(v);
+    }
+
+    template <t_normalized_axis A, typename R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_repeat(T &v)
+    {
+        using shape = dimension_t<T>;
+        using Repeats = std::conditional_t<R::size() == 1, shape_idx::repeat_t<shape_idx::front_v<R>, shape_idx::nth_v<shape, A>>, R>;
+        return views::const_repeat_view<T, Repeats, A>(v);
+    }
+
+    template <t_normalized_axis A, size_t... R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_repeat(T &v)
+    {
+        using Repeats = idx_seq::idx_sequence<size_t, R...>;
+        return x_repeat<A, Repeats>(v);
+    }
+
     namespace traits
     {
-
         template <typename T, typename Repeats, t_normalized_axis _AXIS>
         struct is_bijective<repeat_view<T, Repeats, _AXIS>> : std::false_type
         {

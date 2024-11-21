@@ -162,11 +162,29 @@ namespace cpie::mpl
                 using type = set_nth_t<_Tshape, _AXIS, nth_v<_Tshape, _AXIS> * R>;
             };
 
-            template <typename _Tshape, size_t... R, t_normalized_axis _AXIS>
-                requires(sizeof...(R) == nth_v<_Tshape, _AXIS>)
-            struct repeat_axisT<_Tshape, idx_seq::idx_sequence<size_t, R...>, _AXIS>
+            template <typename _Tshape, size_t HeadR, size_t... R, t_normalized_axis _AXIS>
+                requires(sizeof...(R) + 1 == nth_v<_Tshape, _AXIS>)
+            struct repeat_axisT<_Tshape, idx_seq::idx_sequence<size_t, HeadR, R...>, _AXIS>
             {
-                using type = set_nth_t<_Tshape, _AXIS, (R + ...)>;
+                using type = set_nth_t<_Tshape, _AXIS, (R + ... + HeadR)>;
+            };
+
+            template <typename _Tshape, typename _Select, typename Repeats, t_normalized_axis _AXIS, size_t Basis>
+            struct repeat_axis_mappingT;
+
+            template <typename _Tshape, typename _Select, size_t R, t_normalized_axis _AXIS, size_t Basis>
+            struct repeat_axis_mappingT<_Tshape, _Select, idx_seq::idx_sequence<size_t, R>, _AXIS, Basis>
+            {
+                using type = set_nth_t<_Select, _AXIS, Basis>;
+                // using type = std::conditional_t<Basis == 0, set_nth_t<_Select, _AXIS, nth_v<_Select, _AXIS> % nth_v<_Tshape, _AXIS>>, set_nth_t<_Select, _AXIS, Basis>>;
+            };
+
+            template <typename _Tshape, typename _Select, size_t HeadR, size_t... R, t_normalized_axis _AXIS, size_t Basis>
+            struct repeat_axis_mappingT<_Tshape, _Select, idx_seq::idx_sequence<size_t, HeadR, R...>, _AXIS, Basis>
+            {
+                using type = std::conditional_t<(nth_v<_Select, _AXIS> < HeadR),
+                                                set_nth<_Select, _AXIS, Basis>,
+                                                repeat_axis_mappingT<_Tshape, set_nth_t<_Select, _AXIS, nth_v<_Select, _AXIS> - HeadR>, idx_seq::idx_sequence<size_t, R...>, _AXIS, Basis + 1>>::type;
             };
 
             template <concepts::PieShape _Tshape>
