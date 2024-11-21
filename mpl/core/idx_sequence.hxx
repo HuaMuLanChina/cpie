@@ -139,7 +139,7 @@ namespace cpie::mpl
         } // namespace details
 
         template <typename List, t_axis AXIS>
-        inline constexpr int axis_v = details::axisT<List, AXIS>::value;
+        inline constexpr t_normalized_axis axis_v = details::axisT<List, AXIS>::value;
 
         template <typename T, T _From, T _To, T _Step>
         using range = details::rangeT<T, _From, _To, _Step>;

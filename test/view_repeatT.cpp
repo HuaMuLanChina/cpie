@@ -56,7 +56,19 @@ void test_view_repeat()
     }
 
     {
+        auto x = x_Repeat<-1, 3>(arr22);
+        static_assert(std::is_same_v<shape_idx::shape<2, 6>, dimension_t<decltype(x)>>);
+        assert(logic::allclose(x, repeat3_axis1));
+    }
+
+    {
         auto x = x_repeat<0, 1, 2>(arr22);
+        static_assert(std::is_same_v<shape_idx::shape<3, 2>, dimension_t<decltype(x)>>);
+        assert(logic::allclose(x, repeat1_2_axis0));
+    }
+
+    {
+        auto x = x_Repeat<-2, 1, 2>(arr22);
         static_assert(std::is_same_v<shape_idx::shape<3, 2>, dimension_t<decltype(x)>>);
         assert(logic::allclose(x, repeat1_2_axis0));
     }

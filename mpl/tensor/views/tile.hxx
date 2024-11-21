@@ -1,0 +1,41 @@
+#ifndef CPIE_MPL_TENSOR_VIEWS_TILE_HXX
+#define CPIE_MPL_TENSOR_VIEWS_TILE_HXX
+
+#include "mpl/virtual_primary_template.hpp"
+#include "mpl/tensor/TENSOR_DECLARE.HXX"
+
+namespace cpie::mpl
+{
+    namespace views
+    {
+        template <typename T, typename Reps>
+        class tile_view;
+
+        template <typename T, typename Reps>
+        class const_tile_view;
+
+    } // namespace views
+
+    template <typename R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_tile(T &v);
+
+    template <size_t... R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_tile(T &v);
+
+    template <typename R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_tile(T &v);
+
+    template <size_t... R, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_tile(T &v);
+
+    namespace traits
+    {
+        using views::const_tile_view;
+        using views::tile_view;
+
+        CPIE_VIEW_TRAITS_DECLARE_K_T2(tile_view, T, Reps)
+
+    } // namespace traits
+}
+
+#endif

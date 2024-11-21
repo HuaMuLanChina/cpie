@@ -15,7 +15,7 @@ namespace cpie::mpl::idx_seq
         template <typename List, t_axis AXIS>
         struct axisT
         {
-            constexpr static size_t value = AXIS >= 0 ? AXIS : List::size() + AXIS;
+            constexpr static t_normalized_axis value = AXIS >= 0 ? AXIS : List::size() + AXIS;
         };
 
         template <typename T, T _From, T _To, T _Step, T _Stop>
