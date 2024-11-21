@@ -3,7 +3,7 @@
 
 #include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hxx"
-#include "mpl/shape.hxx"
+#include "mpl/core/shape.hxx"
 #include "mpl/algorithm/accumulate.hxx"
 
 namespace cpie::mpl::math

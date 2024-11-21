@@ -2,7 +2,7 @@
 #include <type_traits>
 #include <iostream>
 #include "mpl/common_concepts.hxx"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 
 namespace cpie::mpl
 {

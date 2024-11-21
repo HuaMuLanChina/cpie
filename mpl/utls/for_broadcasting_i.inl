@@ -1,4 +1,4 @@
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 #include "mpl/utls/for_shape_i.hpp"
 
 namespace cpie::mpl

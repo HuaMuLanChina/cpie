@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_UTLS_FOR_SHAPE_I_HXX
 #define CPIE_MPL_UTLS_FOR_SHAPE_I_HXX
 
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 #include "mpl/compute_order.hxx"
 
 namespace cpie

@@ -2,7 +2,7 @@
 #include <cassert>
 
 #include "view_sliceT.hpp"
-#include "mpl/slice.hpp"
+#include "mpl/core/slice.hpp"
 #include "mpl/tensor.hpp"
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/algorithm/broadcasting.hpp"

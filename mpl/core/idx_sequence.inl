@@ -1,6 +1,6 @@
 
-#include "type_list.hpp"
-#include "common_types.hpp"
+#include "mpl/core/type_list.hpp"
+#include "mpl/common_types.hpp"
 
 namespace cpie::mpl::idx_seq
 {

@@ -1,4 +1,4 @@
-#include "mpl/slice.hpp"
+#include "mpl/core/slice.hpp"
 #include "mpl/utls/shape_format.hpp"
 #include "VIEW_DEFINATION.HXX"
 

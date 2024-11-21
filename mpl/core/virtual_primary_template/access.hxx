@@ -4,7 +4,7 @@
 #include <utility>
 #include "value_type.hxx"
 #include "mpl/common_defines.hxx"
-#include "mpl/shape.hxx"
+#include "mpl/core/shape.hxx"
 #include "dimension.hxx"
 
 namespace cpie::mpl

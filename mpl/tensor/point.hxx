@@ -2,7 +2,7 @@
 #define CPIE_MPL_POINT_HXX
 
 #include "mpl/virtual_primary_template.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 
 #define TRAITS_DECLARE(X)                                \
     template <typename Data_Type, t_dimension Dimension> \

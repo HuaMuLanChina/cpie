@@ -1,6 +1,6 @@
 
 #include "mpl/common_defines.hxx"
-#include "mpl/idx_sequence.hpp"
+#include "mpl/core/idx_sequence.hpp"
 
 namespace cpie::mpl
 {

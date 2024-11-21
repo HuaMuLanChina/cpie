@@ -4,7 +4,7 @@
 
 #include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 #include "mpl/mem_order.hpp"
 #include "TENSOR_DECLARE.HXX"
 

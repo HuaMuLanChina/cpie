@@ -2,8 +2,8 @@
 #define CPIE_MPL_CONCEPTS_HXX
 
 #include <type_traits>
-#include "virtual_primary_template/value_type.hxx"
-#include "virtual_primary_template/expression.hxx"
+#include "mpl/core/virtual_primary_template/value_type.hxx"
+#include "mpl/core/virtual_primary_template/expression.hxx"
 
 /*splite with common_concepts for circular reference*/
 namespace cpie::mpl::concepts

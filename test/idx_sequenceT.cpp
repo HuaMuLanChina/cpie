@@ -1,6 +1,6 @@
 #include "mpl/common_defines.hxx"
 #include "mpl/common_types.hpp"
-#include "mpl/idx_sequence.hpp"
+#include "mpl/core/idx_sequence.hpp"
 #include "idx_sequenceT.hpp"
 
 #pragma region idx_sequence

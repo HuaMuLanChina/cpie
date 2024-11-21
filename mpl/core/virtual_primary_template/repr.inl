@@ -1,7 +1,7 @@
 #include <iostream>
 #include <utility>
 #include "type_name.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 
 namespace cpie
 {

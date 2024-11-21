@@ -1,6 +1,6 @@
 #include <utility>
 #include "value_type.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 #include "dimension.hpp"
 
 namespace cpie::mpl

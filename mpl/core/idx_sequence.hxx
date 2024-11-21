@@ -3,9 +3,9 @@
 
 #include <stddef.h>
 #include <functional>
-#include "common_defines.hxx"
-#include "common_concepts.hxx"
-#include "common_types.hpp"
+#include "mpl/common_defines.hxx"
+#include "mpl/common_concepts.hxx"
+#include "mpl/common_types.hpp"
 
 namespace cpie::mpl
 {

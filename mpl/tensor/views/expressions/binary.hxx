@@ -3,7 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 
 namespace cpie::mpl
 {

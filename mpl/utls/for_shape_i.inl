@@ -1,7 +1,7 @@
 
 #include <cstddef> //size_t
 #include <functional>
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 
 namespace cpie
 {

@@ -2,7 +2,7 @@
 #define CPIE_MPL_OPERATION_LINALG_VEC_HXX
 
 #include "mpl/virtual_primary_template.hpp"
-#include "mpl/shape.hxx"
+#include "mpl/core/shape.hxx"
 #include "mpl/tensor/vec.hxx"
 
 namespace cpie::mpl::linalg

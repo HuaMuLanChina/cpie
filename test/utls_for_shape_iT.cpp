@@ -5,7 +5,7 @@
 #include "utls_for_shape_iT.hpp"
 #include "mpl/utls/for_shape_i.hpp"
 #include "mpl/tensor.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 
 using namespace cpie::mpl;
 

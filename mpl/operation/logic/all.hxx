@@ -4,7 +4,7 @@
 #include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hxx"
 #include "mpl/algorithm/accumulate.hxx"
-#include "mpl/shape.hxx"
+#include "mpl/core/shape.hxx"
 
 namespace cpie::mpl::logic
 {

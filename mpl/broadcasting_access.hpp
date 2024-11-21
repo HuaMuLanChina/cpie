@@ -2,7 +2,7 @@
 #define CPIE_MPL_BROADCASTING_ACCESS_HPP
 
 #include "virtual_primary_template.hpp"
-#include "shape.hpp"
+#include "mpl/core/shape.hpp"
 
 namespace cpie::mpl
 {

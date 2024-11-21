@@ -1,6 +1,6 @@
 #include <iostream>
 #include <type_traits>
-#include "mpl/slice.hpp"
+#include "mpl/core/slice.hpp"
 
 using namespace cpie::mpl;
 

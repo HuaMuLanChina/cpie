@@ -1,7 +1,7 @@
-#include "mpl/type_list.hpp"
+#include "mpl/core/type_list.hpp"
 #include <iostream>
 #include <type_traits>
-#include "mpl/slice.hpp"
+#include "mpl/core/slice.hpp"
 #include "mpl/common_types.hpp"
 
 using namespace cpie::mpl;

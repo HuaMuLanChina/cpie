@@ -1,6 +1,6 @@
 
 #include <type_traits>
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 #include "mpl/functional.hpp"
 #include "mpl/utls/for_range_i.hpp"
 

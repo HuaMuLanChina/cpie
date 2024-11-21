@@ -2,7 +2,7 @@
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_DIMENSION_HXX
 
 #include "mpl/common_defines.hxx"
-#include "mpl/idx_sequence.hxx"
+#include "mpl/core/idx_sequence.hxx"
 
 namespace cpie::mpl
 {

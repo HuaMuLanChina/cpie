@@ -1,7 +1,7 @@
 
 #include <type_traits>
-#include "mpl/shape.hpp"
-#include "mpl/idx_sequence.hpp"
+#include "mpl/core/shape.hpp"
+#include "mpl/core/idx_sequence.hpp"
 #include "mpl/utls/for_broadcasting_i.hpp"
 
 namespace cpie

@@ -1,4 +1,4 @@
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 #include "mpl/tensor/vec.hpp"
 
 namespace cpie::mpl::linalg

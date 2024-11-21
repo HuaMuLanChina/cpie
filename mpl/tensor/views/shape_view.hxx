@@ -1,8 +1,8 @@
 #ifndef CPIE_MPL_TENSOR_VIEWS_SHAPE_VIEW_HXX
 #define CPIE_MPL_TENSOR_VIEWS_SHAPE_VIEW_HXX
 
-#include "mpl/shape.hpp"
-#include "mpl/slice.hpp"
+#include "mpl/core/shape.hpp"
+#include "mpl/core/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
 

@@ -1,5 +1,5 @@
 #include "shapeT.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 // #include <iostream>
 
 void test_shape()

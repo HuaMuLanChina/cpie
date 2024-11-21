@@ -1,10 +1,10 @@
 #ifndef CPIE_MPL_SHAPE_HXX
 #define CPIE_MPL_SHAPE_HXX
 
-#include "common_defines.hxx"
-#include "idx_sequence.hxx"
-#include "utls/to_string.hxx"
-#include "mpl/virtual_primary_template/type_name.hxx"
+#include "mpl/common_defines.hxx"
+#include "mpl/core/idx_sequence.hxx"
+#include "mpl/utls/to_string.hxx"
+#include "mpl/core/virtual_primary_template/type_name.hxx"
 
 namespace cpie::mpl
 {

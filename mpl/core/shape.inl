@@ -1,8 +1,8 @@
-#include "common_defines.hxx"
-#include "common_types.hpp"
-#include "idx_sequence.hpp"
-#include "utls/to_string.hpp"
-#include "mpl/virtual_primary_template/type_name.hpp"
+#include "mpl/common_defines.hxx"
+#include "mpl/common_types.hpp"
+#include "mpl/core/idx_sequence.hpp"
+#include "mpl/utls/to_string.hpp"
+#include "mpl/core/virtual_primary_template/type_name.hpp"
 
 namespace cpie::mpl
 {

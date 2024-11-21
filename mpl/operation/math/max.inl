@@ -1,5 +1,5 @@
 #include "mpl/virtual_primary_template.hpp"
-#include "mpl/shape.hpp"
+#include "mpl/core/shape.hpp"
 #include "mpl/algorithm/accumulate.hpp"
 #include "mpl/functional.hpp"
 
