@@ -93,13 +93,13 @@ namespace cpie::mpl
     }
 
     template <typename Reps, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_tile(T &v)
+    _NODISCARD constexpr auto x_tile(const T &v)
     {
         return views::const_tile_view<T, Reps>(v);
     }
 
     template <size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_tile(T &v)
+    _NODISCARD constexpr auto x_tile(const T &v)
     {
         using Reps = idx_seq::idx_sequence<size_t, R...>;
         return x_tile<Reps>(v);

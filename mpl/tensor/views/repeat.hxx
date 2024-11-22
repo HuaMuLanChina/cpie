@@ -29,16 +29,16 @@ namespace cpie::mpl
     _NODISCARD constexpr auto v_Repeat(T &v);
 
     template <t_normalized_axis A, typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_repeat(T &v);
+    _NODISCARD constexpr auto x_repeat(const T &v);
 
     template <t_axis A, typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Repeat(T &v);
+    _NODISCARD constexpr auto x_Repeat(const T &v);
 
     template <t_normalized_axis A, size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_repeat(T &v);
+    _NODISCARD constexpr auto x_repeat(const T &v);
 
     template <t_axis A, size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Repeat(T &v);
+    _NODISCARD constexpr auto x_Repeat(const T &v);
 
     namespace traits
     {

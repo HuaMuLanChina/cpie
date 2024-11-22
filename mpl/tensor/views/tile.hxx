@@ -23,10 +23,10 @@ namespace cpie::mpl
     _NODISCARD constexpr auto v_tile(T &v);
 
     template <typename Reps, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_tile(T &v);
+    _NODISCARD constexpr auto x_tile(const T &v);
 
     template <size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_tile(T &v);
+    _NODISCARD constexpr auto x_tile(const T &v);
 
     namespace traits
     {

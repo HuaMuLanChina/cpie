@@ -109,7 +109,7 @@ namespace cpie::mpl
     }
 
     template <t_normalized_axis A, typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_repeat(T &v)
+    _NODISCARD constexpr auto x_repeat(const T &v)
     {
         using shape = dimension_t<T>;
         using Repeats = std::conditional_t<R::size() == 1, shape_idx::repeat_t<shape_idx::front_v<R>, shape_idx::nth_v<shape, A>>, R>;
@@ -117,21 +117,21 @@ namespace cpie::mpl
     }
 
     template <t_axis A, typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Repeat(T &v)
+    _NODISCARD constexpr auto x_Repeat(const T &v)
     {
         using shape = dimension_t<T>;
         return x_repeat<shape_idx::axis_v<shape, A>, R>(v);
     }
 
     template <t_normalized_axis A, size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_repeat(T &v)
+    _NODISCARD constexpr auto x_repeat(const T &v)
     {
         using Repeats = idx_seq::idx_sequence<size_t, R...>;
         return x_repeat<A, Repeats>(v);
     }
 
     template <t_axis A, size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Repeat(T &v)
+    _NODISCARD constexpr auto x_Repeat(const T &v)
     {
         using shape = dimension_t<T>;
         return x_repeat<shape_idx::axis_v<shape, A>, R...>(v);

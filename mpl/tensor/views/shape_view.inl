@@ -118,7 +118,7 @@ namespace cpie::mpl
     }
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_Reshape(_TensorLike &v)
+    _NODISCARD constexpr auto v_Reshape(_TensorLike &v)
     {
         using ashape = shape_idx::ashape<Indices...>;
         using refshape = dimension_t<_TensorLike>;
