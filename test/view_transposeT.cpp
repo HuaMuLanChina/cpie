@@ -5,6 +5,7 @@
 #include "mpl/operation/logic/allclose.hpp"
 #include "mpl/operators.hpp"
 #include "mpl/utls/for_range_i.hpp"
+#include "mpl/op_logic.hpp"
 
 using namespace cpie::mpl;
 
@@ -33,6 +34,8 @@ namespace exp_transposeT_test_data
 static void test_transpose()
 {
     using namespace exp_transposeT_test_data;
+    using namespace pipes;
+
     {
         auto t432 = x_T(arr);
         utls::for_range_i<24>(
@@ -40,6 +43,8 @@ static void test_transpose()
             {
                 assert(get<i>(t432) == a432T[i]);
             });
+        auto p = arr | x_T();
+        assert(logic::allclose(t432, p));
     }
 
     {
@@ -49,6 +54,8 @@ static void test_transpose()
             {
                 assert(get<i>(t432) == a432MT[i]);
             });
+        auto p = arr | x_MT();
+        assert(logic::allclose(t432, p));
     }
 
     {
@@ -59,6 +66,23 @@ static void test_transpose()
             {
                 assert(get<i>(t342) == a342T[i]);
             });
+
+        auto p = t243 | x_T();
+        assert(logic::allclose(t342, p));
+    }
+
+    {
+        T243 t243(row_major);
+        std::cout << type_name<decltype(t243)> << std::endl;
+        auto t342 = v_T(t243);
+        // utls::for_range_i<24>(
+        //     [&](auto i)
+        //     {
+        //         assert(get<i>(t342) == a342T[i]);
+        //     });
+
+        // auto p = t243 | v_T();
+        // assert(logic::allclose(t342, p));
     }
 
     {
@@ -124,9 +148,9 @@ static void test_swap_axis()
 {
     using namespace exp_transposeT_test_data;
     using namespace operators;
-    auto x = x_swap_axis<1,2>(arr);
+    auto x = x_swap_axis<1, 2>(arr);
     auto mt = x_MT(arr);
-    assert(logic::all(x==mt));
+    assert(logic::all(x == mt));
 };
 
 void test_view_transpose()

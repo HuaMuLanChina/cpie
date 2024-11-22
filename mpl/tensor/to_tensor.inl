@@ -24,9 +24,30 @@ namespace cpie::mpl
         return result_type{v};
     };
 
-    // template <mem_order Order, concepts::PieTensorLike T, typename F>
-    // auto operator|(T &&v, F)
-    // {
-    //     return F(std::forward<T>(v));
-    // };
+    namespace pipes
+    {
+        namespace details
+        {
+            struct dummy_to_tensorT
+            {
+                template <mem_order Order, concepts::PieTensorLike T>
+                _NODISCARD constexpr auto operator()(const T &v) const
+                {
+                    return cpie::mpl::to_tensor<Order, T>(v);
+                }
+            };
+        } // namespace details
+
+        constexpr auto to_tensor()
+        {
+            return details::dummy_to_tensorT{};
+        }
+
+        template <mem_order Order, concepts::PieTensorLike T>
+        constexpr auto operator|(const T &v, details::dummy_to_tensorT dummy)
+        {
+            return dummy.template operator()<Order>(v);
+        }
+    }
+
 } // namespace cpie::mpl

@@ -1,6 +1,10 @@
 #include "to_tensorT.hpp"
+#include <cassert>
+
 #include "mpl/tensor.hpp"
 #include "mpl/core/slice.hpp"
+#include "mpl/operators.hpp"
+#include "mpl/op_logic.hpp"
 
 using namespace cpie::mpl;
 
@@ -31,29 +35,31 @@ namespace to_tensorT_test_data
 void test_to_tensor()
 {
     using namespace to_tensorT_test_data;
+    using namespace pipes;
 
     std::cout << "}---------test_to_tensor---------{" << std::endl;
     {
         std::cout << "}---------function return---------{" << std::endl;
         T46 t1 = test_r();
-        repr(t1);
     }
 
     {
         T6 t0(da0);
         T6 t1(da1);
         auto x = x_binary<std::plus>(t0, t1);
-        repr(x);
-        auto tx = to_tensor(x);
-        repr(tx);
+        auto tx = x | to_tensor();
+        assert(logic::allclose(x, tx));
+        static_assert(is_contiguous_v<decltype(tx)>);
+        static_assert(is_bijective_v<decltype(tx)>);
     }
 
     {
         T6 t0(da0);
         auto x = x_unary<std::negate>(t0);
-        repr(x);
-        // auto tx = x | to_tensor;
-        // repr(tx);
+        auto tx = x | to_tensor();
+        assert(logic::allclose(x, tx));
+        static_assert(is_contiguous_v<decltype(tx)>);
+        static_assert(is_bijective_v<decltype(tx)>);
     }
 
     {
@@ -61,7 +67,9 @@ void test_to_tensor()
         T423 t423(row_major);
         using slices213 = _lranges<_lrange2<2, 4>, _lrange1<0>, _lrange2<0, 3>>;
         auto x = x_slice<slices213>(t423);
-        repr(x);
-        repr(to_tensor(x));
+        auto tx = x | to_tensor();
+        assert(logic::allclose(x, tx));
+        static_assert(is_contiguous_v<decltype(tx)>);
+        static_assert(is_bijective_v<decltype(tx)>);
     }
 }

@@ -23,8 +23,18 @@ namespace cpie::mpl
     template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T>
     _NODISCARD constexpr auto to_tensor(const T &);
 
-    // template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T, typename F = to_tensor<Order, T>>
-    // auto operator|(T &&, F);
+    namespace pipes
+    {
+        namespace details
+        {
+            struct dummy_to_tensorT;
+        } // namespace details
+
+        constexpr auto to_tensor();
+
+        template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T>
+        constexpr auto operator|(const T &, details::dummy_to_tensorT dummy);
+    } // namespace pipes
 
 } // namespace cpie::mpl
 

@@ -1,4 +1,5 @@
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
+#include "mpl/tensor/views/VIEW_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -82,7 +83,7 @@ namespace cpie::mpl
     } // namespace views
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto v_T(const _TensorLike &t)
+    constexpr auto v_T(_TensorLike &t)
     {
         using shape = dimension_t<_TensorLike>;
         using F = shape_idx::u_range_to_t<shape::size()>;
@@ -91,7 +92,7 @@ namespace cpie::mpl
     }
 
     template <concepts::PieTensorLike _TensorLike>
-    constexpr auto v_MT(const _TensorLike &t)
+    constexpr auto v_MT(_TensorLike &t)
     {
         using shape = dimension_t<_TensorLike>;
         using F = shape_idx::u_range_to_t<shape::size()>;
@@ -119,13 +120,13 @@ namespace cpie::mpl
 
     //------------------------------moveaxis------------------------------
     template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_moveaxis(const _TensorLike &v)
+    _NODISCARD constexpr auto v_moveaxis(_TensorLike &v)
     {
         return views::transpose<_TensorLike, _From, _To>(v);
     }
 
     template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_moveaxis(const _TensorLike &v)
+    _NODISCARD constexpr auto v_moveaxis(_TensorLike &v)
     {
         using F = shape_idx::normalize_axis_selection_t<_From, _TensorLike::size()>;
         using T = shape_idx::normalize_axis_selection_t<_To, _TensorLike::size()>;
@@ -149,7 +150,7 @@ namespace cpie::mpl
     //------------------------------swap_axis------------------------------
 
     template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_swap_axis(const _TensorLike &v)
+    _NODISCARD constexpr auto v_swap_axis(_TensorLike &v)
     {
         using F = shape_idx::u_range_to_t<dimension_t<_TensorLike>::size()>;
         using T = shape_idx::swap_t<F, A0, A1>;
@@ -190,4 +191,19 @@ namespace cpie::mpl
 
         CPIE_VIEW_TRAITS_DEFINE_KS_T3(transpose, _TensorLike, _From, _To, transpose)
     } // namespace traits
+
+    namespace pipes
+    {
+        CPIE_VIEWS_PIPES_DEF_XV(T, concepts::PieTensorLike T, T)
+
+        CPIE_VIEWS_PIPES_DEF_XV(MT, concepts::PieTensorLike T, T)
+
+        CPIE_VIEWS_PIPES_DEF_XV_O1(moveaxis,
+                                   CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T),
+                                   CPIE_MACRO_ARG(_From, _To, T),
+                                   CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike T),
+                                   CPIE_MACRO_ARG(_From, _To, T))
+
+    } // namespace pipes
+
 }
