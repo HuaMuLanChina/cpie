@@ -129,4 +129,8 @@ namespace cpie::mpl
 
         CPIE_VIEW_TRAITS_DEFINE_KS_T2(tile_view, T, Reps, tile)
     } // namespace traits
+
+    namespace pipes
+    {
+    }
 }

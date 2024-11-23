@@ -32,7 +32,7 @@ namespace cpie
             {
                 if constexpr (is_contiguous_v<T>)
                 {
-                    const value_type *p = &(get<0>(v));
+                    const value_type *p = &(cpie::mpl::get<0>(v));
                     std::copy(p, p + (... * Dim), _value);
                 }
                 else

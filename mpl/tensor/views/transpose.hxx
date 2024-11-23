@@ -62,13 +62,38 @@ namespace cpie::mpl
 
     namespace pipes
     {
-        CPIE_VIEWS_PIPES_DEC_XV(T, concepts::PieTensorLike T)
+        CPIE_VIEWS_PIPES_DEC_XV(T)
+        CPIE_VIEWS_PIPES_DEC_XV(MT)
 
-        CPIE_VIEWS_PIPES_DEC_XV(MT, concepts::PieTensorLike T)
+        // CPIE_VIEWS_PIPES_DEC_XV_O1(moveaxis,
+        //                            CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T),
+        //                            CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike T))
 
-        CPIE_VIEWS_PIPES_DEC_XV_O1(moveaxis,
-                                   CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T),
-                                   CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike T))
+        // namespace details
+        // {
+        //     template <t_normalized_axis A0, t_normalized_axis A1>
+        //     struct dummy_v_swap_axisT;
+        // }
+
+        // template <t_normalized_axis A0, t_normalized_axis A1>
+        // constexpr auto v_swap_axis();
+
+        // template <concepts::PieTensorLike T>
+        // constexpr auto operator|(const T &, details::dummy_v_swap_axisT dummy);
+
+        namespace details
+        {
+            template <t_normalized_axis A0, t_normalized_axis A1>
+            struct dummy_x_swap_axisT;
+        }
+
+        template <t_normalized_axis A0, t_normalized_axis A1>
+        constexpr auto x_swap_axis();
+
+        template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike T>
+        constexpr auto operator|(const T &, details::dummy_x_swap_axisT<A0, A1> dummy);
+
+        // CPIE_VIEWS_PIPES_DEC_XV(swap_axis, CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike T))
 
     } // namespace pipes
 

@@ -54,8 +54,10 @@ namespace view_tile_test_data
 void test_view_tile()
 {
     using namespace view_tile_test_data;
+    using namespace pipes;
 
-    auto a = x_arange<t_dimension, 3>();
+    auto a = x_arange<t_dimension, 3>() | to_tensor();
+
     {
         auto x = x_tile<2>(a);
         assert(logic::allclose(x, tilea2));

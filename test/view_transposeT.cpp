@@ -17,15 +17,15 @@ namespace exp_transposeT_test_data
 
     static const float arr[2][3][4] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
     using T234 = float[2][3][4];
-    static const float a432T[24] = {0, 100, 10, 110, 20, 120, 1, 101, 11, 111, 21, 121, 2, 102, 12, 112, 22, 122, 3, 103, 13, 113, 23, 123};
-    static const float a432MT[24] = {0, 10, 20, 1, 11, 21, 2, 12, 22, 3, 13, 23, 100, 110, 120, 101, 111, 121, 102, 112, 122, 103, 113, 123};
+    static const float a432T[4][3][2] = {0, 100, 10, 110, 20, 120, 1, 101, 11, 111, 21, 121, 2, 102, 12, 112, 22, 122, 3, 103, 13, 113, 23, 123};
+    static const float a243MT[2][4][3] = {0, 10, 20, 1, 11, 21, 2, 12, 22, 3, 13, 23, 100, 110, 120, 101, 111, 121, 102, 112, 122, 103, 113, 123};
 
     using T243 = tensor<float, shape_idx::shape<2, 4, 3>>;
     static const float a342T[24] = {0, 100, 3, 103, 12, 112, 21, 121, 1, 101, 10, 110, 13, 113, 22, 122, 2, 102, 11, 111, 20, 120, 23, 123};
 
     static const float arr23[2][3] = {i0, i1, i2, i3, i4, i5};
     using T23 = float[2][3];
-    static const float a32[6] = {0, 3, 1, 4, 2, 5};
+    static const float a32[3][2] = {0, 3, 1, 4, 2, 5};
 
     static const float arr6[6] = {i0, i1, i2, i3, i4, i5};
     using T6 = float[6];
@@ -38,23 +38,31 @@ static void test_transpose()
 
     {
         auto t432 = x_T(arr);
-        utls::for_range_i<24>(
-            [&](auto i)
-            {
-                assert(get<i>(t432) == a432T[i]);
-            });
+        assert(logic::allclose(t432, a432T));
         auto p = arr | x_T();
         assert(logic::allclose(t432, p));
     }
 
     {
+        auto x = arr | to_tensor();
+        auto t432 = v_T(x);
+        assert(logic::allclose(t432, a432T));
+        auto p = x | v_T();
+        assert(logic::allclose(t432, p));
+    }
+
+    {
         auto t432 = x_MT(arr);
-        utls::for_range_i<24>(
-            [&](auto i)
-            {
-                assert(get<i>(t432) == a432MT[i]);
-            });
+        assert(logic::allclose(t432, a243MT));
         auto p = arr | x_MT();
+        assert(logic::allclose(t432, p));
+    }
+
+    {
+        auto x = arr | to_tensor();
+        auto t432 = v_MT(x);
+        assert(logic::allclose(t432, a243MT));
+        auto p = x | v_MT();
         assert(logic::allclose(t432, p));
     }
 
@@ -73,52 +81,56 @@ static void test_transpose()
 
     {
         T243 t243(row_major);
-        std::cout << type_name<decltype(t243)> << std::endl;
         auto t342 = v_T(t243);
-        // utls::for_range_i<24>(
-        //     [&](auto i)
-        //     {
-        //         assert(get<i>(t342) == a342T[i]);
-        //     });
+        utls::for_range_i<24>(
+            [&](auto i)
+            {
+                assert(get<i>(t342) == a342T[i]);
+            });
 
-        // auto p = t243 | v_T();
-        // assert(logic::allclose(t342, p));
+        auto p = t243 | v_T();
+        assert(logic::allclose(t342, p));
     }
 
     {
         auto t32 = x_T(arr23);
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(t32) == a32[i]);
-            });
+        assert(logic::allclose(t32, a32));
+    }
+
+    {
+        auto x = arr23 | to_tensor();
+        auto t32 = v_T(x);
+        assert(logic::allclose(t32, a32));
     }
 
     {
         auto t32 = x_MT(arr23);
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(t32) == a32[i]);
-            });
+        assert(logic::allclose(t32, a32));
+    }
+
+    {
+        auto t32 = v_MT(arr23);
+        assert(logic::allclose(t32, a32));
     }
 
     {
         auto t6 = x_T(arr6);
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(t6) == arr6[i]);
-            });
+        assert(logic::allclose(t6, arr6));
+    }
+
+    {
+        auto t6 = v_T(arr6);
+        assert(logic::allclose(t6, arr6));
     }
 
     {
         auto t6 = x_MT(arr6);
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(t6) == arr6[i]);
-            });
+        assert(logic::allclose(t6, arr6));
+    }
+
+    {
+        auto t6 = v_MT(arr6);
+        assert(logic::allclose(t6, arr6));
     }
 }
 
@@ -133,12 +145,14 @@ static void test_moveaxis()
 
     {
         auto x = x_moveaxis<From, To>(arr);
-        utls::for_shape_i<moved_shape>(
-            [&](auto... i)
-            {
-                using sel = shape_idx::select<i...>;
-                assert(get<sel>(x) == get<sel>(moved));
-            });
+        assert(logic::allclose(x, moved));
+        using T = decltype(x);
+        static_assert(std::is_same_v<dimension_t<T>, moved_shape>);
+    }
+
+    {
+        auto x = v_moveaxis<From, To>(arr);
+        assert(logic::allclose(x, moved));
         using T = decltype(x);
         static_assert(std::is_same_v<dimension_t<T>, moved_shape>);
     }
@@ -148,9 +162,25 @@ static void test_swap_axis()
 {
     using namespace exp_transposeT_test_data;
     using namespace operators;
-    auto x = x_swap_axis<1, 2>(arr);
-    auto mt = x_MT(arr);
-    assert(logic::all(x == mt));
+    using namespace pipes;
+    {
+        auto x = x_swap_axis<1, 2>(arr);
+        auto mt = x_MT(arr);
+        assert(logic::all(x == mt));
+    }
+
+    {
+        auto x = arr | x_swap_axis<1, 2>();
+        auto mt = x_MT(arr);
+        assert(logic::all(x == mt));
+    }
+
+    {
+        auto _x = arr | to_tensor();
+        auto x = v_swap_axis<1, 2>(_x);
+        auto mt = v_MT(arr);
+        assert(logic::all(x == mt));
+    }
 };
 
 void test_view_transpose()

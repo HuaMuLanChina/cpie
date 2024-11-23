@@ -3,6 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
+#include "mpl/tensor/views/VIEW_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -36,6 +37,10 @@ namespace cpie::mpl
         CPIE_VIEW_TRAITS_DECLARE_K_T2(tile_view, T, Reps)
 
     } // namespace traits
+
+    namespace pipes
+    {
+    }
 }
 
 #endif
