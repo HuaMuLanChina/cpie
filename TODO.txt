@@ -4,6 +4,7 @@ using accumulate with initial and numeric_limits on sum max min 暂时没问题
 reverse slice?[::-1]???
 linalg solve svd inverse ?  waiting for std::linalg
 -----------------------------------------------------------------------
+view construct with view use value, with value use reference for pipes
 all v_ started shortcut should not have const qualified input, and for pipes
 operator | curry
 v_concat_with/v_binary_with?
