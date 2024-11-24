@@ -4,6 +4,7 @@
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
 #include "mpl/core/shape.hpp"
+#include "mpl/OPERATOR_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -60,6 +61,13 @@ namespace cpie::mpl
 
         CPIE_VIEW_TRAITS_DECLARE_KS_T2(sub, T, Sel)
     } // namespace traits
+
+    namespace pipes
+    {
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(sub,
+                                            CPIE_MACRO_ARG(typename Sel), CPIE_MACRO_ARG(Sel),
+                                            CPIE_MACRO_ARG(t_dimension... Sel), CPIE_MACRO_ARG(Sel...))
+    }
 
 } // namespace cpie::mpl
 

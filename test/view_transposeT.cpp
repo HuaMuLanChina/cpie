@@ -137,6 +137,7 @@ static void test_transpose()
 static void test_moveaxis()
 {
     using namespace exp_transposeT_test_data;
+    using namespace pipes;
     using From = shape_idx::axis_select<0, 1>;
     using To = shape_idx::axis_select<1, 2>;
     using moved_shape = shape_idx::shape<4, 2, 3>;
@@ -151,7 +152,23 @@ static void test_moveaxis()
     }
 
     {
-        auto x = v_moveaxis<From, To>(arr);
+        auto x = arr | x_moveaxis<From, To>();
+        assert(logic::allclose(x, moved));
+        using T = decltype(x);
+        static_assert(std::is_same_v<dimension_t<T>, moved_shape>);
+    }
+
+    {
+        auto _x = arr | to_tensor();
+        auto x = v_moveaxis<From, To>(_x);
+        assert(logic::allclose(x, moved));
+        using T = decltype(x);
+        static_assert(std::is_same_v<dimension_t<T>, moved_shape>);
+    }
+
+    {
+        auto _x = arr | to_tensor();
+        auto x = _x | v_moveaxis<From, To>();
         assert(logic::allclose(x, moved));
         using T = decltype(x);
         static_assert(std::is_same_v<dimension_t<T>, moved_shape>);

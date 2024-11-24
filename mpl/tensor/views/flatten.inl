@@ -104,4 +104,9 @@ namespace cpie::mpl
         CPIE_VIEW_TRAITS_DEFINE_K_T1(flatten_view, _TensorLike, flatten)
 
     } // namespace traits
+
+    namespace pipes
+    {
+        CPIE_MPL_PIPES_DEF_XV(flatten)
+    } // namespace pipes
 }

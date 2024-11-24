@@ -1,5 +1,4 @@
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
-#include "mpl/tensor/views/VIEW_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -122,6 +121,7 @@ namespace cpie::mpl
     template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T>
     _NODISCARD constexpr auto v_moveaxis(T &v)
     {
+        static_assert(concepts::PieNonConstTensorLike<T>, "no set for const tensor-like, use x_somefunc instead.");
         return views::transpose<T, _From, _To>(v);
     }
 
@@ -130,6 +130,7 @@ namespace cpie::mpl
     {
         using FROM = shape_idx::normalize_axis_selection_t<_From, T::size()>;
         using TO = shape_idx::normalize_axis_selection_t<_To, T::size()>;
+        static_assert(concepts::PieNonConstTensorLike<T>, "no set for const tensor-like, use x_somefunc instead.");
         return views::transpose<T, FROM, TO>(v);
     }
 
@@ -194,49 +195,16 @@ namespace cpie::mpl
 
     namespace pipes
     {
-        CPIE_VIEWS_PIPES_DEF_XV(T)
-        CPIE_VIEWS_PIPES_DEF_XV(MT)
+        CPIE_MPL_PIPES_DEF_XV(T)
+        CPIE_MPL_PIPES_DEF_XV(MT)
 
-        // CPIE_VIEWS_PIPES_DEF_XV_O1(moveaxis,
-        //                            CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T),
-        //                            CPIE_MACRO_ARG(_From, _To, T),
-        //                            CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike T),
-        //                            CPIE_MACRO_ARG(_From, _To, T))
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(moveaxis,
+                                              CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To), CPIE_MACRO_ARG(_From, _To),
+                                              CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To), CPIE_MACRO_ARG(_From, _To))
 
-        // namespace details
-        // {
-        //     template <t_normalized_axis A0, t_normalized_axis A1>
-        //     struct dummy_v_swap_axisT
-        //     {
-        //         template <concepts::PieTensorLike T>
-        //         [[nodiscard]] constexpr auto operator()(T &v) { return cpie::mpl::v_swap_axis<A0, A1, T>(v); }
-        //     };
-        // }
-
-        // template <t_normalized_axis A0, t_normalized_axis A1>
-        // constexpr auto v_swap_axis() { return details::dummy_v_swap_axisT<A0, A1>{}; }
-
-        // template <concepts::PieTensorLike T>
-        // constexpr auto operator|(T &v, details::dummy_v_swap_axisT dummy) { return dummy.template operator()(v); }
-
-        namespace details
-        {
-            template <t_normalized_axis A0, t_normalized_axis A1>
-            struct dummy_x_swap_axisT
-            {
-                template <concepts::PieTensorLike T>
-                [[nodiscard]] constexpr auto operator()(const T &v) const { return cpie::mpl::x_swap_axis<A0, A1, T>(v); }
-            };
-        }
-
-        template <t_normalized_axis A0, t_normalized_axis A1>
-        constexpr auto x_swap_axis() { return details::dummy_x_swap_axisT<A0, A1>{}; }
-
-        template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike T>
-        constexpr auto operator|(const T &v, details::dummy_x_swap_axisT<A0, A1> dummy) { return dummy.template operator()(v); }
-        // CPIE_VIEWS_PIPES_DEF_XV(swap_axis,
-        //                         CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike T),
-        //                         CPIE_MACRO_ARG(A0, A1, T))
+        CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(swap_axis,
+                                           CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),
+                                           CPIE_MACRO_ARG(A0, A1))
 
     } // namespace pipes
 

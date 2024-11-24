@@ -57,7 +57,6 @@ int main(int argc, char *arg[])
     test_max();
     test_min();
     test_flatten();
-    test_view_sub();
     test_exp_binary();
     test_view_shape();
     test_argmax();
@@ -77,10 +76,11 @@ int main(int argc, char *arg[])
     test_operator_logic();
     test_tensor_matrix();
     test_type_list();
-    test_view_flip();
     test_view_repeat();
     test_view_tile();
     test_to_tensor();
     test_view_transpose();
+    test_view_sub();
+    test_view_flip();
     test_compiler_macro();
 }

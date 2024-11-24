@@ -6,5 +6,7 @@ linalg solve svd inverse ?  waiting for std::linalg
 -----------------------------------------------------------------------
 all v_ started shortcut should not have const qualified input, and for pipes
 operator | curry
+v_concat_with/v_binary_with?
+x_Sub v_Sub support
 arr | to_tensor() | x_MT()  constraint on to_tensor use
 add short cut function like x_sin ?

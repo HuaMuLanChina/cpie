@@ -64,7 +64,17 @@ void test_view_tile()
     }
 
     {
+        auto x = a | x_tile<2>();
+        assert(logic::allclose(x, tilea2));
+    }
+
+    {
         auto x = x_tile<2, 2>(a);
+        assert(logic::allclose(x, tilea2_2));
+    }
+
+    {
+        auto x = a | x_tile<2, 2>();
         assert(logic::allclose(x, tilea2_2));
     }
 
@@ -74,7 +84,17 @@ void test_view_tile()
     }
 
     {
+        auto x = a | x_tile<2, 1, 2>();
+        assert(logic::allclose(x, tilea2_1_2));
+    }
+
+    {
         auto x = x_tile<2>(b);
+        assert(logic::allclose(x, tileb2));
+    }
+
+    {
+        auto x = b | x_tile<2>();
         assert(logic::allclose(x, tileb2));
     }
 
@@ -84,7 +104,17 @@ void test_view_tile()
     }
 
     {
+        auto x = b | x_tile<2, 1>();
+        assert(logic::allclose(x, tileb2_1));
+    }
+
+    {
         auto x = x_tile<4, 1>(c);
+        assert(logic::allclose(x, tilec4_1));
+    }
+
+    {
+        auto x = c | x_tile<4, 1>();
         assert(logic::allclose(x, tilec4_1));
     }
 }

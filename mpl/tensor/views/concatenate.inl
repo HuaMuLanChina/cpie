@@ -102,16 +102,28 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-    constexpr auto v_concat(_TensorLike0 &v0, _TensorLike1 &v1)
+    template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    _NODISCARD constexpr auto v_concat(_TensorLike0 &v0, _TensorLike1 &v1)
     {
-        return views::concatenate<_TensorLike0, _TensorLike1, shape_idx::axis_v<dimension_t<_TensorLike0>, _AXIS>>(v0, v1);
+        return views::concatenate<_TensorLike0, _TensorLike1, _AXIS>(v0, v1);
+    }
+
+    template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    _NODISCARD constexpr auto x_concat(const _TensorLike0 &v0, const _TensorLike1 &v1)
+    {
+        return views::const_concatenate<_TensorLike0, _TensorLike1, _AXIS>(v0, v1);
     }
 
     template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-    constexpr auto x_concat(const _TensorLike0 &v0, const _TensorLike1 &v1)
+    constexpr auto v_Concat(_TensorLike0 &v0, _TensorLike1 &v1)
     {
-        return views::const_concatenate<_TensorLike0, _TensorLike1, shape_idx::axis_v<dimension_t<_TensorLike0>, _AXIS>>(v0, v1);
+        return v_concat<shape_idx::axis_v<dimension_t<_TensorLike0>, _AXIS>>(v0, v1);
+    }
+
+    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    constexpr auto x_Concat(const _TensorLike0 &v0, const _TensorLike1 &v1)
+    {
+        return x_concat<shape_idx::axis_v<dimension_t<_TensorLike0>, _AXIS>>(v0, v1);
     }
 
     namespace traits
@@ -144,4 +156,8 @@ namespace cpie::mpl
             concat)
 
     } // namespace traits
+
+    namespace pipes
+    {
+    } // namespace pipes
 } // namespace cpie::mpl

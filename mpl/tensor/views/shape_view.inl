@@ -214,4 +214,24 @@ namespace cpie::mpl
         using aselect = shape_idx::aselect<Indices...>;
         return x_Expand_dims<aselect>(v);
     };
+
+    namespace pipes
+    {
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(reshape,
+                                            CPIE_MACRO_ARG(concepts::PieShape _Tshape), CPIE_MACRO_ARG(_Tshape),
+                                            CPIE_MACRO_ARG(t_dimension... Indices), CPIE_MACRO_ARG(Indices...))
+
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(Reshape,
+                                            CPIE_MACRO_ARG(concepts::PieAshape _Tshape), CPIE_MACRO_ARG(_Tshape),
+                                            CPIE_MACRO_ARG(t_aselect... Indices), CPIE_MACRO_ARG(Indices...))
+
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(expand_dims,
+                                            CPIE_MACRO_ARG(concepts::PieAxisSelect _Tselect), CPIE_MACRO_ARG(_Tselect),
+                                            CPIE_MACRO_ARG(t_dimension... Indices), CPIE_MACRO_ARG(Indices...))
+
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(Expand_dims,
+                                            CPIE_MACRO_ARG(concepts::PieAxisAselect _Tselect), CPIE_MACRO_ARG(_Tselect),
+                                            CPIE_MACRO_ARG(t_aselect... Indices), CPIE_MACRO_ARG(Indices...))
+
+    } // namespace pipes
 }

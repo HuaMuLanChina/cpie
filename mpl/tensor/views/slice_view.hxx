@@ -4,6 +4,7 @@
 #include "mpl/core/shape.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
+#include "mpl/OPERATOR_PIPES.HXX"
 
 namespace cpie
 {
@@ -36,12 +37,19 @@ namespace cpie
         namespace traits
         {
             // using namespace views;
-            using views::slice_view;
             using views::const_slice_view;
+            using views::slice_view;
 
-            CPIE_VIEW_TRAITS_DECLARE_KS_T2(slice_view,_TensorLike,_TslicesList)
+            CPIE_VIEW_TRAITS_DECLARE_KS_T2(slice_view, _TensorLike, _TslicesList)
 
         } // namespace traits
+
+        namespace pipes
+        {
+            CPIE_MPL_PIPES_DEC_XV_WITH_TARGS(slice, CPIE_MACRO_ARG(concepts::_PieLrange _TslicesList), CPIE_MACRO_ARG(_TslicesList))
+            CPIE_MPL_PIPES_DEC_XV_WITH_TARGS(Slice, CPIE_MACRO_ARG(concepts::PieLrange _TslicesList), CPIE_MACRO_ARG(_TslicesList))
+        } // namespace pipes
+
     }
 }
 

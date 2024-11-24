@@ -2,7 +2,7 @@
 #include <cassert>
 
 #include "mpl/tensor.hpp"
-#include "mpl/utls/for_range_i.hpp"
+#include "mpl/op_logic.hpp"
 
 using namespace cpie::mpl;
 
@@ -22,23 +22,21 @@ namespace exp_unaryT_test_data
 void test_exp_unary()
 {
     using namespace exp_unaryT_test_data;
+    using namespace pipes;
     std::cout << "}---------test_exp_unary---------{" << std::endl;
 
     {
         auto n = x_unary(da0, std::negate<float>{});
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(n) == neg[i]);
-            });
+        assert(logic::allclose(n, neg));
     }
 
     {
         auto n = x_unary<std::negate>(da0);
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(n) == neg[i]);
-            });
+        assert(logic::allclose(n, neg));
+    }
+
+    {
+        auto n = da0 | x_unary<std::negate>();
+        assert(logic::allclose(n, neg));
     }
 }

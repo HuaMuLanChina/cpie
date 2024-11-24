@@ -132,5 +132,8 @@ namespace cpie::mpl
 
     namespace pipes
     {
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(tile,
+                                              CPIE_MACRO_ARG(typename Reps), CPIE_MACRO_ARG(Reps),
+                                              CPIE_MACRO_ARG(size_t... R), CPIE_MACRO_ARG(R...))
     }
 }

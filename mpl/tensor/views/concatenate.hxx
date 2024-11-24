@@ -4,6 +4,7 @@
 #include "mpl/core/shape.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
+#include "mpl/OPERATOR_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -28,11 +29,17 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
     _NODISCARD constexpr auto v_concat(_TensorLike0 &, _TensorLike1 &);
 
-    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
     _NODISCARD constexpr auto x_concat(const _TensorLike0 &, const _TensorLike1 &);
+
+    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    _NODISCARD constexpr auto v_Concat(_TensorLike0 &, _TensorLike1 &);
+
+    template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+    _NODISCARD constexpr auto x_Concat(const _TensorLike0 &, const _TensorLike1 &);
 
     namespace traits
     {
@@ -45,6 +52,11 @@ namespace cpie::mpl
             CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(_TensorLike0), CPIE_MACRO_TEMPLATE_ARGS_DEC1(_TensorLike1), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(size_t, _AXIS)))
 
     } // namespace traits
+
+    namespace pipes
+    {
+    } // namespace pipes
+
 } // namespace cpie::mpl
 
 #endif

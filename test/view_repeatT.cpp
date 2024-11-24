@@ -33,13 +33,20 @@ namespace view_repeat_test_data
 void test_view_repeat()
 {
     using namespace view_repeat_test_data;
+    using namespace pipes;
 
     auto range = x_arange<int, 1, 5>();
     auto arr22 = x_reshape<2, 2>(range);
 
     {
-        int v=3;
+        int v = 3;
         auto x = x_repeat<0, 4>(v);
+        assert(logic::allclose(x, repeat4));
+    }
+
+    {
+        int v = 3;
+        auto x = v | x_repeat<0, 4>();
         assert(logic::allclose(x, repeat4));
     }
 
@@ -56,7 +63,26 @@ void test_view_repeat()
     }
 
     {
+        auto x = arr22 | x_repeat<1, 3>();
+        static_assert(std::is_same_v<shape_idx::shape<2, 6>, dimension_t<decltype(x)>>);
+        assert(logic::allclose(x, repeat3_axis1));
+    }
+
+    {
+        auto _x = arr22 | to_tensor();
+        auto x = _x | v_repeat<1, 3>();
+        static_assert(std::is_same_v<shape_idx::shape<2, 6>, dimension_t<decltype(x)>>);
+        assert(logic::allclose(x, repeat3_axis1));
+    }
+
+    {
         auto x = x_Repeat<-1, 3>(arr22);
+        static_assert(std::is_same_v<shape_idx::shape<2, 6>, dimension_t<decltype(x)>>);
+        assert(logic::allclose(x, repeat3_axis1));
+    }
+
+    {
+        auto x = arr22 | x_Repeat<-1, 3>();
         static_assert(std::is_same_v<shape_idx::shape<2, 6>, dimension_t<decltype(x)>>);
         assert(logic::allclose(x, repeat3_axis1));
     }
@@ -69,6 +95,19 @@ void test_view_repeat()
 
     {
         auto x = x_Repeat<-2, 1, 2>(arr22);
+        static_assert(std::is_same_v<shape_idx::shape<3, 2>, dimension_t<decltype(x)>>);
+        assert(logic::allclose(x, repeat1_2_axis0));
+    }
+
+    {
+        auto x = arr22 | x_Repeat<-2, 1, 2>();
+        static_assert(std::is_same_v<shape_idx::shape<3, 2>, dimension_t<decltype(x)>>);
+        assert(logic::allclose(x, repeat1_2_axis0));
+    }
+
+    {
+        auto _x = arr22 | to_tensor();
+        auto x = _x | x_Repeat<-2, 1, 2>();
         static_assert(std::is_same_v<shape_idx::shape<3, 2>, dimension_t<decltype(x)>>);
         assert(logic::allclose(x, repeat1_2_axis0));
     }

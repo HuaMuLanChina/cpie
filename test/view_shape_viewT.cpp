@@ -18,16 +18,22 @@ static void test_reshape()
 {
     using namespace shape_viewT_test_data;
     using namespace cpie::mpl::views::shape_slc;
+    using namespace pipes;
+
     using shape243 = shape_idx::shape<2, 4, 3>;
     T423 t(row_major);
     // views::shape_view<T423, shape243> t243(t);
     auto t243 = v_reshape<shape243>(t);
+    auto pt243 = t | v_reshape<shape243>();
     auto tt243 = v_reshape<2, 4, 3>(t);
     auto ct243 = x_reshape<shape243>(t);
     auto _ct243 = v_Reshape<shape_idx::ashape<2, -1, 3>>(t);
+    auto _pct243 = t | v_Reshape<shape_idx::ashape<2, -1, 3>>();
     assert(logic::allclose(ct243, _ct243));
+    assert(logic::allclose(ct243, _pct243));
     auto ctt243 = x_reshape<2, 4, 3>(t);
     assert(get<6>(t) == get<6>(t243));
+    assert(get<6>(t) == get<6>(pt243));
     assert(get<6>(t) == get<6>(ct243));
     assert((get<shape_idx::map_linear_2_select_t<dimension_t<T423>, 6>>(t) == get<shape_idx::map_linear_2_select_t<shape243, 6>>(t243)));
 
@@ -154,9 +160,23 @@ static void test_reshape()
 static void test_expand_dims()
 {
     using namespace shape_viewT_test_data;
+    using namespace pipes;
 
     {
         auto x = x_expand_dims<1, 2>(row_major);
+        using test_shape = dimension_t<decltype(row_major)>;
+        using expand_shape = dimension_t<decltype(x)>;
+        using expected_expand_shape = shape_idx::shape<24, 1, 1>;
+        static_assert(std::is_same_v<expand_shape, expected_expand_shape>);
+        utls::for_range_i<24>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == row_major[i]);
+            });
+    }
+
+    {
+        auto x = row_major | x_expand_dims<1, 2>();
         using test_shape = dimension_t<decltype(row_major)>;
         using expand_shape = dimension_t<decltype(x)>;
         using expected_expand_shape = shape_idx::shape<24, 1, 1>;
@@ -182,6 +202,19 @@ static void test_expand_dims()
     }
 
     {
+        auto x = row_major | x_Expand_dims<-2, -1>();
+        using test_shape = dimension_t<decltype(row_major)>;
+        using expand_shape = dimension_t<decltype(x)>;
+        using expected_expand_shape = shape_idx::shape<24, 1, 1>;
+        static_assert(std::is_same_v<expand_shape, expected_expand_shape>);
+        utls::for_range_i<24>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == row_major[i]);
+            });
+    }
+
+    {
         auto x = x_expand_dims<1, 2>(row_major);
         using test_shape = dimension_t<decltype(row_major)>;
         using expand_shape = dimension_t<decltype(x)>;
@@ -193,7 +226,7 @@ static void test_expand_dims()
                 assert(get<i>(x) == row_major[i]);
             });
     }
-    
+
     {
         auto t = to_tensor(row_major);
         auto x = v_expand_dims<1, 2>(t);
@@ -204,7 +237,23 @@ static void test_expand_dims()
 
     {
         auto t = to_tensor(row_major);
+        auto x = t | v_expand_dims<1, 2>();
+        set<5>(x, 9);
+        assert((get<5, 0, 0>(x)) == get<5>(t));
+        assert(get<5>(x) == get<5>(t));
+    }
+
+    {
+        auto t = to_tensor(row_major);
         auto x = v_Expand_dims<-1, -2>(t);
+        set<5>(x, 9);
+        assert((get<5, 0, 0>(x)) == get<5>(t));
+        assert(get<5>(x) == get<5>(t));
+    }
+
+    {
+        auto t = to_tensor(row_major);
+        auto x = t | v_Expand_dims<-1, -2>();
         set<5>(x, 9);
         assert((get<5, 0, 0>(x)) == get<5>(t));
         assert(get<5>(x) == get<5>(t));

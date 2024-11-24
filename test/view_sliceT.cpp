@@ -101,6 +101,33 @@ void test_view_slice()
     }
 
     {
+        using namespace pipes;
+        using testShape = shape_idx::shape<4, 2, 3>;
+        using slc131 = shape_slc::lrange2<1, -1>;
+        using slc123 = shape_slc::lrange3<1, 2, 3>;
+        using slc0221 = shape_slc::lrangeN<0, -1, -1, 1>;
+
+        using slices = shape_slc::_lranges<slc131, slc123, slc0221>; // shape<2,1,4>
+        using u_slices = shape_slc::signed2real_t<testShape, slices>;
+        using slectI = shape_idx::select<1, 0, 2>;
+        using aslectI = shape_idx::aselect<-1, 0, -2>;
+        using mapI = shape_slc::map_slice_i_2_base_i_t<testShape, u_slices, slectI>;
+        T423 s423(row_major);
+
+        auto sview = s423 | v_Slice<slices>();
+        auto x = s423 | x_Slice<slices>();
+        float sv102 = get<slectI>(sview);
+        float s212 = get<mapI>(s423);
+        assert((get<slectI>(sview)) == (get<mapI>(s423)));
+        assert((get<slectI>(x)) == (get<mapI>(s423)));
+        assert((Get<aslectI>(sview)) == (get<mapI>(s423)));
+
+        auto to_v = s423 | v_Slice<slices>();
+        assert((get<slectI>(to_v)) == (get<mapI>(s423)));
+        assert((Get<aslectI>(to_v)) == (get<mapI>(s423)));
+    }
+
+    {
         using testShape = shape_idx::shape<4, 2, 3>;
         using slc131 = shape_slc::lrange2<1, -1>;
         using slc123 = shape_slc::lrange3<1, 2, 3>;
@@ -113,7 +140,7 @@ void test_view_slice()
         static_assert(is_bijective_v<decltype(sview)>);
 
         using slc1 = shape_slc::lrange1<1>;
-        using slc000 = shape_slc::lrangeN<0,0,0>;
+        using slc000 = shape_slc::lrangeN<0, 0, 0>;
         using sslices = shape_slc::_lranges<slc1, slc000, slc0>;
         auto ssview = v_Slice<sslices>(s423);
         static_assert(!is_bijective_v<decltype(ssview)>);
@@ -123,7 +150,7 @@ void test_view_slice()
         using testShape = shape_idx::shape<4, 2, 3>;
         using slc131 = shape_slc::lrange2<1, -1>;
         using slc123 = shape_slc::lrange3<1, 2, 3>;
-        using slc0101 = shape_slc::lrangeN<0,1,0,1>;
+        using slc0101 = shape_slc::lrangeN<0, 1, 0, 1>;
 
         using slices = shape_slc::_lranges<slc131, slc123, slc0101>; // shape<2,1,4>
         T423 s423(row_major);

@@ -4,6 +4,7 @@
 #include "mpl/core/shape.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
+#include "mpl/OPERATOR_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -61,6 +62,18 @@ namespace cpie::mpl
         CPIE_VIEW_TRAITS_DECLARE_K_T2(flip_view, T, AxisSelect)
 
     } // namespace traits
+
+    namespace pipes
+    {
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(flip,
+                                            CPIE_MACRO_ARG(concepts::PieAxisSelect AxisSelect), CPIE_MACRO_ARG(AxisSelect),
+                                            CPIE_MACRO_ARG(t_normalized_axis... axis), CPIE_MACRO_ARG(axis...))
+
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(Flip,
+                                            CPIE_MACRO_ARG(concepts::PieAxisAselect AxisSelect), CPIE_MACRO_ARG(AxisSelect),
+                                            CPIE_MACRO_ARG(t_axis... axis), CPIE_MACRO_ARG(axis...))
+    } // namespace pipes
+
 }
 
 #endif

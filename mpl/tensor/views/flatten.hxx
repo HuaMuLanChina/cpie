@@ -5,6 +5,7 @@
 #include "mpl/core/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
+#include "mpl/OPERATOR_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -44,6 +45,12 @@ namespace cpie::mpl
         CPIE_VIEW_TRAITS_DECLARE_K_T1(flatten_view, _TensorLike)
 
     } // namespace traits
+
+    namespace pipes
+    {
+        CPIE_MPL_PIPES_DEC_XV(flatten)
+    } // namespace pipes
+    
 }
 
 #endif // CPIE_MPL_TENSOR_VIEWS_FLATTEN_HXX

@@ -62,4 +62,9 @@ namespace cpie::mpl
         CPIE_EXP_TRAITS_DEFINE_KS_T2(unary, _TensorLike, _UnaryOp, unary)
 
     } // namespace traits
+
+    namespace pipes
+    {
+        CPIE_MPL_PIPES_CONST_DEF_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
+    } // namespace pipes
 } // namespace cpie::mpl

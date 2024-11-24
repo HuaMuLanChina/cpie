@@ -3,7 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
-#include "mpl/tensor/views/VIEW_PIPES.HXX"
+#include "mpl/OPERATOR_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -40,6 +40,9 @@ namespace cpie::mpl
 
     namespace pipes
     {
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(tile,
+                                              CPIE_MACRO_ARG(typename Reps), CPIE_MACRO_ARG(Reps),
+                                              CPIE_MACRO_ARG(size_t... R), CPIE_MACRO_ARG(R...))
     }
 }
 

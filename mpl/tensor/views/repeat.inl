@@ -165,4 +165,15 @@ namespace cpie::mpl
             CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_ARGS_DEC1(Repeats), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(t_normalized_axis, _AXIS)),
             repeat)
     } // namespace traits
+
+    namespace pipes
+    {
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(repeat,
+                                            CPIE_MACRO_ARG(t_normalized_axis A, typename R), CPIE_MACRO_ARG(A, R),
+                                            CPIE_MACRO_ARG(t_normalized_axis A, size_t... R), CPIE_MACRO_ARG(A, R...))
+
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(Repeat,
+                                            CPIE_MACRO_ARG(t_axis A, typename R), CPIE_MACRO_ARG(A, R),
+                                            CPIE_MACRO_ARG(t_axis A, size_t... R), CPIE_MACRO_ARG(A, R...))
+    } // namespace name
 }

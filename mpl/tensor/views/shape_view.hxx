@@ -5,6 +5,7 @@
 #include "mpl/core/slice.hpp"
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
+#include "mpl/OPERATOR_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -94,6 +95,27 @@ namespace cpie::mpl
 
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto x_Expand_dims(_TensorLike &v);
+
+    namespace pipes
+    {
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(reshape,
+                                            CPIE_MACRO_ARG(concepts::PieShape _Tshape), CPIE_MACRO_ARG(_Tshape),
+                                            CPIE_MACRO_ARG(t_dimension... Indices), CPIE_MACRO_ARG(Indices...))
+
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(Reshape,
+                                            CPIE_MACRO_ARG(concepts::PieAshape _Tshape), CPIE_MACRO_ARG(_Tshape),
+                                            CPIE_MACRO_ARG(t_aselect... Indices), CPIE_MACRO_ARG(Indices...))
+
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(expand_dims,
+                                            CPIE_MACRO_ARG(concepts::PieAxisSelect _Tselect), CPIE_MACRO_ARG(_Tselect),
+                                            CPIE_MACRO_ARG(t_dimension... Indices), CPIE_MACRO_ARG(Indices...))
+
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(Expand_dims,
+                                            CPIE_MACRO_ARG(concepts::PieAxisAselect _Tselect), CPIE_MACRO_ARG(_Tselect),
+                                            CPIE_MACRO_ARG(t_aselect... Indices), CPIE_MACRO_ARG(Indices...))
+
+    } // namespace pipes
+
 }
 
 #endif // CPIE_MPL_TENSOR_VIEWS_SHAPE_VIEW_HXX

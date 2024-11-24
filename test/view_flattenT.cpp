@@ -3,7 +3,7 @@
 #include <cassert>
 #include "mpl/tensor.hpp"
 #include "malloc.h"
-#include "mpl/utls/for_range_i.hpp"
+#include "mpl/op_logic.hpp"
 
 using namespace cpie::mpl;
 
@@ -20,27 +20,33 @@ namespace flattenT_test_data
 void test_flatten()
 {
     using namespace flattenT_test_data;
+    using namespace pipes;
     std::cout << "}-----test_flatten-----{" << std::endl;
 
     {
         auto f2134 = x_flatten(rows);
         static_assert(std::is_same_v<dimension_t<decltype(f2134)>, shape_idx::shape<24>>);
-        utls::for_range_i<24>(
-            [&](auto i)
-            {
-                assert(get<i>(f2134) == row_major[i]);
-            });
+        assert(logic::allclose(f2134, row_major));
+    }
+
+    {
+        auto f2134 = rows | x_flatten();
+        static_assert(std::is_same_v<dimension_t<decltype(f2134)>, shape_idx::shape<24>>);
+        assert(logic::allclose(f2134, row_major));
     }
 
     {
         T2134 t(row_major);
         auto f2134 = v_flatten(t);
-        utls::for_range_i<24>(
-            [&](auto i)
-            {
-                assert(get<i>(f2134) == row_major[i]);
-            });
+        assert(logic::allclose(f2134, row_major));
+        set<12>(f2134, 3);
+        assert(get<12>(f2134) == 3);
+    }
 
+    {
+        T2134 t(row_major);
+        auto f2134 = t | v_flatten();
+        assert(logic::allclose(f2134, row_major));
         set<12>(f2134, 3);
         assert(get<12>(f2134) == 3);
     }
@@ -48,20 +54,24 @@ void test_flatten()
     {
         T234 t(row_major);
         auto f234 = v_flatten(t);
-        utls::for_range_i<24>(
-            [&](auto i)
-            {
-                assert(get<i>(f234) == row_major[i]);
-            });
+        assert(logic::allclose(f234, row_major));
+    }
+
+    {
+        T234 t(row_major);
+        auto f234 = t | v_flatten();
+        assert(logic::allclose(f234, row_major));
     }
 
     {
         T324 t(row_major);
         auto f324 = v_flatten(t);
-        utls::for_range_i<24>(
-            [&](auto i)
-            {
-                assert(get<i>(f324) == row_major[i]);
-            });
+        assert(logic::allclose(f324, row_major));
+    }
+
+    {
+        T324 t(row_major);
+        auto f324 = t | v_flatten();
+        assert(logic::allclose(f324, row_major));
     }
 }
