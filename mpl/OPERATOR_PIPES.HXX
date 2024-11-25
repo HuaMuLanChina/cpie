@@ -12,13 +12,17 @@
 #define CPIE_MPL_PIPES_DEC_FUNC(x) \
     constexpr auto x();
 
-#define CPIE_MPL_PIPES_DEC_PIPE(x)       \
-    template <concepts::PieTensorLike T> \
-    constexpr auto operator|(T &, details::dummy_##x##T dummy);
+#define CPIE_MPL_PIPES_DEC_PIPE(x)                              \
+    template <concepts::PieTensorLike T>                        \
+    constexpr auto operator|(T &, details::dummy_##x##T dummy); \
+    template <concepts::PieTensorLike T>                        \
+    constexpr auto operator|(T &&, details::dummy_##x##T dummy) = delete;
 
-#define CPIE_MPL_PIPES_DEC_CONST_PIPE(x) \
-    template <concepts::PieTensorLike T> \
-    constexpr auto operator|(const T &, details::dummy_##x##T dummy);
+#define CPIE_MPL_PIPES_DEC_CONST_PIPE(x)                              \
+    template <concepts::PieTensorLike T>                              \
+    constexpr auto operator|(const T &, details::dummy_##x##T dummy); \
+    template <concepts::PieTensorLike T>                              \
+    constexpr auto operator|(T &&, details::dummy_##x##T dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC(name)   \
     CPIE_MPL_PIPES_DEC_DUMMY(name) \
@@ -168,13 +172,19 @@
 
 #define CPIE_MPL_PIPES_DEC_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                     \
-    constexpr auto operator|(T &, details::dummy_##x##T<TEMPLATE_ARGS> dummy);
+    constexpr auto operator|(T &, details::dummy_##x##T<TEMPLATE_ARGS> dummy);  \
+    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                     \
+    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS> dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
     template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                             \
     constexpr auto operator|(T &, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                                          \
     template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                             \
-    constexpr auto operator|(T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);
+    constexpr auto operator|(T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                        \
+    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                             \
+    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                \
+    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                             \
+    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC_PIPE_O2_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
     template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                 \
@@ -182,7 +192,13 @@
     template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                 \
     constexpr auto operator|(T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                                                            \
     template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                 \
-    constexpr auto operator|(T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);
+    constexpr auto operator|(T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                            \
+    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                 \
+    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                                                    \
+    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                 \
+    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;                                                                  \
+    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                 \
+    constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC_PIPE_O3_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
     template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                     \
@@ -192,17 +208,31 @@
     template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                     \
     constexpr auto operator|(T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                                                                \
     template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy);
+    constexpr auto operator|(T &, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy);                                                                                                                \
+    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                     \
+    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                                                                                        \
+    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                                                     \
+    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;                                                                                                      \
+    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                     \
+    constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy) = delete;                                                                                                      \
+    template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                     \
+    constexpr auto operator|(T &&, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC_CONST_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                           \
-    constexpr auto operator|(const T &, details::dummy_##x##T<TEMPLATE_ARGS> dummy);
+    constexpr auto operator|(const T &, details::dummy_##x##T<TEMPLATE_ARGS> dummy);  \
+    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                           \
+    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS> dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC_CONST_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
     template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                   \
     constexpr auto operator|(const T &, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                                          \
     template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                   \
-    constexpr auto operator|(const T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);
+    constexpr auto operator|(const T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                        \
+    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                   \
+    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                      \
+    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                   \
+    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC_CONST_PIPE_O2_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
     template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                       \
@@ -210,7 +240,13 @@
     template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                       \
     constexpr auto operator|(const T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                                                            \
     template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                       \
-    constexpr auto operator|(const T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);
+    constexpr auto operator|(const T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                            \
+    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                       \
+    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                                                          \
+    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                       \
+    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;                                                                        \
+    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                       \
+    constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC_CONST_PIPE_O3_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
     template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                           \
@@ -220,7 +256,15 @@
     template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                           \
     constexpr auto operator|(const T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                                                                \
     template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(const T &, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy);
+    constexpr auto operator|(const T &, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy);                                                                                                                \
+    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                           \
+    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                                                                                              \
+    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                                                           \
+    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;                                                                                                            \
+    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                           \
+    constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy) = delete;                                                                                                            \
+    template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                           \
+    constexpr auto operator|(T &&, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy) = delete;
 
 #define CPIE_MPL_PIPES_DEC_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
     CPIE_MPL_PIPES_DEC_DUMMY_WITH_TARGS(name, DEC_TEMPLATE_ARGS)              \
