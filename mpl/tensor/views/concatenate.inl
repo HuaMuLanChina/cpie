@@ -159,5 +159,54 @@ namespace cpie::mpl
 
     namespace pipes
     {
+        namespace details
+        {
+            template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike1>
+            struct dummpy_v_concatT
+            {
+                _TensorLike1 &another;
+                template <concepts::PieTensorLike _TensorLike0>
+                _NODISCARD constexpr auto operator()(_TensorLike0 &v)
+                {
+                    return cpie::mpl::v_concat<_AXIS, _TensorLike0, _TensorLike1>(v, another);
+                }
+            };
+
+            template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike1>
+            struct dummpy_x_concatT
+            {
+                _TensorLike1 &another;
+                template <concepts::PieTensorLike _TensorLike0>
+                _NODISCARD constexpr auto operator()(_TensorLike0 &v)
+                {
+                    return cpie::mpl::x_concat<_AXIS, _TensorLike0, _TensorLike1>(v, another);
+                }
+            };
+        } // namespace details
+
+        template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto v_concat(_TensorLike1 &another)
+        {
+            return details::dummpy_v_concatT<_AXIS, _TensorLike1>{another};
+        }
+
+        template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+        constexpr auto operator|(_TensorLike0 &v, details::dummpy_v_concatT<_AXIS, _TensorLike1> dummy)
+        {
+            return dummy.template operator()(v);
+        }
+
+        template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto x_concat(_TensorLike1 &another)
+        {
+            return details::dummpy_x_concatT<_AXIS, _TensorLike1>{another};
+        }
+
+        template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+        constexpr auto operator|(_TensorLike0 &v, details::dummpy_x_concatT<_AXIS, _TensorLike1> dummy)
+        {
+            return dummy.template operator()(v);
+        }
+
     } // namespace pipes
 } // namespace cpie::mpl

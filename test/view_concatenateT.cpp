@@ -2,6 +2,7 @@
 #include <cassert>
 #include "mpl/tensor.hpp"
 #include "mpl/utls/for_range_i.hpp"
+#include "mpl/op_logic.hpp"
 
 using namespace cpie::mpl;
 
@@ -23,17 +24,17 @@ namespace concatenateT_test_data
     cc.flatten()
     #array([ 0,  1,  2,  0,  2,  4,  3,  4,  5,  6,  8, 10])
     */
-    static const float concat213by213aixs1[12] = {0, 1, 2, 0, 2, 4, 3, 4, 5, 6, 8, 10};
+    static const float concat213by213aixs1[2][2][3] = {0, 1, 2, 0, 2, 4, 3, 4, 5, 6, 8, 10};
     /*
     np.concat((aa,bb),axis=1).flatten()
     #array([ 0,  1,  2,  3,  4,  5,  0,  2,  4,  6,  8, 10])
     */
-    static const float concat213by213aixs0[12] = {0, 1, 2, 3, 4, 5, 0, 2, 4, 6, 8, 10};
+    static const float concat213by213aixs0[4][1][3] = {0, 1, 2, 3, 4, 5, 0, 2, 4, 6, 8, 10};
     /*
     np.concat((aa,bb),axis=2).flatten()
     #array([ 0,  1,  2,  0,  2,  4,  3,  4,  5,  6,  8, 10])
     */
-    static const float concat213by213aixs2[12] = {0, 1, 2, 0, 2, 4, 3, 4, 5, 6, 8, 10};
+    static const float concat213by213aixs2[2][1][6] = {0, 1, 2, 0, 2, 4, 3, 4, 5, 6, 8, 10};
 
     /*
     dd = np.concat((cc,aa),axis=1)
@@ -41,7 +42,7 @@ namespace concatenateT_test_data
     #array([ 0,  1,  2,  0,  2,  4,  0,  1,  2,  3,  4,  5,  6,  8, 10,  3,  4,
         5])
     */
-    static const float concat213by213by213aixs1[18] = {0, 1, 2, 0, 2, 4, 0, 1, 2, 3, 4, 5, 6, 8, 10, 3, 4, 5};
+    static const float concat213by213by213aixs1[2][3][3] = {0, 1, 2, 0, 2, 4, 0, 1, 2, 3, 4, 5, 6, 8, 10, 3, 4, 5};
 
     using T213 = tensor<float, shape_idx::shape<2, 1, 3>>;
     using T233 = tensor<float, shape_idx::shape<2, 3, 3>>;
@@ -53,31 +54,33 @@ namespace concatenateT_test_data
 void test_concatenate()
 {
     using namespace concatenateT_test_data;
+    using namespace pipes;
 
     {
         float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
         float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
         auto cv = x_Concat<1>(t0, t1);
         auto mcv = x_Concat<-2>(t0, t1);
-        static_assert(std::is_same_v<dimension_t<decltype(cv)>, shape_idx::shape<2,2,3>>);
-        static_assert(std::is_same_v<dimension_t<decltype(mcv)>, shape_idx::shape<2,2,3>>);
-        utls::for_range_i<12>(
-            [&](auto i)
-            {
-                assert(get<i>(cv) == concat213by213aixs1[i]);
-            });
+        static_assert(std::is_same_v<dimension_t<decltype(cv)>, shape_idx::shape<2, 2, 3>>);
+        static_assert(std::is_same_v<dimension_t<decltype(mcv)>, shape_idx::shape<2, 2, 3>>);
+        assert(logic::allclose(cv, concat213by213aixs1));
+        assert(logic::allclose(mcv, concat213by213aixs1));
+    }
+
+    {
+        float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
+        float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
+        auto cv = t0 | x_concat<1>(t1);
+        static_assert(std::is_same_v<dimension_t<decltype(cv)>, shape_idx::shape<2, 2, 3>>);
+        assert(logic::allclose(cv, concat213by213aixs1));
     }
 
     {
         float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
         float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
         auto v = v_Concat<1>(t0, t1);
-        static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<2,2,3>>);
-        utls::for_range_i<12>(
-            [&](auto i)
-            {
-                assert(get<i>(v) == concat213by213aixs1[i]);
-            });
+        static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<2, 2, 3>>);
+        assert(logic::allclose(v, concat213by213aixs1));
     }
 
     {
@@ -85,13 +88,9 @@ void test_concatenate()
         float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
         auto v = v_Concat<0>(t0, t1);
         auto mv = v_Concat<-3>(t0, t1);
-        static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<4,1,3>>);
-        static_assert(std::is_same_v<dimension_t<decltype(mv)>, shape_idx::shape<4,1,3>>);
-        utls::for_range_i<12>(
-            [&](auto i)
-            {
-                assert(get<i>(v) == concat213by213aixs0[i]);
-            });
+        static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<4, 1, 3>>);
+        static_assert(std::is_same_v<dimension_t<decltype(mv)>, shape_idx::shape<4, 1, 3>>);
+        assert(logic::allclose(v, concat213by213aixs0));
     }
 
     {
@@ -100,13 +99,9 @@ void test_concatenate()
         auto v = v_Concat<2>(t0, t1);
         auto mv = v_Concat<-1>(t0, t1);
         // repr(v);
-        static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<2,1,6>>);
-        static_assert(std::is_same_v<dimension_t<decltype(mv)>, shape_idx::shape<2,1,6>>);
-        utls::for_range_i<12>(
-            [&](auto i)
-            {
-                assert(get<i>(v) == concat213by213aixs2[i]);
-            });
+        static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<2, 1, 6>>);
+        static_assert(std::is_same_v<dimension_t<decltype(mv)>, shape_idx::shape<2, 1, 6>>);
+        assert(logic::allclose(v, concat213by213aixs2));
     }
 
     {
@@ -114,11 +109,7 @@ void test_concatenate()
         float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
         auto cv = x_Concat<1>(t0, t1);
         auto cvc = x_Concat<1>(cv, t0);
-        static_assert(std::is_same_v<dimension_t<decltype(cv)>, shape_idx::shape<2,2,3>>);
-        utls::for_range_i<shape_idx::prod_v<dimension_t<decltype(cvc)>>>(
-            [&](auto i)
-            {
-                assert(get<i>(cvc) == concat213by213by213aixs1[i]);
-            });
+        static_assert(std::is_same_v<dimension_t<decltype(cv)>, shape_idx::shape<2, 2, 3>>);
+        assert(logic::allclose(cvc, concat213by213by213aixs1));
     }
 }

@@ -103,29 +103,59 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <typename Sel, concepts::PieTensorLike T>
+    template <concepts::PieDimensionSeq Sel, concepts::PieTensorLike T>
     constexpr auto v_sub(T &v)
     {
         return views::sub<T, Sel>(v);
     };
 
+    template <concepts::PieAselectSeq Asel, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_Sub(T &v)
+    {
+        using sub_shape = shape_idx::alignl_crop_t<Asel, dimension_t<T>>;
+        return v_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(v);
+    }
+
     template <t_dimension... Sel, concepts::PieTensorLike T>
     constexpr auto v_sub(T &v)
     {
         return v_sub<shape_idx::select<Sel...>>(v);
-    };
+    }
 
-    template <typename Sel, concepts::PieTensorLike T>
+    template <t_aselect... ISels, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_Sub(T &v)
+    {
+        using Asel = shape_idx::aselect<ISels...>;
+        using sub_shape = shape_idx::alignl_crop_t<Asel, dimension_t<T>>;
+        return v_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(v);
+    }
+
+    template <concepts::PieDimensionSeq Sel, concepts::PieTensorLike T>
     constexpr auto x_sub(const T &v)
     {
         return views::const_sub<T, Sel>(v);
-    };
+    }
+
+    template <concepts::PieAselectSeq Asel, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_Sub(const T &v)
+    {
+        using sub_shape = shape_idx::alignl_crop_t<Asel, dimension_t<T>>;
+        return x_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(v);
+    }
 
     template <t_dimension... Sel, concepts::PieTensorLike T>
     constexpr auto x_sub(const T &v)
     {
         return x_sub<shape_idx::select<Sel...>>(v);
-    };
+    }
+
+    template <t_aselect... ISels, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_Sub(const T &v)
+    {
+        using Asel = shape_idx::aselect<ISels...>;
+        using sub_shape = shape_idx::alignl_crop_t<Asel, dimension_t<T>>;
+        return x_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(v);
+    }
 
     namespace traits
     {
@@ -155,8 +185,12 @@ namespace cpie::mpl
     namespace pipes
     {
         CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(sub,
-                                            CPIE_MACRO_ARG(typename Sel), CPIE_MACRO_ARG(Sel),
+                                            CPIE_MACRO_ARG(concepts::PieDimensionSeq Sel), CPIE_MACRO_ARG(Sel),
                                             CPIE_MACRO_ARG(t_dimension... Sel), CPIE_MACRO_ARG(Sel...))
+
+        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(Sub,
+                                            CPIE_MACRO_ARG(concepts::PieAselectSeq Asel), CPIE_MACRO_ARG(Asel),
+                                            CPIE_MACRO_ARG(t_aselect... ISels), CPIE_MACRO_ARG(ISels...))
     }
 
 } // namespace cpie::mpl

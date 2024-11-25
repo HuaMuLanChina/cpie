@@ -42,6 +42,18 @@ void test_view_sub()
 
     {
         T2134 t(row_major);
+        auto sub = t | v_Sub<shape_idx::aselect<1, -1>>();
+        assert(logic::allclose(sub, sub10));
+    }
+
+    {
+        T2134 t(row_major);
+        auto sub = t | v_Sub<1, -1>();
+        assert(logic::allclose(sub, sub10));
+    }
+
+    {
+        T2134 t(row_major);
         auto sub = x_sub<1, 0>(t);
         assert(logic::allclose(sub, sub10));
     }
@@ -49,6 +61,18 @@ void test_view_sub()
     {
         T2134 t(row_major);
         auto sub = t | x_sub<1, 0>();
+        assert(logic::allclose(sub, sub10));
+    }
+
+    {
+        T2134 t(row_major);
+        auto sub = t | x_Sub<shape_idx::aselect<1, -1>>();
+        assert(logic::allclose(sub, sub10));
+    }
+
+    {
+        T2134 t(row_major);
+        auto sub = t | x_Sub<1, -1>();
         assert(logic::allclose(sub, sub10));
     }
 

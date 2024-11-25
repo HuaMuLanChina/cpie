@@ -266,7 +266,7 @@ namespace cpie::mpl::views::shape_slc
     //-----------------------------------------//-----------------------------------------
 
     /*!
-    \brief shape<x,y,z> I:X,Y lranges<lrange0,lrange1<X>, lrange1<Y>>
+    \brief shape<x,y,z> I:Y,Z lranges<lrange0,lrange1<Y>, lrange1<Z>>
     \details slicing from inidces
     \tparam Tshape
     \tparam I

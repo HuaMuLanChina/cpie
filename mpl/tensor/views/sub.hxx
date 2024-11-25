@@ -42,17 +42,29 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <typename Sel, concepts::PieTensorLike T>
+    template <concepts::PieDimensionSeq Sel, concepts::PieTensorLike T>
     _NODISCARD constexpr auto v_sub(T &v);
+
+    template <concepts::PieAselectSeq Asel, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_Sub(T &v);
 
     template <t_dimension... Sel, concepts::PieTensorLike T>
     _NODISCARD constexpr auto v_sub(T &v);
 
-    template <typename Sel, concepts::PieTensorLike T>
+    template <t_aselect... ISels, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto v_Sub(T &v);
+
+    template <concepts::PieDimensionSeq Sel, concepts::PieTensorLike T>
     _NODISCARD constexpr auto x_sub(const T &v);
+
+    template <concepts::PieAselectSeq Asel, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_Sub(const T &v);
 
     template <t_dimension... Sel, concepts::PieTensorLike T>
     _NODISCARD constexpr auto x_sub(const T &v);
+
+    template <t_aselect... ISels, concepts::PieTensorLike T>
+    _NODISCARD constexpr auto x_Sub(const T &v);
 
     namespace traits
     {
@@ -65,8 +77,12 @@ namespace cpie::mpl
     namespace pipes
     {
         CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(sub,
-                                            CPIE_MACRO_ARG(typename Sel), CPIE_MACRO_ARG(Sel),
+                                            CPIE_MACRO_ARG(concepts::PieDimensionSeq Sel), CPIE_MACRO_ARG(Sel),
                                             CPIE_MACRO_ARG(t_dimension... Sel), CPIE_MACRO_ARG(Sel...))
+
+        CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(Sub,
+                                            CPIE_MACRO_ARG(concepts::PieAselectSeq Asel), CPIE_MACRO_ARG(Asel),
+                                            CPIE_MACRO_ARG(t_aselect... ISels), CPIE_MACRO_ARG(ISels...))
     }
 
 } // namespace cpie::mpl

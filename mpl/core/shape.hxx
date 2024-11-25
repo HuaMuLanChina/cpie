@@ -243,6 +243,9 @@ namespace cpie::mpl
         template <typename _Tshape, typename _Taselect>
         using normalize_selection = details::normalize_selectionT<_Tshape, _Taselect>;
 
+        /// @brief aselect signed indices selection to unsigned indices selection
+        /// @tparam _Tshape 
+        /// @tparam _Taselect 
         template <typename _Tshape, typename _Taselect>
         using normalize_selection_t = normalize_selection<_Tshape, _Taselect>::type;
 
@@ -353,11 +356,11 @@ namespace cpie::mpl
         template <typename _TshapeOselect, bool is_Matrix_T>
         using transpose_t = details::transposeT<_TshapeOselect, is_Matrix_T>::type;
 
-        template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+        template <concepts::PieSeq _TshapeRef, concepts::PieSeq _Tshape>
             requires(_TshapeRef::size() < _Tshape::size())
         using alignl_crop_t = typename details::alignl_cropT<_TshapeRef, _Tshape>::type;
 
-        template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+        template <concepts::PieSeq _TshapeRef, concepts::PieSeq _Tshape>
             requires(_TshapeRef::size() < _Tshape::size())
         using alignr_crop_t = typename details::alignr_cropT<_TshapeRef, _Tshape>::type;
 

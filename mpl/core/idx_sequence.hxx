@@ -428,6 +428,9 @@ namespace cpie::mpl
     namespace concepts
     {
         template <typename T>
+        concept PieSeq = idx_seq::is_idx_sequence_v<T>;
+        
+        template <typename T>
         concept PieDimensionSeq = idx_seq::is_dimension_seq_v<T>;
 
         template <typename T>
