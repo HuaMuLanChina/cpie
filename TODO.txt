@@ -9,5 +9,4 @@ slice[0:2,...,3] ???
 linalg solve svd inverse ?  waiting for std::linalg
 -----------------------------------------------------------------------
 operator | curry
-v_concat_with/v_binary_with?
 add short cut function like x_sin ?

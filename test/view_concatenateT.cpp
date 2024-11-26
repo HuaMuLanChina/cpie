@@ -70,6 +70,17 @@ void test_concatenate()
     {
         float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
         float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
+        auto cv = t0 | x_Concat<1>(t1);
+        auto mcv = t0 | x_Concat<-2>(t1);
+        static_assert(std::is_same_v<dimension_t<decltype(cv)>, shape_idx::shape<2, 2, 3>>);
+        static_assert(std::is_same_v<dimension_t<decltype(mcv)>, shape_idx::shape<2, 2, 3>>);
+        assert(logic::allclose(cv, concat213by213aixs1));
+        assert(logic::allclose(mcv, concat213by213aixs1));
+    }
+
+    {
+        float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
+        float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
         auto cv = t0 | x_concat<1>(t1);
         static_assert(std::is_same_v<dimension_t<decltype(cv)>, shape_idx::shape<2, 2, 3>>);
         assert(logic::allclose(cv, concat213by213aixs1));
@@ -86,8 +97,26 @@ void test_concatenate()
     {
         float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
         float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
+        auto v = t0 | v_Concat<1>(t1);
+        static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<2, 2, 3>>);
+        assert(logic::allclose(v, concat213by213aixs1));
+    }
+
+    {
+        float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
+        float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
         auto v = v_Concat<0>(t0, t1);
         auto mv = v_Concat<-3>(t0, t1);
+        static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<4, 1, 3>>);
+        static_assert(std::is_same_v<dimension_t<decltype(mv)>, shape_idx::shape<4, 1, 3>>);
+        assert(logic::allclose(v, concat213by213aixs0));
+    }
+
+    {
+        float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
+        float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
+        auto v = t0 | v_Concat<0>(t1);
+        auto mv = t0 | v_Concat<-3>(t1);
         static_assert(std::is_same_v<dimension_t<decltype(v)>, shape_idx::shape<4, 1, 3>>);
         static_assert(std::is_same_v<dimension_t<decltype(mv)>, shape_idx::shape<4, 1, 3>>);
         assert(logic::allclose(v, concat213by213aixs0));

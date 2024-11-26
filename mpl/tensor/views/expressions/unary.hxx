@@ -28,6 +28,21 @@ namespace cpie::mpl
 
     namespace pipes
     {
+        namespace details
+        {
+            template <typename _UnaryOp>
+            struct dummy_x_unaryFT;
+        } // namespace details
+
+        template <typename _UnaryOp>
+        _NODISCARD constexpr auto x_unary(_UnaryOp uop);
+
+        template <typename _UnaryOp, concepts::PieTensorLike T>
+        _NODISCARD constexpr auto operator|(const T &, details::dummy_x_unaryFT<_UnaryOp> dummy);
+
+        template <typename _UnaryOp, concepts::PieTensorLike T>
+        _NODISCARD constexpr auto operator|(T &&, details::dummy_x_unaryFT<_UnaryOp> dummy) = delete;
+
         CPIE_MPL_PIPES_CONST_DEC_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
     } // namespace pipes
 

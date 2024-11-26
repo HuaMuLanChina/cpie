@@ -72,4 +72,58 @@ namespace cpie::mpl
         CPIE_EXP_TRAITS_DEFINE_KS_T3(binary, _TensorLike0, _TensorLike1, _BinaryOp, binary)
 
     } // namespace traits
+
+    namespace pipes
+    {
+        namespace details
+        {
+            template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike1>
+            struct dummpy_x_binaryT
+            {
+                const _TensorLike1 &another;
+                template <concepts::PieTensorLike _TensorLike0>
+                _NODISCARD constexpr auto operator()(const _TensorLike0 &v)
+                {
+                    return cpie::mpl::x_binary<_TBinaryOp>(v, another);
+                }
+            };
+
+            template <typename _BinaryOp, concepts::PieTensorLike _TensorLike1>
+            struct dummpy_x_binaryFT
+            {
+                const _TensorLike1 &another;
+                _BinaryOp bop;
+                template <concepts::PieTensorLike _TensorLike0>
+                _NODISCARD constexpr auto operator()(const _TensorLike0 &v)
+                {
+                    return cpie::mpl::x_binary(v, another, bop);
+                }
+            };
+        } // namespace details
+
+        template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto x_binary(const _TensorLike1 &v)
+        {
+            return details::dummpy_x_binaryT<_TBinaryOp, _TensorLike1>{v};
+        }
+
+        template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto operator|(const _TensorLike0 &v, details::dummpy_x_binaryT<_TBinaryOp, _TensorLike1> dummy)
+        {
+            return dummy.template operator()(v);
+        }
+
+        template <typename _BinaryOp, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto x_binary(const _TensorLike1 &v, _BinaryOp bop)
+        {
+            return details::dummpy_x_binaryFT<_BinaryOp, _TensorLike1>{v, bop};
+        }
+
+        template <typename _BinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto operator|(const _TensorLike0 &v, details::dummpy_x_binaryFT<_BinaryOp, _TensorLike1> dummy)
+        {
+            return dummy.template operator()(v);
+        }
+
+    } // namespace pipes
 } // namespace cpie::mpl

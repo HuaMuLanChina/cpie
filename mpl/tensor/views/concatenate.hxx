@@ -62,6 +62,12 @@ namespace cpie::mpl
 
             template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike1>
             struct dummpy_x_concatT;
+
+            template <t_axis _AXIS, concepts::PieTensorLike _TensorLike1>
+            struct dummpy_v_ConcatT;
+
+            template <t_axis _AXIS, concepts::PieTensorLike _TensorLike1>
+            struct dummpy_x_ConcatT;
         } // namespace details
 
         template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike1>
@@ -74,13 +80,31 @@ namespace cpie::mpl
         constexpr auto operator|(_TensorLike0 &&, details::dummpy_v_concatT<_AXIS, _TensorLike1> dummy) = delete;
 
         template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike1>
-        _NODISCARD constexpr auto x_concat(_TensorLike1 &);
+        _NODISCARD constexpr auto x_concat(const _TensorLike1 &);
 
         template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-        constexpr auto operator|(_TensorLike0 &, details::dummpy_x_concatT<_AXIS, _TensorLike1> dummy);
+        _NODISCARD constexpr auto operator|(const _TensorLike0 &, details::dummpy_x_concatT<_AXIS, _TensorLike1> dummy);
 
         template <t_normalized_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
         constexpr auto operator|(_TensorLike0 &&, details::dummpy_x_concatT<_AXIS, _TensorLike1> dummy) = delete;
+
+        template <t_axis _AXIS, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto v_Concat(_TensorLike1 &);
+
+        template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto operator|(_TensorLike0 &, details::dummpy_v_ConcatT<_AXIS, _TensorLike1> dummy);
+
+        template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+        constexpr auto operator|(_TensorLike0 &&, details::dummpy_v_ConcatT<_AXIS, _TensorLike1> dummy) = delete;
+
+        template <t_axis _AXIS, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto x_Concat(const _TensorLike1 &);
+
+        template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+        _NODISCARD constexpr auto operator|(const _TensorLike0 &, details::dummpy_x_ConcatT<_AXIS, _TensorLike1> dummy);
+
+        template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
+        constexpr auto operator|(_TensorLike0 &&, details::dummpy_x_ConcatT<_AXIS, _TensorLike1> dummy) = delete;
     } // namespace pipes
 
 } // namespace cpie::mpl

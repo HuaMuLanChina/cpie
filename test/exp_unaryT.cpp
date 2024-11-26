@@ -31,6 +31,11 @@ void test_exp_unary()
     }
 
     {
+        auto n = da0 | x_unary(std::negate<float>{});
+        assert(logic::allclose(n, neg));
+    }
+
+    {
         auto n = x_unary<std::negate>(da0);
         assert(logic::allclose(n, neg));
     }
