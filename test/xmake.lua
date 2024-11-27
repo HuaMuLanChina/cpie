@@ -45,5 +45,6 @@ target("cpie-test")
         "operator_logicT.cpp",
         "view_flipT.cpp",
         "view_repeatT.cpp",
-        "view_tileT.cpp"
+        "view_tileT.cpp",
+        "op_math_trigonometryT.cpp"
         )

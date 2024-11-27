@@ -17,6 +17,9 @@ namespace cpie::mpl
         template <typename T>
         concept PieView = is_view_v<T>;
 
+        template <typename T>
+        concept PieNonView = PieView<T>;
+
     } // namespace concepts
 } /*end cpie::mpl*/
 

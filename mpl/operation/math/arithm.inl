@@ -31,4 +31,5 @@ namespace cpie::mpl
     {
         return x_unary<std::negate>(arg);
     };
+
 }

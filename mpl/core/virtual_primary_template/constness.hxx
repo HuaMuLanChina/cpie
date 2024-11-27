@@ -18,7 +18,7 @@ namespace cpie::mpl
         concept PieConstTensorLike = is_const_v<T>;
 
         template <typename T>
-        concept PieNonConstTensorLike = !is_const_v<T>;
+        concept PieNonConstTensorLike = !PieConstTensorLike<T>;
 
     } // namespace concepts
 } /*end cpie*/

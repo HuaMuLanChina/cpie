@@ -31,6 +31,7 @@ namespace cpie
             CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(bool)
             CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(float)
             CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(double)
+            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long double)
             CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(char)
             CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned char)
             CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(int)

@@ -7,6 +7,7 @@ namespace cpie::mpl
         template <concepts::PieTensorLike T, typename _From, typename _To>
         class transpose
         {
+            // using internal_data_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using original_shape = dimension_t<T>;
             using move_axis = shape_idx::moveaxis_t<_From, _To, original_shape::size()>;
             using move_axis_reverse = shape_idx::moveaxis_t<_To, _From, original_shape::size()>;
@@ -199,12 +200,12 @@ namespace cpie::mpl
         CPIE_MPL_PIPES_DEF_XV(MT)
 
         CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(moveaxis,
-                                              CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To), CPIE_MACRO_ARG(_From, _To),
-                                              CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To), CPIE_MACRO_ARG(_From, _To))
+                                            CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To), CPIE_MACRO_ARG(_From, _To),
+                                            CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To), CPIE_MACRO_ARG(_From, _To))
 
         CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(swap_axis,
-                                           CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),
-                                           CPIE_MACRO_ARG(A0, A1))
+                                         CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),
+                                         CPIE_MACRO_ARG(A0, A1))
 
     } // namespace operators::pipes
 

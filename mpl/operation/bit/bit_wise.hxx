@@ -31,6 +31,8 @@ namespace cpie::mpl
     inline constexpr concepts::PieTensorLike auto &i_bitwise_right_shift(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
     inline constexpr concepts::PieTensorLike auto &i_bitwise_right_shift(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs, const concepts::PieMask auto &mask);
 
+    //-------TODO
+    _NODISCARD inline constexpr concepts::PieExp auto x_bitwise_count(const concepts::PieTensorLike auto &arg);
 } // namespace cpie::mpl
 
 #endif

@@ -4,6 +4,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/operators.hpp"
 #include "mpl/utls/for_range_i.hpp"
+#include "mpl/op_logic.hpp"
 
 using namespace cpie::mpl;
 
@@ -26,6 +27,8 @@ void test_operator_arithm()
 {
     using namespace operator_arithm_test_data;
     using namespace operators;
+    using namespace operators::pipes;
+
     auto l = to_tensor(da0);
     auto r = to_tensor(da1);
 
@@ -33,160 +36,101 @@ void test_operator_arithm()
     auto ir = to_tensor(int1);
 
     std::cout << "}-----test_operator_arithm-----{" << std::endl;
-    
+
     {
         auto x = da0 + da1;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == add[i]);
-            });
+        assert(logic::all(x == add));
     }
 
     {
         auto x = l + r;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == add[i]);
-            });
+        assert(logic::all(x == add));
     }
 
     {
         auto x = to_tensor(l);
         x += r;
 
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == add[i]);
-            });
+        assert(logic::all(x == add));
     }
 
     {
         auto x = l - r;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == sub[i]);
-            });
+        assert(logic::all(x == sub));
     }
 
     {
         auto x = to_tensor(l);
         x -= r;
 
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == sub[i]);
-            });
+        assert(logic::all(x == sub));
     }
 
     {
         auto x = l * r;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == mul[i]);
-            });
+        assert(logic::all(x == mul));
+    }
+
+    {
+        auto x = l * 3;
+        assert(logic::all(x == add));
     }
 
     {
         auto x = to_tensor(l);
         x *= r;
 
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == mul[i]);
-            });
+        assert(logic::all(x == mul));
     }
 
     {
         auto x = l / r;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == divd[i]);
-            });
+        assert(logic::all(x == divd));
     }
 
     {
         auto x = to_tensor(l);
         x /= r;
 
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == divd[i]);
-            });
+        assert(logic::all(x == divd));
     }
 
     {
         auto x = ir % il;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == mod[i]);
-            });
+        assert(logic::all(x == mod));
     }
 
     {
         auto x = to_tensor(ir);
         x %= il;
 
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == mod[i]);
-            });
+        assert(logic::all(x == mod));
     }
 
     {
         auto x = -l;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == sub[i]);
-            });
+        assert(logic::all(x == sub));
     }
 
     {
         auto x = il << 1;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == int1[i]);
-            });
+        assert(logic::all(x == int1));
     }
 
     {
         auto x = to_tensor(il);
         x <<= 1;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == int1[i]);
-            });
+        assert(logic::all(x == int1));
     }
 
     {
         auto x = ir >> 1;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == int0[i]);
-            });
+        assert(logic::all(x == int0));
     }
 
     {
         auto x = to_tensor(ir);
         x >>= 1;
-        utls::for_range_i<6>(
-            [&](auto i)
-            {
-                assert(get<i>(x) == int0[i]);
-            });
+        assert(logic::all(x == int0));
     }
 }

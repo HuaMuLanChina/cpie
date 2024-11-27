@@ -102,63 +102,63 @@
 
 #pragma region binary short cuts
 
-#define CPIE_MPL_PIPES_BINARY_DEC_DUMMY(x, DEC_TEMPLATE_ARGS)     \
-    namespace details                                             \
-    {                                                             \
-        template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike RHT> \
-        struct dummy_##x##T;                                      \
+#define CPIE_MPL_PIPES_BINARY_DEC_DUMMY(x)     \
+    namespace details                          \
+    {                                          \
+        template <concepts::PieTensorLike RHT> \
+        struct dummy_##x##T;                   \
     } // namespace details
 
-#define CPIE_MPL_PIPES_BINARY_DEC_FUNC(x, DEC_TEMPLATE_ARGS)  \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike RHT> \
-    _NODISCARD constexpr auto x(const RHT &);                 \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike RHT> \
+#define CPIE_MPL_PIPES_BINARY_DEC_FUNC(x)     \
+    template <concepts::PieTensorLike RHT>    \
+    _NODISCARD constexpr auto x(const RHT &); \
+    template <concepts::PieTensorLike RHT>    \
     constexpr auto x(RHT &&) = delete;
 
-#define CPIE_MPL_PIPES_BINARY_DEC_PIPE(x, DEC_TEMPLATE_ARGS)                                               \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike LHT, concepts::PieTensorLike RHT>                 \
-    _NODISCARD constexpr auto operator|(const LHT &, details::dummy_##x##T<DEC_TEMPLATE_ARGS, RHT> dummy); \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike LHT, concepts::PieTensorLike RHT>                 \
-    constexpr auto operator|(LHT &&, details::dummy_##x##T<DEC_TEMPLATE_ARGS, RHT> dummy) = delete;
+#define CPIE_MPL_PIPES_BINARY_DEC_PIPE(x)                                               \
+    template <concepts::PieTensorLike LHT, concepts::PieTensorLike RHT>                 \
+    _NODISCARD constexpr auto operator|(const LHT &, details::dummy_##x##T<RHT> dummy); \
+    template <concepts::PieTensorLike LHT, concepts::PieTensorLike RHT>                 \
+    constexpr auto operator|(LHT &&, details::dummy_##x##T<RHT> dummy) = delete;
 
-#define CPIE_MPL_PIPES_BINARY_DEC(name, DEC_TEMPLATE_ARGS)   \
-    CPIE_MPL_PIPES_BINARY_DEC_DUMMY(name, DEC_TEMPLATE_ARGS) \
-    CPIE_MPL_PIPES_BINARY_DEC_FUNC(name, DEC_TEMPLATE_ARGS)  \
-    CPIE_MPL_PIPES_BINARY_DEC_PIPE(name, DEC_TEMPLATE_ARGS)
+#define CPIE_MPL_PIPES_BINARY_DEC(name)   \
+    CPIE_MPL_PIPES_BINARY_DEC_DUMMY(name) \
+    CPIE_MPL_PIPES_BINARY_DEC_FUNC(name)  \
+    CPIE_MPL_PIPES_BINARY_DEC_PIPE(name)
 
-#define CPIE_MPL_PIPES_BINARY_DEF_DUMMY(x, DEC_TEMPLATE_ARGS)          \
+#define CPIE_MPL_PIPES_BINARY_DEF_DUMMY(x)                             \
     namespace details                                                  \
     {                                                                  \
-        template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike RHT>      \
+        template <concepts::PieTensorLike RHT>                         \
         struct dummy_##x##T                                            \
         {                                                              \
-            const RHT &another;                                        \
+            const RHT &rhs;                                            \
             template <concepts::PieTensorLike LHT>                     \
             _NODISCARD constexpr auto operator()(const LHT &lhs) const \
             {                                                          \
-                return cpie::mpl::x(lhs, another);                     \
+                return cpie::mpl::x(lhs, rhs);                         \
             }                                                          \
         };                                                             \
     }
 
-#define CPIE_MPL_PIPES_BINARY_DEF_FUNC(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike RHT>               \
-    constexpr auto x(const RHT &rhs)                                        \
-    {                                                                       \
-        return details::dummy_##x##T<TEMPLATE_ARGS, RHT>{rhs};              \
+#define CPIE_MPL_PIPES_BINARY_DEF_FUNC(x)       \
+    template <concepts::PieTensorLike RHT>      \
+    constexpr auto x(const RHT &rhs)            \
+    {                                           \
+        return details::dummy_##x##T<RHT>{rhs}; \
     }
 
-#define CPIE_MPL_PIPES_BINARY_DEF_PIPE(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)                \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike LHT, concepts::PieTensorLike RHT> \
-    constexpr auto operator|(const T &v, details::dummy_##x##T<TEMPLATE_ARGS, RHT> dummy)  \
-    {                                                                                      \
-        return dummy.template operator()(v);                                               \
+#define CPIE_MPL_PIPES_BINARY_DEF_PIPE(x)                                      \
+    template <concepts::PieTensorLike LHT, concepts::PieTensorLike RHT>        \
+    constexpr auto operator|(const LHT &lhs, details::dummy_##x##T<RHT> dummy) \
+    {                                                                          \
+        return dummy.template operator()(lhs);                                 \
     }
 
-#define CPIE_MPL_PIPES_BINARY_DEF(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)  \
-    CPIE_MPL_PIPES_BINARY_DEF_DUMMY(name, DEC_TEMPLATE_ARGS)               \
-    CPIE_MPL_PIPES_BINARY_DEF_FUNC(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
-    CPIE_MPL_PIPES_BINARY_DEF_PIPE(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)
+#define CPIE_MPL_PIPES_BINARY_DEF(name)   \
+    CPIE_MPL_PIPES_BINARY_DEF_DUMMY(name) \
+    CPIE_MPL_PIPES_BINARY_DEF_FUNC(name)  \
+    CPIE_MPL_PIPES_BINARY_DEF_PIPE(name)
 #pragma endregion
 
 #pragma region with template args

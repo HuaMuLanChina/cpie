@@ -113,6 +113,7 @@ namespace cpie
             TRAITS_DEFINE(bool)
             TRAITS_DEFINE(float)
             TRAITS_DEFINE(double)
+            TRAITS_DEFINE(long double)
             TRAITS_DEFINE(char)
             TRAITS_DEFINE(unsigned char)
             TRAITS_DEFINE(int)

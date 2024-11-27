@@ -19,6 +19,9 @@ namespace cpie::mpl
     template <typename Tconfig>
     _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
 
+    // TODO
+    _NODISCARD inline constexpr concepts::PieBoolExp auto x_signbit(const concepts::PieTensorLike auto &arg);
+
 } // namespace cpie::mpl
 
 #endif

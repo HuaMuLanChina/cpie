@@ -4,11 +4,13 @@
 #include <type_traits>
 #include <cstddef>
 
-
 namespace cpie::mpl::concepts
 {
     template <typename T>
     concept PieFloating = std::is_floating_point_v<T>;
+
+    template <typename T>
+    concept PieSinglePre = std::is_same_v<float, std::common_type_t<float, T>>;
 
     template <typename T>
     concept PieArr = std::is_bounded_array_v<T>;
