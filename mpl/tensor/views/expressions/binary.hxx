@@ -27,7 +27,7 @@ namespace cpie::mpl
         CPIE_EXP_TRAITS_DECLARE_KS_T3(binary, _TensorLike0, _TensorLike1, _BinaryOp)
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         namespace details
         {
@@ -56,7 +56,7 @@ namespace cpie::mpl
         template <typename _BinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
         constexpr auto operator|(_TensorLike0 &&, details::dummpy_x_binaryFT<_BinaryOp, _TensorLike1> dummy) = delete;
 
-    } // namespace pipes
+    } // namespace operators::pipes
 
 } // namespace cpie::mpl
 

@@ -105,8 +105,8 @@ namespace cpie::mpl
 
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEF_XV(flatten)
-    } // namespace pipes
+    } // namespace operators::pipes
 }

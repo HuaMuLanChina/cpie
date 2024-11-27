@@ -23,7 +23,7 @@ namespace cpie::mpl
     template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T>
     _NODISCARD constexpr auto to_tensor(const T &);
 
-    namespace pipes
+    namespace operators::pipes
     {
         namespace details
         {
@@ -34,7 +34,7 @@ namespace cpie::mpl
 
         template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T>
         constexpr auto operator|(const T &, details::dummy_to_tensorT dummy);
-    } // namespace pipes
+    } // namespace operators::pipes
 
 } // namespace cpie::mpl
 

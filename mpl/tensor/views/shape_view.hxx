@@ -96,7 +96,7 @@ namespace cpie::mpl
     template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
     _NODISCARD constexpr auto x_Expand_dims(_TensorLike &v);
 
-    namespace pipes
+    namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(reshape,
                                             CPIE_MACRO_ARG(concepts::PieShape _Tshape), CPIE_MACRO_ARG(_Tshape),
@@ -114,7 +114,7 @@ namespace cpie::mpl
                                             CPIE_MACRO_ARG(concepts::PieAxisAselect _Tselect), CPIE_MACRO_ARG(_Tselect),
                                             CPIE_MACRO_ARG(t_aselect... Indices), CPIE_MACRO_ARG(Indices...))
 
-    } // namespace pipes
+    } // namespace operators::pipes
 
 }
 

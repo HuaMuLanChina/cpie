@@ -4,6 +4,7 @@
 #include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hxx"
 #include "mpl/concepts.hxx"
+#include "mpl/OPERATOR_PIPES.HXX"
 
 namespace cpie::mpl
 {
@@ -35,7 +36,11 @@ namespace cpie::mpl
     inline constexpr concepts::PieTensorLike auto &i_negative(concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask);
 #pragma endregion
 
-#pragma region Comparison
+#pragma region pipes
+    namespace pipes
+    {
+
+    } // namespace pipes
 #pragma endregion
 } // namespace cpie::mpl::math
 

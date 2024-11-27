@@ -74,7 +74,7 @@ namespace cpie::mpl
         CPIE_VIEW_TRAITS_DECLARE_KS_T2(sub, T, Sel)
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(sub,
                                             CPIE_MACRO_ARG(concepts::PieDimensionSeq Sel), CPIE_MACRO_ARG(Sel),

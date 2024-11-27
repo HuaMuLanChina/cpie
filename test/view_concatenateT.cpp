@@ -54,7 +54,7 @@ namespace concatenateT_test_data
 void test_concatenate()
 {
     using namespace concatenateT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     {
         float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};

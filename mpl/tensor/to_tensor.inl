@@ -24,7 +24,7 @@ namespace cpie::mpl
         return result_type{v};
     };
 
-    namespace pipes
+    namespace operators::pipes
     {
         namespace details
         {

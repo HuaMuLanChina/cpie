@@ -130,7 +130,7 @@ namespace cpie::mpl
         CPIE_VIEW_TRAITS_DEFINE_KS_T2(tile_view, T, Reps, tile)
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(tile,
                                               CPIE_MACRO_ARG(typename Reps), CPIE_MACRO_ARG(Reps),

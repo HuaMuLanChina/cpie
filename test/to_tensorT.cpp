@@ -35,7 +35,7 @@ namespace to_tensorT_test_data
 void test_to_tensor()
 {
     using namespace to_tensorT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     std::cout << "}---------test_to_tensor---------{" << std::endl;
     {

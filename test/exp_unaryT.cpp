@@ -22,7 +22,7 @@ namespace exp_unaryT_test_data
 void test_exp_unary()
 {
     using namespace exp_unaryT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
     std::cout << "}---------test_exp_unary---------{" << std::endl;
 
     {

@@ -38,7 +38,7 @@ namespace cpie::mpl
 
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(tile,
                                               CPIE_MACRO_ARG(typename Reps), CPIE_MACRO_ARG(Reps),

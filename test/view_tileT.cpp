@@ -54,7 +54,7 @@ namespace view_tile_test_data
 void test_view_tile()
 {
     using namespace view_tile_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     auto a = x_arange<t_dimension, 3>() | to_tensor();
 

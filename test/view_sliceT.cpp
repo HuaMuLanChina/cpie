@@ -101,7 +101,7 @@ void test_view_slice()
     }
 
     {
-        using namespace pipes;
+        using namespace operators::pipes;
         using testShape = shape_idx::shape<4, 2, 3>;
         using slc131 = shape_slc::lrange2<1, -1>;
         using slc123 = shape_slc::lrange3<1, 2, 3>;

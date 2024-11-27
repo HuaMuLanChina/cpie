@@ -26,7 +26,7 @@ namespace view_subT_test_data
 void test_view_sub()
 {
     using namespace view_subT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     {
         T2134 t(row_major);

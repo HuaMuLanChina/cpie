@@ -157,7 +157,7 @@ namespace cpie::mpl
 
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         namespace details
         {
@@ -254,5 +254,5 @@ namespace cpie::mpl
             return dummy.template operator()(v);
         }
 
-    } // namespace pipes
+    } // namespace operators::pipes
 } // namespace cpie::mpl

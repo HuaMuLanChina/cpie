@@ -44,11 +44,11 @@ namespace cpie
 
         } // namespace traits
 
-        namespace pipes
+        namespace operators::pipes
         {
             CPIE_MPL_PIPES_DEC_XV_WITH_TARGS(slice, CPIE_MACRO_ARG(concepts::_PieLrange _TslicesList), CPIE_MACRO_ARG(_TslicesList))
             CPIE_MPL_PIPES_DEC_XV_WITH_TARGS(Slice, CPIE_MACRO_ARG(concepts::PieLrange _TslicesList), CPIE_MACRO_ARG(_TslicesList))
-        } // namespace pipes
+        } // namespace operators::pipes
 
     }
 }

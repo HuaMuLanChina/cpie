@@ -63,7 +63,7 @@ namespace cpie::mpl
 
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         namespace details
         {
@@ -92,5 +92,5 @@ namespace cpie::mpl
         }
 
         CPIE_MPL_PIPES_CONST_DEF_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
-    } // namespace pipes
+    } // namespace operators::pipes
 } // namespace cpie::mpl

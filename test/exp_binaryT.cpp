@@ -33,7 +33,7 @@ namespace exp_binaryT_test_data
 void test_exp_binary()
 {
     using namespace exp_binaryT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
     using namespace operators;
     std::cout << "}---------test_exp_binary---------{" << std::endl;
 

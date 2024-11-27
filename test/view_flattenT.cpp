@@ -20,7 +20,7 @@ namespace flattenT_test_data
 void test_flatten()
 {
     using namespace flattenT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
     std::cout << "}-----test_flatten-----{" << std::endl;
 
     {

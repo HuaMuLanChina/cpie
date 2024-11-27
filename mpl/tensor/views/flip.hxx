@@ -63,7 +63,7 @@ namespace cpie::mpl
 
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(flip,
                                             CPIE_MACRO_ARG(concepts::PieAxisSelect AxisSelect), CPIE_MACRO_ARG(AxisSelect),
@@ -72,7 +72,7 @@ namespace cpie::mpl
         CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(Flip,
                                             CPIE_MACRO_ARG(concepts::PieAxisAselect AxisSelect), CPIE_MACRO_ARG(AxisSelect),
                                             CPIE_MACRO_ARG(t_axis... axis), CPIE_MACRO_ARG(axis...))
-    } // namespace pipes
+    } // namespace operators::pipes
 
 }
 

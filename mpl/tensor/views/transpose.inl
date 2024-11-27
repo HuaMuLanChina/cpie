@@ -193,7 +193,7 @@ namespace cpie::mpl
         CPIE_VIEW_TRAITS_DEFINE_KS_T3(transpose, T, _From, _To, transpose)
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEF_XV(T)
         CPIE_MPL_PIPES_DEF_XV(MT)
@@ -206,6 +206,6 @@ namespace cpie::mpl
                                            CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),
                                            CPIE_MACRO_ARG(A0, A1))
 
-    } // namespace pipes
+    } // namespace operators::pipes
 
 }

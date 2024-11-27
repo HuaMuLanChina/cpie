@@ -46,7 +46,7 @@ namespace view_flip_test_data
 void test_view_flip()
 {
     using namespace view_flip_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     auto r = x_arange<int, 8>();
     auto s = x_reshape<2, 2, 2>(r);

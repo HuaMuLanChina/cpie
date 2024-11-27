@@ -166,7 +166,7 @@ namespace cpie::mpl
             repeat)
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(repeat,
                                             CPIE_MACRO_ARG(t_normalized_axis A, typename R), CPIE_MACRO_ARG(A, R),

@@ -53,7 +53,7 @@ namespace cpie::mpl
 
     } // namespace traits
 
-    namespace pipes
+    namespace operators::pipes
     {
         namespace details
         {
@@ -105,7 +105,7 @@ namespace cpie::mpl
 
         template <t_axis _AXIS, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
         constexpr auto operator|(_TensorLike0 &&, details::dummpy_x_ConcatT<_AXIS, _TensorLike1> dummy) = delete;
-    } // namespace pipes
+    } // namespace operators::pipes
 
 } // namespace cpie::mpl
 

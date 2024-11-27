@@ -34,7 +34,7 @@ namespace exp_transposeT_test_data
 static void test_transpose()
 {
     using namespace exp_transposeT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     {
         auto t432 = x_T(arr);
@@ -137,7 +137,7 @@ static void test_transpose()
 static void test_moveaxis()
 {
     using namespace exp_transposeT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
     using From = shape_idx::axis_select<0, 1>;
     using To = shape_idx::axis_select<1, 2>;
     using moved_shape = shape_idx::shape<4, 2, 3>;
@@ -179,7 +179,7 @@ static void test_swap_axis()
 {
     using namespace exp_transposeT_test_data;
     using namespace operators;
-    using namespace pipes;
+    using namespace operators::pipes;
     {
         auto x = x_swap_axis<1, 2>(arr);
         auto mt = x_MT(arr);

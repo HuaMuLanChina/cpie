@@ -18,7 +18,7 @@ static void test_reshape()
 {
     using namespace shape_viewT_test_data;
     using namespace cpie::mpl::views::shape_slc;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     using shape243 = shape_idx::shape<2, 4, 3>;
     T423 t(row_major);
@@ -160,7 +160,7 @@ static void test_reshape()
 static void test_expand_dims()
 {
     using namespace shape_viewT_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     {
         auto x = x_expand_dims<1, 2>(row_major);

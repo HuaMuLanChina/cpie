@@ -33,7 +33,7 @@ namespace view_repeat_test_data
 void test_view_repeat()
 {
     using namespace view_repeat_test_data;
-    using namespace pipes;
+    using namespace operators::pipes;
 
     auto range = x_arange<int, 1, 5>();
     auto arr22 = x_reshape<2, 2>(range);
