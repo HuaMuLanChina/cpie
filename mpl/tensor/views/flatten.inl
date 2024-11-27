@@ -10,13 +10,14 @@ namespace cpie::mpl
         \ingroup tensor
         \tparam T source tensor like data to view
         */
-        template <concepts::PieTensorLike _TensorLike>
+        template <concepts::PieTensorLike T>
         class flatten_view
         {
         public:
-            using value_type = value_type_t<_TensorLike>;
-            using shape = shape_idx::shape<shape_idx::prod_v<dimension_t<_TensorLike>>>;
-            constexpr explicit flatten_view(_TensorLike &v) : _value{v}
+            using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
+            using value_type = value_type_t<T>;
+            using shape = shape_idx::shape<shape_idx::prod_v<dimension_t<T>>>;
+            constexpr explicit flatten_view(refer_type v) : _ref{v}
             {
             }
 
@@ -25,18 +26,18 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
-                return cpie::mpl::get<K>(_value);
+                return cpie::mpl::get<K>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
             CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
-                cpie::mpl::set<K>(_value, v);
+                cpie::mpl::set<K>(_ref, v);
             }
 
         private:
-            _TensorLike &_value;
+            refer_type _ref;
         };
 
         /*!
@@ -45,63 +46,65 @@ namespace cpie::mpl
         \ingroup tensor
         \tparam T source tensor like data to view
         */
-        template <concepts::PieTensorLike _TensorLike>
+        template <concepts::PieTensorLike T>
         class const_flatten_view
         {
-            using ref_type = flatten_view<const _TensorLike>;
+            using ref_type = flatten_view<const T>;
 
         public:
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_flatten_view(const _TensorLike &v) : _ref(v)
+            constexpr explicit const_flatten_view(const T &v) : _ref(v)
             {
             }
 
             CPIE_VIEW_CONST_CLS_GET_K_DEFINE(_ref)
 
         private:
-            flatten_view<const _TensorLike> _ref;
+            ref_type _ref;
         };
 
     } // namespace views
 
-    template <concepts::PieTensorLike _TensorLike>
-    constexpr auto v_flatten(_TensorLike &v)
+    template <typename T>
+    constexpr auto v_flatten(T &&v)
     {
-        return views::flatten_view(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::flatten_view<NoRefer>(std::forward<T>(v));
     };
 
-    template <concepts::PieTensorLike _TensorLike>
-    constexpr auto x_flatten(const _TensorLike &v)
+    template <typename T>
+    constexpr auto x_flatten(T &&v)
     {
-        return views::const_flatten_view(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::const_flatten_view<NoRefer>(std::forward<T>(v));
     };
 
     namespace traits
     {
         // using namespace views;
 
-        template <typename _TensorLike>
-        struct is_bijective<flatten_view<_TensorLike>> : is_bijective<_TensorLike>
+        template <typename T>
+        struct is_bijective<flatten_view<T>> : is_bijective<T>
         {
         };
 
-        template <typename _TensorLike>
-        struct is_bijective<const_flatten_view<_TensorLike>> : is_bijective<_TensorLike>
+        template <typename T>
+        struct is_bijective<const_flatten_view<T>> : is_bijective<T>
         {
         };
 
-        template <typename _TensorLike>
-        struct is_contiguous<flatten_view<_TensorLike>> : is_contiguous<_TensorLike>
+        template <typename T>
+        struct is_contiguous<flatten_view<T>> : is_contiguous<T>
         {
         };
 
-        template <typename _TensorLike>
-        struct is_contiguous<const_flatten_view<_TensorLike>> : is_contiguous<_TensorLike>
+        template <typename T>
+        struct is_contiguous<const_flatten_view<T>> : is_contiguous<T>
         {
         };
 
-        CPIE_VIEW_TRAITS_DEFINE_K_T1(flatten_view, _TensorLike, flatten)
+        CPIE_VIEW_TRAITS_DEFINE_K_T1(flatten_view, T, flatten)
 
     } // namespace traits
 

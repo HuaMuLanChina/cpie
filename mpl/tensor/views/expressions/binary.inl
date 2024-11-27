@@ -5,18 +5,20 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
-            requires(shape_idx::is_shape_broadcasting_v<dimension_t<_TensorLike0>, dimension_t<_TensorLike1>>)
+        template <concepts::PieTensorLike T0, concepts::PieTensorLike T1, typename _BinaryOp>
+            requires(shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<T1>>)
         class binary
         {
-            using shape0 = dimension_t<_TensorLike0>;
-            using shape1 = dimension_t<_TensorLike1>;
+            using shape0 = dimension_t<T0>;
+            using shape1 = dimension_t<T1>;
 
         public:
-            using value_type = decltype(std::declval<_BinaryOp>()(std::declval<value_type_t<_TensorLike0>>(), std::declval<value_type_t<_TensorLike1>>()));
+            using refer_type0 = std::conditional_t<concepts::PieView<T0>, std::add_const_t<T0>, std::add_lvalue_reference_t<std::add_const_t<T0>>>;
+            using refer_type1 = std::conditional_t<concepts::PieView<T1>, std::add_const_t<T1>, std::add_lvalue_reference_t<std::add_const_t<T1>>>;
+            using value_type = decltype(std::declval<_BinaryOp>()(std::declval<value_type_t<T0>>(), std::declval<value_type_t<T1>>()));
             using shape = shape_idx::broadcasting_shape_t<shape0, shape1>;
 
-            constexpr explicit binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF) : _oprand0{t0}, _oprand1{t1}, _op{binaryF}
+            constexpr explicit binary(refer_type0 t0, refer_type1 t1, _BinaryOp binaryF) : _ref0{t0}, _ref1{t1}, _op{binaryF}
             {
             }
 
@@ -28,7 +30,7 @@ namespace cpie::mpl
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using sel0 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape0>;
                 using sel1 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape1>;
-                return _op(cpie::mpl::get<sel0>(_oprand0), cpie::mpl::get<sel1>(_oprand1));
+                return _op(cpie::mpl::get<sel0>(_ref0), cpie::mpl::get<sel1>(_ref1));
             }
 
             /// @brief Use indices K to select data
@@ -39,37 +41,39 @@ namespace cpie::mpl
                 using sel = shape_idx::select<K...>;
                 using sel0 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape0>;
                 using sel1 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape1>;
-                return _op(cpie::mpl::get<sel0>(_oprand0), cpie::mpl::get<sel1>(_oprand1));
+                return _op(cpie::mpl::get<sel0>(_ref0), cpie::mpl::get<sel1>(_ref1));
             }
 
         private:
             _BinaryOp _op;
-            const _TensorLike0 &_oprand0;
-            const _TensorLike1 &_oprand1;
+            refer_type0 _ref0;
+            refer_type1 _ref1;
         };
 
     } // namespace views
 
-    template <concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1, typename _BinaryOp>
-    constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1, _BinaryOp binaryF)
+    template <typename T0, typename T1, typename _BinaryOp>
+    constexpr auto x_binary(T0 &&t0, T1 &&t1, _BinaryOp binaryF)
     {
-        return views::binary(t0, t1, binaryF);
+        using NoRefer0 = std::remove_reference_t<T0>;
+        using NoRefer1 = std::remove_reference_t<T1>;
+        return views::binary<NoRefer0, NoRefer1, _BinaryOp>(std::forward<T0>(t0), std::forward<T1>(t1), binaryF);
     }
 
-    template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-    constexpr auto x_binary(const _TensorLike0 &t0, const _TensorLike1 &t1)
+    template <template <typename> class _TBinaryOp, typename T0, typename T1>
+    constexpr auto x_binary(T0 &&t0, T1 &&t1)
     {
-        return x_binary(t0, t1, _TBinaryOp<std::common_type_t<value_type_t<_TensorLike0>, value_type_t<_TensorLike1>>>{});
+        return x_binary(std::forward<T0>(t0), std::forward<T1>(t1), _TBinaryOp<std::common_type_t<value_type_t<T0>, value_type_t<T1>>>{});
     };
 
     namespace traits
     {
-        template <typename _TensorLike0, typename _TensorLike1, typename _BinaryOp>
-        struct is_bijective<binary<_TensorLike0, _TensorLike1, _BinaryOp>> : std::false_type
+        template <typename T0, typename T1, typename _BinaryOp>
+        struct is_bijective<binary<T0, T1, _BinaryOp>> : std::false_type
         {
         };
 
-        CPIE_EXP_TRAITS_DEFINE_KS_T3(binary, _TensorLike0, _TensorLike1, _BinaryOp, binary)
+        CPIE_EXP_TRAITS_DEFINE_KS_T3(binary, T0, T1, _BinaryOp, binary)
 
     } // namespace traits
 
@@ -77,52 +81,56 @@ namespace cpie::mpl
     {
         namespace details
         {
-            template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike1>
+            template <template <typename> class _TBinaryOp, typename T1>
             struct dummpy_x_binaryT
             {
-                const _TensorLike1 &another;
-                template <concepts::PieTensorLike _TensorLike0>
-                _NODISCARD constexpr auto operator()(const _TensorLike0 &v)
+                using rhs_refer_type = std::conditional_t<concepts::PieView<T1>, std::add_const_t<T1>, std::add_lvalue_reference_t<std::add_const_t<T1>>>;
+                rhs_refer_type rhs;
+                template <typename T0>
+                _NODISCARD constexpr auto operator()(T0 &&v)
                 {
-                    return cpie::mpl::x_binary<_TBinaryOp>(v, another);
+                    return cpie::mpl::x_binary<_TBinaryOp>(std::forward<T0>(v), rhs);
                 }
             };
 
-            template <typename _BinaryOp, concepts::PieTensorLike _TensorLike1>
+            template <typename _BinaryOp, typename T1>
             struct dummpy_x_binaryFT
             {
-                const _TensorLike1 &another;
+                using rhs_refer_type = std::conditional_t<concepts::PieView<T1>, std::add_const_t<T1>, std::add_lvalue_reference_t<std::add_const_t<T1>>>;
+                rhs_refer_type rhs;
                 _BinaryOp bop;
-                template <concepts::PieTensorLike _TensorLike0>
-                _NODISCARD constexpr auto operator()(const _TensorLike0 &v)
+                template <typename T0>
+                _NODISCARD constexpr auto operator()(T0 &&v)
                 {
-                    return cpie::mpl::x_binary(v, another, bop);
+                    return cpie::mpl::x_binary(std::forward<T0>(v), rhs, bop);
                 }
             };
         } // namespace details
 
-        template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike1>
-        _NODISCARD constexpr auto x_binary(const _TensorLike1 &v)
+        template <template <typename> class _TBinaryOp, typename T1>
+        _NODISCARD constexpr auto x_binary(T1 &&v)
         {
-            return details::dummpy_x_binaryT<_TBinaryOp, _TensorLike1>{v};
+            using NoRefer = std::remove_reference_t<T1>;
+            return details::dummpy_x_binaryT<_TBinaryOp, NoRefer>{std::forward<T1>(v)};
         }
 
-        template <template <typename> class _TBinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-        _NODISCARD constexpr auto operator|(const _TensorLike0 &v, details::dummpy_x_binaryT<_TBinaryOp, _TensorLike1> dummy)
+        template <template <typename> class _TBinaryOp, typename T0, typename T1>
+        _NODISCARD constexpr auto operator|(T0 &&v, details::dummpy_x_binaryT<_TBinaryOp, T1> dummy)
         {
-            return dummy.template operator()(v);
+            return dummy.template operator()(std::forward<T0>(v));
         }
 
-        template <typename _BinaryOp, concepts::PieTensorLike _TensorLike1>
-        _NODISCARD constexpr auto x_binary(const _TensorLike1 &v, _BinaryOp bop)
+        template <typename _BinaryOp, typename T1>
+        _NODISCARD constexpr auto x_binary(T1 &&v, _BinaryOp bop)
         {
-            return details::dummpy_x_binaryFT<_BinaryOp, _TensorLike1>{v, bop};
+            using NoRefer = std::remove_reference_t<T1>;
+            return details::dummpy_x_binaryFT<_BinaryOp, NoRefer>{std::forward<T1>(v), bop};
         }
 
-        template <typename _BinaryOp, concepts::PieTensorLike _TensorLike0, concepts::PieTensorLike _TensorLike1>
-        _NODISCARD constexpr auto operator|(const _TensorLike0 &v, details::dummpy_x_binaryFT<_BinaryOp, _TensorLike1> dummy)
+        template <typename _BinaryOp, typename T0, typename T1>
+        _NODISCARD constexpr auto operator|(T0 &&v, details::dummpy_x_binaryFT<_BinaryOp, T1> dummy)
         {
-            return dummy.template operator()(v);
+            return dummy.template operator()(std::forward<T0>(v));
         }
 
     } // namespace operators::pipes

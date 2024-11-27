@@ -42,6 +42,16 @@ void test_exp_binary()
         assert(logic::all(bin == add));
     }
 
+    { // nesting
+        auto bin = x_binary(x_binary(da0, da1, std::plus<float>{}), da1, std::minus<float>{});
+        assert(logic::all(bin == da0));
+    }
+
+    { // nesting
+        auto bin = da0 | x_binary<std::plus>(da1) | x_binary<std::minus>(da1);
+        assert(logic::all(bin == da0));
+    }
+
     {
         auto bin = da0 | x_binary(da1, std::plus<float>{});
         assert(logic::all(bin == add));

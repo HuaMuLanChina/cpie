@@ -19,7 +19,7 @@ namespace cpie::mpl
     struct dimension;
 
     template <typename T>
-    using dimension_t = dimension<T>::type;
+    using dimension_t = dimension<std::remove_reference_t<std::remove_const_t<T>>>::type;
 
 } /*end cpie::mpl*/
 #endif

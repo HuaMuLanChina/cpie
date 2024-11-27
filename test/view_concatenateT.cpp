@@ -44,6 +44,14 @@ namespace concatenateT_test_data
     */
     static const float concat213by213by213aixs1[2][3][3] = {0, 1, 2, 0, 2, 4, 0, 1, 2, 3, 4, 5, 6, 8, 10, 3, 4, 5};
 
+    /*
+    np.concat((cc,cc),axis=1).ravel()
+    #array([ 0,  1,  2,  0,  2,  4,  0,  1,  2,  0,  2,  4,  3,  4,  5,  6,  8,
+    #   10,  3,  4,  5,  6,  8, 10])
+     */
+    static const float nest_concat[2][4][3] = {0, 1, 2, 0, 2, 4, 0, 1, 2, 0, 2, 4, 3, 4, 5, 6, 8,
+                                               10, 3, 4, 5, 6, 8, 10};
+
     using T213 = tensor<float, shape_idx::shape<2, 1, 3>>;
     using T233 = tensor<float, shape_idx::shape<2, 3, 3>>;
 
@@ -70,12 +78,26 @@ void test_concatenate()
     {
         float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
         float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
+        auto x = x_Concat<1>(x_Concat<1>(t0, t1), x_Concat<-2>(t0, t1));
+        assert(logic::allclose(x, nest_concat));
+    }
+
+    {
+        float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
+        float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
         auto cv = t0 | x_Concat<1>(t1);
         auto mcv = t0 | x_Concat<-2>(t1);
         static_assert(std::is_same_v<dimension_t<decltype(cv)>, shape_idx::shape<2, 2, 3>>);
         static_assert(std::is_same_v<dimension_t<decltype(mcv)>, shape_idx::shape<2, 2, 3>>);
         assert(logic::allclose(cv, concat213by213aixs1));
         assert(logic::allclose(mcv, concat213by213aixs1));
+    }
+
+    {
+        float t0[2][1][3] = {i0, i1, i2, i3, i4, i5};
+        float t1[2][1][3] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
+        auto x = x_Concat<1>(t0, t1) | x_Concat<1>(x_Concat<-2>(t0, t1));//nesting
+        assert(logic::allclose(x, nest_concat));
     }
 
     {

@@ -6,14 +6,15 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <concepts::PieTensorLike _TensorLike, typename _UnaryOp>
+        template <concepts::PieTensorLike T, typename _UnaryOp>
         class unary
         {
         public:
-            using value_type = decltype(std::declval<_UnaryOp>()(std::declval<value_type_t<_TensorLike>>()));
-            using shape = dimension_t<_TensorLike>;
+            using refer_type = std::conditional_t<concepts::PieView<T>, std::add_const_t<T>, std::add_lvalue_reference_t<std::add_const_t<T>>>;
+            using value_type = decltype(std::declval<_UnaryOp>()(std::declval<value_type_t<T>>()));
+            using shape = dimension_t<T>;
 
-            constexpr explicit unary(const _TensorLike &t, _UnaryOp unaryF) : _oprand{t}, _op{unaryF}
+            constexpr explicit unary(refer_type t, _UnaryOp unaryF) : _ref{t}, _op{unaryF}
             {
             }
 
@@ -22,7 +23,7 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_EXP_TENSOR_K_GET_DECLARE
             {
-                return _op(cpie::mpl::get<K>(_oprand));
+                return _op(cpie::mpl::get<K>(_ref));
             }
 
             /// @brief Use indices K to select data
@@ -30,36 +31,37 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_EXP_TENSOR_KS_GET_DECLARE
             {
-                return _op(cpie::mpl::get<K...>(_oprand));
+                return _op(cpie::mpl::get<K...>(_ref));
             }
 
         private:
             _UnaryOp _op;
-            const _TensorLike &_oprand;
+            refer_type _ref;
         };
 
     } // namespace views
 
-    template <concepts::PieTensorLike _TensorLike, typename _UnaryOp>
-    constexpr auto x_unary(const _TensorLike &t, _UnaryOp unaryF)
+    template <typename T, typename _UnaryOp>
+    constexpr auto x_unary(T &&t, _UnaryOp unaryF)
     {
-        return views::unary<_TensorLike, _UnaryOp>(t, unaryF);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::unary<NoRefer, _UnaryOp>(std::forward<T>(t), unaryF);
     }
 
-    template <template <typename> class _TUnaryOp, concepts::PieTensorLike _TensorLike>
-    constexpr auto x_unary(const _TensorLike &t)
+    template <template <typename> class _TUnaryOp, typename T>
+    constexpr auto x_unary(T &&t)
     {
-        return x_unary(t, _TUnaryOp<value_type_t<_TensorLike>>{});
+        return x_unary(std::forward<T>(t), _TUnaryOp<value_type_t<T>>{});
     }
 
     namespace traits
     {
-        template <typename _TensorLike, typename _UnaryOp>
-        struct is_bijective<unary<_TensorLike, _UnaryOp>> : is_bijective<_TensorLike>
+        template <typename T, typename _UnaryOp>
+        struct is_bijective<unary<T, _UnaryOp>> : is_bijective<T>
         {
         };
 
-        CPIE_EXP_TRAITS_DEFINE_KS_T2(unary, _TensorLike, _UnaryOp, unary)
+        CPIE_EXP_TRAITS_DEFINE_KS_T2(unary, T, _UnaryOp, unary)
 
     } // namespace traits
 
@@ -71,10 +73,10 @@ namespace cpie::mpl
             struct dummy_x_unaryFT
             {
                 _UnaryOp uop;
-                template <concepts::PieTensorLike T>
-                _NODISCARD constexpr auto operator()(const T &v) const
+                template <typename T>
+                _NODISCARD constexpr auto operator()(T &&v) const
                 {
-                    return cpie::mpl::x_unary(v, uop);
+                    return cpie::mpl::x_unary(std::forward<T>(v), uop);
                 }
             };
         } // namespace details
@@ -85,12 +87,12 @@ namespace cpie::mpl
             return details::dummy_x_unaryFT<_UnaryOp>{uop};
         }
 
-        template <typename _UnaryOp, concepts::PieTensorLike T>
-        constexpr auto operator|(const T &v, details::dummy_x_unaryFT<_UnaryOp> dummy)
+        template <typename _UnaryOp, typename T>
+        constexpr auto operator|(T &&v, details::dummy_x_unaryFT<_UnaryOp> dummy)
         {
-            return dummy.template operator()(v);
+            return dummy.template operator()(std::forward<T>(v));
         }
 
-        CPIE_MPL_PIPES_CONST_DEF_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
+        CPIE_MPL_PIPES_DEF_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
     } // namespace operators::pipes
 } // namespace cpie::mpl

@@ -7,16 +7,16 @@ namespace cpie::mpl
         template <concepts::PieTensorLike T, typename _From, typename _To>
         class transpose
         {
-            // using internal_data_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using original_shape = dimension_t<T>;
             using move_axis = shape_idx::moveaxis_t<_From, _To, original_shape::size()>;
             using move_axis_reverse = shape_idx::moveaxis_t<_To, _From, original_shape::size()>;
 
         public:
+            using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = shape_idx::reorder_t<original_shape, move_axis>;
 
-            constexpr explicit transpose(T &t) : _value{t}
+            constexpr explicit transpose(refer_type t) : _ref{t}
             {
             }
 
@@ -27,7 +27,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                return cpie::mpl::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value);
+                return cpie::mpl::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref);
             }
 
             /// @brief Get a coordinate
@@ -37,7 +37,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::axis_select<K...>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                return cpie::mpl::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value);
+                return cpie::mpl::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref);
             }
 
             /// @brief Set a coordinate
@@ -46,7 +46,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                cpie::mpl::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value, v);
+                cpie::mpl::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref, v);
             }
 
             /// @brief Set a coordinate
@@ -55,11 +55,11 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::axis_select<K...>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                cpie::mpl::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_value, v);
+                cpie::mpl::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref, v);
             }
 
         private:
-            T &_value;
+            refer_type _ref;
         };
 
         template <concepts::PieTensorLike T, typename _From, typename _To>
@@ -82,89 +82,99 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <concepts::PieTensorLike T>
-    constexpr auto v_T(T &t)
+    template <typename T>
+    constexpr auto v_T(T &&v)
     {
+        using NoRefer = std::remove_reference_t<T>;
         using shape = dimension_t<T>;
         using FROM = shape_idx::u_range_to_t<shape::size()>;
         using TO = shape_idx::axis_transpose_t<shape::size(), false>;
-        return views::transpose<T, FROM, TO>(t);
+        return views::transpose<NoRefer, FROM, TO>(std::forward<T>(std::forward<T>(v)));
     }
 
-    template <concepts::PieTensorLike T>
-    constexpr auto v_MT(T &t)
+    template <typename T>
+    constexpr auto v_MT(T &&v)
     {
-        using shape = dimension_t<T>;
+        using NoRefer = std::remove_reference_t<T>;
+        using shape = dimension_t<NoRefer>;
         using FROM = shape_idx::u_range_to_t<shape::size()>;
         using TO = shape_idx::axis_transpose_t<shape::size(), true>;
-        return views::transpose<T, FROM, TO>(t);
+        return views::transpose<NoRefer, FROM, TO>(std::forward<T>(std::forward<T>(v)));
     }
 
-    template <concepts::PieTensorLike T>
-    constexpr auto x_T(const T &t)
+    template <typename T>
+    constexpr auto x_T(T &&v)
     {
+        using NoRefer = std::remove_reference_t<T>;
         using shape = dimension_t<T>;
         using FROM = shape_idx::u_range_to_t<shape::size()>;
         using TO = shape_idx::axis_transpose_t<shape::size(), false>;
-        return views::const_transpose<T, FROM, TO>(t);
+        return views::const_transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     }
 
-    template <concepts::PieTensorLike T>
-    constexpr auto x_MT(const T &t)
+    template <typename T>
+    constexpr auto x_MT(T &&v)
     {
-        using shape = dimension_t<T>;
+        using NoRefer = std::remove_reference_t<T>;
+        using shape = dimension_t<NoRefer>;
         using FROM = shape_idx::u_range_to_t<shape::size()>;
         using TO = shape_idx::axis_transpose_t<shape::size(), true>;
-        return views::const_transpose<T, FROM, TO>(t);
+        return views::const_transpose<NoRefer, FROM, TO>(std::forward<T>(std::forward<T>(v)));
     }
 
     //------------------------------moveaxis------------------------------
-    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_moveaxis(T &v)
+    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, typename T>
+    _NODISCARD constexpr auto v_moveaxis(T &&v)
     {
         static_assert(concepts::PieNonConstTensorLike<T>, "no set for const tensor-like, use x_somefunc instead.");
-        return views::transpose<T, _From, _To>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::transpose<NoRefer, _From, _To>(std::forward<T>(v));
     }
 
-    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_moveaxis(T &v)
+    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, typename T>
+    _NODISCARD constexpr auto v_moveaxis(T &&v)
     {
-        using FROM = shape_idx::normalize_axis_selection_t<_From, T::size()>;
-        using TO = shape_idx::normalize_axis_selection_t<_To, T::size()>;
+        using NoRefer = std::remove_reference_t<T>;
+        using FROM = shape_idx::normalize_axis_selection_t<_From, NoRefer::size()>;
+        using TO = shape_idx::normalize_axis_selection_t<_To, NoRefer::size()>;
         static_assert(concepts::PieNonConstTensorLike<T>, "no set for const tensor-like, use x_somefunc instead.");
-        return views::transpose<T, FROM, TO>(v);
+        return views::transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     }
 
-    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_moveaxis(const T &v)
+    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, typename T>
+    _NODISCARD constexpr auto x_moveaxis(T &&v)
     {
-        return views::const_transpose<T, _From, _To>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::const_transpose<NoRefer, _From, _To>(std::forward<T>(v));
     }
 
-    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_moveaxis(const T &v)
+    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, typename T>
+    _NODISCARD constexpr auto x_moveaxis(T &&v)
     {
-        using FROM = shape_idx::normalize_axis_selection_t<_From, T::size()>;
-        using TO = shape_idx::normalize_axis_selection_t<_To, T::size()>;
-        return views::const_transpose<T, FROM, TO>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        using FROM = shape_idx::normalize_axis_selection_t<_From, NoRefer::size()>;
+        using TO = shape_idx::normalize_axis_selection_t<_To, NoRefer::size()>;
+        return views::const_transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     }
 
     //------------------------------swap_axis------------------------------
 
-    template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_swap_axis(T &v)
+    template <t_normalized_axis A0, t_normalized_axis A1, typename T>
+    _NODISCARD constexpr auto v_swap_axis(T &&v)
     {
+        using NoRefer = std::remove_reference_t<T>;
         using FROM = shape_idx::u_range_to_t<dimension_t<T>::size()>;
         using TO = shape_idx::swap_t<FROM, A0, A1>;
-        return views::transpose<T, FROM, TO>(v);
+        return views::transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     };
 
-    template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_swap_axis(const T &v)
+    template <t_normalized_axis A0, t_normalized_axis A1, typename T>
+    _NODISCARD constexpr auto x_swap_axis(T &&v)
     {
+        using NoRefer = std::remove_reference_t<T>;
         using FROM = shape_idx::u_range_to_t<dimension_t<T>::size()>;
         using TO = shape_idx::swap_t<FROM, A0, A1>;
-        return views::const_transpose<T, FROM, TO>(v);
+        return views::const_transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     };
 
     namespace traits
@@ -197,6 +207,7 @@ namespace cpie::mpl
     namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEF_XV(T)
+
         CPIE_MPL_PIPES_DEF_XV(MT)
 
         CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(moveaxis,

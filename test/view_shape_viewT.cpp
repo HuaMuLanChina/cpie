@@ -21,9 +21,11 @@ static void test_reshape()
     using namespace operators::pipes;
 
     using shape243 = shape_idx::shape<2, 4, 3>;
+    using shape342 = shape_idx::shape<3, 4, 2>;
     T423 t(row_major);
     // views::shape_view<T423, shape243> t243(t);
     auto t243 = v_reshape<shape243>(t);
+    auto nesting = v_reshape<shape342>(v_reshape<shape243>(t));
     auto pt243 = t | v_reshape<shape243>();
     auto tt243 = v_reshape<2, 4, 3>(t);
     auto ct243 = x_reshape<shape243>(t);

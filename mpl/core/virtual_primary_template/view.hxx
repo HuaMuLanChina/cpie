@@ -10,7 +10,7 @@ namespace cpie::mpl
     }
 
     template <typename T>
-    bool constexpr is_view_v = traits::is_view<T>::value;
+    bool constexpr is_view_v = traits::is_view<std::remove_const_t<T>>::value;
 
     namespace concepts
     {
@@ -18,7 +18,7 @@ namespace cpie::mpl
         concept PieView = is_view_v<T>;
 
         template <typename T>
-        concept PieNonView = PieView<T>;
+        concept PieNonView = !PieView<T>;
 
     } // namespace concepts
 } /*end cpie::mpl*/

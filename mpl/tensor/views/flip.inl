@@ -8,9 +8,10 @@ namespace cpie::mpl
         class flip_view
         {
         public:
+            using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = dimension_t<T>;
-            constexpr explicit flip_view(T &v) : _value{v}
+            constexpr explicit flip_view(refer_type v) : _ref{v}
             {
             }
 
@@ -21,7 +22,7 @@ namespace cpie::mpl
             {
                 using _sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using sel = shape_idx::flip_t<shape, _sel, AxisSelect>;
-                return cpie::mpl::get<sel>(_value);
+                return cpie::mpl::get<sel>(_ref);
             }
 
             /// @brief Use indices K to select data
@@ -30,7 +31,7 @@ namespace cpie::mpl
             CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
                 using sel = shape_idx::flip_t<shape, shape_idx::select<K...>, AxisSelect>;
-                return cpie::mpl::get<sel>(_value);
+                return cpie::mpl::get<sel>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
@@ -39,7 +40,7 @@ namespace cpie::mpl
             {
                 using _sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using sel = shape_idx::flip_t<shape, _sel, AxisSelect>;
-                cpie::mpl::set<sel>(_value, v);
+                cpie::mpl::set<sel>(_ref, v);
             }
 
             /// @brief Use indices K to select data
@@ -47,11 +48,11 @@ namespace cpie::mpl
             CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
                 using sel = shape_idx::flip_t<shape, shape_idx::select<K...>, AxisSelect>;
-                cpie::mpl::set<sel>(_value, v);
+                cpie::mpl::set<sel>(_ref, v);
             }
 
         private:
-            T &_value;
+            refer_type _ref;
         };
 
         template <typename T, typename AxisSelect>
@@ -74,58 +75,60 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <concepts::PieAxisSelect AxisSelect, concepts::PieTensorLike T>
-    constexpr auto v_flip(T &v)
+    template <concepts::PieAxisSelect AxisSelect, typename T>
+    constexpr auto v_flip(T &&v)
     {
-        return views::flip_view<T, AxisSelect>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::flip_view<NoRefer, AxisSelect>(std::forward<T>(v));
     }
 
-    template <concepts::PieAxisAselect AxisAselect, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Flip(T &v)
+    template <concepts::PieAxisAselect AxisAselect, typename T>
+    _NODISCARD constexpr auto v_Flip(T &&v)
     {
         using axis_select = shape_idx::normalize_axis_selection_t<AxisAselect, dimension_t<T>::size()>;
-        return v_flip<axis_select>(v);
+        return v_flip<axis_select>(std::forward<T>(v));
     }
 
-    template <t_normalized_axis... axis, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_flip(T &v)
+    template <t_normalized_axis... axis, typename T>
+    _NODISCARD constexpr auto v_flip(T &&v)
     {
         using axis_select = std::conditional_t<(sizeof...(axis) > 0), shape_idx::axis_select<axis...>, shape_idx::u_range_to_t<dimension_t<T>::size()>>;
-        return v_flip<axis_select>(v);
+        return v_flip<axis_select>(std::forward<T>(v));
     }
 
-    template <t_axis... axis, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Flip(T &v)
+    template <t_axis... axis, typename T>
+    _NODISCARD constexpr auto v_Flip(T &&v)
     {
         using axis_aselect = std::conditional_t<(sizeof...(axis) > 0), shape_idx::axis_aselect<axis...>, shape_idx::u_range_to_t<dimension_t<T>::size()>>;
-        return v_Flip<axis_aselect>(v);
+        return v_Flip<axis_aselect>(std::forward<T>(v));
     }
 
-    template <concepts::PieAxisSelect AxisSelect, concepts::PieTensorLike T>
-    constexpr auto x_flip(const T &v)
+    template <concepts::PieAxisSelect AxisSelect, typename T>
+    constexpr auto x_flip(T &&v)
     {
-        return views::const_flip_view<T, AxisSelect>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::const_flip_view<NoRefer, AxisSelect>(std::forward<T>(v));
     }
 
-    template <concepts::PieAxisAselect AxisAselect, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Flip(const T &v)
+    template <concepts::PieAxisAselect AxisAselect, typename T>
+    _NODISCARD constexpr auto x_Flip(T &&v)
     {
         using axis_select = shape_idx::normalize_axis_selection_t<AxisAselect, dimension_t<T>::size()>;
-        return x_flip<axis_select>(v);
+        return x_flip<axis_select>(std::forward<T>(v));
     }
 
-    template <t_normalized_axis... axis, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_flip(const T &v)
+    template <t_normalized_axis... axis, typename T>
+    _NODISCARD constexpr auto x_flip(T &&v)
     {
         using axis_select = std::conditional_t<(sizeof...(axis) > 0), shape_idx::axis_select<axis...>, shape_idx::u_range_to_t<dimension_t<T>::size()>>;
-        return x_flip<axis_select>(v);
+        return x_flip<axis_select>(std::forward<T>(v));
     }
 
-    template <t_axis... axis, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Flip(const T &v)
+    template <t_axis... axis, typename T>
+    _NODISCARD constexpr auto x_Flip(T &&v)
     {
         using axis_aselect = std::conditional_t<(sizeof...(axis) > 0), shape_idx::axis_aselect<axis...>, shape_idx::u_range_to_t<dimension_t<T>::size()>>;
-        return x_Flip<axis_aselect>(v);
+        return x_Flip<axis_aselect>(std::forward<T>(v));
     }
 
     namespace traits

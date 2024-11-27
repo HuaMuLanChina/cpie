@@ -4,14 +4,15 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
-            requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
+        template <concepts::PieTensorLike T, concepts::PieShape _Tshape>
+            requires(shape_idx::prod_v<dimension_t<T>> == shape_idx::prod_v<_Tshape>)
         class shape_view
         {
         public:
-            using value_type = value_type_t<_TensorLike>;
+            using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
+            using value_type = value_type_t<T>;
             using shape = _Tshape;
-            constexpr explicit shape_view(_TensorLike &v) : _value{v}
+            constexpr explicit shape_view(refer_type v) : _ref{v}
             {
             }
 
@@ -20,7 +21,7 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
-                return cpie::mpl::get<K>(_value);
+                return cpie::mpl::get<K>(_ref);
             }
 
             /// @brief Use indices K to select data
@@ -28,44 +29,44 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
-                return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_value);
+                return cpie::mpl::get<shape_idx::map_indices_2_linear_v<shape, K...>>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
             CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
-                cpie::mpl::set<K>(_value, v);
+                cpie::mpl::set<K>(_ref, v);
             }
 
             /// @brief Use indices K to select data
             /// @tparam K indices
             CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
-                cpie::mpl::set<shape_idx::map_indices_2_linear_v<shape, K...>>(_value, v);
+                cpie::mpl::set<shape_idx::map_indices_2_linear_v<shape, K...>>(_ref, v);
             }
 
         private:
-            _TensorLike &_value;
+            refer_type _ref;
         };
 
-        template <concepts::PieTensorLike _TensorLike, concepts::PieShape _Tshape>
-            requires(shape_idx::prod_v<dimension_t<_TensorLike>> == shape_idx::prod_v<_Tshape>)
+        template <concepts::PieTensorLike T, concepts::PieShape _Tshape>
+            requires(shape_idx::prod_v<dimension_t<T>> == shape_idx::prod_v<_Tshape>)
         class const_shape_view
         {
-            using ref_type = shape_view<const _TensorLike, _Tshape>;
+            using ref_type = shape_view<const T, _Tshape>;
 
         public:
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_shape_view(const _TensorLike &v) : _ref{v}
+            constexpr explicit const_shape_view(const T &v) : _ref{v}
             {
             }
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 
         private:
-            shape_view<const _TensorLike, _Tshape> _ref;
+            shape_view<const T, _Tshape> _ref;
         };
 
     } // namespace views
@@ -73,146 +74,148 @@ namespace cpie::mpl
     namespace traits
     {
         // using namespace views;
-        template <typename _TensorLike, typename _Tshape>
-        struct is_bijective<shape_view<_TensorLike, _Tshape>> : is_bijective<_TensorLike>
+        template <typename T, typename _Tshape>
+        struct is_bijective<shape_view<T, _Tshape>> : is_bijective<T>
         {
         };
 
-        template <typename _TensorLike, typename _Tshape>
-        struct is_bijective<const_shape_view<_TensorLike, _Tshape>> : is_bijective<_TensorLike>
+        template <typename T, typename _Tshape>
+        struct is_bijective<const_shape_view<T, _Tshape>> : is_bijective<T>
         {
         };
 
-        template <typename _TensorLike, typename _Tshape>
-        struct is_contiguous<shape_view<_TensorLike, _Tshape>> : is_contiguous<_TensorLike>
+        template <typename T, typename _Tshape>
+        struct is_contiguous<shape_view<T, _Tshape>> : is_contiguous<T>
         {
         };
 
-        template <typename _TensorLike, typename _Tshape>
-        struct is_contiguous<const_shape_view<_TensorLike, _Tshape>> : is_contiguous<_TensorLike>
+        template <typename T, typename _Tshape>
+        struct is_contiguous<const_shape_view<T, _Tshape>> : is_contiguous<T>
         {
         };
 
-        CPIE_VIEW_TRAITS_DEFINE_KS_T2(shape_view, _TensorLike, _Tshape, reshape)
+        CPIE_VIEW_TRAITS_DEFINE_KS_T2(shape_view, T, _Tshape, reshape)
 
     } // namespace traits
 
     //---------------------------------reshape---------------------------------
-    template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
-    constexpr auto v_reshape(_TensorLike &v)
+    template <concepts::PieShape _Tshape, typename T>
+    constexpr auto v_reshape(T &&v)
     {
-        return views::shape_view<_TensorLike, _Tshape>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::shape_view<NoRefer, _Tshape>(std::forward<T>(v));
     }
 
-    template <concepts::PieAshape _Tashape, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_Reshape(_TensorLike &v)
+    template <concepts::PieAshape _Tashape, typename T>
+    _NODISCARD constexpr auto v_Reshape(T &&v)
     {
-        using refshape = dimension_t<_TensorLike>;
-        return v_reshape<shape_idx::normalize_shape_t<refshape, _Tashape>>(v);
+        using refshape = dimension_t<T>;
+        return v_reshape<shape_idx::normalize_shape_t<refshape, _Tashape>>(std::forward<T>(v));
     };
 
-    template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    constexpr auto v_reshape(_TensorLike &v)
+    template <t_dimension... Indices, typename T>
+    constexpr auto v_reshape(T &&v)
     {
-        return v_reshape<shape_idx::shape<Indices...>>(v);
+        return v_reshape<shape_idx::shape<Indices...>>(std::forward<T>(v));
     }
 
-    template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_Reshape(_TensorLike &v)
+    template <t_aselect... Indices, typename T>
+    _NODISCARD constexpr auto v_Reshape(T &&v)
     {
         using ashape = shape_idx::ashape<Indices...>;
-        using refshape = dimension_t<_TensorLike>;
+        using refshape = dimension_t<T>;
         using shape = shape_idx::normalize_shape_t<refshape, ashape>;
-        return v_reshape<shape>(v);
+        return v_reshape<shape>(std::forward<T>(v));
     };
 
-    template <concepts::PieShape _Tshape, concepts::PieTensorLike _TensorLike>
-    constexpr auto x_reshape(const _TensorLike &v)
+    template <concepts::PieShape _Tshape, typename T>
+    constexpr auto x_reshape(T &&v)
     {
-        return views::const_shape_view<_TensorLike, _Tshape>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::const_shape_view<NoRefer, _Tshape>(std::forward<T>(v));
     }
 
-    template <concepts::PieAshape _Tashape, concepts::PieTensorLike _TensorLike>
-    constexpr auto x_Reshape(const _TensorLike &v)
+    template <concepts::PieAshape _Tashape, typename T>
+    constexpr auto x_Reshape(T &&v)
     {
-        using refshape = dimension_t<_TensorLike>;
-        return x_reshape<shape_idx::normalize_shape_t<refshape, _Tashape>>(v);
+        using refshape = dimension_t<T>;
+        return x_reshape<shape_idx::normalize_shape_t<refshape, _Tashape>>(std::forward<T>(v));
     }
 
-    template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    constexpr auto x_reshape(const _TensorLike &v)
+    template <t_dimension... Indices, typename T>
+    constexpr auto x_reshape(T &&v)
     {
-        return x_reshape<shape_idx::shape<Indices...>>(v);
+        return x_reshape<shape_idx::shape<Indices...>>(std::forward<T>(v));
     }
 
-    template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    constexpr auto x_Reshape(const _TensorLike &v)
+    template <t_aselect... Indices, typename T>
+    constexpr auto x_Reshape(T &&v)
     {
         using ashape = shape_idx::ashape<Indices...>;
-        using refshape = dimension_t<_TensorLike>;
+        using refshape = dimension_t<T>;
         using shape = shape_idx::normalize_shape_t<refshape, ashape>;
-        return x_reshape<shape>(v);
+        return x_reshape<shape>(std::forward<T>(v));
     }
     //---------------------------------expand_dims---------------------------------
 
-    template <concepts::PieAxisSelect _Tselect, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v)
+    template <concepts::PieAxisSelect _Tselect, typename T>
+    _NODISCARD constexpr auto v_expand_dims(T &&v)
     {
         using sorted = shape_idx::insert_sort_t<_Tselect>;
-        using ref_shape = dimension_t<_TensorLike>;
+        using ref_shape = dimension_t<T>;
         using sorted_shape = shape_idx::expand_dims_t<ref_shape, sorted>;
-        return v_reshape<sorted_shape>(v);
+        return v_reshape<sorted_shape>(std::forward<T>(v));
     };
 
-    template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_Expand_dims(_TensorLike &v)
+    template <concepts::PieAxisAselect _Tselect, typename T>
+    _NODISCARD constexpr auto v_Expand_dims(T &&v)
     {
-        using select = shape_idx::normalize_axis_selection_t<_Tselect, dimension_t<_TensorLike>::size() + _Tselect::size()>;
-        return v_expand_dims<select>(v);
+        using select = shape_idx::normalize_axis_selection_t<_Tselect, dimension_t<T>::size() + _Tselect::size()>;
+        return v_expand_dims<select>(std::forward<T>(v));
     };
 
-    template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_expand_dims(_TensorLike &v)
+    template <t_dimension... Indices, typename T>
+    _NODISCARD constexpr auto v_expand_dims(T &&v)
     {
         using select = shape_idx::select<Indices...>;
-        return v_expand_dims<select>(v);
+        return v_expand_dims<select>(std::forward<T>(v));
     };
 
-    template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_Expand_dims(_TensorLike &v)
+    template <t_aselect... Indices, typename T>
+    _NODISCARD constexpr auto v_Expand_dims(T &&v)
     {
         using aselect = shape_idx::aselect<Indices...>;
-        return v_Expand_dims<aselect>(v);
+        return v_Expand_dims<aselect>(std::forward<T>(v));
     };
 
-    template <concepts::PieAxisSelect _Tselect, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v)
+    template <concepts::PieAxisSelect _Tselect, typename T>
+    _NODISCARD constexpr auto x_expand_dims(T &&v)
     {
         using sorted = shape_idx::insert_sort_t<_Tselect>;
-        using ref_shape = dimension_t<_TensorLike>;
+        using ref_shape = dimension_t<T>;
         using sorted_shape = shape_idx::expand_dims_t<ref_shape, sorted>;
-        return x_reshape<sorted_shape>(v);
+        return x_reshape<sorted_shape>(std::forward<T>(v));
     };
 
-    template <concepts::PieAxisAselect _Tselect, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_Expand_dims(_TensorLike &v)
+    template <concepts::PieAxisAselect _Tselect, typename T>
+    _NODISCARD constexpr auto x_Expand_dims(T &&v)
     {
-        using select = shape_idx::normalize_axis_selection_t<_Tselect, dimension_t<_TensorLike>::size() + _Tselect::size()>;
-        return x_expand_dims<select>(v);
+        using select = shape_idx::normalize_axis_selection_t<_Tselect, dimension_t<T>::size() + _Tselect::size()>;
+        return x_expand_dims<select>(std::forward<T>(v));
     };
 
-    template <t_dimension... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_expand_dims(_TensorLike &v)
+    template <t_dimension... Indices, typename T>
+    _NODISCARD constexpr auto x_expand_dims(T &&v)
     {
         using select = shape_idx::select<Indices...>;
-        return x_expand_dims<select>(v);
+        return x_expand_dims<select>(std::forward<T>(v));
     };
 
-    template <t_aselect... Indices, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_Expand_dims(_TensorLike &v)
+    template <t_aselect... Indices, typename T>
+    _NODISCARD constexpr auto x_Expand_dims(T &&v)
     {
         using aselect = shape_idx::aselect<Indices...>;
-        return x_Expand_dims<aselect>(v);
+        return x_Expand_dims<aselect>(std::forward<T>(v));
     };
 
     namespace operators::pipes

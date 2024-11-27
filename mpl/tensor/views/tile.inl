@@ -10,10 +10,11 @@ namespace cpie::mpl
             using src_shape = dimension_t<T>;
 
         public:
+            using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = shape_idx::tile_shape_t<src_shape, Reps>;
 
-            constexpr explicit tile_view(T &v) : _value{v}
+            constexpr explicit tile_view(refer_type v) : _refer{v}
             {
             }
 
@@ -24,7 +25,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                return cpie::mpl::get<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_value);
+                return cpie::mpl::get<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_refer);
             }
 
             /// @brief Use indices K to select data
@@ -34,7 +35,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                return cpie::mpl::get<src_sel>(_value);
+                return cpie::mpl::get<src_sel>(_refer);
             }
 
             /// @brief Set use a flattened linear address K
@@ -43,7 +44,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                cpie::mpl::set<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_value, v);
+                cpie::mpl::set<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_refer, v);
             }
 
             /// @brief Use indices K to select data
@@ -52,11 +53,11 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                cpie::mpl::set<src_sel>(_value, v);
+                cpie::mpl::set<src_sel>(_refer, v);
             }
 
         private:
-            T &_value;
+            refer_type _refer;
         };
 
         template <typename T, typename Reps>
@@ -79,30 +80,32 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_tile(T &v)
+    template <typename R, typename T>
+    _NODISCARD constexpr auto v_tile(T &&v)
     {
-        return views::tile_view<T, R>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::tile_view<NoRefer, R>(std::forward<T>(v));
     }
 
-    template <size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_tile(T &v)
+    template <size_t... R, typename T>
+    _NODISCARD constexpr auto v_tile(T &&v)
     {
         using Reps = idx_seq::idx_sequence<size_t, R...>;
-        return v_tile<Reps>(v);
+        return v_tile<Reps>(std::forward<T>(v));
     }
 
-    template <typename Reps, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_tile(const T &v)
+    template <typename Reps, typename T>
+    _NODISCARD constexpr auto x_tile(T &&v)
     {
-        return views::const_tile_view<T, Reps>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::const_tile_view<NoRefer, Reps>(std::forward<T>(v));
     }
 
-    template <size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_tile(const T &v)
+    template <size_t... R, typename T>
+    _NODISCARD constexpr auto x_tile(T &&v)
     {
         using Reps = idx_seq::idx_sequence<size_t, R...>;
-        return x_tile<Reps>(v);
+        return x_tile<Reps>(std::forward<T>(v));
     }
 
     namespace traits
@@ -132,8 +135,63 @@ namespace cpie::mpl
 
     namespace operators::pipes
     {
-        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(tile,
-                                              CPIE_MACRO_ARG(typename Reps), CPIE_MACRO_ARG(Reps),
-                                              CPIE_MACRO_ARG(size_t... R), CPIE_MACRO_ARG(R...))
+        namespace details
+        {
+            template <typename Reps>
+            struct dummy_v_tileT
+            {
+                template <typename T>
+                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::mpl::v_tile<Reps>(std::forward<T>(v)); }
+            };
+
+            template <size_t... R>
+            struct dummy_v_tileO1T
+            {
+                template <typename T>
+                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::mpl::v_tile<R...>(std::forward<T>(v)); }
+            };
+        }
+
+        template <typename Reps>
+        constexpr auto v_tile() { return details::dummy_v_tileT<Reps>{}; }
+
+        template <size_t... R>
+        constexpr auto v_tile() { return details::dummy_v_tileO1T<R...>{}; }
+
+        template <typename Reps, typename T>
+        constexpr auto operator|(T &&v, details::dummy_v_tileT<Reps> dummy) { return dummy.template operator()(std::forward<T>(v)); }
+
+        template <size_t... R, concepts::PieTensorLike T>
+        constexpr auto operator|(T &&v, details::dummy_v_tileO1T<R...> dummy) { return dummy.template operator()(std::forward<T>(v)); }
+        namespace details
+        {
+            template <typename Reps>
+            struct dummy_x_tileT
+            {
+                template <typename T>
+                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::mpl::x_tile<Reps>(std::forward<T>(v)); }
+            };
+            template <size_t... R>
+            struct dummy_x_tileO1T
+            {
+                template <typename T>
+                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::mpl::x_tile<R...>(std::forward<T>(v)); }
+            };
+        }
+
+        template <typename Reps>
+        constexpr auto x_tile() { return details::dummy_x_tileT<Reps>{}; }
+
+        template <size_t... R>
+        constexpr auto x_tile() { return details::dummy_x_tileO1T<R...>{}; }
+
+        template <typename Reps, typename T>
+        constexpr auto operator|(T &&v, details::dummy_x_tileT<Reps> dummy) { return dummy.template operator()(std::forward<T>(v)); }
+
+        template <size_t... R, typename T>
+        constexpr auto operator|(T &&v, details::dummy_x_tileO1T<R...> dummy) { return dummy.template operator()(std::forward<T>(v)); }
+        // CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(tile,
+        //                                     CPIE_MACRO_ARG(typename Reps), CPIE_MACRO_ARG(Reps),
+        //                                     CPIE_MACRO_ARG(size_t... R), CPIE_MACRO_ARG(R...))
     }
 }

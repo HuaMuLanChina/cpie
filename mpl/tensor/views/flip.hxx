@@ -30,29 +30,29 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <concepts::PieAxisSelect AxisSelect, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_flip(T &v);
+    template <concepts::PieAxisSelect AxisSelect, typename T>
+    _NODISCARD constexpr auto v_flip(T &&v);
 
-    template <concepts::PieAxisAselect AxisSelect, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Flip(T &v);
+    template <concepts::PieAxisAselect AxisSelect, typename T>
+    _NODISCARD constexpr auto v_Flip(T &&v);
 
-    template <t_normalized_axis... axis, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_flip(T &v);
+    template <t_normalized_axis... axis, typename T>
+    _NODISCARD constexpr auto v_flip(T &&v);
 
-    template <t_axis... axis, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Flip(T &v);
+    template <t_axis... axis, typename T>
+    _NODISCARD constexpr auto v_Flip(T &&v);
 
-    template <concepts::PieAxisSelect AxisSelect, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_flip(const T &v);
+    template <concepts::PieAxisSelect AxisSelect, typename T>
+    _NODISCARD constexpr auto x_flip(T &&v);
 
-    template <concepts::PieAxisAselect AxisSelect, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Flip(const T &v);
+    template <concepts::PieAxisAselect AxisSelect, typename T>
+    _NODISCARD constexpr auto x_Flip(T &&v);
 
-    template <t_normalized_axis... axis, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_flip(const T &v);
+    template <t_normalized_axis... axis, typename T>
+    _NODISCARD constexpr auto x_flip(T &&v);
 
-    template <t_axis... axis, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Flip(const T &v);
+    template <t_axis... axis, typename T>
+    _NODISCARD constexpr auto x_Flip(T &&v);
 
     namespace traits
     {

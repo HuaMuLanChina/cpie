@@ -35,12 +35,20 @@ static void test_transpose()
 {
     using namespace exp_transposeT_test_data;
     using namespace operators::pipes;
+    using namespace operators;
 
     {
         auto t432 = x_T(arr);
         assert(logic::allclose(t432, a432T));
         auto p = arr | x_T();
         assert(logic::allclose(t432, p));
+    }
+
+    { // nesting
+        auto x = x_T(x_T(arr));
+        assert(logic::allclose(x, arr));
+        auto y = arr | x_T() | x_T();
+        assert(logic::allclose(y, arr));
     }
 
     {
@@ -52,10 +60,25 @@ static void test_transpose()
     }
 
     {
+        auto t = arr | to_tensor();
+        auto x = v_T(v_T(t));
+        assert(logic::all(x == arr));
+        auto y = t | v_T() | v_T();
+        assert(logic::all(y == t));
+    }
+
+    {
         auto t432 = x_MT(arr);
         assert(logic::allclose(t432, a243MT));
         auto p = arr | x_MT();
         assert(logic::allclose(t432, p));
+    }
+
+    {
+        auto x = x_MT(x_MT(arr));
+        assert(logic::all(x == arr));
+        auto y = arr | x_MT() | x_MT();
+        assert(logic::all(y == arr));
     }
 
     {
@@ -64,6 +87,14 @@ static void test_transpose()
         assert(logic::allclose(t432, a243MT));
         auto p = x | v_MT();
         assert(logic::allclose(t432, p));
+    }
+
+    {
+        auto t = arr | to_tensor();
+        auto x = v_MT(v_MT(t));
+        assert(logic::all(x == arr));
+        auto y = t | v_MT() | v_MT();
+        assert(logic::all(y == arr));
     }
 
     {
@@ -132,12 +163,22 @@ static void test_transpose()
         auto t6 = v_MT(arr6);
         assert(logic::allclose(t6, arr6));
     }
+
+    {
+        auto t6 = v_MT(v_MT(arr6));
+    }
+
+    {
+        auto t6 = arr6 | v_MT() | v_MT();
+    }
 }
 
 static void test_moveaxis()
 {
     using namespace exp_transposeT_test_data;
     using namespace operators::pipes;
+    using namespace operators;
+
     using From = shape_idx::axis_select<0, 1>;
     using To = shape_idx::axis_select<1, 2>;
     using moved_shape = shape_idx::shape<4, 2, 3>;
@@ -149,6 +190,11 @@ static void test_moveaxis()
         assert(logic::allclose(x, moved));
         using T = decltype(x);
         static_assert(std::is_same_v<dimension_t<T>, moved_shape>);
+    }
+
+    {
+        auto x = x_moveaxis<To, From>(x_moveaxis<From, To>(arr));
+        assert(logic::all(x == arr));
     }
 
     {
@@ -168,10 +214,24 @@ static void test_moveaxis()
 
     {
         auto _x = arr | to_tensor();
+        auto x = v_moveaxis<To, From>(v_moveaxis<From, To>(_x));
+        assert(logic::all(x == arr));
+        static_assert(std::is_same_v<dimension_t<decltype(x)>, dimension_t<decltype(arr)>>);
+    }
+
+    {
+        auto _x = arr | to_tensor();
         auto x = _x | v_moveaxis<From, To>();
         assert(logic::allclose(x, moved));
         using T = decltype(x);
         static_assert(std::is_same_v<dimension_t<T>, moved_shape>);
+    }
+
+    {
+        auto _x = arr | to_tensor();
+        auto x = _x | v_moveaxis<From, To>() | v_moveaxis<To, From>();
+        assert(logic::all(x == arr));
+        static_assert(std::is_same_v<dimension_t<decltype(x)>, dimension_t<decltype(arr)>>);
     }
 }
 
@@ -187,9 +247,19 @@ static void test_swap_axis()
     }
 
     {
+        auto x = x_swap_axis<1, 2>(x_swap_axis<1, 2>(arr));
+        assert(logic::all(x == arr));
+    }
+
+    {
         auto x = arr | x_swap_axis<1, 2>();
         auto mt = x_MT(arr);
         assert(logic::all(x == mt));
+    }
+
+    {
+        auto x = arr | x_swap_axis<1, 2>() | x_swap_axis<1, 2>();
+        assert(logic::all(x == arr));
     }
 
     {
@@ -197,6 +267,12 @@ static void test_swap_axis()
         auto x = v_swap_axis<1, 2>(_x);
         auto mt = v_MT(arr);
         assert(logic::all(x == mt));
+    }
+
+    {
+        auto _x = arr | to_tensor();
+        auto x = _x | v_swap_axis<1, 2>() | v_swap_axis<1, 2>();
+        assert(logic::all(x == arr));
     }
 };
 

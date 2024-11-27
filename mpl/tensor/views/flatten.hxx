@@ -31,18 +31,18 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto v_flatten(_TensorLike &v);
+    template <typename T>
+    _NODISCARD constexpr auto v_flatten(T &&v);
 
-    template <concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_flatten(const _TensorLike &v);
+    template <typename T>
+    _NODISCARD constexpr auto x_flatten(T &&v);
 
     namespace traits
     {
-        using views::flatten_view;
         using views::const_flatten_view;
-        
-        CPIE_VIEW_TRAITS_DECLARE_K_T1(flatten_view, _TensorLike)
+        using views::flatten_view;
+
+        CPIE_VIEW_TRAITS_DECLARE_K_T1(flatten_view, T)
 
     } // namespace traits
 
@@ -50,7 +50,7 @@ namespace cpie::mpl
     {
         CPIE_MPL_PIPES_DEC_XV(flatten)
     } // namespace operators::pipes
-    
+
 }
 
 #endif // CPIE_MPL_TENSOR_VIEWS_FLATTEN_HXX

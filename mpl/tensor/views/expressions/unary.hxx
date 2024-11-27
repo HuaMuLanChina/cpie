@@ -9,21 +9,21 @@ namespace cpie::mpl
 {
     namespace views
     {
-        template <concepts::PieTensorLike _TensorLike, typename _UnaryOp>
+        template <concepts::PieTensorLike T, typename _UnaryOp>
         class unary;
 
     } // namespace views
 
-    template <concepts::PieTensorLike _TensorLike, typename _UnaryOp>
-    _NODISCARD constexpr auto x_unary(const _TensorLike &t, _UnaryOp unaryF);
+    template <typename T, typename _UnaryOp>
+    _NODISCARD constexpr auto x_unary(T &&t, _UnaryOp unaryF);
 
-    template <template <typename> class _TUnaryOp, concepts::PieTensorLike _TensorLike>
-    _NODISCARD constexpr auto x_unary(const _TensorLike &t);
+    template <template <typename> class _TUnaryOp, typename T>
+    _NODISCARD constexpr auto x_unary(T &&t);
 
     namespace traits
     {
         using views::unary;
-        CPIE_EXP_TRAITS_DECLARE_KS_T2(unary, _TensorLike, _UnaryOp)
+        CPIE_EXP_TRAITS_DECLARE_KS_T2(unary, T, _UnaryOp)
     } // namespace traits
 
     namespace operators::pipes
@@ -37,13 +37,10 @@ namespace cpie::mpl
         template <typename _UnaryOp>
         _NODISCARD constexpr auto x_unary(_UnaryOp uop);
 
-        template <typename _UnaryOp, concepts::PieTensorLike T>
-        _NODISCARD constexpr auto operator|(const T &, details::dummy_x_unaryFT<_UnaryOp> dummy);
+        template <typename _UnaryOp, typename T>
+        _NODISCARD constexpr auto operator|(T &&, details::dummy_x_unaryFT<_UnaryOp> dummy);
 
-        template <typename _UnaryOp, concepts::PieTensorLike T>
-        _NODISCARD constexpr auto operator|(T &&, details::dummy_x_unaryFT<_UnaryOp> dummy) = delete;
-
-        CPIE_MPL_PIPES_CONST_DEC_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
+        CPIE_MPL_PIPES_DEC_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
     } // namespace operators::pipes
 
 } // namespace cpie::mpl

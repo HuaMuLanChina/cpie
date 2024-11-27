@@ -10,10 +10,11 @@ namespace cpie::mpl
             using src_shape = dimension_t<T>;
 
         public:
+            using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = shape_idx::repeat_axis_t<src_shape, Repeats, _AXIS>;
 
-            constexpr explicit repeat_view(T &v) : _value{v}
+            constexpr explicit repeat_view(refer_type v) : _ref{v}
             {
             }
 
@@ -24,7 +25,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
-                return cpie::mpl::get<mapping_sel>(_value);
+                return cpie::mpl::get<mapping_sel>(_ref);
             }
 
             /// @brief Use indices K to select data
@@ -34,7 +35,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
-                return cpie::mpl::get<mapping_sel>(_value);
+                return cpie::mpl::get<mapping_sel>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
@@ -43,7 +44,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
-                cpie::mpl::set<mapping_sel>(_value, v);
+                cpie::mpl::set<mapping_sel>(_ref, v);
             }
 
             /// @brief Use indices K to select data
@@ -52,11 +53,11 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
-                cpie::mpl::set<mapping_sel>(_value, v);
+                cpie::mpl::set<mapping_sel>(_ref, v);
             }
 
         private:
-            T &_value;
+            refer_type _ref;
         };
 
         template <typename T, typename Repeats, t_normalized_axis _AXIS>
@@ -79,62 +80,64 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <t_normalized_axis A, typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_repeat(T &v)
+    template <t_normalized_axis A, typename R, typename T>
+    _NODISCARD constexpr auto v_repeat(T &&v)
     {
+        using NoRefer = std::remove_reference_t<T>;
         using shape = dimension_t<T>;
         using Repeats = std::conditional_t<R::size() == 1, shape_idx::repeat_t<shape_idx::front_v<R>, shape_idx::nth_v<shape, A>>, R>;
-        return views::repeat_view<T, Repeats, A>(v);
+        return views::repeat_view<NoRefer, Repeats, A>(std::forward<T>(v));
     }
 
-    template <t_axis A, typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Repeat(T &v)
+    template <t_axis A, typename R, typename T>
+    _NODISCARD constexpr auto v_Repeat(T &&v)
     {
         using shape = dimension_t<T>;
-        return v_repeat<shape_idx::axis_v<shape, A>, R>(v);
+        return v_repeat<shape_idx::axis_v<shape, A>, R>(std::forward<T>(v));
     }
 
-    template <t_normalized_axis A, size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_repeat(T &v)
+    template <t_normalized_axis A, size_t... R, typename T>
+    _NODISCARD constexpr auto v_repeat(T &&v)
     {
         using Repeats = idx_seq::idx_sequence<size_t, R...>;
-        return v_repeat<A, Repeats>(v);
+        return v_repeat<A, Repeats>(std::forward<T>(v));
     }
 
-    template <t_axis A, size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Repeat(T &v)
+    template <t_axis A, size_t... R, typename T>
+    _NODISCARD constexpr auto v_Repeat(T &&v)
     {
         using shape = dimension_t<T>;
-        return v_repeat<shape_idx::axis_v<shape, A>, R...>(v);
+        return v_repeat<shape_idx::axis_v<shape, A>, R...>(std::forward<T>(v));
     }
 
-    template <t_normalized_axis A, typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_repeat(const T &v)
+    template <t_normalized_axis A, typename R, typename T>
+    _NODISCARD constexpr auto x_repeat(T &&v)
     {
+        using NoRefer = std::remove_reference_t<T>;
         using shape = dimension_t<T>;
         using Repeats = std::conditional_t<R::size() == 1, shape_idx::repeat_t<shape_idx::front_v<R>, shape_idx::nth_v<shape, A>>, R>;
-        return views::const_repeat_view<T, Repeats, A>(v);
+        return views::const_repeat_view<NoRefer, Repeats, A>(std::forward<T>(v));
     }
 
-    template <t_axis A, typename R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Repeat(const T &v)
+    template <t_axis A, typename R, typename T>
+    _NODISCARD constexpr auto x_Repeat(T &&v)
     {
         using shape = dimension_t<T>;
-        return x_repeat<shape_idx::axis_v<shape, A>, R>(v);
+        return x_repeat<shape_idx::axis_v<shape, A>, R>(std::forward<T>(v));
     }
 
-    template <t_normalized_axis A, size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_repeat(const T &v)
+    template <t_normalized_axis A, size_t... R, typename T>
+    _NODISCARD constexpr auto x_repeat(T &&v)
     {
         using Repeats = idx_seq::idx_sequence<size_t, R...>;
-        return x_repeat<A, Repeats>(v);
+        return x_repeat<A, Repeats>(std::forward<T>(v));
     }
 
-    template <t_axis A, size_t... R, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Repeat(const T &v)
+    template <t_axis A, size_t... R, typename T>
+    _NODISCARD constexpr auto x_Repeat(T &&v)
     {
         using shape = dimension_t<T>;
-        return x_repeat<shape_idx::axis_v<shape, A>, R...>(v);
+        return x_repeat<shape_idx::axis_v<shape, A>, R...>(std::forward<T>(v));
     }
 
     namespace traits

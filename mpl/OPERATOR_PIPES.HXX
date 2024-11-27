@@ -12,56 +12,30 @@
 #define CPIE_MPL_PIPES_DEC_FUNC(x) \
     _NODISCARD constexpr auto x();
 
-#define CPIE_MPL_PIPES_DEC_PIPE(x)                                         \
-    template <concepts::PieTensorLike T>                                   \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##T dummy); \
-    template <concepts::PieTensorLike T>                                   \
-    constexpr auto operator|(T &&, details::dummy_##x##T dummy) = delete;
-
-#define CPIE_MPL_PIPES_DEC_CONST_PIPE(x)                                         \
-    template <concepts::PieTensorLike T>                                         \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##T dummy); \
-    template <concepts::PieTensorLike T>                                         \
-    constexpr auto operator|(T &&, details::dummy_##x##T dummy) = delete;
+#define CPIE_MPL_PIPES_DEC_PIPE(x) \
+    template <typename T>          \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##T dummy);
 
 #define CPIE_MPL_PIPES_DEC(name)   \
     CPIE_MPL_PIPES_DEC_DUMMY(name) \
     CPIE_MPL_PIPES_DEC_FUNC(name)  \
     CPIE_MPL_PIPES_DEC_PIPE(name)
 
-#define CPIE_MPL_PIPES_CONST_DEC(name) \
-    CPIE_MPL_PIPES_DEC_DUMMY(name)     \
-    CPIE_MPL_PIPES_DEC_FUNC(name)      \
-    CPIE_MPL_PIPES_DEC_CONST_PIPE(name)
-
 #define CPIE_MPL_PIPES_DEC_XV(name) \
     CPIE_MPL_PIPES_DEC(v_##name)    \
-    CPIE_MPL_PIPES_CONST_DEC(x_##name)
+    CPIE_MPL_PIPES_DEC(x_##name)
 
-#define CPIE_MPL_PIPES_DEF_DUMMY(x)                    \
-    namespace details                                  \
-    {                                                  \
-        struct dummy_##x##T                            \
-        {                                              \
-            template <concepts::PieTensorLike T>       \
-            _NODISCARD constexpr auto operator()(T &v) \
-            {                                          \
-                return cpie::mpl::x(v);                \
-            }                                          \
-        };                                             \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_DUMMY(x)                          \
-    namespace details                                              \
-    {                                                              \
-        struct dummy_##x##T                                        \
-        {                                                          \
-            template <concepts::PieTensorLike T>                   \
-            _NODISCARD constexpr auto operator()(const T &v) const \
-            {                                                      \
-                return cpie::mpl::x(v);                            \
-            }                                                      \
-        };                                                         \
+#define CPIE_MPL_PIPES_DEF_DUMMY(x)                      \
+    namespace details                                    \
+    {                                                    \
+        struct dummy_##x##T                              \
+        {                                                \
+            template <typename T>                        \
+            _NODISCARD constexpr auto operator()(T &&v)  \
+            {                                            \
+                return cpie::mpl::x(std::forward<T>(v)); \
+            }                                            \
+        };                                               \
     }
 
 #define CPIE_MPL_PIPES_DEF_FUNC(x)      \
@@ -70,18 +44,11 @@
         return details::dummy_##x##T{}; \
     }
 
-#define CPIE_MPL_PIPES_DEF_PIPE(x)                              \
-    template <concepts::PieTensorLike T>                        \
-    constexpr auto operator|(T &v, details::dummy_##x##T dummy) \
-    {                                                           \
-        return dummy.template operator()(v);                    \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_PIPE(x)                              \
-    template <concepts::PieTensorLike T>                              \
-    constexpr auto operator|(const T &v, details::dummy_##x##T dummy) \
-    {                                                                 \
-        return dummy.template operator()(v);                          \
+#define CPIE_MPL_PIPES_DEF_PIPE(x)                               \
+    template <typename T>                                        \
+    constexpr auto operator|(T &&v, details::dummy_##x##T dummy) \
+    {                                                            \
+        return dummy.template operator()(std::forward<T>(v));    \
     }
 
 #define CPIE_MPL_PIPES_DEF(name)   \
@@ -89,36 +56,31 @@
     CPIE_MPL_PIPES_DEF_FUNC(name)  \
     CPIE_MPL_PIPES_DEF_PIPE(name)
 
-#define CPIE_MPL_PIPES_CONST_DEF(name)   \
-    CPIE_MPL_PIPES_DEF_CONST_DUMMY(name) \
-    CPIE_MPL_PIPES_DEF_FUNC(name)        \
-    CPIE_MPL_PIPES_DEF_CONST_PIPE(name)
-
 #define CPIE_MPL_PIPES_DEF_XV(name) \
     CPIE_MPL_PIPES_DEF(v_##name)    \
-    CPIE_MPL_PIPES_CONST_DEF(x_##name)
+    CPIE_MPL_PIPES_DEF(x_##name)
 
 #pragma endregion
 
 #pragma region binary short cuts
 
-#define CPIE_MPL_PIPES_BINARY_DEC_DUMMY(x)     \
-    namespace details                          \
-    {                                          \
-        template <concepts::PieTensorLike RHT> \
-        struct dummy_##x##T;                   \
+#define CPIE_MPL_PIPES_BINARY_DEC_DUMMY(x) \
+    namespace details                      \
+    {                                      \
+        template <typename RHT>            \
+        struct dummy_##x##T;               \
     } // namespace details
 
 #define CPIE_MPL_PIPES_BINARY_DEC_FUNC(x)     \
-    template <concepts::PieTensorLike RHT>    \
+    template <typename RHT>                   \
     _NODISCARD constexpr auto x(const RHT &); \
-    template <concepts::PieTensorLike RHT>    \
+    template <typename RHT>                   \
     constexpr auto x(RHT &&) = delete;
 
 #define CPIE_MPL_PIPES_BINARY_DEC_PIPE(x)                                               \
-    template <concepts::PieTensorLike LHT, concepts::PieTensorLike RHT>                 \
+    template <typename LHT, typename RHT>                                               \
     _NODISCARD constexpr auto operator|(const LHT &, details::dummy_##x##T<RHT> dummy); \
-    template <concepts::PieTensorLike LHT, concepts::PieTensorLike RHT>                 \
+    template <typename LHT, typename RHT>                                               \
     constexpr auto operator|(LHT &&, details::dummy_##x##T<RHT> dummy) = delete;
 
 #define CPIE_MPL_PIPES_BINARY_DEC(name)   \
@@ -129,11 +91,11 @@
 #define CPIE_MPL_PIPES_BINARY_DEF_DUMMY(x)                             \
     namespace details                                                  \
     {                                                                  \
-        template <concepts::PieTensorLike RHT>                         \
+        template <typename RHT>                                        \
         struct dummy_##x##T                                            \
         {                                                              \
             const RHT &rhs;                                            \
-            template <concepts::PieTensorLike LHT>                     \
+            template <typename LHT>                                    \
             _NODISCARD constexpr auto operator()(const LHT &lhs) const \
             {                                                          \
                 return cpie::mpl::x(lhs, rhs);                         \
@@ -142,14 +104,14 @@
     }
 
 #define CPIE_MPL_PIPES_BINARY_DEF_FUNC(x)       \
-    template <concepts::PieTensorLike RHT>      \
+    template <typename RHT>                     \
     constexpr auto x(const RHT &rhs)            \
     {                                           \
         return details::dummy_##x##T<RHT>{rhs}; \
     }
 
 #define CPIE_MPL_PIPES_BINARY_DEF_PIPE(x)                                      \
-    template <concepts::PieTensorLike LHT, concepts::PieTensorLike RHT>        \
+    template <typename LHT, typename RHT>                                      \
     constexpr auto operator|(const LHT &lhs, details::dummy_##x##T<RHT> dummy) \
     {                                                                          \
         return dummy.template operator()(lhs);                                 \
@@ -231,101 +193,33 @@
     template <DEC_TEMPLATE_ARGS3>                                                                                                \
     _NODISCARD constexpr auto x();
 
-#define CPIE_MPL_PIPES_DEC_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)           \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                               \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##T<TEMPLATE_ARGS> dummy); \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                               \
-    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS> dummy) = delete;
+#define CPIE_MPL_PIPES_DEC_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
+    template <DEC_TEMPLATE_ARGS, typename T>                                    \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS> dummy);
 
 #define CPIE_MPL_PIPES_DEC_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                             \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                               \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                             \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                             \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                             \
-    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                             \
-    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;
+    template <DEC_TEMPLATE_ARGS0, typename T>                                                                            \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                              \
+    template <DEC_TEMPLATE_ARGS1, typename T>                                                                            \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);
 
 #define CPIE_MPL_PIPES_DEC_PIPE_O2_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                 \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                                                                   \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                 \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                                                 \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                 \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                 \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                 \
-    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                                                    \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                 \
-    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;                                                                  \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                 \
-    constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy) = delete;
+    template <DEC_TEMPLATE_ARGS0, typename T>                                                                                                                \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                                                                  \
+    template <DEC_TEMPLATE_ARGS1, typename T>                                                                                                                \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                                                \
+    template <DEC_TEMPLATE_ARGS2, typename T>                                                                                                                \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);
 
 #define CPIE_MPL_PIPES_DEC_PIPE_O3_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                     \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                                                                                                       \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                                                     \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                                                                                     \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                     \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                                                     \
-    template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                     \
-    _NODISCARD constexpr auto operator|(T &, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy);                                                                                                     \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                                                                                        \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;                                                                                                      \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy) = delete;                                                                                                      \
-    template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &&, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy) = delete;
-
-#define CPIE_MPL_PIPES_DEC_CONST_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)           \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                                     \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##T<TEMPLATE_ARGS> dummy); \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                                     \
-    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS> dummy) = delete;
-
-#define CPIE_MPL_PIPES_DEC_CONST_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                   \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                               \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                   \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                             \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                   \
-    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                      \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                   \
-    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;
-
-#define CPIE_MPL_PIPES_DEC_CONST_PIPE_O2_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                       \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                                                                   \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                       \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                                                 \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                       \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                 \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                       \
-    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                                                          \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                       \
-    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;                                                                        \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                       \
-    constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy) = delete;
-
-#define CPIE_MPL_PIPES_DEC_CONST_PIPE_O3_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                           \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                                                                                                       \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                                                           \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                                                                                     \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                           \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                                                     \
-    template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                           \
-    _NODISCARD constexpr auto operator|(const T &, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy);                                                                                                     \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy) = delete;                                                                                                              \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy) = delete;                                                                                                            \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy) = delete;                                                                                                            \
-    template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(T &&, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy) = delete;
+    template <DEC_TEMPLATE_ARGS0, typename T>                                                                                                                                                    \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS0> dummy);                                                                                                      \
+    template <DEC_TEMPLATE_ARGS1, typename T>                                                                                                                                                    \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy);                                                                                                    \
+    template <DEC_TEMPLATE_ARGS2, typename T>                                                                                                                                                    \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy);                                                                                                    \
+    template <DEC_TEMPLATE_ARGS3, typename T>                                                                                                                                                    \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy);
 
 #define CPIE_MPL_PIPES_DEC_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
     CPIE_MPL_PIPES_DEC_DUMMY_WITH_TARGS(name, DEC_TEMPLATE_ARGS)              \
@@ -347,41 +241,21 @@
     CPIE_MPL_PIPES_DEC_FUNC_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3)                                                                \
     CPIE_MPL_PIPES_DEC_PIPE_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)
 
-#define CPIE_MPL_PIPES_CONST_DEC_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
-    CPIE_MPL_PIPES_DEC_DUMMY_WITH_TARGS(name, DEC_TEMPLATE_ARGS)                    \
-    CPIE_MPL_PIPES_DEC_FUNC_WITH_TARGS(name, DEC_TEMPLATE_ARGS)                     \
-    CPIE_MPL_PIPES_DEC_CONST_PIPE_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)
-
-#define CPIE_MPL_PIPES_CONST_DEC_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
-    CPIE_MPL_PIPES_DEC_DUMMY_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1)                                     \
-    CPIE_MPL_PIPES_DEC_FUNC_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1)                                      \
-    CPIE_MPL_PIPES_DEC_CONST_PIPE_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1)
-
-#define CPIE_MPL_PIPES_CONST_DEC_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
-    CPIE_MPL_PIPES_DEC_DUMMY_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2)                                                     \
-    CPIE_MPL_PIPES_DEC_FUNC_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2)                                                      \
-    CPIE_MPL_PIPES_DEC_CONST_PIPE_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2)
-
-#define CPIE_MPL_PIPES_CONST_DEC_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
-    CPIE_MPL_PIPES_DEC_DUMMY_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3)                                                                     \
-    CPIE_MPL_PIPES_DEC_FUNC_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3)                                                                      \
-    CPIE_MPL_PIPES_DEC_CONST_PIPE_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)
-
 #define CPIE_MPL_PIPES_DEC_XV_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)                              \
     CPIE_MPL_PIPES_DEC_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS), CPIE_MACRO_ARG(TEMPLATE_ARGS)) \
-    CPIE_MPL_PIPES_CONST_DEC_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS), CPIE_MACRO_ARG(TEMPLATE_ARGS))
+    CPIE_MPL_PIPES_DEC_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS), CPIE_MACRO_ARG(TEMPLATE_ARGS))
 
 #define CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1)                                                              \
     CPIE_MPL_PIPES_DEC_O1_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1)) \
-    CPIE_MPL_PIPES_CONST_DEC_O1_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1))
+    CPIE_MPL_PIPES_DEC_O1_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1))
 
 #define CPIE_MPL_PIPES_DEC_XV_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2)                                                                                              \
     CPIE_MPL_PIPES_DEC_O2_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2)) \
-    CPIE_MPL_PIPES_CONST_DEC_O2_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2))
+    CPIE_MPL_PIPES_DEC_O2_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2))
 
 #define CPIE_MPL_PIPES_DEC_XV_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)                                                                                                                              \
     CPIE_MPL_PIPES_DEC_O3_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS3), CPIE_MACRO_ARG(TEMPLATE_ARGS3)) \
-    CPIE_MPL_PIPES_CONST_DEC_O3_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS3), CPIE_MACRO_ARG(TEMPLATE_ARGS3))
+    CPIE_MPL_PIPES_DEC_O3_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS3), CPIE_MACRO_ARG(TEMPLATE_ARGS3))
 
 #define CPIE_MPL_PIPES_DEF_DUMMY_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
     namespace details                                                            \
@@ -389,10 +263,10 @@
         template <DEC_TEMPLATE_ARGS>                                             \
         struct dummy_##x##T                                                      \
         {                                                                        \
-            template <concepts::PieTensorLike T>                                 \
-            _NODISCARD constexpr auto operator()(T &v)                           \
+            template <typename T>                                                \
+            _NODISCARD constexpr auto operator()(T &&v)                          \
             {                                                                    \
-                return cpie::mpl::x<TEMPLATE_ARGS>(v);                           \
+                return cpie::mpl::x<TEMPLATE_ARGS>(std::forward<T>(v));          \
             }                                                                    \
         };                                                                       \
     }
@@ -403,19 +277,19 @@
         template <DEC_TEMPLATE_ARGS0>                                                                                     \
         struct dummy_##x##T                                                                                               \
         {                                                                                                                 \
-            template <concepts::PieTensorLike T>                                                                          \
-            _NODISCARD constexpr auto operator()(T &v)                                                                    \
+            template <typename T>                                                                                         \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                   \
             {                                                                                                             \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(v);                                                                   \
+                return cpie::mpl::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                  \
             }                                                                                                             \
         };                                                                                                                \
         template <DEC_TEMPLATE_ARGS1>                                                                                     \
         struct dummy_##x##O1T                                                                                             \
         {                                                                                                                 \
-            template <concepts::PieTensorLike T>                                                                          \
-            _NODISCARD constexpr auto operator()(T &v)                                                                    \
+            template <typename T>                                                                                         \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                   \
             {                                                                                                             \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(v);                                                                   \
+                return cpie::mpl::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                  \
             }                                                                                                             \
         };                                                                                                                \
     }
@@ -426,28 +300,28 @@
         template <DEC_TEMPLATE_ARGS0>                                                                                                                         \
         struct dummy_##x##T                                                                                                                                   \
         {                                                                                                                                                     \
-            template <concepts::PieTensorLike T>                                                                                                              \
-            _NODISCARD constexpr auto operator()(T &v)                                                                                                        \
+            template <typename T>                                                                                                                             \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(v);                                                                                                       \
+                return cpie::mpl::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                      \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
         template <DEC_TEMPLATE_ARGS1>                                                                                                                         \
         struct dummy_##x##O1T                                                                                                                                 \
         {                                                                                                                                                     \
-            template <concepts::PieTensorLike T>                                                                                                              \
-            _NODISCARD constexpr auto operator()(T &v)                                                                                                        \
+            template <typename T>                                                                                                                             \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(v);                                                                                                       \
+                return cpie::mpl::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                      \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
         template <DEC_TEMPLATE_ARGS2>                                                                                                                         \
         struct dummy_##x##O2T                                                                                                                                 \
         {                                                                                                                                                     \
-            template <concepts::PieTensorLike T>                                                                                                              \
-            _NODISCARD constexpr auto operator()(T &v)                                                                                                        \
+            template <typename T>                                                                                                                             \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::mpl::x<TEMPLATE_ARGS2>(v);                                                                                                       \
+                return cpie::mpl::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                      \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
     }
@@ -458,149 +332,39 @@
         template <DEC_TEMPLATE_ARGS0>                                                                                                                                                             \
         struct dummy_##x##T                                                                                                                                                                       \
         {                                                                                                                                                                                         \
-            template <concepts::PieTensorLike T>                                                                                                                                                  \
-            _NODISCARD constexpr auto operator()(T &v)                                                                                                                                            \
+            template <typename T>                                                                                                                                                                 \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(v);                                                                                                                                           \
+                return cpie::mpl::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                                                          \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS1>                                                                                                                                                             \
         struct dummy_##x##O1T                                                                                                                                                                     \
         {                                                                                                                                                                                         \
-            template <concepts::PieTensorLike T>                                                                                                                                                  \
-            _NODISCARD constexpr auto operator()(T &v)                                                                                                                                            \
+            template <typename T>                                                                                                                                                                 \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(v);                                                                                                                                           \
+                return cpie::mpl::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                                                          \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS2>                                                                                                                                                             \
         struct dummy_##x##O2T                                                                                                                                                                     \
         {                                                                                                                                                                                         \
-            template <concepts::PieTensorLike T>                                                                                                                                                  \
-            _NODISCARD constexpr auto operator()(T &v)                                                                                                                                            \
+            template <typename T>                                                                                                                                                                 \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::mpl::x<TEMPLATE_ARGS2>(v);                                                                                                                                           \
+                return cpie::mpl::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                                                          \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS3>                                                                                                                                                             \
         struct dummy_##x##O3T                                                                                                                                                                     \
         {                                                                                                                                                                                         \
-            template <concepts::PieTensorLike T>                                                                                                                                                  \
-            _NODISCARD constexpr auto operator()(T &v)                                                                                                                                            \
+            template <typename T>                                                                                                                                                                 \
+            _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::mpl::x<TEMPLATE_ARGS3>(v);                                                                                                                                           \
+                return cpie::mpl::x<TEMPLATE_ARGS3>(std::forward<T>(v));                                                                                                                          \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_DUMMY_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
-    namespace details                                                                  \
-    {                                                                                  \
-        template <DEC_TEMPLATE_ARGS>                                                   \
-        struct dummy_##x##T                                                            \
-        {                                                                              \
-            template <concepts::PieTensorLike T>                                       \
-            _NODISCARD constexpr auto operator()(const T &v) const                     \
-            {                                                                          \
-                return cpie::mpl::x<TEMPLATE_ARGS>(v);                                 \
-            }                                                                          \
-        };                                                                             \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_DUMMY_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
-    namespace details                                                                                                           \
-    {                                                                                                                           \
-        template <DEC_TEMPLATE_ARGS0>                                                                                           \
-        struct dummy_##x##T                                                                                                     \
-        {                                                                                                                       \
-            template <concepts::PieTensorLike T>                                                                                \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                    \
-            {                                                                                                                   \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(v);                                                                         \
-            }                                                                                                                   \
-        };                                                                                                                      \
-        template <DEC_TEMPLATE_ARGS1>                                                                                           \
-        struct dummy_##x##O1T                                                                                                   \
-        {                                                                                                                       \
-            template <concepts::PieTensorLike T>                                                                                \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                    \
-            {                                                                                                                   \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(v);                                                                         \
-            }                                                                                                                   \
-        };                                                                                                                      \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_DUMMY_O2_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
-    namespace details                                                                                                                                               \
-    {                                                                                                                                                               \
-        template <DEC_TEMPLATE_ARGS0>                                                                                                                               \
-        struct dummy_##x##T                                                                                                                                         \
-        {                                                                                                                                                           \
-            template <concepts::PieTensorLike T>                                                                                                                    \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                                                        \
-            {                                                                                                                                                       \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(v);                                                                                                             \
-            }                                                                                                                                                       \
-        };                                                                                                                                                          \
-        template <DEC_TEMPLATE_ARGS1>                                                                                                                               \
-        struct dummy_##x##O1T                                                                                                                                       \
-        {                                                                                                                                                           \
-            template <concepts::PieTensorLike T>                                                                                                                    \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                                                        \
-            {                                                                                                                                                       \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(v);                                                                                                             \
-            }                                                                                                                                                       \
-        };                                                                                                                                                          \
-        template <DEC_TEMPLATE_ARGS2>                                                                                                                               \
-        struct dummy_##x##O2T                                                                                                                                       \
-        {                                                                                                                                                           \
-            template <concepts::PieTensorLike T>                                                                                                                    \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                                                        \
-            {                                                                                                                                                       \
-                return cpie::mpl::x<TEMPLATE_ARGS2>(v);                                                                                                             \
-            }                                                                                                                                                       \
-        };                                                                                                                                                          \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_DUMMY_O3_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
-    namespace details                                                                                                                                                                                   \
-    {                                                                                                                                                                                                   \
-        template <DEC_TEMPLATE_ARGS0>                                                                                                                                                                   \
-        struct dummy_##x##T                                                                                                                                                                             \
-        {                                                                                                                                                                                               \
-            template <concepts::PieTensorLike T>                                                                                                                                                        \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                                                                                            \
-            {                                                                                                                                                                                           \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(v);                                                                                                                                                 \
-            }                                                                                                                                                                                           \
-        };                                                                                                                                                                                              \
-        template <DEC_TEMPLATE_ARGS1>                                                                                                                                                                   \
-        struct dummy_##x##O1T                                                                                                                                                                           \
-        {                                                                                                                                                                                               \
-            template <concepts::PieTensorLike T>                                                                                                                                                        \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                                                                                            \
-            {                                                                                                                                                                                           \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(v);                                                                                                                                                 \
-            }                                                                                                                                                                                           \
-        };                                                                                                                                                                                              \
-        template <DEC_TEMPLATE_ARGS2>                                                                                                                                                                   \
-        struct dummy_##x##O2T                                                                                                                                                                           \
-        {                                                                                                                                                                                               \
-            template <concepts::PieTensorLike T>                                                                                                                                                        \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                                                                                            \
-            {                                                                                                                                                                                           \
-                return cpie::mpl::x<TEMPLATE_ARGS2>(v);                                                                                                                                                 \
-            }                                                                                                                                                                                           \
-        };                                                                                                                                                                                              \
-        template <DEC_TEMPLATE_ARGS3>                                                                                                                                                                   \
-        struct dummy_##x##O3T                                                                                                                                                                           \
-        {                                                                                                                                                                                               \
-            template <concepts::PieTensorLike T>                                                                                                                                                        \
-            _NODISCARD constexpr auto operator()(const T &v)                                                                                                                                            \
-            {                                                                                                                                                                                           \
-                return cpie::mpl::x<TEMPLATE_ARGS3>(v);                                                                                                                                                 \
-            }                                                                                                                                                                                           \
-        };                                                                                                                                                                                              \
     }
 
 #define CPIE_MPL_PIPES_DEF_FUNC_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
@@ -662,119 +426,61 @@
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                     \
-    constexpr auto operator|(T &v, details::dummy_##x##T<TEMPLATE_ARGS> dummy)  \
+    template <DEC_TEMPLATE_ARGS, typename T>                                    \
+    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS> dummy)  \
     {                                                                           \
-        return dummy.template operator()(v);                                    \
+        return dummy.template operator()(std::forward<T>(v));                                    \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                             \
-    constexpr auto operator|(T &v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                          \
+    template <DEC_TEMPLATE_ARGS0, typename T>                                                                            \
+    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                          \
     {                                                                                                                    \
-        return dummy.template operator()(v);                                                                             \
+        return dummy.template operator()(std::forward<T>(v));                                                                             \
     }                                                                                                                    \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                             \
-    constexpr auto operator|(T &v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                        \
+    template <DEC_TEMPLATE_ARGS1, typename T>                                                                            \
+    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                        \
     {                                                                                                                    \
-        return dummy.template operator()(v);                                                                             \
+        return dummy.template operator()(std::forward<T>(v));                                                                             \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_O2_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                 \
-    constexpr auto operator|(T &v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                              \
+    template <DEC_TEMPLATE_ARGS0, typename T>                                                                                                                \
+    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                              \
     {                                                                                                                                                        \
-        return dummy.template operator()(v);                                                                                                                 \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                 \
     }                                                                                                                                                        \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                 \
-    constexpr auto operator|(T &v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                            \
+    template <DEC_TEMPLATE_ARGS1, typename T>                                                                                                                \
+    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                            \
     {                                                                                                                                                        \
-        return dummy.template operator()(v);                                                                                                                 \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                 \
     }                                                                                                                                                        \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                 \
-    constexpr auto operator|(T &v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                            \
+    template <DEC_TEMPLATE_ARGS2, typename T>                                                                                                                \
+    constexpr auto operator|(T &&v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                            \
     {                                                                                                                                                        \
-        return dummy.template operator()(v);                                                                                                                 \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                 \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_O3_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                                                                  \
+    template <DEC_TEMPLATE_ARGS0, typename T>                                                                                                                                                    \
+    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                                                                  \
     {                                                                                                                                                                                            \
-        return dummy.template operator()(v);                                                                                                                                                     \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                                                     \
     }                                                                                                                                                                                            \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                                                                \
+    template <DEC_TEMPLATE_ARGS1, typename T>                                                                                                                                                    \
+    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                                                                \
     {                                                                                                                                                                                            \
-        return dummy.template operator()(v);                                                                                                                                                     \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                                                     \
     }                                                                                                                                                                                            \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                                                                \
+    template <DEC_TEMPLATE_ARGS2, typename T>                                                                                                                                                    \
+    constexpr auto operator|(T &&v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                                                                \
     {                                                                                                                                                                                            \
-        return dummy.template operator()(v);                                                                                                                                                     \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                                                     \
     }                                                                                                                                                                                            \
-    template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                     \
-    constexpr auto operator|(T &v, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy)                                                                                                                \
+    template <DEC_TEMPLATE_ARGS3, typename T>                                                                                                                                                    \
+    constexpr auto operator|(T &&v, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy)                                                                                                                \
     {                                                                                                                                                                                            \
-        return dummy.template operator()(v);                                                                                                                                                     \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
-    template <DEC_TEMPLATE_ARGS, concepts::PieTensorLike T>                           \
-    constexpr auto operator|(const T &v, details::dummy_##x##T<TEMPLATE_ARGS> dummy)  \
-    {                                                                                 \
-        return dummy.template operator()(v);                                          \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                   \
-    constexpr auto operator|(const T &v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                          \
-    {                                                                                                                          \
-        return dummy.template operator()(v);                                                                                   \
-    }                                                                                                                          \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                   \
-    constexpr auto operator|(const T &v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                        \
-    {                                                                                                                          \
-        return dummy.template operator()(v);                                                                                   \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_PIPE_O2_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                       \
-    constexpr auto operator|(const T &v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                              \
-    {                                                                                                                                                              \
-        return dummy.template operator()(v);                                                                                                                       \
-    }                                                                                                                                                              \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                       \
-    constexpr auto operator|(const T &v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                            \
-    {                                                                                                                                                              \
-        return dummy.template operator()(v);                                                                                                                       \
-    }                                                                                                                                                              \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                       \
-    constexpr auto operator|(const T &v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                            \
-    {                                                                                                                                                              \
-        return dummy.template operator()(v);                                                                                                                       \
-    }
-
-#define CPIE_MPL_PIPES_DEF_CONST_PIPE_O3_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
-    template <DEC_TEMPLATE_ARGS0, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(const T &v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                                                                  \
-    {                                                                                                                                                                                                  \
-        return dummy.template operator()(v);                                                                                                                                                           \
-    }                                                                                                                                                                                                  \
-    template <DEC_TEMPLATE_ARGS1, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(const T &v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                                                                \
-    {                                                                                                                                                                                                  \
-        return dummy.template operator()(v);                                                                                                                                                           \
-    }                                                                                                                                                                                                  \
-    template <DEC_TEMPLATE_ARGS2, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(const T &v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                                                                \
-    {                                                                                                                                                                                                  \
-        return dummy.template operator()(v);                                                                                                                                                           \
-    }                                                                                                                                                                                                  \
-    template <DEC_TEMPLATE_ARGS3, concepts::PieTensorLike T>                                                                                                                                           \
-    constexpr auto operator|(const T &v, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy)                                                                                                                \
-    {                                                                                                                                                                                                  \
-        return dummy.template operator()(v);                                                                                                                                                           \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                                                     \
     }
 
 #define CPIE_MPL_PIPES_DEF_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)   \
@@ -797,41 +503,22 @@
     CPIE_MPL_PIPES_DEF_FUNC_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)  \
     CPIE_MPL_PIPES_DEF_PIPE_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)
 
-#define CPIE_MPL_PIPES_CONST_DEF_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)   \
-    CPIE_MPL_PIPES_DEF_CONST_DUMMY_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
-    CPIE_MPL_PIPES_DEF_FUNC_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)        \
-    CPIE_MPL_PIPES_DEF_CONST_PIPE_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)
-
-#define CPIE_MPL_PIPES_CONST_DEF_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1)   \
-    CPIE_MPL_PIPES_DEF_CONST_DUMMY_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
-    CPIE_MPL_PIPES_DEF_FUNC_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1)        \
-    CPIE_MPL_PIPES_DEF_CONST_PIPE_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1)
-
-#define CPIE_MPL_PIPES_CONST_DEF_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2)   \
-    CPIE_MPL_PIPES_DEF_CONST_DUMMY_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
-    CPIE_MPL_PIPES_DEF_FUNC_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2)        \
-    CPIE_MPL_PIPES_DEF_CONST_PIPE_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2)
-
-#define CPIE_MPL_PIPES_CONST_DEF_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)   \
-    CPIE_MPL_PIPES_DEF_CONST_DUMMY_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
-    CPIE_MPL_PIPES_DEF_FUNC_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)        \
-    CPIE_MPL_PIPES_DEF_CONST_PIPE_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)
 
 #define CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)                              \
     CPIE_MPL_PIPES_DEF_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS), CPIE_MACRO_ARG(TEMPLATE_ARGS)) \
-    CPIE_MPL_PIPES_CONST_DEF_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS), CPIE_MACRO_ARG(TEMPLATE_ARGS))
+    CPIE_MPL_PIPES_DEF_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS), CPIE_MACRO_ARG(TEMPLATE_ARGS))
 
 #define CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1)                                                              \
     CPIE_MPL_PIPES_DEF_O1_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1)) \
-    CPIE_MPL_PIPES_CONST_DEF_O1_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1))
+    CPIE_MPL_PIPES_DEF_O1_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1))
 
 #define CPIE_MPL_PIPES_DEF_XV_O2_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2)                                                                                              \
     CPIE_MPL_PIPES_DEF_O2_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2)) \
-    CPIE_MPL_PIPES_CONST_DEF_O2_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2))
+    CPIE_MPL_PIPES_DEF_O2_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2))
 
 #define CPIE_MPL_PIPES_DEF_XV_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)                                                                                                                              \
     CPIE_MPL_PIPES_DEF_O3_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS3), CPIE_MACRO_ARG(TEMPLATE_ARGS3)) \
-    CPIE_MPL_PIPES_CONST_DEF_O3_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS3), CPIE_MACRO_ARG(TEMPLATE_ARGS3))
+    CPIE_MPL_PIPES_DEF_O3_WITH_TARGS(x_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS0), CPIE_MACRO_ARG(TEMPLATE_ARGS0), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS1), CPIE_MACRO_ARG(TEMPLATE_ARGS1), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS2), CPIE_MACRO_ARG(TEMPLATE_ARGS2), CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS3), CPIE_MACRO_ARG(TEMPLATE_ARGS3))
 
 #pragma endregion
 

@@ -34,9 +34,10 @@ namespace cpie::mpl
             using base_sel_prefix = shape_idx::select<Sel...>;
 
         public:
+            using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = shape_idx::exp_sub_result_shape_t<base_shape, Sel...>;
-            constexpr explicit sub(T &v) : _value{v}
+            constexpr explicit sub(refer_type v) : _ref{v}
             {
             }
 
@@ -47,7 +48,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
-                return cpie::mpl::get<base_sel>(_value);
+                return cpie::mpl::get<base_sel>(_ref);
             }
 
             /// @brief Get a coordinate
@@ -57,7 +58,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
-                return cpie::mpl::get<base_sel>(_value);
+                return cpie::mpl::get<base_sel>(_ref);
             }
 
             /// @brief Set a coordinate
@@ -67,7 +68,7 @@ namespace cpie::mpl
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 // using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
                 using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
-                cpie::mpl::set<base_sel>(_value, v);
+                cpie::mpl::set<base_sel>(_ref, v);
             }
 
             /// @brief Set a coordinate
@@ -76,11 +77,11 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
-                cpie::mpl::set<base_sel>(_value, v);
+                cpie::mpl::set<base_sel>(_ref, v);
             }
 
         private:
-            T &_value;
+            refer_type _ref;
         };
 
         template <concepts::PieTensorLike T, t_dimension... Sel>
@@ -103,58 +104,60 @@ namespace cpie::mpl
         };
     } // namespace views
 
-    template <concepts::PieDimensionSeq Sel, concepts::PieTensorLike T>
-    constexpr auto v_sub(T &v)
+    template <concepts::PieDimensionSeq Sel, typename T>
+    constexpr auto v_sub(T &&v)
     {
-        return views::sub<T, Sel>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::sub<NoRefer, Sel>(std::forward<T>(v));
     };
 
-    template <concepts::PieAselectSeq Asel, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Sub(T &v)
+    template <concepts::PieAselectSeq Asel, typename T>
+    _NODISCARD constexpr auto v_Sub(T &&v)
     {
         using sub_shape = shape_idx::alignl_crop_t<Asel, dimension_t<T>>;
-        return v_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(v);
+        return v_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(std::forward<T>(v));
     }
 
-    template <t_dimension... Sel, concepts::PieTensorLike T>
-    constexpr auto v_sub(T &v)
+    template <t_dimension... Sel, typename T>
+    constexpr auto v_sub(T &&v)
     {
-        return v_sub<shape_idx::select<Sel...>>(v);
+        return v_sub<shape_idx::select<Sel...>>(std::forward<T>(v));
     }
 
-    template <t_aselect... ISels, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Sub(T &v)
+    template <t_aselect... ISels, typename T>
+    _NODISCARD constexpr auto v_Sub(T &&v)
     {
         using Asel = shape_idx::aselect<ISels...>;
         using sub_shape = shape_idx::alignl_crop_t<Asel, dimension_t<T>>;
-        return v_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(v);
+        return v_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(std::forward<T>(v));
     }
 
-    template <concepts::PieDimensionSeq Sel, concepts::PieTensorLike T>
-    constexpr auto x_sub(const T &v)
+    template <concepts::PieDimensionSeq Sel, typename T>
+    constexpr auto x_sub(T &&v)
     {
-        return views::const_sub<T, Sel>(v);
+        using NoRefer = std::remove_reference_t<T>;
+        return views::const_sub<NoRefer, Sel>(std::forward<T>(v));
     }
 
-    template <concepts::PieAselectSeq Asel, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Sub(const T &v)
+    template <concepts::PieAselectSeq Asel, typename T>
+    _NODISCARD constexpr auto x_Sub(T &&v)
     {
         using sub_shape = shape_idx::alignl_crop_t<Asel, dimension_t<T>>;
-        return x_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(v);
+        return x_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(std::forward<T>(v));
     }
 
-    template <t_dimension... Sel, concepts::PieTensorLike T>
-    constexpr auto x_sub(const T &v)
+    template <t_dimension... Sel, typename T>
+    constexpr auto x_sub(T &&v)
     {
-        return x_sub<shape_idx::select<Sel...>>(v);
+        return x_sub<shape_idx::select<Sel...>>(std::forward<T>(v));
     }
 
-    template <t_aselect... ISels, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Sub(const T &v)
+    template <t_aselect... ISels, typename T>
+    _NODISCARD constexpr auto x_Sub(T &&v)
     {
         using Asel = shape_idx::aselect<ISels...>;
         using sub_shape = shape_idx::alignl_crop_t<Asel, dimension_t<T>>;
-        return x_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(v);
+        return x_sub<shape_idx::normalize_selection_t<sub_shape, Asel>>(std::forward<T>(v));
     }
 
     namespace traits

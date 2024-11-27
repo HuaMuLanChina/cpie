@@ -120,4 +120,9 @@ void test_view_flip()
         auto x = s | x_flip();
         assert(logic::allclose(x, flip));
     }
+
+    {
+        auto x = s | x_flip() | x_flip() | x_flip();
+        assert(logic::allclose(x, flip));
+    }
 }

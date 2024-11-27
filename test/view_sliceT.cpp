@@ -217,7 +217,7 @@ void test_view_slice()
         static_assert(!is_bijective_v<decltype(sview)>);
         using sslices = shape_slc::_lranges<shape_slc::_lrange0, shape_slc::lrange1<0>, shape_slc::lrange2<1, 3>>;
         using u_sslices = shape_slc::signed2real_t<dimension_t<decltype(sview)>, sslices>;
-        auto ss_view = v_Slice<sslices>(sview);
+        auto ss_view = v_Slice<sslices>(v_Slice<slices>(s423));//nesting
         auto css_view = x_Slice<sslices>(sview);
         static_assert(!is_bijective_v<decltype(ss_view)>);
         {

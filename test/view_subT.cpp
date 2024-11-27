@@ -36,6 +36,11 @@ void test_view_sub()
 
     {
         T2134 t(row_major);
+        auto sub = v_sub<0>(v_sub<1, 0>(t));//nesting
+    }
+
+    {
+        T2134 t(row_major);
         auto sub = t | v_sub<1, 0>();
         assert(logic::allclose(sub, sub10));
     }

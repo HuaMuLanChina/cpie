@@ -19,38 +19,38 @@ namespace cpie::mpl
     } // namespace views
 
     //------------------------------transpose------------------------------
-    template <concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_T(T &t);
+    template <typename T>
+    _NODISCARD constexpr auto v_T(T &&t);
 
-    template <concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_T(const T &t);
+    template <typename T>
+    _NODISCARD constexpr auto x_T(T &&t);
 
-    template <concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_MT(T &t);
+    template <typename T>
+    _NODISCARD constexpr auto v_MT(T &&t);
 
-    template <concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_MT(const T &t);
+    template <typename T>
+    _NODISCARD constexpr auto x_MT(T &&t);
 
     //------------------------------moveaxis------------------------------
-    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_moveaxis(T &v);
+    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, typename T>
+    _NODISCARD constexpr auto v_moveaxis(T &&v);
 
-    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_moveaxis(T &v);
+    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, typename T>
+    _NODISCARD constexpr auto v_moveaxis(T &&v);
 
-    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_moveaxis(const T &v);
+    template <concepts::PieAxisSelect _From, concepts::PieAxisSelect _To, typename T>
+    _NODISCARD constexpr auto x_moveaxis(T &&v);
 
-    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_moveaxis(const T &v);
+    template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, typename T>
+    _NODISCARD constexpr auto x_moveaxis(T &&v);
 
     //------------------------------swap_axis------------------------------
 
-    template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_swap_axis(T &v);
+    template <t_normalized_axis A0, t_normalized_axis A1, typename T>
+    _NODISCARD constexpr auto v_swap_axis(T &&v);
 
-    template <t_normalized_axis A0, t_normalized_axis A1, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_swap_axis(const T &v);
+    template <t_normalized_axis A0, t_normalized_axis A1, typename T>
+    _NODISCARD constexpr auto x_swap_axis(T &&v);
 
     namespace traits
     {
@@ -63,15 +63,16 @@ namespace cpie::mpl
     namespace operators::pipes
     {
         CPIE_MPL_PIPES_DEC_XV(T)
+
         CPIE_MPL_PIPES_DEC_XV(MT)
 
         CPIE_MPL_PIPES_DEC_XV_O1_WITH_TARGS(moveaxis,
-                                              CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To), CPIE_MACRO_ARG(_From, _To),
-                                              CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To), CPIE_MACRO_ARG(_From, _To))
+                                            CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To), CPIE_MACRO_ARG(_From, _To),
+                                            CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To), CPIE_MACRO_ARG(_From, _To))
 
         CPIE_MPL_PIPES_DEC_XV_WITH_TARGS(swap_axis,
-                                           CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),
-                                           CPIE_MACRO_ARG(A0, A1))
+                                         CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),
+                                         CPIE_MACRO_ARG(A0, A1))
 
     } // namespace operators::pipes
 

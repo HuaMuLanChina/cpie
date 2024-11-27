@@ -3,6 +3,7 @@
 
 #include "mpl/tensor.hpp"
 #include "mpl/op_logic.hpp"
+#include "mpl/operators.hpp"
 
 using namespace cpie::mpl;
 
@@ -23,11 +24,18 @@ void test_exp_unary()
 {
     using namespace exp_unaryT_test_data;
     using namespace operators::pipes;
+    using namespace operators;
+
     std::cout << "}---------test_exp_unary---------{" << std::endl;
 
     {
         auto n = x_unary(da0, std::negate<float>{});
         assert(logic::allclose(n, neg));
+    }
+
+    {
+        auto n = x_unary(x_unary(da0, std::negate<float>{}), std::negate<float>{}); // nesting
+        assert(logic::all(n == da0));
     }
 
     {
@@ -38,6 +46,11 @@ void test_exp_unary()
     {
         auto n = x_unary<std::negate>(da0);
         assert(logic::allclose(n, neg));
+    }
+
+    {
+        auto n = da0 | x_unary<std::negate>() | x_unary<std::negate>(); // nesting
+        assert(logic::all(n == da0));
     }
 
     {

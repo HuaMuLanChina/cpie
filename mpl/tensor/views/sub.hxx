@@ -42,29 +42,29 @@ namespace cpie::mpl
 
     } // namespace views
 
-    template <concepts::PieDimensionSeq Sel, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_sub(T &v);
+    template <concepts::PieDimensionSeq Sel, typename T>
+    _NODISCARD constexpr auto v_sub(T &&v);
 
-    template <concepts::PieAselectSeq Asel, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Sub(T &v);
+    template <concepts::PieAselectSeq Asel, typename T>
+    _NODISCARD constexpr auto v_Sub(T &&v);
 
-    template <t_dimension... Sel, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_sub(T &v);
+    template <t_dimension... Sel, typename T>
+    _NODISCARD constexpr auto v_sub(T &&v);
 
-    template <t_aselect... ISels, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto v_Sub(T &v);
+    template <t_aselect... ISels, typename T>
+    _NODISCARD constexpr auto v_Sub(T &&v);
 
-    template <concepts::PieDimensionSeq Sel, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_sub(const T &v);
+    template <concepts::PieDimensionSeq Sel, typename T>
+    _NODISCARD constexpr auto x_sub(T &&v);
 
-    template <concepts::PieAselectSeq Asel, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Sub(const T &v);
+    template <concepts::PieAselectSeq Asel, typename T>
+    _NODISCARD constexpr auto x_Sub(T &&v);
 
-    template <t_dimension... Sel, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_sub(const T &v);
+    template <t_dimension... Sel, typename T>
+    _NODISCARD constexpr auto x_sub(T &&v);
 
-    template <t_aselect... ISels, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto x_Sub(const T &v);
+    template <t_aselect... ISels, typename T>
+    _NODISCARD constexpr auto x_Sub(T &&v);
 
     namespace traits
     {
