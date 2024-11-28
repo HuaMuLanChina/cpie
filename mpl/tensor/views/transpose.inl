@@ -18,6 +18,14 @@ namespace cpie::mpl
 
             constexpr explicit transpose(refer_type t) : _ref{t}
             {
+                // if constexpr (concepts::PieView<T>)
+                // {
+                //     std::cout << "view construct" << std::endl;
+                // }
+                // else
+                // {
+                //     std::cout << "non-view construct" << std::endl;
+                // }
             }
 
             /// @brief Get a coordinate
@@ -73,7 +81,15 @@ namespace cpie::mpl
 
             constexpr explicit const_transpose(const T &t) : _ref{t}
             {
+                // std::cout << type_name<std::remove_const_t<std::remove_reference_t<T>>> << std::endl;
+                // std::cout << "copy construct" << sizeof(T) << std::endl;
             }
+
+            // constexpr explicit const_transpose(T &&t) : _ref{t}
+            // {
+            //     std::cout << type_name<std::remove_const_t<std::remove_reference_t<T>>> << std::endl;
+            //     std::cout << "move construct" << sizeof(T) << std::endl;
+            // }
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 
@@ -89,7 +105,7 @@ namespace cpie::mpl
         using shape = dimension_t<T>;
         using FROM = shape_idx::u_range_to_t<shape::size()>;
         using TO = shape_idx::axis_transpose_t<shape::size(), false>;
-        return views::transpose<NoRefer, FROM, TO>(std::forward<T>(std::forward<T>(v)));
+        return views::transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     }
 
     template <typename T>
@@ -99,7 +115,7 @@ namespace cpie::mpl
         using shape = dimension_t<NoRefer>;
         using FROM = shape_idx::u_range_to_t<shape::size()>;
         using TO = shape_idx::axis_transpose_t<shape::size(), true>;
-        return views::transpose<NoRefer, FROM, TO>(std::forward<T>(std::forward<T>(v)));
+        return views::transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     }
 
     template <typename T>
@@ -119,7 +135,8 @@ namespace cpie::mpl
         using shape = dimension_t<NoRefer>;
         using FROM = shape_idx::u_range_to_t<shape::size()>;
         using TO = shape_idx::axis_transpose_t<shape::size(), true>;
-        return views::const_transpose<NoRefer, FROM, TO>(std::forward<T>(std::forward<T>(v)));
+
+        return views::const_transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     }
 
     //------------------------------moveaxis------------------------------

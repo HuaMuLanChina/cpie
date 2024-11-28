@@ -34,6 +34,25 @@ namespace cpie::mpl
     inline constexpr concepts::PieTensorLike auto &i_atan(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask);
     inline constexpr concepts::PieTensorLike auto &i_sinc(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask);
 
+    namespace operators::pipes
+    {
+        CPIE_MPL_PIPES_DEC(x_sin)
+        CPIE_MPL_PIPES_DEC(x_cos)
+        CPIE_MPL_PIPES_DEC(x_tan)
+        CPIE_MPL_PIPES_DEC(x_asin)
+        CPIE_MPL_PIPES_DEC(x_acos)
+        CPIE_MPL_PIPES_DEC(x_atan)
+        CPIE_MPL_PIPES_DEC(x_atan2)
+        CPIE_MPL_PIPES_DEC(x_sinc)
+
+        CPIE_MPL_PIPES_DEC(i_sin)
+        CPIE_MPL_PIPES_DEC(i_cos)
+        CPIE_MPL_PIPES_DEC(i_tan)
+        CPIE_MPL_PIPES_DEC(i_asin)
+        CPIE_MPL_PIPES_DEC(i_acos)
+        CPIE_MPL_PIPES_DEC(i_atan)
+        CPIE_MPL_PIPES_DEC(i_sinc)
+    } // namespace operators::pipes
 }
 
 #endif

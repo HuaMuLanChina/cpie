@@ -294,4 +294,24 @@ namespace cpie::mpl
         return arg;
     }
 
+    namespace operators::pipes
+    {
+        CPIE_MPL_PIPES_DEF(x_sin)
+        CPIE_MPL_PIPES_DEF(x_cos)
+        CPIE_MPL_PIPES_DEF(x_tan)
+        CPIE_MPL_PIPES_DEF(x_asin)
+        CPIE_MPL_PIPES_DEF(x_acos)
+        CPIE_MPL_PIPES_DEF(x_atan)
+        CPIE_MPL_PIPES_DEF(x_atan2)
+        CPIE_MPL_PIPES_DEF(x_sinc)
+
+        CPIE_MPL_PIPES_DEF(i_sin)
+        CPIE_MPL_PIPES_DEF(i_cos)
+        CPIE_MPL_PIPES_DEF(i_tan)
+        CPIE_MPL_PIPES_DEF(i_asin)
+        CPIE_MPL_PIPES_DEF(i_acos)
+        CPIE_MPL_PIPES_DEF(i_atan)
+        CPIE_MPL_PIPES_DEF(i_sinc)
+    } // namespace operators::pipes
+
 }

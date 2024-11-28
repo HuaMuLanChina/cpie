@@ -69,52 +69,50 @@
     {                                      \
         template <typename RHT>            \
         struct dummy_##x##T;               \
-    } // namespace details
+    }
 
-#define CPIE_MPL_PIPES_BINARY_DEC_FUNC(x)     \
-    template <typename RHT>                   \
-    _NODISCARD constexpr auto x(const RHT &); \
-    template <typename RHT>                   \
-    constexpr auto x(RHT &&) = delete;
+#define CPIE_MPL_PIPES_BINARY_DEC_FUNC(x) \
+    template <typename RHT>               \
+    _NODISCARD constexpr auto x(RHT &&);
 
-#define CPIE_MPL_PIPES_BINARY_DEC_PIPE(x)                                               \
-    template <typename LHT, typename RHT>                                               \
-    _NODISCARD constexpr auto operator|(const LHT &, details::dummy_##x##T<RHT> dummy); \
-    template <typename LHT, typename RHT>                                               \
-    constexpr auto operator|(LHT &&, details::dummy_##x##T<RHT> dummy) = delete;
+#define CPIE_MPL_PIPES_BINARY_DEC_PIPE(x) \
+    template <typename LHT, typename RHT> \
+    _NODISCARD constexpr auto operator|(LHT &&, details::dummy_##x##T<RHT> dummy);
 
 #define CPIE_MPL_PIPES_BINARY_DEC(name)   \
     CPIE_MPL_PIPES_BINARY_DEC_DUMMY(name) \
     CPIE_MPL_PIPES_BINARY_DEC_FUNC(name)  \
     CPIE_MPL_PIPES_BINARY_DEC_PIPE(name)
 
-#define CPIE_MPL_PIPES_BINARY_DEF_DUMMY(x)                             \
-    namespace details                                                  \
+#define CPIE_MPL_PIPES_BINARY_DEF_DUMMY(x)                                                                                                                \
+    namespace details                                                                                                                                     \
+    {                                                                                                                                                     \
+        template <typename RHT>                                                                                                                           \
+        struct dummy_##x##T                                                                                                                               \
+        {                                                                                                                                                 \
+            using rhs_refer_type = std::conditional_t<concepts::PieView<RHT>, std::add_const_t<RHT>, std::add_lvalue_reference_t<std::add_const_t<RHT>>>; \
+            rhs_refer_type rhs;                                                                                                                           \
+            template <typename LHT>                                                                                                                       \
+            _NODISCARD constexpr auto operator()(LHT &&lhs) const                                                                                         \
+            {                                                                                                                                             \
+                return cpie::mpl::x(std::forward<LHT>(lhs), rhs);                                                                                         \
+            }                                                                                                                                             \
+        };                                                                                                                                                \
+    }
+
+#define CPIE_MPL_PIPES_BINARY_DEF_FUNC(x)                              \
+    template <typename RHT>                                            \
+    constexpr auto x(RHT &&rhs)                                        \
     {                                                                  \
-        template <typename RHT>                                        \
-        struct dummy_##x##T                                            \
-        {                                                              \
-            const RHT &rhs;                                            \
-            template <typename LHT>                                    \
-            _NODISCARD constexpr auto operator()(const LHT &lhs) const \
-            {                                                          \
-                return cpie::mpl::x(lhs, rhs);                         \
-            }                                                          \
-        };                                                             \
+        using NoRefer = std::remove_reference_t<RHT>;                  \
+        return details::dummy_##x##T<NoRefer>{std::forward<RHT>(rhs)}; \
     }
 
-#define CPIE_MPL_PIPES_BINARY_DEF_FUNC(x)       \
-    template <typename RHT>                     \
-    constexpr auto x(const RHT &rhs)            \
-    {                                           \
-        return details::dummy_##x##T<RHT>{rhs}; \
-    }
-
-#define CPIE_MPL_PIPES_BINARY_DEF_PIPE(x)                                      \
-    template <typename LHT, typename RHT>                                      \
-    constexpr auto operator|(const LHT &lhs, details::dummy_##x##T<RHT> dummy) \
-    {                                                                          \
-        return dummy.template operator()(lhs);                                 \
+#define CPIE_MPL_PIPES_BINARY_DEF_PIPE(x)                                 \
+    template <typename LHT, typename RHT>                                 \
+    constexpr auto operator|(LHT &&lhs, details::dummy_##x##T<RHT> dummy) \
+    {                                                                     \
+        return dummy.template operator()(std::forward<LHT>(lhs));         \
     }
 
 #define CPIE_MPL_PIPES_BINARY_DEF(name)   \
@@ -427,60 +425,60 @@
 
 #define CPIE_MPL_PIPES_DEF_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS, typename T>                                    \
-    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS> dummy)  \
+    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS> dummy) \
     {                                                                           \
-        return dummy.template operator()(std::forward<T>(v));                                    \
+        return dummy.template operator()(std::forward<T>(v));                   \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
     template <DEC_TEMPLATE_ARGS0, typename T>                                                                            \
-    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                          \
+    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                         \
     {                                                                                                                    \
-        return dummy.template operator()(std::forward<T>(v));                                                                             \
+        return dummy.template operator()(std::forward<T>(v));                                                            \
     }                                                                                                                    \
     template <DEC_TEMPLATE_ARGS1, typename T>                                                                            \
-    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                        \
+    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                       \
     {                                                                                                                    \
-        return dummy.template operator()(std::forward<T>(v));                                                                             \
+        return dummy.template operator()(std::forward<T>(v));                                                            \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_O2_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2) \
     template <DEC_TEMPLATE_ARGS0, typename T>                                                                                                                \
-    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                              \
+    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                             \
     {                                                                                                                                                        \
-        return dummy.template operator()(std::forward<T>(v));                                                                                                                 \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                \
     }                                                                                                                                                        \
     template <DEC_TEMPLATE_ARGS1, typename T>                                                                                                                \
-    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                            \
+    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                           \
     {                                                                                                                                                        \
-        return dummy.template operator()(std::forward<T>(v));                                                                                                                 \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                \
     }                                                                                                                                                        \
     template <DEC_TEMPLATE_ARGS2, typename T>                                                                                                                \
-    constexpr auto operator|(T &&v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                            \
+    constexpr auto operator|(T &&v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                           \
     {                                                                                                                                                        \
-        return dummy.template operator()(std::forward<T>(v));                                                                                                                 \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_O3_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
     template <DEC_TEMPLATE_ARGS0, typename T>                                                                                                                                                    \
-    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                                                                  \
+    constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                                                                                                 \
     {                                                                                                                                                                                            \
-        return dummy.template operator()(std::forward<T>(v));                                                                                                                                                     \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                                    \
     }                                                                                                                                                                                            \
     template <DEC_TEMPLATE_ARGS1, typename T>                                                                                                                                                    \
-    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                                                                \
+    constexpr auto operator|(T &&v, details::dummy_##x##O1T<TEMPLATE_ARGS1> dummy)                                                                                                               \
     {                                                                                                                                                                                            \
-        return dummy.template operator()(std::forward<T>(v));                                                                                                                                                     \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                                    \
     }                                                                                                                                                                                            \
     template <DEC_TEMPLATE_ARGS2, typename T>                                                                                                                                                    \
-    constexpr auto operator|(T &&v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                                                                \
+    constexpr auto operator|(T &&v, details::dummy_##x##O2T<TEMPLATE_ARGS2> dummy)                                                                                                               \
     {                                                                                                                                                                                            \
-        return dummy.template operator()(std::forward<T>(v));                                                                                                                                                     \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                                    \
     }                                                                                                                                                                                            \
     template <DEC_TEMPLATE_ARGS3, typename T>                                                                                                                                                    \
-    constexpr auto operator|(T &&v, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy)                                                                                                                \
+    constexpr auto operator|(T &&v, details::dummy_##x##O3T<TEMPLATE_ARGS3> dummy)                                                                                                               \
     {                                                                                                                                                                                            \
-        return dummy.template operator()(std::forward<T>(v));                                                                                                                                                     \
+        return dummy.template operator()(std::forward<T>(v));                                                                                                                                    \
     }
 
 #define CPIE_MPL_PIPES_DEF_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)   \
@@ -502,7 +500,6 @@
     CPIE_MPL_PIPES_DEF_DUMMY_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3) \
     CPIE_MPL_PIPES_DEF_FUNC_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)  \
     CPIE_MPL_PIPES_DEF_PIPE_O3_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1, DEC_TEMPLATE_ARGS2, TEMPLATE_ARGS2, DEC_TEMPLATE_ARGS3, TEMPLATE_ARGS3)
-
 
 #define CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)                              \
     CPIE_MPL_PIPES_DEF_WITH_TARGS(v_##name, CPIE_MACRO_ARG(DEC_TEMPLATE_ARGS), CPIE_MACRO_ARG(TEMPLATE_ARGS)) \
