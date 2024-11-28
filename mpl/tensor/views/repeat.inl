@@ -14,9 +14,7 @@ namespace cpie::mpl
             using value_type = value_type_t<T>;
             using shape = shape_idx::repeat_axis_t<src_shape, Repeats, _AXIS>;
 
-            constexpr explicit repeat_view(refer_type v) : _ref{v}
-            {
-            }
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(repeat_view, T, _ref)
 
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
@@ -63,14 +61,12 @@ namespace cpie::mpl
         template <typename T, typename Repeats, t_normalized_axis _AXIS>
         class const_repeat_view
         {
-            using ref_type = repeat_view<const T, Repeats, _AXIS>;
-
         public:
+            using ref_type = repeat_view<const T, Repeats, _AXIS>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_repeat_view(const T &v) : _ref(v)
-            {
-            }
+
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T1(repeat_view, T, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 

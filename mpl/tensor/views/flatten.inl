@@ -17,9 +17,8 @@ namespace cpie::mpl
             using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = shape_idx::shape<shape_idx::prod_v<dimension_t<T>>>;
-            constexpr explicit flatten_view(refer_type v) : _ref{v}
-            {
-            }
+
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(flatten_view, T, _ref)
 
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
@@ -49,14 +48,12 @@ namespace cpie::mpl
         template <concepts::PieTensorLike T>
         class const_flatten_view
         {
-            using ref_type = flatten_view<const T>;
-
         public:
+            using ref_type = flatten_view<const T>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_flatten_view(const T &v) : _ref(v)
-            {
-            }
+
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T1(flatten_view, T, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_K_DEFINE(_ref)
 

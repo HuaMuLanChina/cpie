@@ -11,9 +11,8 @@ namespace cpie::mpl
             using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = dimension_t<T>;
-            constexpr explicit flip_view(refer_type v) : _ref{v}
-            {
-            }
+
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(flip_view, T, _ref)
 
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
@@ -58,14 +57,12 @@ namespace cpie::mpl
         template <typename T, typename AxisSelect>
         class const_flip_view
         {
-            using ref_type = flip_view<const T, AxisSelect>;
-
         public:
+            using ref_type = flip_view<const T, AxisSelect>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_flip_view(const T &v) : _ref(v)
-            {
-            }
+
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T1(flip_view, T, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 

@@ -28,9 +28,8 @@ namespace cpie::mpl
             using refer_type1 = std::conditional_t<concepts::PieView<T1>, T1, std::add_lvalue_reference_t<T1>>;
             using value_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
             using shape = concatenate_result_shape_t<T0, T1, _AXIS>;
-            constexpr explicit concatenate(refer_type0 v0, refer_type1 v1) : _ref0{v0}, _ref1{v1}
-            {
-            }
+
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T2(concatenate, T0, T1, _ref0, _ref1)
 
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
@@ -86,15 +85,12 @@ namespace cpie::mpl
         template <concepts::PieTensorLike T0, concepts::PieTensorLike T1, t_normalized_axis _AXIS>
         class const_concatenate
         {
-        private:
-            using ref_type = concatenate<const T0, const T1, _AXIS>;
-
         public:
+            using ref_type = concatenate<const T0, const T1, _AXIS>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_concatenate(const T0 &v0, const T1 &v1) : _ref(v0, v1)
-            {
-            }
+
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T2(concatenate, T0, T1, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 

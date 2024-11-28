@@ -30,9 +30,14 @@ namespace math_trigonometry_test_data
     np.tan(np.array([-pi,pi/2,pi]))
     #array([ 1.22464680e-16,  1.63312394e+16, -1.22464680e-16])
     */
-    static const double ttan[3] = {-std::numbers::pi_v<double>, std::numbers::pi_v<double> / 2, std::numbers::pi_v<double>};
-    static const double ttan_r[3] = {1.22464680e-16, 1.63312394e+16, -1.22464680e-16};
+    // static const double ttan[3] = {-std::numbers::pi_v<double>, std::numbers::pi_v<double> / 2, std::numbers::pi_v<double>};
+    // linux and python
+    //  static const double ttan_r[3] = {1.22464680e-16, 1.63312394e+16, -1.22464680e-16};
+    // window msvc gcc clang
+    //  1.2246063538223773e-16,      16331778728383844,-1.2246063538223773e-16
 
+    static const double ttan[3] = {-std::numbers::pi_v<double>, std::numbers::pi_v<double>};
+    static const double ttan_r[3] = {1.22464680e-16, -1.22464680e-16};
     /*
     np.arctan([0, 1])
     #array([ 0.        ,  0.78539816])
@@ -71,12 +76,6 @@ void test_math_trigonometry()
         assert(logic::allclose(x, r));
         static_assert(std::is_same_v<float, value_type_t<decltype(x)>>);
     }
-
-    // {
-    //     repr(a);
-    //     auto x = x_MT(a | to_tensor());
-    //     repr(x);
-    // }
 
     {
         auto x = x_sin(angel_b * (std::numbers::pi_v<double> / 180));

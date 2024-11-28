@@ -37,9 +37,8 @@ namespace cpie::mpl
             using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = shape_idx::exp_sub_result_shape_t<base_shape, Sel...>;
-            constexpr explicit sub(refer_type v) : _ref{v}
-            {
-            }
+
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(sub, T, _ref)
 
             /// @brief Get a coordinate
             /// @tparam K coordinate to get
@@ -88,14 +87,13 @@ namespace cpie::mpl
             requires(shape_idx::details::sub_constraintT<dimension_t<T>, shape_idx::select<Sel...>>::type::value)
         class const_sub<T, shape_idx::select<Sel...>>
         {
-            using ref_type = sub<const T, shape_idx::select<Sel...>>;
 
         public:
+            using ref_type = sub<const T, shape_idx::select<Sel...>>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_sub(const T &v) : _ref{v}
-            {
-            }
+
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T1(sub, T, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 

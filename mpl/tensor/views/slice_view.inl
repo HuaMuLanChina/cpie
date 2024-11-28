@@ -28,9 +28,7 @@ namespace cpie::mpl
             using refer_type = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
             using value_type = value_type_t<T>;
             using shape = shape_slc::slice_shape_t<_base_shape, slices>;
-            constexpr explicit slice_view(refer_type v) : _ref{v}
-            {
-            }
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(slice_view, T, _ref)
 
             /// @brief Get a coordinate
             /// @tparam K coordinate to get
@@ -72,14 +70,13 @@ namespace cpie::mpl
         class const_slice_view<T, type_list::typelist<_TslicesList...>>
         {
             using slices = type_list::typelist<_TslicesList...>;
-            using ref_type = slice_view<const T, slices>;
 
         public:
+            using ref_type = slice_view<const T, slices>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_slice_view(const T &v) : _ref(v)
-            {
-            }
+
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T1(slice_view, T, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 

@@ -14,8 +14,13 @@ namespace cpie::mpl
             using value_type = decltype(std::declval<_UnaryOp>()(std::declval<value_type_t<T>>()));
             using shape = dimension_t<T>;
 
-            constexpr explicit unary(refer_type t, _UnaryOp unaryF) : _ref{t}, _op{unaryF}
+            constexpr explicit unary(const T &v, _UnaryOp unaryF) : _ref{v}, _op{unaryF}
             {
+            }
+
+            constexpr explicit unary(T &&v, _UnaryOp unaryF) : _ref{v}, _op{unaryF}
+            {
+                static_assert(concepts::PieView<T> || concepts::PieArithmetic<T>, "construct expression from temporary. check your expression.");
             }
 
             /// @brief Set use a flattened linear address K

@@ -16,17 +16,7 @@ namespace cpie::mpl
             using value_type = value_type_t<T>;
             using shape = shape_idx::reorder_t<original_shape, move_axis>;
 
-            constexpr explicit transpose(refer_type t) : _ref{t}
-            {
-                // if constexpr (concepts::PieView<T>)
-                // {
-                //     std::cout << "view construct" << std::endl;
-                // }
-                // else
-                // {
-                //     std::cout << "non-view construct" << std::endl;
-                // }
-            }
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(transpose, T, _ref)
 
             /// @brief Get a coordinate
             /// @tparam K coordinate to get
@@ -73,23 +63,13 @@ namespace cpie::mpl
         template <concepts::PieTensorLike T, typename _From, typename _To>
         class const_transpose
         {
-            using ref_type = transpose<const T, _From, _To>;
 
         public:
+            using ref_type = transpose<const T, _From, _To>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
 
-            constexpr explicit const_transpose(const T &t) : _ref{t}
-            {
-                // std::cout << type_name<std::remove_const_t<std::remove_reference_t<T>>> << std::endl;
-                // std::cout << "copy construct" << sizeof(T) << std::endl;
-            }
-
-            // constexpr explicit const_transpose(T &&t) : _ref{t}
-            // {
-            //     std::cout << type_name<std::remove_const_t<std::remove_reference_t<T>>> << std::endl;
-            //     std::cout << "move construct" << sizeof(T) << std::endl;
-            // }
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T1(transpose, T, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 

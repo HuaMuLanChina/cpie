@@ -14,9 +14,7 @@ namespace cpie::mpl
             using value_type = value_type_t<T>;
             using shape = shape_idx::tile_shape_t<src_shape, Reps>;
 
-            constexpr explicit tile_view(refer_type v) : _refer{v}
-            {
-            }
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(tile_view, T, _ref)
 
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
@@ -25,7 +23,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                return cpie::mpl::get<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_refer);
+                return cpie::mpl::get<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_ref);
             }
 
             /// @brief Use indices K to select data
@@ -35,7 +33,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                return cpie::mpl::get<src_sel>(_refer);
+                return cpie::mpl::get<src_sel>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
@@ -44,7 +42,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                cpie::mpl::set<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_refer, v);
+                cpie::mpl::set<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_ref, v);
             }
 
             /// @brief Use indices K to select data
@@ -53,24 +51,23 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                cpie::mpl::set<src_sel>(_refer, v);
+                cpie::mpl::set<src_sel>(_ref, v);
             }
 
         private:
-            refer_type _refer;
+            refer_type _ref;
         };
 
         template <typename T, typename Reps>
         class const_tile_view
         {
-            using ref_type = tile_view<const T, Reps>;
 
         public:
+            using ref_type = tile_view<const T, Reps>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
-            constexpr explicit const_tile_view(const T &v) : _ref(v)
-            {
-            }
+
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T1(tile_view, T, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 
