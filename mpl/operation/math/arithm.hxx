@@ -37,34 +37,34 @@ namespace cpie::mpl
 
     // TODO
     _NODISCARD inline constexpr concepts::PieExp auto x_hypot(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_deg2rad(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_rad2deg(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_round(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_floor(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_ceil(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_trunc(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_exp(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_expm1(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_exp2(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_log(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_log10(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_log2(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_log1p(const concepts::PieTensorLikeRef auto &arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_deg2rad(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_rad2deg(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_round(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_floor(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_ceil(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_trunc(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_exp(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_expm1(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_exp2(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_log(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_log10(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_log2(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_log1p(concepts::PieTensorLikeRef auto &&arg);
     _NODISCARD inline constexpr concepts::PieExp auto x_copysign(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
     _NODISCARD inline constexpr concepts::PieExp auto x_lcm(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
     _NODISCARD inline constexpr concepts::PieExp auto x_gcd(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_reciprocal(const concepts::PieTensorLikeRef auto &arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_reciprocal(concepts::PieTensorLikeRef auto &&arg);
     _NODISCARD inline constexpr concepts::PieExp auto x_power(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
     _NODISCARD inline constexpr auto x_modf(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs); // return tuple;
-    _NODISCARD inline constexpr concepts::PieExp auto x_angle(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_real(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_imag(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_conj(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_sqrt(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_cbrt(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_square(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_absolute(const concepts::PieTensorLikeRef auto &arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_sign(const concepts::PieTensorLikeRef auto &arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_angle(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_real(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_imag(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_conj(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_sqrt(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_cbrt(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_square(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_absolute(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto x_sign(concepts::PieTensorLikeRef auto &&arg);
     _NODISCARD inline constexpr concepts::PieExp auto x_heaviside(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
 
 #pragma endregion
