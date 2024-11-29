@@ -17,6 +17,9 @@ namespace cpie::mpl
         template <typename T>
         concept PieTensorLike = is_tensor_like_v<T>;
 
+        template <typename T>
+        concept PieTensorLikeRef = is_tensor_like_v<std::remove_reference_t<T>>;
+
     } // namespace concepts
 
 } /*end cpie::mpl*/

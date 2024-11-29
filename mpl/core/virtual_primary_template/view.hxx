@@ -20,6 +20,9 @@ namespace cpie::mpl
         template <typename T>
         concept PieNonView = !PieView<T>;
 
+        template <typename T>
+        concept PieViewMoveConstructible = concepts::PieView<T> || concepts::PieArithmetic<T>;
+
     } // namespace concepts
 } /*end cpie::mpl*/
 

@@ -24,17 +24,17 @@ namespace cpie::mpl
 
             constexpr explicit binary(const T0 &v0, T1 &&v1, _BinaryOp binaryF) : _ref0{v0}, _ref1{v1}, _op{binaryF}
             {
-                static_assert(concepts::PieView<T1> || concepts::PieArithmetic<T1>, "construct expression from temporary (2nd arg). check your expression.");
+                static_assert(concepts::PieViewMoveConstructible<T1>, "construct expression from temporary (2nd arg). check your expression.");
             }
 
             constexpr explicit binary(T0 &&v0, const T1 &v1, _BinaryOp binaryF) : _ref0{v0}, _ref1{v1}, _op{binaryF}
             {
-                static_assert(concepts::PieView<T0> || concepts::PieArithmetic<T0>, "construct expression from temporary (1st arg). check your expression.");
+                static_assert(concepts::PieViewMoveConstructible<T0>, "construct expression from temporary (1st arg). check your expression.");
             }
 
             constexpr explicit binary(T0 &&v0, T1 &&v1, _BinaryOp binaryF) : _ref0{v0}, _ref1{v1}, _op{binaryF}
             {
-                static_assert((concepts::PieView<T0> || concepts::PieArithmetic<T0>) || (concepts::PieView<T1> || concepts::PieArithmetic<T1>), "construct expression from temporary. check your expression.");
+                static_assert((concepts::PieViewMoveConstructible<T0>) || (concepts::PieViewMoveConstructible<T1>), "construct expression from temporary. check your expression.");
             }
 
             /// @brief Set use a flattened linear address K

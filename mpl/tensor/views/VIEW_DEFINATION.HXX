@@ -6,30 +6,30 @@
 
 #pragma region views defination codes macros
 /*-----------------VIEWS DEFINATION TEMPLATE MACROS-----------------*/
-#define CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(x, TARG, REF)                                                                                 \
-    constexpr explicit x(TARG &v) : REF{v}                                                                                                \
-    {                                                                                                                                     \
-    }                                                                                                                                     \
-    constexpr explicit x(TARG &&v) : REF{v}                                                                                               \
-    {                                                                                                                                     \
-        static_assert(concepts::PieView<TARG> || concepts::PieArithmetic<TARG>, "construct view from temporary. check your expression."); \
+#define CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T1(x, TARG, REF)                                                                 \
+    constexpr explicit x(TARG &v) : REF{v}                                                                                \
+    {                                                                                                                     \
+    }                                                                                                                     \
+    constexpr explicit x(TARG &&v) : REF{v}                                                                               \
+    {                                                                                                                     \
+        static_assert(concepts::PieViewMoveConstructible<TARG>, "construct view from temporary. check your expression."); \
     }
 
-#define CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T2(x, TARG0, TARG1, REF0, REF1)                                                                                                                                      \
-    constexpr explicit x(TARG0 &v0, TARG1 &v1) : REF0{v0}, REF1{v1}                                                                                                                                           \
-    {                                                                                                                                                                                                         \
-    }                                                                                                                                                                                                         \
-    constexpr explicit x(TARG0 &v0, TARG1 &&v1) : REF0{v0}, REF1{v1}                                                                                                                                          \
-    {                                                                                                                                                                                                         \
-        static_assert(concepts::PieView<TARG1> || concepts::PieArithmetic<TARG1>, "construct view from temporary (2nd arg). check your expression.");                                                         \
-    }                                                                                                                                                                                                         \
-    constexpr explicit x(TARG0 &&v0, TARG1 &v1) : REF0{v0}, REF1{v1}                                                                                                                                          \
-    {                                                                                                                                                                                                         \
-        static_assert(concepts::PieView<TARG0> || concepts::PieArithmetic<TARG0>, "construct view from temporary (1st arg). check your expression.");                                                         \
-    }                                                                                                                                                                                                         \
-    constexpr explicit x(TARG0 &&v0, TARG1 &&v1) : REF0{v0}, REF1{v1}                                                                                                                                         \
-    {                                                                                                                                                                                                         \
-        static_assert((concepts::PieView<TARG0> || concepts::PieArithmetic<TARG0>) || (concepts::PieView<TARG1> || concepts::PieArithmetic<TARG1>), "construct view from temporary. check your expression."); \
+#define CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T2(x, TARG0, TARG1, REF0, REF1)                                                                                                    \
+    constexpr explicit x(TARG0 &v0, TARG1 &v1) : REF0{v0}, REF1{v1}                                                                                                         \
+    {                                                                                                                                                                       \
+    }                                                                                                                                                                       \
+    constexpr explicit x(TARG0 &v0, TARG1 &&v1) : REF0{v0}, REF1{v1}                                                                                                        \
+    {                                                                                                                                                                       \
+        static_assert(concepts::PieViewMoveConstructible<TARG1>, "construct view from temporary (2nd arg). check your expression.");                                        \
+    }                                                                                                                                                                       \
+    constexpr explicit x(TARG0 &&v0, TARG1 &v1) : REF0{v0}, REF1{v1}                                                                                                        \
+    {                                                                                                                                                                       \
+        static_assert(concepts::PieViewMoveConstructible<TARG0>, "construct view from temporary (1st arg). check your expression.");                                        \
+    }                                                                                                                                                                       \
+    constexpr explicit x(TARG0 &&v0, TARG1 &&v1) : REF0{v0}, REF1{v1}                                                                                                       \
+    {                                                                                                                                                                       \
+        static_assert((concepts::PieViewMoveConstructible<TARG0>) || (concepts::PieViewMoveConstructible<TARG1>), "construct view from temporary. check your expression."); \
     }
 
 #define CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T1(x, TARG, REF)      \

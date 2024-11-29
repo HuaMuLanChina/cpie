@@ -20,7 +20,7 @@ namespace cpie::mpl
 
             constexpr explicit unary(T &&v, _UnaryOp unaryF) : _ref{v}, _op{unaryF}
             {
-                static_assert(concepts::PieView<T> || concepts::PieArithmetic<T>, "construct expression from temporary. check your expression.");
+                static_assert(concepts::PieViewMoveConstructible<T>, "construct expression from temporary. check your expression.");
             }
 
             /// @brief Set use a flattened linear address K

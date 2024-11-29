@@ -4,292 +4,292 @@
 
 namespace cpie::mpl
 {
-    _NODISCARD inline constexpr concepts::PieExp auto x_sin(const concepts::PieTensorLike auto &arg)
+    _NODISCARD inline constexpr concepts::PieExp auto x_sin(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            return x_unary(arg, std::sinf);
+            return x_unary(static_cast<decltype(arg)>(arg), std::sinf);
         }
         else
         {
-            return x_unary(arg, std::sinl);
+            return x_unary(static_cast<decltype(arg)>(arg), std::sinl);
         }
     }
 
-    _NODISCARD inline constexpr concepts::PieExp auto x_cos(const concepts::PieTensorLike auto &arg)
+    _NODISCARD inline constexpr concepts::PieExp auto x_cos(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            return x_unary(arg, std::cosf);
+            return x_unary(static_cast<decltype(arg)>(arg), std::cosf);
         }
         else
         {
-            return x_unary(arg, std::cosl);
+            return x_unary(static_cast<decltype(arg)>(arg), std::cosl);
         }
     }
 
-    _NODISCARD inline constexpr concepts::PieExp auto x_tan(const concepts::PieTensorLike auto &arg)
+    _NODISCARD inline constexpr concepts::PieExp auto x_tan(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            return x_unary(arg, std::tanf);
+            return x_unary(static_cast<decltype(arg)>(arg), std::tanf);
         }
         else
         {
-            return x_unary(arg, std::tanl);
+            return x_unary(static_cast<decltype(arg)>(arg), std::tanl);
         }
     }
 
-    _NODISCARD inline constexpr concepts::PieExp auto x_asin(const concepts::PieTensorLike auto &arg)
+    _NODISCARD inline constexpr concepts::PieExp auto x_asin(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            return x_unary(arg, std::asinf);
+            return x_unary(static_cast<decltype(arg)>(arg), std::asinf);
         }
         else
         {
-            return x_unary(arg, std::asinl);
+            return x_unary(static_cast<decltype(arg)>(arg), std::asinl);
         }
     }
 
-    _NODISCARD inline constexpr concepts::PieExp auto x_acos(const concepts::PieTensorLike auto &arg)
+    _NODISCARD inline constexpr concepts::PieExp auto x_acos(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            return x_unary(arg, std::acosf);
+            return x_unary(static_cast<decltype(arg)>(arg), std::acosf);
         }
         else
         {
-            return x_unary(arg, std::acosl);
+            return x_unary(static_cast<decltype(arg)>(arg), std::acosl);
         }
     }
 
-    _NODISCARD inline constexpr concepts::PieExp auto x_atan(const concepts::PieTensorLike auto &arg)
+    _NODISCARD inline constexpr concepts::PieExp auto x_atan(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            return x_unary(arg, std::atanf);
+            return x_unary(static_cast<decltype(arg)>(arg), std::atanf);
         }
         else
         {
-            return x_unary(arg, std::atanl);
+            return x_unary(static_cast<decltype(arg)>(arg), std::atanl);
         }
     }
 
-    _NODISCARD inline constexpr concepts::PieExp auto x_atan2(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    _NODISCARD inline constexpr concepts::PieExp auto x_atan2(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
         if constexpr (concepts::PieSinglePre<std::common_type_t<value_type_t<decltype(lhs)>, value_type_t<decltype(rhs)>>>)
         {
-            return x_binary(lhs, rhs, std::atan2f);
+            return x_binary(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs), std::atan2f);
         }
         else
         {
-            return x_binary(lhs, rhs, std::atan2l);
+            return x_binary(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs), std::atan2l);
         }
     }
 
-    _NODISCARD inline constexpr concepts::PieExp auto x_sinc(const concepts::PieTensorLike auto &arg)
+    _NODISCARD inline constexpr concepts::PieExp auto x_sinc(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
             auto sinc = [](auto x)
             { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<float>) / x * std::numbers::pi_v<float>; };
-            return x_unary(arg, sinc);
+            return x_unary(static_cast<decltype(arg)>(arg), sinc);
         }
         else
         {
             auto sinc = [](auto x)
             { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<decltype(x)>) / x * std::numbers::pi_v<decltype(x)>; };
-            return x_unary(arg, sinc);
+            return x_unary(static_cast<decltype(arg)>(arg), sinc);
         }
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_sin(const concepts::PieTensorLike auto &arg)
+    inline constexpr concepts::PieTensorLikeRef auto &i_sin(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_op(arg, std::sinf);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::sinf);
         }
         else
         {
-            alg::inplace_element_wise_op(arg, std::sinl);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::sinl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_cos(const concepts::PieTensorLike auto &arg)
+    inline constexpr concepts::PieTensorLikeRef auto &i_cos(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_op(arg, std::cosf);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::cosf);
         }
         else
         {
-            alg::inplace_element_wise_op(arg, std::cosl);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::cosl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_tan(const concepts::PieTensorLike auto &arg)
+    inline constexpr concepts::PieTensorLikeRef auto &i_tan(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_op(arg, std::tanf);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::tanf);
         }
         else
         {
-            alg::inplace_element_wise_op(arg, std::tanl);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::tanl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_asin(const concepts::PieTensorLike auto &arg)
+    inline constexpr concepts::PieTensorLikeRef auto &i_asin(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_op(arg, std::asinf);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::asinf);
         }
         else
         {
-            alg::inplace_element_wise_op(arg, std::asinl);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::asinl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_acos(const concepts::PieTensorLike auto &arg)
+    inline constexpr concepts::PieTensorLikeRef auto &i_acos(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_op(arg, std::acosf);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::acosf);
         }
         else
         {
-            alg::inplace_element_wise_op(arg, std::acosl);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::acosl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_atan(const concepts::PieTensorLike auto &arg)
+    inline constexpr concepts::PieTensorLikeRef auto &i_atan(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_op(arg, std::atanf);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::atanf);
         }
         else
         {
-            alg::inplace_element_wise_op(arg, std::atanl);
+            alg::inplace_element_wise_op(static_cast<decltype(arg)>(arg), std::atanl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_sinc(const concepts::PieTensorLike auto &arg)
+    inline constexpr concepts::PieTensorLikeRef auto &i_sinc(concepts::PieTensorLikeRef auto &&arg)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
             auto sinc = [](auto x)
             { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<float>) / x * std::numbers::pi_v<float>; };
-            inplace_element_wise_op(arg, sinc);
+            inplace_element_wise_op(static_cast<decltype(arg)>(arg), sinc);
         }
         else
         {
             auto sinc = [](auto x)
             { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<decltype(x)>) / x * std::numbers::pi_v<decltype(x)>; };
-            inplace_element_wise_op(arg, sinc);
+            inplace_element_wise_op(static_cast<decltype(arg)>(arg), sinc);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_sin(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_sin(const concepts::PieTensorLikeRef auto &arg, const concepts::PieMask auto &mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(arg, mask, std::sinf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::sinf);
         }
         else
         {
-            alg::inplace_element_wise_mop(arg, mask, std::sinl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::sinl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_cos(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_cos(const concepts::PieTensorLikeRef auto &arg, const concepts::PieMask auto &mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(arg, mask, std::cosf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::cosf);
         }
         else
         {
-            alg::inplace_element_wise_mop(arg, mask, std::cosl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::cosl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_tan(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_tan(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(arg, mask, std::tanf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::tanf);
         }
         else
         {
-            alg::inplace_element_wise_mop(arg, mask, std::tanl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::tanl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_asin(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_asin(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(arg, mask, std::asinf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::asinf);
         }
         else
         {
-            alg::inplace_element_wise_mop(arg, mask, std::asinl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::asinl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_acos(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_acos(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(arg, mask, std::acosf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::acosf);
         }
         else
         {
-            alg::inplace_element_wise_mop(arg, mask, std::acosl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::acosl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_atan(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_atan(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(arg, mask, std::atanf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::atanf);
         }
         else
         {
-            alg::inplace_element_wise_mop(arg, mask, std::atanl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::atanl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLike auto &i_sinc(const concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_sinc(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
             auto sinc = [](auto x)
             { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<float>) / x * std::numbers::pi_v<float>; };
-            inplace_element_wise_mop(arg, mask, sinc);
+            inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, sinc);
         }
         else
         {
             auto sinc = [](auto x)
             { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<decltype(x)>) / x * std::numbers::pi_v<decltype(x)>; };
-            inplace_element_wise_mop(arg, mask, sinc);
+            inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, sinc);
         }
         return arg;
     }
