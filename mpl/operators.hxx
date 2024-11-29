@@ -19,16 +19,16 @@ namespace cpie::mpl::operators
     bitwise left shift assignment   T& operator <<=(T& lhs, const T2& rhs);
     bitwise right shift assignment  T& operator >>=(T& lhs, const T2& rhs);
     */
-    inline constexpr concepts::PieTensorLike auto &operator+=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator-=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator*=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator/=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator%=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator&=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator|=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator^=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator<<=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    inline constexpr concepts::PieTensorLike auto &operator>>=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator+=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator-=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator*=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator/=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator%=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator&=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator|=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator^=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator<<=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    inline constexpr concepts::PieTensorLikeRef auto &operator>>=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
 #pragma endregion
 
 #pragma region Arithmetic operators
@@ -40,14 +40,14 @@ namespace cpie::mpl::operators
         Division                    T operator/(const T& lhs, const T2& rhs);
         Remainder                   T operator%(const T& lhs, const T2& rhs);
     */
-    _NODISCARD inline constexpr concepts::PieExp auto operator+(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator-(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator*(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator/(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator%(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator+(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator-(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator*(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator/(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator%(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
 
     // Unary minus  T operator-(const T& lhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator-(const concepts::PieTensorLike auto &lhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator-(concepts::PieTensorLikeRef auto &&arg);
 
     /*
         arithmetic bitwise
@@ -58,12 +58,12 @@ namespace cpie::mpl::operators
         Bitwise left shift       T operator<<(const T& lhs, const T2& rhs);
         Bitwise right shift      T operator>>(const T& lhs, const T2& rhs);
     */
-    _NODISCARD inline constexpr concepts::PieExp auto operator~(const concepts::PieTensorLike auto &lhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator&(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator|(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator^(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator<<(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto operator>>(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator~(concepts::PieTensorLikeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieExp auto operator&(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator|(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator^(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator<<(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieExp auto operator>>(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
 #pragma endregion
 
 #pragma region Logical operators
@@ -73,9 +73,9 @@ namespace cpie::mpl::operators
         AND                     bool operator&&(const T &lhs, const T2 &rhs);
         inclusive OR            bool operator||(const T &lhs, const T2 &rhs);
     */
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator!(const concepts::PieBoolTestalbe auto &arg);
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator&&(const concepts::PieBoolTestalbe auto &lhs, const concepts::PieBoolTestalbe auto &rhs);
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator||(const concepts::PieBoolTestalbe auto &lhs, const concepts::PieBoolTestalbe auto &rhs);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator!(concepts::PieBoolTestalbeRef auto &&arg);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator&&(concepts::PieBoolTestalbeRef auto &&lhs, concepts::PieBoolTestalbeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator||(concepts::PieBoolTestalbeRef auto &&lhs, concepts::PieBoolTestalbeRef auto &&rhs);
 #pragma endregion
 
 #pragma region Comparison operators
@@ -89,13 +89,13 @@ namespace cpie::mpl::operators
         Greater than or equal to        bool operator>=(const T& lhs, const U& rhs);
         // Three-way comparison            R operator<=>(const T& lhs, const U& rhs);
     */
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator==(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator!=(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator<(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator>(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator<=(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    _NODISCARD inline constexpr concepts::PieBoolExp auto operator>=(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
-    // _NODISCARD inline constexpr concepts::PieExp auto operator<=>(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator==(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator!=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator<(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator>(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator<=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    _NODISCARD inline constexpr concepts::PieBoolExp auto operator>=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    // _NODISCARD inline constexpr concepts::PieExp auto operator<=>(concepts::PieTensorLikeRef auto &&lhs,  concepts::PieTensorLikeRef auto &&rhs);
 #pragma endregion
 } // namespace cpie::mpl::operator
 

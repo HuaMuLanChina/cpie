@@ -19,54 +19,54 @@ namespace cpie::mpl::operators
     bitwise left shift assignment   T& operator <<=(T& lhs, const T2& rhs);
     bitwise right shift assignment  T& operator >>=(T& lhs, const T2& rhs);
     */
-    inline constexpr concepts::PieTensorLike auto &operator+=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator+=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_add(lhs, rhs);
+        return i_add(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator-=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator-=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_subtract(lhs, rhs);
+        return i_subtract(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator*=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator*=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_multiply(lhs, rhs);
+        return i_multiply(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator/=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator/=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_divide(lhs, rhs);
+        return i_divide(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator%=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator%=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_mod(lhs, rhs);
+        return i_mod(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator&=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator&=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_bitwise_and(lhs, rhs);
+        return i_bitwise_and(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator|=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator|=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_bitwise_or(lhs, rhs);
+        return i_bitwise_or(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator^=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator^=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_bitwise_xor(lhs, rhs);
+        return i_bitwise_xor(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator<<=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator<<=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_bitwise_left_shift(lhs, rhs);
+        return i_bitwise_left_shift(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieTensorLike auto &operator>>=(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieTensorLikeRef auto &operator>>=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return i_bitwise_right_shift(lhs, rhs);
+        return i_bitwise_right_shift(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
 #pragma endregion
@@ -80,61 +80,61 @@ namespace cpie::mpl::operators
         Division                    T operator/(const T& lhs, const T2& rhs);
         Remainder                   T operator%(const T& lhs, const T2& rhs);
     */
-    inline constexpr concepts::PieExp auto operator+(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator+(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_add(lhs, rhs);
+        return x_add(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieExp auto operator-(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator-(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_subtract(lhs, rhs);
+        return x_subtract(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieExp auto operator*(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator*(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_multiply(lhs, rhs);
+        return x_multiply(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieExp auto operator/(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator/(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_divide(lhs, rhs);
+        return x_divide(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieExp auto operator%(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator%(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_mod(lhs, rhs);
+        return x_mod(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieExp auto operator-(const concepts::PieTensorLike auto &lhs)
+    inline constexpr concepts::PieExp auto operator-(concepts::PieTensorLikeRef auto &&arg)
     {
-        return x_negative(lhs);
+        return x_negative(static_cast<decltype(arg)>(arg));
     }
 
-    inline constexpr concepts::PieExp auto operator~(const concepts::PieTensorLike auto &lhs)
+    inline constexpr concepts::PieExp auto operator~(concepts::PieTensorLikeRef auto &&arg)
     {
-        return x_bitwise_not(lhs);
+        return x_bitwise_not(static_cast<decltype(arg)>(arg));
     }
 
-    inline constexpr concepts::PieExp auto operator&(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator&(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_bitwise_and(lhs, rhs);
+        return x_bitwise_and(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieExp auto operator|(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator|(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_bitwise_or(lhs, rhs);
+        return x_bitwise_or(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
-    inline constexpr concepts::PieExp auto operator^(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator^(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_bitwise_xor(lhs, rhs);
+        return x_bitwise_xor(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
-    inline constexpr concepts::PieExp auto operator<<(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator<<(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_bitwise_left_shift(lhs, rhs);
+        return x_bitwise_left_shift(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
-    inline constexpr concepts::PieExp auto operator>>(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto operator>>(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_bitwise_right_shift(lhs, rhs);
+        return x_bitwise_right_shift(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 #pragma endregion
 
@@ -145,19 +145,19 @@ namespace cpie::mpl::operators
         AND                     bool operator&&(const T &lhs, const T2 &rhs);
         inclusive OR            bool operator||(const T &lhs, const T2 &rhs);
     */
-    inline constexpr concepts::PieBoolExp auto operator!(const concepts::PieBoolTestalbe auto &arg)
+    inline constexpr concepts::PieBoolExp auto operator!(concepts::PieBoolTestalbeRef auto &&arg)
     {
-        return x_logical_not(arg);
+        return x_logical_not(static_cast<decltype(arg)>(arg));
     }
 
-    inline constexpr concepts::PieBoolExp auto operator&&(const concepts::PieBoolTestalbe auto &lhs, const concepts::PieBoolTestalbe auto &rhs)
+    inline constexpr concepts::PieBoolExp auto operator&&(concepts::PieBoolTestalbeRef auto &&lhs, concepts::PieBoolTestalbeRef auto &&rhs)
     {
-        return x_logical_and(lhs, rhs);
+        return x_logical_and(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieBoolExp auto operator||(const concepts::PieBoolTestalbe auto &lhs, const concepts::PieBoolTestalbe auto &rhs)
+    inline constexpr concepts::PieBoolExp auto operator||(concepts::PieBoolTestalbeRef auto &&lhs, concepts::PieBoolTestalbeRef auto &&rhs)
     {
-        return x_logical_or(lhs, rhs);
+        return x_logical_or(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
 #pragma endregion
@@ -172,39 +172,39 @@ namespace cpie::mpl::operators
         Less than or equal to           bool operator<=(const T& lhs, const U& rhs);
         Greater than or equal to        bool operator>=(const T& lhs, const U& rhs);
     */
-    inline constexpr concepts::PieBoolExp auto operator==(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieBoolExp auto operator==(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_equal(lhs, rhs);
+        return x_equal(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieBoolExp auto operator!=(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieBoolExp auto operator!=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
 
-        return x_not_equal(lhs, rhs);
+        return x_not_equal(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieBoolExp auto operator<(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieBoolExp auto operator<(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
 
-        return x_less(lhs, rhs);
+        return x_less(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieBoolExp auto operator>(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieBoolExp auto operator>(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
 
-        return x_greater(lhs, rhs);
+        return x_greater(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieBoolExp auto operator<=(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieBoolExp auto operator<=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
 
-        return x_less_equal(lhs, rhs);
+        return x_less_equal(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieBoolExp auto operator>=(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieBoolExp auto operator>=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
 
-        return x_greater_equal(lhs, rhs);
+        return x_greater_equal(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
 #pragma endregion

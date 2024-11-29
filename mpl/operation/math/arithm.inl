@@ -2,34 +2,34 @@
 
 namespace cpie::mpl
 {
-    inline constexpr concepts::PieExp auto x_add(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto x_add(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_binary<std::plus>(lhs, rhs);
-    };
+        return x_binary<std::plus>(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
+    }
 
-    inline constexpr concepts::PieExp auto x_subtract(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto x_subtract(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_binary<std::minus>(lhs, rhs);
-    };
+        return x_binary<std::minus>(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
+    }
 
-    inline constexpr concepts::PieExp auto x_multiply(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto x_multiply(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_binary<std::multiplies>(lhs, rhs);
-    };
+        return x_binary<std::multiplies>(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
+    }
 
-    inline constexpr concepts::PieExp auto x_divide(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto x_divide(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_binary<std::divides>(lhs, rhs);
-    };
+        return x_binary<std::divides>(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
+    }
 
-    inline constexpr concepts::PieExp auto x_mod(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieExp auto x_mod(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_binary<std::modulus>(lhs, rhs);
-    };
+        return x_binary<std::modulus>(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
+    }
 
-    inline constexpr concepts::PieExp auto x_negative(const concepts::PieTensorLike auto &arg)
+    inline constexpr concepts::PieExp auto x_negative(concepts::PieTensorLikeRef auto &&arg)
     {
-        return x_unary<std::negate>(arg);
-    };
+        return x_unary<std::negate>(static_cast<decltype(arg)>(arg));
+    }
 
 }

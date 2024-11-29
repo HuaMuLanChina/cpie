@@ -25,6 +25,9 @@ namespace cpie
 
         template <typename T>
         constexpr const char *type_name_full = typeid(T).name();
+
+        template <typename T>
+        std::string type_to_string();
     } /*end mpl*/
 } /*end cpie*/
 

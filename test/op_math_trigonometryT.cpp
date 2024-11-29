@@ -78,6 +78,21 @@ void test_math_trigonometry()
     }
 
     {
+        auto x = angel_a * (std::numbers::pi_v<float> / 180) | to_tensor();
+        auto backup = x | to_tensor();
+        auto y = x | i_sin() | x_asin();
+        assert(logic::allclose(backup, y));
+        assert(logic::allclose(x, r));
+    }
+
+    {
+        auto x = angel_a * (std::numbers::pi_v<float> / 180) | to_tensor();
+        auto &ref = x | i_sin();
+        assert(logic::allclose(ref, r));
+        static_assert(std::is_same_v<float, value_type_t<decltype(ref)>>);
+    }
+
+    {
         auto x = x_sin(angel_b * (std::numbers::pi_v<double> / 180));
         assert(logic::allclose(x, r));
         static_assert(std::is_same_v<long double, value_type_t<decltype(x)>>);

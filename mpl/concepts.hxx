@@ -14,10 +14,19 @@ namespace cpie::mpl::concepts
     };
 
     template <typename T>
+    concept PieBoolTestalbeRef = PieBoolTestalbe<std::remove_reference_t<T>>;
+
+    template <typename T>
     concept PieMask = PieBoolTestalbe<T>;
 
     template <typename T>
+    concept PieMaskRef = PieMask<std::remove_reference_t<T>>;
+
+    template <typename T>
     concept PieBool = std::is_same_v<value_type_t<T>, bool>;
+
+    template <typename T>
+    concept PieBoolRef = PieBool<std::remove_reference_t<T>>;
 
     template <typename T>
     concept PieBoolExp = PieBool<T> && PieExp<T>;

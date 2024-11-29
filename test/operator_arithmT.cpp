@@ -43,6 +43,17 @@ void test_operator_arithm()
     }
 
     {
+        auto x = da0 + da1 + da0 - da0;
+        assert(logic::all(x == add));
+    }
+
+    // { tempary failed test
+    //     auto x = da0 + (da1 | to_tensor());
+    //     std::cout << sizeof(x) << std::endl;
+    //     assert(logic::all(x == add));
+    // }
+
+    {
         auto x = l + r;
         assert(logic::all(x == add));
     }

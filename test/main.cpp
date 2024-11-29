@@ -72,7 +72,6 @@ int main(int argc, char *arg[])
     test_view_slice();
     test_slice();
     test_std_arrayT();
-    test_operator_arithm();
     test_operator_bit_wise();
     test_operator_logic();
     test_tensor_matrix();
@@ -84,5 +83,6 @@ int main(int argc, char *arg[])
     test_view_sub();
     test_view_flip();
     test_math_trigonometry();
+    test_operator_arithm();
     test_compiler_macro();
 }
