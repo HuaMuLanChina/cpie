@@ -26,13 +26,13 @@ namespace cpie::mpl
     inline constexpr concepts::PieTensorLikeRef auto &i_atan(concepts::PieTensorLikeRef auto &&arg);
     inline constexpr concepts::PieTensorLikeRef auto &i_sinc(concepts::PieTensorLikeRef auto &&arg);
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_sin(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask);
-    inline constexpr concepts::PieTensorLikeRef auto &i_cos(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask);
-    inline constexpr concepts::PieTensorLikeRef auto &i_tan(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask);
-    inline constexpr concepts::PieTensorLikeRef auto &i_asin(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask);
-    inline constexpr concepts::PieTensorLikeRef auto &i_acos(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask);
-    inline constexpr concepts::PieTensorLikeRef auto &i_atan(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask);
-    inline constexpr concepts::PieTensorLikeRef auto &i_sinc(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_sin(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_cos(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_tan(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_asin(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_acos(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_atan(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_sinc(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask);
 
     namespace operators::pipes
     {
@@ -45,13 +45,13 @@ namespace cpie::mpl
         CPIE_MPL_PIPES_DEC(x_atan2)
         CPIE_MPL_PIPES_DEC(x_sinc)
 
-        CPIE_MPL_PIPES_DEC(i_sin)
-        CPIE_MPL_PIPES_DEC(i_cos)
-        CPIE_MPL_PIPES_DEC(i_tan)
-        CPIE_MPL_PIPES_DEC(i_asin)
-        CPIE_MPL_PIPES_DEC(i_acos)
-        CPIE_MPL_PIPES_DEC(i_atan)
-        CPIE_MPL_PIPES_DEC(i_sinc)
+        CPIE_MPL_PIPES_DEC_INPLACE(i_sin)
+        CPIE_MPL_PIPES_DEC_INPLACE(i_cos)
+        CPIE_MPL_PIPES_DEC_INPLACE(i_tan)
+        CPIE_MPL_PIPES_DEC_INPLACE(i_asin)
+        CPIE_MPL_PIPES_DEC_INPLACE(i_acos)
+        CPIE_MPL_PIPES_DEC_INPLACE(i_atan)
+        CPIE_MPL_PIPES_DEC_INPLACE(i_sinc)
     } // namespace operators::pipes
 }
 

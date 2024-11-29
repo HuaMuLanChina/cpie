@@ -18,6 +18,7 @@ namespace math_trigonometry_test_data
     static const float a[5] = {0., 30., 45., 60., 90.};
     static const double b[5] = {0., 30., 45., 60., 90.};
     static const double r[5] = {0., 0.5, 0.70710678, 0.8660254, 1.};
+    static const bool sin_mask[5] = {true, false, true, false, true};
 
     /*
     np.cos(np.array([0, np.pi/2, np.pi]))
@@ -54,6 +55,14 @@ namespace math_trigonometry_test_data
     static const double tatan2_x[4] = {-1, +1, +1, -1};
     static const double tatan2_y[4] = {-1, -1, +1, +1};
     static const double tatan2_r[4] = {-135., -45., 45., 135.};
+
+    /*
+    x = np.array([-4,4])
+    np.sinc(x)
+    #array([-3.89817183e-17, -3.89817183e-17])
+    */
+    static const double sinc[2] = {-4, 4};
+    static const double sinc_r[2] = {-3.89804309e-17, -3.89804309e-17};
 } // namespace test_math_tri_test_data
 
 void test_math_trigonometry()
@@ -83,6 +92,12 @@ void test_math_trigonometry()
         auto y = x | i_sin() | x_asin();
         assert(logic::allclose(backup, y));
         assert(logic::allclose(x, r));
+    }
+
+    {
+        auto x = angel_a * (std::numbers::pi_v<float> / 180) | to_tensor();
+        i_sin(x, sin_mask | to_tensor()); // tempary mask allowed
+        assert(logic::allclose_m(x, r, sin_mask));
     }
 
     {
@@ -131,5 +146,10 @@ void test_math_trigonometry()
     {
         auto x = x_atan2(tatan2_y, tatan2_x) * 180 / std::numbers::pi_v<double>;
         assert(logic::allclose(x, tatan2_r));
+    }
+
+    {
+        auto x = x_sinc(sinc);
+        assert(logic::allclose(x, sinc_r));
     }
 }

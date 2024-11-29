@@ -93,13 +93,13 @@ namespace cpie::mpl
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
             auto sinc = [](auto x)
-            { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<float>) / x * std::numbers::pi_v<float>; };
+            { return x == float{0} ? float{1} : std::sin(x * std::numbers::pi_v<float>) / (x * std::numbers::pi_v<float>); };
             return x_unary(static_cast<decltype(arg)>(arg), sinc);
         }
         else
         {
             auto sinc = [](auto x)
-            { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<decltype(x)>) / x * std::numbers::pi_v<decltype(x)>; };
+            { return x == decltype(0){1} ? decltype(x){1} : std::sin(x * std::numbers::pi_v<decltype(x)>) / (x * std::numbers::pi_v<decltype(x)>); };
             return x_unary(static_cast<decltype(arg)>(arg), sinc);
         }
     }
@@ -199,97 +199,97 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_sin(const concepts::PieTensorLikeRef auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_sin(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::sinf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::sinf);
         }
         else
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::sinl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::sinl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_cos(const concepts::PieTensorLikeRef auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_cos(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::cosf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::cosf);
         }
         else
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::cosl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::cosl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_tan(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_tan(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::tanf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::tanf);
         }
         else
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::tanl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::tanl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_asin(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_asin(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::asinf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::asinf);
         }
         else
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::asinl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::asinl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_acos(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_acos(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::acosf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::acosf);
         }
         else
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::acosl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::acosl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_atan(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_atan(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::atanf);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::atanf);
         }
         else
         {
-            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, std::atanl);
+            alg::inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), std::atanl);
         }
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_sinc(concepts::PieTensorLikeRef auto &&arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_sinc(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
             auto sinc = [](auto x)
             { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<float>) / x * std::numbers::pi_v<float>; };
-            inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, sinc);
+            inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), sinc);
         }
         else
         {
             auto sinc = [](auto x)
             { return x == 0 ? 1 : std::sin(x * std::numbers::pi_v<decltype(x)>) / x * std::numbers::pi_v<decltype(x)>; };
-            inplace_element_wise_mop(static_cast<decltype(arg)>(arg), mask, sinc);
+            inplace_element_wise_mop(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask), sinc);
         }
         return arg;
     }
@@ -305,13 +305,13 @@ namespace cpie::mpl
         CPIE_MPL_PIPES_DEF(x_atan2)
         CPIE_MPL_PIPES_DEF(x_sinc)
 
-        CPIE_MPL_PIPES_DEF(i_sin)
-        CPIE_MPL_PIPES_DEF(i_cos)
-        CPIE_MPL_PIPES_DEF(i_tan)
-        CPIE_MPL_PIPES_DEF(i_asin)
-        CPIE_MPL_PIPES_DEF(i_acos)
-        CPIE_MPL_PIPES_DEF(i_atan)
-        CPIE_MPL_PIPES_DEF(i_sinc)
+        CPIE_MPL_PIPES_DEF_INPLACE(i_sin)
+        CPIE_MPL_PIPES_DEF_INPLACE(i_cos)
+        CPIE_MPL_PIPES_DEF_INPLACE(i_tan)
+        CPIE_MPL_PIPES_DEF_INPLACE(i_asin)
+        CPIE_MPL_PIPES_DEF_INPLACE(i_acos)
+        CPIE_MPL_PIPES_DEF_INPLACE(i_atan)
+        CPIE_MPL_PIPES_DEF_INPLACE(i_sinc)
     } // namespace operators::pipes
 
 }
