@@ -96,7 +96,7 @@ void test_math_trigonometry()
 
     {
         auto x = angel_a * (std::numbers::pi_v<float> / 180) | to_tensor();
-        i_sin(x, sin_mask | to_tensor()); // tempary mask allowed
+        i_sin_m(x, sin_mask | to_tensor()); // tempary mask allowed
         assert(logic::allclose_m(x, r, sin_mask));
     }
 
@@ -105,6 +105,12 @@ void test_math_trigonometry()
         auto &ref = x | i_sin();
         assert(logic::allclose(ref, r));
         static_assert(std::is_same_v<float, value_type_t<decltype(ref)>>);
+    }
+
+    {
+        auto x = angel_a * (std::numbers::pi_v<float> / 180) | to_tensor();
+        x | i_sin_m(sin_mask|to_tensor()); // tempary mask allowed
+        assert(logic::allclose_m(x, r, sin_mask));
     }
 
     {

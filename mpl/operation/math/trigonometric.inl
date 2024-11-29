@@ -199,7 +199,7 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_sin(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_sin_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
@@ -212,7 +212,7 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_cos(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_cos_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
@@ -225,7 +225,7 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_tan(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_tan_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
@@ -238,7 +238,7 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_asin(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_asin_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
@@ -251,7 +251,7 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_acos(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_acos_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
@@ -264,7 +264,7 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_atan(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_atan_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
@@ -277,7 +277,7 @@ namespace cpie::mpl
         return arg;
     }
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_sinc(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
+    inline constexpr concepts::PieTensorLikeRef auto &i_sinc_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
         if constexpr (concepts::PieSinglePre<value_type_t<decltype(arg)>>)
         {
@@ -312,6 +312,15 @@ namespace cpie::mpl
         CPIE_MPL_PIPES_DEF_INPLACE(i_acos)
         CPIE_MPL_PIPES_DEF_INPLACE(i_atan)
         CPIE_MPL_PIPES_DEF_INPLACE(i_sinc)
+
+        CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_sin_m)
+        CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_cos_m)
+        CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_tan_m)
+        CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_asin_m)
+        CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_acos_m)
+        CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_atan_m)
+        CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_sinc_m)
+
     } // namespace operators::pipes
 
 }

@@ -7,7 +7,7 @@
     namespace details               \
     {                               \
         struct dummy_##x##T;        \
-    } // namespace details
+    }
 
 #define CPIE_MPL_PIPES_DEC_FUNC(x) \
     _NODISCARD constexpr auto x();
@@ -15,15 +15,6 @@
 #define CPIE_MPL_PIPES_DEC_PIPE(x) \
     template <typename T>          \
     _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##T dummy);
-
-#define CPIE_MPL_PIPES_DEC_PIPE_INPLACE(x) \
-    template <typename T>                  \
-    constexpr auto &operator|(T &&, details::dummy_##x##T dummy);
-
-#define CPIE_MPL_PIPES_DEC_INPLACE(name) \
-    CPIE_MPL_PIPES_DEC_DUMMY(name)       \
-    CPIE_MPL_PIPES_DEC_FUNC(name)        \
-    CPIE_MPL_PIPES_DEC_PIPE_INPLACE(name)
 
 #define CPIE_MPL_PIPES_DEC(name)   \
     CPIE_MPL_PIPES_DEC_DUMMY(name) \
@@ -47,19 +38,6 @@
         };                                               \
     }
 
-#define CPIE_MPL_PIPES_DEF_DUMMY_INPLACE(x)              \
-    namespace details                                    \
-    {                                                    \
-        struct dummy_##x##T                              \
-        {                                                \
-            template <typename T>                        \
-            constexpr auto &operator()(T &&v)            \
-            {                                            \
-                return cpie::mpl::x(std::forward<T>(v)); \
-            }                                            \
-        };                                               \
-    }
-
 #define CPIE_MPL_PIPES_DEF_FUNC(x)      \
     constexpr auto x()                  \
     {                                   \
@@ -71,6 +49,41 @@
     constexpr auto operator|(T &&v, details::dummy_##x##T dummy) \
     {                                                            \
         return dummy.template operator()(std::forward<T>(v));    \
+    }
+
+#define CPIE_MPL_PIPES_DEF(name)   \
+    CPIE_MPL_PIPES_DEF_DUMMY(name) \
+    CPIE_MPL_PIPES_DEF_FUNC(name)  \
+    CPIE_MPL_PIPES_DEF_PIPE(name)
+
+#define CPIE_MPL_PIPES_DEF_XV(name) \
+    CPIE_MPL_PIPES_DEF(v_##name)    \
+    CPIE_MPL_PIPES_DEF(x_##name)
+
+#pragma endregion
+
+#pragma region inplace and mask
+
+#define CPIE_MPL_PIPES_DEC_PIPE_INPLACE(x) \
+    template <typename T>                  \
+    constexpr auto &operator|(T &&, details::dummy_##x##T dummy);
+
+#define CPIE_MPL_PIPES_DEC_INPLACE(name) \
+    CPIE_MPL_PIPES_DEC_DUMMY(name)       \
+    CPIE_MPL_PIPES_DEC_FUNC(name)        \
+    CPIE_MPL_PIPES_DEC_PIPE_INPLACE(name)
+
+#define CPIE_MPL_PIPES_DEF_DUMMY_INPLACE(x)              \
+    namespace details                                    \
+    {                                                    \
+        struct dummy_##x##T                              \
+        {                                                \
+            template <typename T>                        \
+            constexpr auto &operator()(T &&v)            \
+            {                                            \
+                return cpie::mpl::x(std::forward<T>(v)); \
+            }                                            \
+        };                                               \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_INPLACE(x)                        \
@@ -85,14 +98,60 @@
     CPIE_MPL_PIPES_DEF_FUNC(name)          \
     CPIE_MPL_PIPES_DEF_PIPE_INPLACE(name)
 
-#define CPIE_MPL_PIPES_DEF(name)   \
-    CPIE_MPL_PIPES_DEF_DUMMY(name) \
-    CPIE_MPL_PIPES_DEF_FUNC(name)  \
-    CPIE_MPL_PIPES_DEF_PIPE(name)
+#define CPIE_MPL_PIPES_DEC_DUMMY_INPLACE_MASK(x) \
+    namespace details                            \
+    {                                            \
+        template <typename Mask>                 \
+        struct dummy_##x##_maskT;                \
+    }
 
-#define CPIE_MPL_PIPES_DEF_XV(name) \
-    CPIE_MPL_PIPES_DEF(v_##name)    \
-    CPIE_MPL_PIPES_DEF(x_##name)
+// cosnt Mask & 可以允许临时量
+#define CPIE_MPL_PIPES_DEC_FUNC_INPLACE_MASK(x) \
+    template <typename Mask>                    \
+    _NODISCARD constexpr auto x(Mask &&);
+
+#define CPIE_MPL_PIPES_DEC_PIPE_INPLACE_MASK(x) \
+    template <typename T, typename Mask>        \
+    constexpr auto &operator|(T &&, details::dummy_##x##_maskT<Mask> dummy);
+
+#define CPIE_MPL_PIPES_DEC_INPLACE_MASK(name)   \
+    CPIE_MPL_PIPES_DEC_DUMMY_INPLACE_MASK(name) \
+    CPIE_MPL_PIPES_DEC_FUNC_INPLACE_MASK(name)  \
+    CPIE_MPL_PIPES_DEC_PIPE_INPLACE_MASK(name)
+
+#define CPIE_MPL_PIPES_DEF_DUMMY_INPLACE_MASK(x)               \
+    namespace details                                          \
+    {                                                          \
+        template <typename Mask>                               \
+        struct dummy_##x##_maskT                               \
+        {                                                      \
+            const Mask &mask;                                  \
+            template <typename T>                              \
+            constexpr auto &operator()(T &&v)                  \
+            {                                                  \
+                return cpie::mpl::x(std::forward<T>(v), mask); \
+            }                                                  \
+        };                                                     \
+    }
+
+#define CPIE_MPL_PIPES_DEF_FUNC_INPLACE_MASK(x)                                                     \
+    template <typename Mask>                                                                        \
+    constexpr auto x(Mask &&mask)                                                                   \
+    {                                                                                               \
+        return details::dummy_##x##_maskT<std::remove_reference_t<Mask>>{std::forward<Mask>(mask)}; \
+    }
+
+#define CPIE_MPL_PIPES_DEF_PIPE_INPLACE_MASK(x)                              \
+    template <typename T, typename Mask>                                     \
+    constexpr auto &operator|(T &&v, details::dummy_##x##_maskT<Mask> dummy) \
+    {                                                                        \
+        return dummy.template operator()(std::forward<T>(v));                \
+    }
+
+#define CPIE_MPL_PIPES_DEF_INPLACE_MASK(name)   \
+    CPIE_MPL_PIPES_DEF_DUMMY_INPLACE_MASK(name) \
+    CPIE_MPL_PIPES_DEF_FUNC_INPLACE_MASK(name)  \
+    CPIE_MPL_PIPES_DEF_PIPE_INPLACE_MASK(name)
 
 #pragma endregion
 
