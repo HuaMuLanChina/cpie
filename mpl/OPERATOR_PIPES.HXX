@@ -212,6 +212,102 @@
     CPIE_MPL_PIPES_BINARY_DEF_DUMMY(name) \
     CPIE_MPL_PIPES_BINARY_DEF_FUNC(name)  \
     CPIE_MPL_PIPES_BINARY_DEF_PIPE(name)
+
+// inplace
+
+#define CPIE_MPL_PIPES_BINARY_DEC_PIPE_INPLACE(x) \
+    template <typename LHT, typename RHT>         \
+    constexpr auto &operator|(LHT &&, details::dummy_##x##T<RHT> dummy);
+
+#define CPIE_MPL_PIPES_BINARY_DEC_INPLACE(name) \
+    CPIE_MPL_PIPES_BINARY_DEC_DUMMY(name)       \
+    CPIE_MPL_PIPES_BINARY_DEC_FUNC(name)        \
+    CPIE_MPL_PIPES_BINARY_DEC_PIPE_INPLACE(name)
+
+#define CPIE_MPL_PIPES_BINARY_DEF_DUMMY_INPLACE(x)                                                                                                        \
+    namespace details                                                                                                                                     \
+    {                                                                                                                                                     \
+        template <typename RHT>                                                                                                                           \
+        struct dummy_##x##T                                                                                                                               \
+        {                                                                                                                                                 \
+            using rhs_refer_type = std::conditional_t<concepts::PieView<RHT>, std::add_const_t<RHT>, std::add_lvalue_reference_t<std::add_const_t<RHT>>>; \
+            rhs_refer_type rhs;                                                                                                                           \
+            template <typename LHT>                                                                                                                       \
+            constexpr auto &operator()(LHT &&lhs) const                                                                                                   \
+            {                                                                                                                                             \
+                return cpie::mpl::x(std::forward<LHT>(lhs), rhs);                                                                                         \
+            }                                                                                                                                             \
+        };                                                                                                                                                \
+    }
+
+#define CPIE_MPL_PIPES_BINARY_DEF_PIPE_INPLACE(x)                          \
+    template <typename LHT, typename RHT>                                  \
+    constexpr auto &operator|(LHT &&lhs, details::dummy_##x##T<RHT> dummy) \
+    {                                                                      \
+        return dummy.template operator()(std::forward<LHT>(lhs));          \
+    }
+
+#define CPIE_MPL_PIPES_BINARY_DEF_INPLACE(name)   \
+    CPIE_MPL_PIPES_BINARY_DEF_DUMMY_INPLACE(name) \
+    CPIE_MPL_PIPES_BINARY_DEF_FUNC(name)          \
+    CPIE_MPL_PIPES_BINARY_DEF_PIPE_INPLACE(name)
+
+// inplace mask
+#define CPIE_MPL_PIPES_BINARY_DEC_DUMMY_INPLACE_MASK(x) \
+    namespace details                                   \
+    {                                                   \
+        template <typename RHT, typename Mask>          \
+        struct dummy_##x##T;                            \
+    }
+
+#define CPIE_MPL_PIPES_BINARY_DEC_FUNC_INPLACE_MASK(x) \
+    template <typename RHT, typename Mask>             \
+    _NODISCARD constexpr auto x(RHT &&, Mask &&);
+
+#define CPIE_MPL_PIPES_BINARY_DEC_PIPE_INPLACE_MASK(x)   \
+    template <typename LHT, typename RHT, typename Mask> \
+    constexpr auto &operator|(LHT &&, details::dummy_##x##T<RHT, Mask> dummy);
+
+#define CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(name)   \
+    CPIE_MPL_PIPES_BINARY_DEC_DUMMY_INPLACE_MASK(name) \
+    CPIE_MPL_PIPES_BINARY_DEC_FUNC_INPLACE_MASK(name)  \
+    CPIE_MPL_PIPES_BINARY_DEC_PIPE_INPLACE_MASK(name)
+
+#define CPIE_MPL_PIPES_BINARY_DEF_DUMMY_INPLACE_MASK(x)                                                                                                   \
+    namespace details                                                                                                                                     \
+    {                                                                                                                                                     \
+        template <typename RHT, typename Mask>                                                                                                            \
+        struct dummy_##x##T                                                                                                                               \
+        {                                                                                                                                                 \
+            using rhs_refer_type = std::conditional_t<concepts::PieView<RHT>, std::add_const_t<RHT>, std::add_lvalue_reference_t<std::add_const_t<RHT>>>; \
+            rhs_refer_type rhs;                                                                                                                           \
+            const Mask &mask;                                                                                                                             \
+            template <typename LHT>                                                                                                                       \
+            constexpr auto &operator()(LHT &&lhs) const                                                                                                   \
+            {                                                                                                                                             \
+                return cpie::mpl::x(std::forward<LHT>(lhs), rhs, mask);                                                                                   \
+            }                                                                                                                                             \
+        };                                                                                                                                                \
+    }
+
+#define CPIE_MPL_PIPES_BINARY_DEF_FUNC_INPLACE_MASK(x)                                                                      \
+    template <typename RHT, typename Mask>                                                                                  \
+    constexpr auto x(RHT &&rhs, Mask &&mask)                                                                                \
+    {                                                                                                                       \
+        return details::dummy_##x##T<RHT, std::remove_reference_t<Mask>>{std::forward<RHT>(rhs), std::forward<Mask>(mask)}; \
+    }
+
+#define CPIE_MPL_PIPES_BINARY_DEF_PIPE_INPLACE_MASK(x)                           \
+    template <typename LHT, typename RHT, typename Mask>                         \
+    constexpr auto &operator|(LHT &&lhs, details::dummy_##x##T<RHT, Mask> dummy) \
+    {                                                                            \
+        return dummy.template operator()(std::forward<LHT>(lhs));                \
+    }
+
+#define CPIE_MPL_PIPES_BINARY_DEF_INPLACE_MASK(name)   \
+    CPIE_MPL_PIPES_BINARY_DEF_DUMMY_INPLACE_MASK(name) \
+    CPIE_MPL_PIPES_BINARY_DEF_FUNC_INPLACE_MASK(name)  \
+    CPIE_MPL_PIPES_BINARY_DEF_PIPE_INPLACE_MASK(name)
 #pragma endregion
 
 #pragma region with template args

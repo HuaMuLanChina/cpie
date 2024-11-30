@@ -32,4 +32,14 @@ namespace cpie::mpl
         return x_unary<std::negate>(static_cast<decltype(arg)>(arg));
     }
 
+    namespace operators::pipes
+    {
+        CPIE_MPL_PIPES_BINARY_DEF(x_add)
+        CPIE_MPL_PIPES_BINARY_DEF(x_subtract)
+        CPIE_MPL_PIPES_BINARY_DEF(x_multiply)
+        CPIE_MPL_PIPES_BINARY_DEF(x_divide)
+        CPIE_MPL_PIPES_BINARY_DEF(x_mod)
+        CPIE_MPL_PIPES_DEF(x_negative)
+
+    } // namespace operators::pipes
 }

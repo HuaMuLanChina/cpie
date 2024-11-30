@@ -18,22 +18,22 @@ namespace cpie::mpl
 
     // inplace op
     inline constexpr concepts::PieTensorLikeRef auto &i_add(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_add(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_add_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
 
     inline constexpr concepts::PieTensorLikeRef auto &i_subtract(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_subtract(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_subtract_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
 
     inline constexpr concepts::PieTensorLikeRef auto &i_multiply(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_multiply(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_multiply_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
 
     inline constexpr concepts::PieTensorLikeRef auto &i_divide(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_divide(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_divide_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
 
     inline constexpr concepts::PieTensorLikeRef auto &i_mod(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_mod(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_mod_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
 
     inline constexpr concepts::PieTensorLikeRef auto &i_negative(concepts::PieTensorLikeRef auto &&arg);
-    inline constexpr concepts::PieTensorLikeRef auto &i_negative(concepts::PieTensorLikeRef auto &&arg, concepts::PieMask auto &&mask);
+    inline constexpr concepts::PieTensorLikeRef auto &i_negative_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMask auto &&mask);
 
     // TODO
     _NODISCARD inline constexpr concepts::PieExp auto x_hypot(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
@@ -68,6 +68,30 @@ namespace cpie::mpl
     _NODISCARD inline constexpr concepts::PieExp auto x_heaviside(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
 
 #pragma endregion
+
+    namespace operators::pipes
+    {
+        CPIE_MPL_PIPES_BINARY_DEC(x_add)
+        CPIE_MPL_PIPES_BINARY_DEC(x_subtract)
+        CPIE_MPL_PIPES_BINARY_DEC(x_multiply)
+        CPIE_MPL_PIPES_BINARY_DEC(x_divide)
+        CPIE_MPL_PIPES_BINARY_DEC(x_mod)
+        CPIE_MPL_PIPES_DEC(x_negative)
+
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_add)
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_subtract)
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_multiply)
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_divide)
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_mod)
+        CPIE_MPL_PIPES_DEC_INPLACE(i_negative)
+
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_add_m)
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_subtract_m)
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_multiply_m)
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_divide_m)
+        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_mod_m)
+        CPIE_MPL_PIPES_DEC_INPLACE_MASK(i_negative_m)
+    } // namespace operators::pipes
 
 } // namespace cpie::mpl::math
 
