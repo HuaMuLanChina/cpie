@@ -2,7 +2,7 @@
 #include <type_traits>
 #include "mpl/common_types.hpp"
 
-namespace cpie::mpl::type_list
+namespace cpie::type_list
 {
     template <typename... Types>
     struct typelist
@@ -269,4 +269,4 @@ namespace cpie::mpl::type_list
         };
 
     } // namespace details
-} // namespace cpie::mpl::type_list
+} // namespace cpie::type_list

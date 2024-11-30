@@ -4,7 +4,7 @@
 #include "mpl/common_defines.hxx"
 #include "order.hxx"
 
-namespace cpie::mpl::linalg
+namespace cpie::linalg
 {
     template <t_ord_num O, typename T>
     inline constexpr auto norm(const T &v);
@@ -17,6 +17,6 @@ namespace cpie::mpl::linalg
 
     // template <t_axis AXIS0, t_axis AXIS1, typename Ord, typename T>
     // inline constexpr auto norm(const T &v);
-} // cpie::mpl::math::linalg
+} // cpie::math::linalg
 
 #endif 

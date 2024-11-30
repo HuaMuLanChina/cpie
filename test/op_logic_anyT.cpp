@@ -6,7 +6,7 @@
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/operation/logic/any.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace anyT_test_data
 {

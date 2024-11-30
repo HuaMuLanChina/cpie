@@ -2,7 +2,7 @@
 #include <type_traits>
 #include "mpl/core/slice.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 void test_slice()
 {

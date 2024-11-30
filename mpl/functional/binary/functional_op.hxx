@@ -4,7 +4,7 @@
 #include "mpl/common_defines.hxx"
 #include "mpl/common_concepts.hxx"
 
-namespace cpie::mpl::functional::binary
+namespace cpie::functional::binary
 {
     template <typename _Ty, template <typename> class _Tbinary>
     struct flip;
@@ -123,6 +123,6 @@ namespace cpie::mpl::functional::binary
     template <typename _Ty>
     struct acc_max_format_str_len;
 
-} // namespace cpie::mpl::functional::binary
+} // namespace cpie::functional::binary
 
 #endif // CPIE_MPL_FUNCTIONAL_BINARY_FUNCTIONAL_OP_HXX

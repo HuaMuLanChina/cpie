@@ -3,7 +3,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/operation/logic/allclose.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 //refer to https://numpy.org/doc/stable/reference/generated/numpy.allclose.html
 namespace op_logic_allcloseT_test_data

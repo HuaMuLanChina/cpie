@@ -7,7 +7,7 @@
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/op_logic.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace exp_transposeT_test_data
 {

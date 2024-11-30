@@ -4,7 +4,7 @@
 #include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     _NODISCARD inline constexpr concepts::PieExp auto x_bitwise_not(const concepts::PieTensorLike auto &arg);
     _NODISCARD inline constexpr concepts::PieExp auto x_bitwise_and(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
@@ -33,6 +33,6 @@ namespace cpie::mpl
 
     //-------TODO
     _NODISCARD inline constexpr concepts::PieExp auto x_bitwise_count(const concepts::PieTensorLike auto &arg);
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif

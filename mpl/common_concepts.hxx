@@ -4,7 +4,7 @@
 #include <type_traits>
 #include <cstddef>
 
-namespace cpie::mpl::concepts
+namespace cpie::concepts
 {
     template <typename T>
     concept PieFloating = std::is_floating_point_v<T>;
@@ -41,6 +41,6 @@ namespace cpie::mpl::concepts
                           PieLvalue_Refer<T> &&
                           std::is_null_pointer_v<T>);
 
-} // namespace cpie::mpl::concepts
+} // namespace cpie::concepts
 
 #endif

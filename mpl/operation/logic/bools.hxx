@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_OPERATION_LOGIC_BOOLS_HXX
 #define CPIE_MPL_OPERATION_LOGIC_BOOLS_HXX
 
-namespace cpie::mpl
+namespace cpie
 {
     _NODISCARD inline constexpr concepts::PieBoolExp auto x_logical_not(const concepts::PieBoolTestalbe auto &arg);
     _NODISCARD inline constexpr concepts::PieBoolExp auto x_logical_and(const concepts::PieBoolTestalbe auto &lhs, const concepts::PieBoolTestalbe auto &rhs);
@@ -17,6 +17,6 @@ namespace cpie::mpl
     template <typename Tconfig>
     _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs);
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif

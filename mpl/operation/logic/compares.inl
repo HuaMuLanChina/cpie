@@ -1,5 +1,5 @@
 #include "mpl/functional/binary/functional_op.hpp"
-namespace cpie::mpl
+namespace cpie
 {
     inline constexpr concepts::PieBoolExp auto x_equal(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
     {
@@ -30,4 +30,4 @@ namespace cpie::mpl
     {
         return x_binary<functional::binary::less_equal>(lhs, rhs);
     }
-} // namespace cpie::mpl
+} // namespace cpie

@@ -4,7 +4,7 @@
 #include "mpl/utls/to_string.hpp"
 #include "mpl/core/virtual_primary_template/type_name.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace shape_idx
     {
@@ -433,4 +433,4 @@ namespace cpie::mpl
             }
         };
     }
-} // namespace cpie::mpl
+} // namespace cpie

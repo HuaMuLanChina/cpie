@@ -6,7 +6,7 @@
 #include "mpl/core/virtual_primary_template/expression.hxx"
 
 /*splite with common_concepts for circular reference*/
-namespace cpie::mpl::concepts
+namespace cpie::concepts
 {
     template <typename T>
     concept PieBoolTestalbe = requires(value_type_t<T> e) {
@@ -30,6 +30,6 @@ namespace cpie::mpl::concepts
 
     template <typename T>
     concept PieBoolExp = PieBool<T> && PieExp<T>;
-} /*end cpie::mpl::concepts*/
+} /*end cpie::concepts*/
 
 #endif // CPIE_MPL_CONCEPTS_HXX

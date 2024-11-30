@@ -35,7 +35,7 @@ np.tile(c,(4,1))
 #        [1, 2, 3, 4]])
 */
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace view_tile_test_data
 {

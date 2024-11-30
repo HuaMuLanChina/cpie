@@ -16,7 +16,7 @@
     TRAITS_DECLARE0(X)    \
     TRAITS_DECLARE1(X)
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace shape_idx
     {
@@ -58,7 +58,7 @@ namespace cpie::mpl
             requires(shape_idx::prod_v<dimension_t<_Arr[N]>> > K)
         struct access<const _Arr[N], K>;
     } // namespace traits
-} // namespace cpie::mpl
+} // namespace cpie
 
 #undef TRAITS_DECLARE0
 #undef TRAITS_DECLARE1

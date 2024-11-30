@@ -1,6 +1,6 @@
 #include "VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -25,14 +25,14 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_VIEW_TENSOR_K_GET_DECLARE
             {
-                return cpie::mpl::get<K>(_ref);
+                return cpie::get<K>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
             /// @tparam K  to get
             CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
-                cpie::mpl::set<K>(_ref, v);
+                cpie::set<K>(_ref, v);
             }
 
         private:

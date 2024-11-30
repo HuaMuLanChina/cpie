@@ -2,7 +2,7 @@
 #include <algorithm>
 #include "mpl/utls/to_string.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
 
     /*!
@@ -189,4 +189,4 @@ namespace cpie::mpl
             }
         };
     } /*end traits*/
-} /*end cpie::mpl*/
+} /*end cpie*/

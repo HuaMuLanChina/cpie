@@ -5,7 +5,7 @@
 #include "view.hxx"
 #include "tensor_like.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     template <typename T>
     bool constexpr is_expression_v = is_tensor_like_v<T> && is_view_v<T> && is_const_v<T>;
@@ -17,6 +17,6 @@ namespace cpie::mpl
 
     } // namespace concepts
 
-} /*end cpie::mpl*/
+} /*end cpie*/
 
 #endif // CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_EXPRESSION_HPP

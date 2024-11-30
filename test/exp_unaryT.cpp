@@ -5,7 +5,7 @@
 #include "mpl/op_logic.hpp"
 #include "mpl/operators.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace exp_unaryT_test_data
 {

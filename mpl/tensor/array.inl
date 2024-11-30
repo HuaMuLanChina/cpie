@@ -4,7 +4,7 @@
 #include "mpl/common_concepts.hxx"
 #include "mpl/core/shape.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace details
     {
@@ -249,4 +249,4 @@ namespace cpie::mpl
             }
         };
     } // namespace traits
-} // namespace cpie::mpl
+} // namespace cpie

@@ -2,7 +2,7 @@
 #include "mpl/algorithm/accumulate.hpp"
 #include "mpl/core/shape.hpp"
 
-namespace cpie::mpl::logic
+namespace cpie::logic
 {
 #pragma region all
     template <typename T>
@@ -43,4 +43,4 @@ namespace cpie::mpl::logic
         return alg::Accumulate_m<AXIS, std::logical_and, keepdims>(v, r, mask, true);
     }
 #pragma endregion // all
-} // namespace cpie::mpl::logic
+} // namespace cpie::logic

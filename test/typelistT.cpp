@@ -4,7 +4,7 @@
 #include "mpl/core/slice.hpp"
 #include "mpl/common_types.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 template <typename T>
 struct isInt
 {
@@ -26,7 +26,7 @@ void test_type_list()
         static_assert(std::is_same_v<concatenate_t<lIF, ldvs>, typelist<int, float, double, void, short>>);
         static_assert(std::is_same_v<repeat_t<int, 3>, typelist<int, int, int>>);
         static_assert(is_list_v<lIF>);
-        using T = cpie::mpl::views::shape_slc::_lrange1<3>;
+        using T = cpie::views::shape_slc::_lrange1<3>;
         static_assert(!is_list_v<T>);
         static_assert(accumulate<typelist<int, int, int, int>, accumulate_func<int>::all, accumulate_func<int>::Iall>::value);
         static_assert(!accumulate<typelist<int, float, int, int>, accumulate_func<int>::all, accumulate_func<int>::Iall>::value);

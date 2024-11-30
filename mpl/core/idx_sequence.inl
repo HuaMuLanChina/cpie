@@ -2,7 +2,7 @@
 #include "mpl/core/type_list.hpp"
 #include "mpl/common_types.hpp"
 
-namespace cpie::mpl::idx_seq
+namespace cpie::idx_seq
 {
     /*
     TO DO: may impliment one lighter class list only with idx...
@@ -529,4 +529,4 @@ namespace cpie::mpl::idx_seq
         };
 
     } // namespace details
-} // namespace cpie::mpl::idx_seq
+} // namespace cpie::idx_seq

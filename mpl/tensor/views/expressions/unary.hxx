@@ -5,7 +5,7 @@
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
 #include "mpl/OPERATOR_PIPES.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -43,6 +43,6 @@ namespace cpie::mpl
         CPIE_MPL_PIPES_DEC_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
     } // namespace operators::pipes
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif // CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_UNARY_HXX

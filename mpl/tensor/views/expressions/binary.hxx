@@ -5,7 +5,7 @@
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
 #include "mpl/core/shape.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -52,6 +52,6 @@ namespace cpie::mpl
 
     } // namespace operators::pipes
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif // CPIE_MPL_TENSOR_VIEWS_EXPRESSIONS_BINARY_HXX

@@ -1,6 +1,6 @@
 #include "VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -23,7 +23,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                return cpie::mpl::get<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_ref);
+                return cpie::get<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_ref);
             }
 
             /// @brief Use indices K to select data
@@ -33,7 +33,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                return cpie::mpl::get<src_sel>(_ref);
+                return cpie::get<src_sel>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
@@ -42,7 +42,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                cpie::mpl::set<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_ref, v);
+                cpie::set<shape_idx::map_select_2_linear_v<src_shape, src_sel>>(_ref, v);
             }
 
             /// @brief Use indices K to select data
@@ -51,7 +51,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using src_sel = shape_idx::tile_mapping_t<src_shape, sel>;
-                cpie::mpl::set<src_sel>(_ref, v);
+                cpie::set<src_sel>(_ref, v);
             }
 
         private:
@@ -138,14 +138,14 @@ namespace cpie::mpl
             struct dummy_v_tileT
             {
                 template <typename T>
-                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::mpl::v_tile<Reps>(std::forward<T>(v)); }
+                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::v_tile<Reps>(std::forward<T>(v)); }
             };
 
             template <size_t... R>
             struct dummy_v_tileO1T
             {
                 template <typename T>
-                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::mpl::v_tile<R...>(std::forward<T>(v)); }
+                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::v_tile<R...>(std::forward<T>(v)); }
             };
         }
 
@@ -166,13 +166,13 @@ namespace cpie::mpl
             struct dummy_x_tileT
             {
                 template <typename T>
-                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::mpl::x_tile<Reps>(std::forward<T>(v)); }
+                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::x_tile<Reps>(std::forward<T>(v)); }
             };
             template <size_t... R>
             struct dummy_x_tileO1T
             {
                 template <typename T>
-                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::mpl::x_tile<R...>(std::forward<T>(v)); }
+                [[nodiscard]] constexpr auto operator()(T &&v) { return cpie::x_tile<R...>(std::forward<T>(v)); }
             };
         }
 

@@ -2,7 +2,7 @@
 #include "type_list.hpp"
 #include "mpl/common_types.hpp"
 
-namespace cpie::mpl::views::shape_slc::details
+namespace cpie::views::shape_slc::details
 {
     struct slice_defaultT
     {
@@ -624,4 +624,4 @@ namespace cpie::mpl::views::shape_slc::details
     {
         using type = shape_idx::select<_From>;
     };
-} // namespace cpie::mpl::views::shape_slc::details
+} // namespace cpie::views::shape_slc::details

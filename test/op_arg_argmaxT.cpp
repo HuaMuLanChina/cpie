@@ -4,7 +4,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/operation/arg/argmax.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace argmaxT_test_data
 {

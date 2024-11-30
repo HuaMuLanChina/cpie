@@ -3,7 +3,7 @@
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/functional.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
 #pragma region Arithmetic
     CPIE_EXP_FUNCTION_DEF_BINARY_T(add, std::plus)

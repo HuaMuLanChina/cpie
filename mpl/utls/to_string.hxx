@@ -12,13 +12,10 @@
 
 namespace cpie
 {
-    namespace mpl
+    namespace utls
     {
-        namespace utls
-        {
-            template <std::intmax_t N>
-            inline constexpr static const std::string itos();
-        }
+        template <std::intmax_t N>
+        inline constexpr static const std::string itos();
     }
 }
 

@@ -3,7 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 
-namespace cpie::mpl::alg
+namespace cpie::alg
 {
     /*!
         \brief inplace broadcasting
@@ -63,6 +63,6 @@ namespace cpie::mpl::alg
                  shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
     inline constexpr void inplace_shape_broadcasting_mop(T0 &p, const T1 &v, const Tmask &mask);
     
-} // namespace cpie::mpl::alg
+} // namespace cpie::alg
 
 #endif

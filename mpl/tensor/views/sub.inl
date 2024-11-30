@@ -2,7 +2,7 @@
 #include "mpl/common_types.hpp"
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace shape_idx
     {
@@ -47,7 +47,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
-                return cpie::mpl::get<base_sel>(_ref);
+                return cpie::get<base_sel>(_ref);
             }
 
             /// @brief Get a coordinate
@@ -57,7 +57,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
-                return cpie::mpl::get<base_sel>(_ref);
+                return cpie::get<base_sel>(_ref);
             }
 
             /// @brief Set a coordinate
@@ -67,7 +67,7 @@ namespace cpie::mpl
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 // using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
                 using base_sel = std::conditional_t<sizeof...(Sel) == base_shape::size(), base_sel_prefix, shape_idx::concatenate_t<base_sel_prefix, sel>>;
-                cpie::mpl::set<base_sel>(_ref, v);
+                cpie::set<base_sel>(_ref, v);
             }
 
             /// @brief Set a coordinate
@@ -76,7 +76,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using base_sel = shape_idx::concatenate_t<base_sel_prefix, sel>;
-                cpie::mpl::set<base_sel>(_ref, v);
+                cpie::set<base_sel>(_ref, v);
             }
 
         private:
@@ -194,4 +194,4 @@ namespace cpie::mpl
                                             CPIE_MACRO_ARG(t_aselect... ISels), CPIE_MACRO_ARG(ISels...))
     }
 
-} // namespace cpie::mpl
+} // namespace cpie

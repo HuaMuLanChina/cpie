@@ -4,7 +4,7 @@
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/core/shape.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     template <typename Ref, t_dimension K, typename T>
     decltype(auto) constexpr bget(const T &p)
@@ -53,6 +53,6 @@ namespace cpie::mpl
         using sel = shape_idx::broadcasting_correspondence_t<dimension_t<T>, dimension_t<Ref>, Select>;
         set<sel>(p, v);
     }
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif

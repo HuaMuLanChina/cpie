@@ -8,7 +8,7 @@
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/utls/for_shape_i.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace accumulateT_test_data
 {

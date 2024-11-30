@@ -1,6 +1,6 @@
 #include "VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -21,7 +21,7 @@ namespace cpie::mpl
             {
                 using _sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using sel = shape_idx::flip_t<shape, _sel, AxisSelect>;
-                return cpie::mpl::get<sel>(_ref);
+                return cpie::get<sel>(_ref);
             }
 
             /// @brief Use indices K to select data
@@ -30,7 +30,7 @@ namespace cpie::mpl
             CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
                 using sel = shape_idx::flip_t<shape, shape_idx::select<K...>, AxisSelect>;
-                return cpie::mpl::get<sel>(_ref);
+                return cpie::get<sel>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
@@ -39,7 +39,7 @@ namespace cpie::mpl
             {
                 using _sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using sel = shape_idx::flip_t<shape, _sel, AxisSelect>;
-                cpie::mpl::set<sel>(_ref, v);
+                cpie::set<sel>(_ref, v);
             }
 
             /// @brief Use indices K to select data
@@ -47,7 +47,7 @@ namespace cpie::mpl
             CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
                 using sel = shape_idx::flip_t<shape, shape_idx::select<K...>, AxisSelect>;
-                cpie::mpl::set<sel>(_ref, v);
+                cpie::set<sel>(_ref, v);
             }
 
         private:

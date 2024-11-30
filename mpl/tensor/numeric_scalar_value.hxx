@@ -22,28 +22,25 @@
 
 namespace cpie
 {
-    namespace mpl
+    namespace traits
     {
-        namespace traits
-        {
-            // CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(bool)
+        // CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(bool)
 
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(bool)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(float)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(double)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long double)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(char)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned char)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(int)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned int)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(short)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned short)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned long)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long long)
-            CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned long long)
-        } // namespace traits
-    } // namespace mpl
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(bool)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(float)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(double)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long double)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(char)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned char)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(int)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned int)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(short)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned short)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned long)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(long long)
+        CPIE_EXP_TRAITS_DECLARE_KS_ONLY_T0(unsigned long long)
+    } // namespace traits
 } // namespace cpie
 
 // #undef TRAITS_DECLARE

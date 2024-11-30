@@ -1,4 +1,4 @@
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -146,4 +146,4 @@ namespace cpie::mpl
 
     } // namespace traits
 
-} // namespace cpie::mpl
+} // namespace cpie

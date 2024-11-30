@@ -1,6 +1,6 @@
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -25,7 +25,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                return cpie::mpl::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref);
+                return cpie::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref);
             }
 
             /// @brief Get a coordinate
@@ -35,7 +35,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::axis_select<K...>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                return cpie::mpl::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref);
+                return cpie::get<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref);
             }
 
             /// @brief Set a coordinate
@@ -44,7 +44,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                cpie::mpl::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref, v);
+                cpie::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref, v);
             }
 
             /// @brief Set a coordinate
@@ -53,7 +53,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::axis_select<K...>;
                 using orignal_sel = shape_idx::reorder_t<sel, move_axis_reverse>;
-                cpie::mpl::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref, v);
+                cpie::set<shape_idx::map_select_2_linear_v<original_shape, orignal_sel>>(_ref, v);
             }
 
         private:

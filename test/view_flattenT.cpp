@@ -5,7 +5,7 @@
 #include "malloc.h"
 #include "mpl/op_logic.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace flattenT_test_data
 {

@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_CONSTNESS_HXX
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_CONSTNESS_HXX
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {

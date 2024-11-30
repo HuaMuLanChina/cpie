@@ -3,7 +3,7 @@
 
 #include <type_traits>
 
-namespace cpie::mpl::common
+namespace cpie::common
 {
     template <typename T>
     struct identity_type
@@ -149,6 +149,6 @@ namespace cpie::mpl::common
         };
     };
 
-} // namespace cpie::mpl::common
+} // namespace cpie::common
 
 #endif // CPIE_MPL_COMMON_TYPES_HPP

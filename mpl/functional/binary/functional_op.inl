@@ -8,7 +8,7 @@
 
 #include <numeric>
 
-namespace cpie::mpl::functional::binary
+namespace cpie::functional::binary
 {
     template <typename _Ty, template <typename> class _Tbinary>
     struct flip
@@ -325,6 +325,6 @@ namespace cpie::mpl::functional::binary
             // #endif
         }
     };
-} // namespace cpie::mpl::functional::binary
+} // namespace cpie::functional::binary
 
 #endif

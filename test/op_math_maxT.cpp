@@ -8,7 +8,7 @@
 #include "mpl/operation/math/max.hpp"
 // #include "mpl/algorithm/accumulate.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace maxT_test_data
 {

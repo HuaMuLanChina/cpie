@@ -4,7 +4,7 @@
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -29,6 +29,6 @@ namespace cpie::mpl
             CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(T, _Value), CPIE_MACRO_TEMPLATE_ARGS_DEC1(_Tshape)))
     } // namespace traits
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif

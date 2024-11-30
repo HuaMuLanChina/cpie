@@ -1,7 +1,7 @@
 #include "mpl/utls/shape_format.hxx"
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -45,7 +45,7 @@ namespace cpie::mpl
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using sel0 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape0>;
                 using sel1 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape1>;
-                return _op(cpie::mpl::get<sel0>(_ref0), cpie::mpl::get<sel1>(_ref1));
+                return _op(cpie::get<sel0>(_ref0), cpie::get<sel1>(_ref1));
             }
 
             /// @brief Use indices K to select data
@@ -56,7 +56,7 @@ namespace cpie::mpl
                 using sel = shape_idx::select<K...>;
                 using sel0 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape0>;
                 using sel1 = shape_idx::map_back_broadcasting_select_t<shape, sel, shape1>;
-                return _op(cpie::mpl::get<sel0>(_ref0), cpie::mpl::get<sel1>(_ref1));
+                return _op(cpie::get<sel0>(_ref0), cpie::get<sel1>(_ref1));
             }
 
         private:
@@ -104,7 +104,7 @@ namespace cpie::mpl
                 template <typename T0>
                 _NODISCARD constexpr auto operator()(T0 &&v)
                 {
-                    return cpie::mpl::x_binary<_TBinaryOp>(std::forward<T0>(v), rhs);
+                    return cpie::x_binary<_TBinaryOp>(std::forward<T0>(v), rhs);
                 }
             };
 
@@ -117,7 +117,7 @@ namespace cpie::mpl
                 template <typename T0>
                 _NODISCARD constexpr auto operator()(T0 &&v)
                 {
-                    return cpie::mpl::x_binary(std::forward<T0>(v), rhs, bop);
+                    return cpie::x_binary(std::forward<T0>(v), rhs, bop);
                 }
             };
         } // namespace details
@@ -149,4 +149,4 @@ namespace cpie::mpl
         }
 
     } // namespace operators::pipes
-} // namespace cpie::mpl
+} // namespace cpie

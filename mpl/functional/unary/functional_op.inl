@@ -1,5 +1,5 @@
 #include <numbers>
-namespace cpie::mpl::functional::unary
+namespace cpie::functional::unary
 {
     template <typename _Ty>
     struct abs

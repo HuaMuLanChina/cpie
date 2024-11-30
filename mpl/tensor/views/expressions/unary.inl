@@ -2,7 +2,7 @@
 #include "mpl/utls/shape_format.hxx"
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -28,7 +28,7 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_EXP_TENSOR_K_GET_DECLARE
             {
-                return _op(cpie::mpl::get<K>(_ref));
+                return _op(cpie::get<K>(_ref));
             }
 
             /// @brief Use indices K to select data
@@ -36,7 +36,7 @@ namespace cpie::mpl
             /// @return the data at K
             CPIE_EXP_TENSOR_KS_GET_DECLARE
             {
-                return _op(cpie::mpl::get<K...>(_ref));
+                return _op(cpie::get<K...>(_ref));
             }
 
         private:
@@ -81,7 +81,7 @@ namespace cpie::mpl
                 template <typename T>
                 _NODISCARD constexpr auto operator()(T &&v) const
                 {
-                    return cpie::mpl::x_unary(std::forward<T>(v), uop);
+                    return cpie::x_unary(std::forward<T>(v), uop);
                 }
             };
         } // namespace details
@@ -100,4 +100,4 @@ namespace cpie::mpl
 
         CPIE_MPL_PIPES_DEF_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
     } // namespace operators::pipes
-} // namespace cpie::mpl
+} // namespace cpie

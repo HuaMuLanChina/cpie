@@ -4,7 +4,7 @@
 #include "mpl/common_defines.hxx"
 #include "mpl/core/idx_sequence.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -21,5 +21,5 @@ namespace cpie::mpl
     template <typename T>
     using dimension_t = dimension<std::remove_reference_t<std::remove_const_t<T>>>::type;
 
-} /*end cpie::mpl*/
+} /*end cpie*/
 #endif

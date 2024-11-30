@@ -1,7 +1,7 @@
 #include "all.hpp"
 #include "bools.hpp"
 
-namespace cpie::mpl::logic
+namespace cpie::logic
 {
 
     template <typename Tconfig, typename T0, typename T1>

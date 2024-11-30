@@ -3,14 +3,11 @@
 
 namespace cpie
 {
-    namespace mpl
+    enum class compute_order
     {
-        enum class compute_order
-        {
-            inc,
-            dec,
-            any
-        };
-    }
+        inc,
+        dec,
+        any
+    };
 }
 #endif

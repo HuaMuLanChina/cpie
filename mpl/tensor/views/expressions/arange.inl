@@ -1,5 +1,5 @@
 #include "mpl/tensor/views/VIEW_DEFINATION.HXX"
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -56,4 +56,4 @@ namespace cpie::mpl
             arange)
     } // namespace traits
 
-} // namespace cpie::mpl
+} // namespace cpie

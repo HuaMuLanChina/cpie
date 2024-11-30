@@ -5,7 +5,7 @@
 #include "mpl/core/shape.hxx"
 #include "mpl/algorithm/accumulate.hxx"
 
-namespace cpie::mpl::arg
+namespace cpie::arg
 {
     template <typename T, t_axis AXIS, bool keepdims = false>
     using argmax_result_shape_t = alg::accumulate_result_shape_t<T, AXIS, keepdims>;
@@ -55,6 +55,6 @@ namespace cpie::mpl::arg
         requires(std::is_same_v<argmax_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Argmin_m(const T &v, Result &r, const Tmask &mask);
-} // namespace cpie::mpl::alg
+} // namespace cpie::alg
 
 #endif // CPIE_MPL_OPERATION_ARG_ARGMAX_HXX

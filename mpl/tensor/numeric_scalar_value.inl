@@ -105,28 +105,24 @@
 
 namespace cpie
 {
-    namespace mpl
+    namespace traits
     {
-        namespace traits
-        {
-            // float
-            TRAITS_DEFINE(bool)
-            TRAITS_DEFINE(float)
-            TRAITS_DEFINE(double)
-            TRAITS_DEFINE(long double)
-            TRAITS_DEFINE(char)
-            TRAITS_DEFINE(unsigned char)
-            TRAITS_DEFINE(int)
-            TRAITS_DEFINE(unsigned int)
-            TRAITS_DEFINE(short)
-            TRAITS_DEFINE(unsigned short)
-            TRAITS_DEFINE(long)
-            TRAITS_DEFINE(unsigned long)
-            TRAITS_DEFINE(long long)
-            TRAITS_DEFINE(unsigned long long)
+        // float
+        TRAITS_DEFINE(bool)
+        TRAITS_DEFINE(float)
+        TRAITS_DEFINE(double)
+        TRAITS_DEFINE(long double)
+        TRAITS_DEFINE(char)
+        TRAITS_DEFINE(unsigned char)
+        TRAITS_DEFINE(int)
+        TRAITS_DEFINE(unsigned int)
+        TRAITS_DEFINE(short)
+        TRAITS_DEFINE(unsigned short)
+        TRAITS_DEFINE(long)
+        TRAITS_DEFINE(unsigned long)
+        TRAITS_DEFINE(long long)
+        TRAITS_DEFINE(unsigned long long)
 
-        } // namespace traits
-
-    } // namespace mpl
+    } // namespace traits
 } // namespace cpie
 #undef TRAITS_DEFINE

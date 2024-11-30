@@ -8,7 +8,7 @@
     template <typename Data_Type, t_dimension Dimension> \
     struct X<point<Data_Type, Dimension>>;
 
-namespace cpie::mpl
+namespace cpie
 {
     /*!
     \brief 点
@@ -43,7 +43,7 @@ namespace cpie::mpl
         template <typename Data_Type, t_dimension Dimension, t_dimension K>
         struct access<point<Data_Type, Dimension>, K>;
     } /*end traits*/
-} /*end cpie::mpl*/
+} /*end cpie*/
 
 #undef TRAITS_DECLARE
 

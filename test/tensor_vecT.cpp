@@ -6,7 +6,7 @@
 #include "mpl/operation/linalg/vec.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace data_vec
 {

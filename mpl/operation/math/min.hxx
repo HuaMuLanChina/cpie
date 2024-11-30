@@ -6,7 +6,7 @@
 #include "mpl/core/shape.hxx"
 #include "mpl/algorithm/accumulate.hxx"
 
-namespace cpie::mpl::math
+namespace cpie::math
 {
     template <typename T, t_axis AXIS, bool keepdims = false>
     using min_result_shape_t = alg::accumulate_result_shape_t<T, AXIS, keepdims>;
@@ -66,6 +66,6 @@ namespace cpie::mpl::math
         requires(std::is_same_v<min_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>> &&
                  shape_idx::is_shape_broadcasting_v<dimension_t<T>, dimension_t<Tmask>>)
     inline constexpr void Min_m(const T &v, Result &r, const Tmask &mask, const I &initial);
-} // namespace cpie::mpl::math
+} // namespace cpie::math
 
 #endif

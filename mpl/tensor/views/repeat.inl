@@ -1,6 +1,6 @@
 #include "VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -23,7 +23,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
-                return cpie::mpl::get<mapping_sel>(_ref);
+                return cpie::get<mapping_sel>(_ref);
             }
 
             /// @brief Use indices K to select data
@@ -33,7 +33,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
-                return cpie::mpl::get<mapping_sel>(_ref);
+                return cpie::get<mapping_sel>(_ref);
             }
 
             /// @brief Set use a flattened linear address K
@@ -42,7 +42,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
-                cpie::mpl::set<mapping_sel>(_ref, v);
+                cpie::set<mapping_sel>(_ref, v);
             }
 
             /// @brief Use indices K to select data
@@ -51,7 +51,7 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 using mapping_sel = shape_idx::repeat_axis_mapping_t<src_shape, sel, Repeats, _AXIS>;
-                cpie::mpl::set<mapping_sel>(_ref, v);
+                cpie::set<mapping_sel>(_ref, v);
             }
 
         private:

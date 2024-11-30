@@ -4,7 +4,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace std_array_test_data
 {

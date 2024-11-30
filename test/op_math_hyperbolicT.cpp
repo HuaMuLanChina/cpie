@@ -6,7 +6,7 @@
 #include "mpl/op_math.hpp"
 #include "mpl/op_logic.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace math_hyperbolic_test_data
 {

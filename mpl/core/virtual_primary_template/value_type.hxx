@@ -3,7 +3,7 @@
 
 #include "mpl/common_defines.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -16,5 +16,5 @@ namespace cpie::mpl
 
     template <typename T>
     using value_type_t = value_type<T>::type;
-} /*end cpie::mpl*/
+} /*end cpie*/
 #endif

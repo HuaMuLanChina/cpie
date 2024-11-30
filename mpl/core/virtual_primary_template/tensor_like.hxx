@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TENSOR_LIKE_HXX
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_TENSOR_LIKE_HXX
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -22,5 +22,5 @@ namespace cpie::mpl
 
     } // namespace concepts
 
-} /*end cpie::mpl*/
+} /*end cpie*/
 #endif

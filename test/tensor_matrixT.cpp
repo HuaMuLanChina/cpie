@@ -10,7 +10,7 @@
 #include "mpl/operation/logic/allclose.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace matrixT_test_data
 {
@@ -22,13 +22,13 @@ namespace matrixT_test_data
     static const float translate_vec[3] = {1, 0, 1};
     static const float translate[4][4] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1};
     static const float rotX45[3][3] = {1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107};
-    using m223 = cpie::mpl::tensor<float, shape_idx::shape<2, 2, 3>>;
-    using m232 = cpie::mpl::tensor<float, shape_idx::shape<2, 3, 2>>;
-    using m34 = cpie::mpl::matrix<float, 3, 4>;
-    using m43 = cpie::mpl::matrix<float, 4, 3>;
-    using m33 = cpie::mpl::matrix<float, 3, 3>;
-    using m44 = cpie::mpl::matrix<float, 4, 4>;
-    using v2 = cpie::mpl::vec2<float>;
+    using m223 = cpie::tensor<float, shape_idx::shape<2, 2, 3>>;
+    using m232 = cpie::tensor<float, shape_idx::shape<2, 3, 2>>;
+    using m34 = cpie::matrix<float, 3, 4>;
+    using m43 = cpie::matrix<float, 4, 3>;
+    using m33 = cpie::matrix<float, 3, 3>;
+    using m44 = cpie::matrix<float, 4, 4>;
+    using v2 = cpie::vec2<float>;
     static_assert(!is_expression_v<m34>);
     static_assert(!is_view_v<m34>);
 } // namespace matrixT_test_data
@@ -42,9 +42,9 @@ static void test_static()
     static_assert(concepts::PieMatrix3x3<m33>);
     static_assert(concepts::PieVec2<v2>);
 
-    static_assert(concepts::PieVec3<cpie::mpl::vec3d>);
-    static_assert(concepts::PieVec2<cpie::mpl::vec2d>);
-    static_assert(concepts::PieVec4<cpie::mpl::vec4d>);
+    static_assert(concepts::PieVec3<cpie::vec3d>);
+    static_assert(concepts::PieVec2<cpie::vec2d>);
+    static_assert(concepts::PieVec4<cpie::vec4d>);
 
     static_assert(is_shape_can_do_matrix_mult_v<shape<6>, shape<6>>);
     static_assert(is_shape_can_do_matrix_mult_v<shape<6>, shape<6, 5>>);

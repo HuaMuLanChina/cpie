@@ -5,7 +5,7 @@
 #include "mpl/op_logic.hpp"
 #include "mpl/operators.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace op_arithm_test_data
 {

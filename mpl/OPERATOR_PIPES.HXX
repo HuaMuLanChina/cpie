@@ -33,7 +33,7 @@
             template <typename T>                        \
             _NODISCARD constexpr auto operator()(T &&v)  \
             {                                            \
-                return cpie::mpl::x(std::forward<T>(v)); \
+                return cpie::x(std::forward<T>(v)); \
             }                                            \
         };                                               \
     }
@@ -81,7 +81,7 @@
             template <typename T>                        \
             constexpr auto &operator()(T &&v)            \
             {                                            \
-                return cpie::mpl::x(std::forward<T>(v)); \
+                return cpie::x(std::forward<T>(v)); \
             }                                            \
         };                                               \
     }
@@ -129,7 +129,7 @@
             template <typename T>                              \
             constexpr auto &operator()(T &&v)                  \
             {                                                  \
-                return cpie::mpl::x(std::forward<T>(v), mask); \
+                return cpie::x(std::forward<T>(v), mask); \
             }                                                  \
         };                                                     \
     }
@@ -188,7 +188,7 @@
             template <typename LHT>                                                                                                                       \
             _NODISCARD constexpr auto operator()(LHT &&lhs) const                                                                                         \
             {                                                                                                                                             \
-                return cpie::mpl::x(std::forward<LHT>(lhs), rhs);                                                                                         \
+                return cpie::x(std::forward<LHT>(lhs), rhs);                                                                                         \
             }                                                                                                                                             \
         };                                                                                                                                                \
     }
@@ -235,7 +235,7 @@
             template <typename LHT>                                                                                                                       \
             constexpr auto &operator()(LHT &&lhs) const                                                                                                   \
             {                                                                                                                                             \
-                return cpie::mpl::x(std::forward<LHT>(lhs), rhs);                                                                                         \
+                return cpie::x(std::forward<LHT>(lhs), rhs);                                                                                         \
             }                                                                                                                                             \
         };                                                                                                                                                \
     }
@@ -285,7 +285,7 @@
             template <typename LHT>                                                                                                                       \
             constexpr auto &operator()(LHT &&lhs) const                                                                                                   \
             {                                                                                                                                             \
-                return cpie::mpl::x(std::forward<LHT>(lhs), rhs, mask);                                                                                   \
+                return cpie::x(std::forward<LHT>(lhs), rhs, mask);                                                                                   \
             }                                                                                                                                             \
         };                                                                                                                                                \
     }
@@ -453,7 +453,7 @@
             template <typename T>                                                \
             _NODISCARD constexpr auto operator()(T &&v)                          \
             {                                                                    \
-                return cpie::mpl::x<TEMPLATE_ARGS>(std::forward<T>(v));          \
+                return cpie::x<TEMPLATE_ARGS>(std::forward<T>(v));          \
             }                                                                    \
         };                                                                       \
     }
@@ -467,7 +467,7 @@
             template <typename T>                                                                                         \
             _NODISCARD constexpr auto operator()(T &&v)                                                                   \
             {                                                                                                             \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                  \
+                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                  \
             }                                                                                                             \
         };                                                                                                                \
         template <DEC_TEMPLATE_ARGS1>                                                                                     \
@@ -476,7 +476,7 @@
             template <typename T>                                                                                         \
             _NODISCARD constexpr auto operator()(T &&v)                                                                   \
             {                                                                                                             \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                  \
+                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                  \
             }                                                                                                             \
         };                                                                                                                \
     }
@@ -490,7 +490,7 @@
             template <typename T>                                                                                                                             \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                      \
+                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                      \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
         template <DEC_TEMPLATE_ARGS1>                                                                                                                         \
@@ -499,7 +499,7 @@
             template <typename T>                                                                                                                             \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                      \
+                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                      \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
         template <DEC_TEMPLATE_ARGS2>                                                                                                                         \
@@ -508,7 +508,7 @@
             template <typename T>                                                                                                                             \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::mpl::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                      \
+                return cpie::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                      \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
     }
@@ -522,7 +522,7 @@
             template <typename T>                                                                                                                                                                 \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::mpl::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                                                          \
+                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                                                          \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS1>                                                                                                                                                             \
@@ -531,7 +531,7 @@
             template <typename T>                                                                                                                                                                 \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::mpl::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                                                          \
+                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                                                          \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS2>                                                                                                                                                             \
@@ -540,7 +540,7 @@
             template <typename T>                                                                                                                                                                 \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::mpl::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                                                          \
+                return cpie::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                                                          \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS3>                                                                                                                                                             \
@@ -549,7 +549,7 @@
             template <typename T>                                                                                                                                                                 \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::mpl::x<TEMPLATE_ARGS3>(std::forward<T>(v));                                                                                                                          \
+                return cpie::x<TEMPLATE_ARGS3>(std::forward<T>(v));                                                                                                                          \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
     }

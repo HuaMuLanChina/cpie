@@ -14,7 +14,7 @@
     TRAITS_DECLARE0(X)    \
     TRAITS_DECLARE1(X)
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -44,7 +44,7 @@ namespace cpie::mpl
 
     } // namespace traits
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #undef TRAITS_DECLARE0
 #undef TRAITS_DECLARE1

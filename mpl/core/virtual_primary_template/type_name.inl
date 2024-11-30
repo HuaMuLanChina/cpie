@@ -1,7 +1,7 @@
 #include <string>
 #include "mpl/common_defines.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -128,4 +128,4 @@ namespace cpie::mpl
         return type_name.substr(start_pos, (end_pos - start_pos));
 #endif
     }
-} /*end cpie::mpl*/
+} /*end cpie*/

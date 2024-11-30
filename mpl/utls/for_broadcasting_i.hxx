@@ -4,7 +4,7 @@
 #include "mpl/core/shape.hpp"
 #include "mpl/compute_order.hxx"
 
-namespace cpie::mpl::utls
+namespace cpie::utls
 {
     template <typename _Tshape0, typename _Tshape1, compute_order order = compute_order::inc, typename F>
         requires(shape_idx::is_shape_broadcasting_v<_Tshape0, _Tshape1>)

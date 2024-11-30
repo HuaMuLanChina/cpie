@@ -1,4 +1,4 @@
-namespace cpie::mpl::shape_idx::details
+namespace cpie::shape_idx::details
 {
     template <typename T>
     struct is_vectorT : std::false_type
@@ -10,4 +10,4 @@ namespace cpie::mpl::shape_idx::details
     struct is_vectorT<shape_idx::shape<Dim>> : std::true_type
     {
     };
-} // namespace cpie::mpl::shape_idx::details
+} // namespace cpie::shape_idx::details

@@ -1,6 +1,6 @@
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/functional/binary/functional_op.hpp"
-namespace cpie::mpl
+namespace cpie
 {
     namespace details
     {
@@ -78,4 +78,4 @@ namespace cpie::mpl
         return x_binary(lhs, rhs, details::isclostT<Tconfig>{});
     }
 
-} // namespace cpie::mpl
+} // namespace cpie

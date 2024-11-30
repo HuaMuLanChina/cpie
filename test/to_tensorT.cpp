@@ -6,7 +6,7 @@
 #include "mpl/operators.hpp"
 #include "mpl/op_logic.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace to_tensorT_test_data
 {

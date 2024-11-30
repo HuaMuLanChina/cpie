@@ -1,7 +1,7 @@
-namespace cpie::mpl::traits
+namespace cpie::traits
 {
     template <typename T>
     struct is_tensor_like : std::false_type
     {
     };
-} /*end cpie::mpl::traits*/
+} /*end cpie::traits*/

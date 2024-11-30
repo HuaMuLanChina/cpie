@@ -5,7 +5,7 @@
 #include "mpl/utls/for_range_i.hpp"
 
 /*爱因斯坦求积参考下*/
-namespace cpie::mpl::alg
+namespace cpie::alg
 {
     template <compute_order order, concepts::PieTensorLike T0, concepts::PieTensorLike T1, typename BinaryOp>
         requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type>)
@@ -75,4 +75,4 @@ namespace cpie::mpl::alg
         using op = UnaryOp<compute_type>;
         utls::for_range_iu_inplace<shape_idx::prod_v<dimension_t<T0>>, order>(p, mask, op{});
     }
-} /*end cpie::mpl::alg*/
+} /*end cpie::alg*/

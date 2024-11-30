@@ -6,7 +6,7 @@
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/operation/math/sum.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace sumT_test_data
 {

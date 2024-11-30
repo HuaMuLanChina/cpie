@@ -5,7 +5,7 @@
 #include "mpl/operators.hpp"
 #include "mpl/utls/for_range_i.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace operator_bit_wise_test_data
 {

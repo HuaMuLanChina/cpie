@@ -3,7 +3,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/op_logic.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace shape_viewT_test_data
 {
@@ -17,7 +17,7 @@ namespace shape_viewT_test_data
 static void test_reshape()
 {
     using namespace shape_viewT_test_data;
-    using namespace cpie::mpl::views::shape_slc;
+    using namespace cpie::views::shape_slc;
     using namespace operators::pipes;
 
     using shape243 = shape_idx::shape<2, 4, 3>;

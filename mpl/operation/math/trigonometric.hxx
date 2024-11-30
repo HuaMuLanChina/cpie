@@ -8,7 +8,7 @@
 #include "mpl/OPERATOR_PIPES.HXX"
 
 // refer to https://en.cppreference.com/w/cpp/header/cmath
-namespace cpie::mpl
+namespace cpie
 {
     CPIE_EXP_FUNCTION_DEC_UNARY(sin)
     CPIE_EXP_FUNCTION_DEC_UNARY(cos)

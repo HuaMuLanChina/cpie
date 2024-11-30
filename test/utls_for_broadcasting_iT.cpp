@@ -3,7 +3,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/core/shape.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace for_broadcasting_iT_test_data
 {
@@ -20,7 +20,7 @@ void test_for_broadcasting_i()
         using T0 = T243::shape;
         using T1 = T3::shape;
         std::cout << std::format("for_broadcasting_i:{}:{}", type_name<T0>, type_name<T1>) << std::endl;
-        cpie::mpl::utls::for_broadcasting_i<T0, T1>(
+        cpie::utls::for_broadcasting_i<T0, T1>(
             [&](auto... i)
             {
                 return [=](auto... j)
@@ -38,7 +38,7 @@ void test_for_broadcasting_i()
         using T0 = shape_idx::shape<3, 4, 5, 2>;
         using T1 = shape_idx::shape<3, 1, 1, 2>;
         std::cout << std::format("for_broadcasting_i:{}:{}", type_name<T0>, type_name<T1>) << std::endl;
-        cpie::mpl::utls::for_broadcasting_i<T0, T1>(
+        cpie::utls::for_broadcasting_i<T0, T1>(
             [&](auto... i)
             {
                 return [=](auto... j)

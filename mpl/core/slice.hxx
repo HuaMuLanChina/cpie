@@ -4,7 +4,7 @@
 #include "shape.hpp"
 #include "type_list.hpp"
 
-namespace cpie::mpl::views::shape_slc
+namespace cpie::views::shape_slc
 {
     namespace details
     {
@@ -301,15 +301,15 @@ namespace cpie::mpl::views::shape_slc
     //     };
     // } // namespace traits
 
-} // namespace cpie::mpl::views::shape_slc
+} // namespace cpie::views::shape_slc
 
-namespace cpie::mpl::concepts
+namespace cpie::concepts
 {
     template <typename T>
     concept _PieLrange = views::shape_slc::_is_lranges_v<T>;
 
     template <typename T>
     concept PieLrange = views::shape_slc::is_lranges_v<T>;
-} // namespace cpie::mpl::concepts
+} // namespace cpie::concepts
 
 #endif

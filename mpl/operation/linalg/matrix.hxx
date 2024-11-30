@@ -5,7 +5,7 @@
 #include "mpl/virtual_primary_template.hxx"
 #include "mpl/tensor/matrix.hxx"
 
-namespace cpie::mpl::linalg
+namespace cpie::linalg
 {
     /*!
     \brief 矩阵乘法

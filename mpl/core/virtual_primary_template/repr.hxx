@@ -3,17 +3,14 @@
 
 namespace cpie
 {
-    namespace mpl
+    namespace traits
     {
-        namespace traits
-        {
-            template <typename T>
-            struct repr;
-        }
-
         template <typename T>
-        constexpr void repr(T &&v);
+        struct repr;
     }
+
+    template <typename T>
+    constexpr void repr(T &&v);
 }
 
 #endif // DPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_REPR_HXX

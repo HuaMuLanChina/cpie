@@ -6,7 +6,7 @@
 #include "mpl/algorithm/accumulate.hxx"
 #include "mpl/core/shape.hxx"
 
-namespace cpie::mpl::logic
+namespace cpie::logic
 {
     template <typename T, t_axis AXIS, bool keepdims = false>
     using all_result_shape_t = alg::accumulate_result_shape_t<T, AXIS, keepdims>;
@@ -31,6 +31,6 @@ namespace cpie::mpl::logic
         requires(std::is_same_v<all_result_shape_t<T, AXIS, keepdims>, dimension_t<Result>>)
     inline constexpr void All_m(const T &v, Result &r, const Tmask &mask);
 
-} // namespace cpie::mpl::logic
+} // namespace cpie::logic
 
 #endif

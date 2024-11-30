@@ -5,7 +5,7 @@
 #include "mpl/virtual_primary_template.hxx"
 #include "bools.hxx"
 
-namespace cpie::mpl::logic
+namespace cpie::logic
 {
     template <typename T, t_axis AXIS, bool keepdims = false>
     using allclose_result_shape_t = alg::accumulate_result_shape_t<T, AXIS, keepdims>;
@@ -36,6 +36,6 @@ namespace cpie::mpl::logic
                  std::is_same_v<dimension_t<T0>, dimension_t<T1>>)
     inline constexpr void Allclose_m(const T0 &v0, const T1 &v1, Result &r, const Tmask &mask);
 
-} // namespace cpie::mpl::logic
+} // namespace cpie::logic
 
 #endif

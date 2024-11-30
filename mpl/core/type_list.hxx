@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "mpl/common_defines.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace type_list
     {

@@ -6,7 +6,7 @@
 #include "mpl/concepts.hxx"
 #include "mpl/operation/EXP_FUNCTION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
 #pragma region Arithmetic
     CPIE_EXP_FUNCTION_DEC_BINARY(add)
@@ -121,6 +121,6 @@ namespace cpie::mpl
     // TODO
     _NODISCARD inline constexpr concepts::PieExp auto x_heaviside(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
 
-} // namespace cpie::mpl::math
+} // namespace cpie::math
 
 #endif

@@ -4,7 +4,7 @@
 #include <cstddef> //size_t
 #include "mpl/compute_order.hxx"
 
-namespace cpie::mpl::utls
+namespace cpie::utls
 {
     /*!
     \brief iter over [S,E)
@@ -127,6 +127,6 @@ namespace cpie::mpl::utls
     // waiting for dimension/scalar/broadcasting constrain
     template <size_t I, compute_order order = compute_order::inc, typename _TensorLike, typename Tmask, typename _UnaryOp>
     constexpr inline void for_range_iu_inplace(_TensorLike &oprand, const Tmask &mask, _UnaryOp uop);
-} // namespace cpie::mpl::utls
+} // namespace cpie::utls
 
 #endif // CPIE_MPL_UTLS_FOR_RANGE_I_HXX

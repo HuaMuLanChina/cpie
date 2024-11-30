@@ -6,7 +6,7 @@
 #include "mpl/core/shape.hpp"
 #include "mpl/OPERATOR_PIPES.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace shape_idx
     {
@@ -85,6 +85,6 @@ namespace cpie::mpl
                                             CPIE_MACRO_ARG(t_aselect... ISels), CPIE_MACRO_ARG(ISels...))
     }
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif

@@ -3,13 +3,10 @@
 
 namespace cpie
 {
-    namespace mpl
+    enum class mem_order
     {
-        enum class mem_order
-        {
-            col_major,
-            row_major
-        };
-    }
+        col_major,
+        row_major
+    };
 }
 #endif

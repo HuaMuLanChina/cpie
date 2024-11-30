@@ -5,7 +5,7 @@
 #include "mpl/core/shape.hxx"
 #include "mpl/tensor/vec.hxx"
 
-namespace cpie::mpl::linalg
+namespace cpie::linalg
 {
     template <concepts::PieVec T0, concepts::PieVec T1>
         requires(std::is_same_v<dimension_t<T0>, dimension_t<T1>>)

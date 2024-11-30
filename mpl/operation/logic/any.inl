@@ -2,7 +2,7 @@
 #include "mpl/algorithm/accumulate.hpp"
 #include "mpl/core/shape.hpp"
 
-namespace cpie::mpl::logic
+namespace cpie::logic
 {
     template <typename T>
     inline constexpr bool any(const T &v)

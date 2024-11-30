@@ -3,10 +3,10 @@
 #include "mpl/algorithm/accumulate.hpp"
 #include "mpl/functional.hpp"
 
-namespace cpie::mpl::math
+namespace cpie::math
 {
 #pragma region min
-    using namespace cpie::mpl::functional;
+    using namespace cpie::functional;
 
     template <typename T>
     _NODISCARD inline constexpr auto min(const T &v)
@@ -100,4 +100,4 @@ namespace cpie::mpl::math
         return alg::Accumulate_m<AXIS, binary::min, keepdims>(v, r, mask, initial);
     }
 #pragma endregion // min
-} // namespace cpie::mpl::math
+} // namespace cpie::math

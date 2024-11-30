@@ -7,7 +7,7 @@
 #include "mpl/core/shape.hxx"
 #include "dimension.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -68,6 +68,6 @@ namespace cpie::mpl
 
     template <concepts::PieAselectSeq IdxSeq, typename T>
     void Set(T &p, const value_type_t<T> &v);
-} /*end cpie::mpl*/
+} /*end cpie*/
 
 #endif

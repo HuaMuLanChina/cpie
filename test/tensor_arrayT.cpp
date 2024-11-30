@@ -14,7 +14,7 @@
 #define DA1 {da1[0], da1[1], da1[2], da1[3], da1[4], da1[5]}
 #define VV0 {i0, i1, i2}
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace arrayT_test_data
 {
@@ -138,7 +138,7 @@ static void s_b_o_213f_3f_vec3f()
     using namespace arrayT_test_data;
     {
         T213 bro1 = DA0;
-        cpie::mpl::vec3f v1(vv0);
+        cpie::vec3f v1(vv0);
         alg::inplace_shape_broadcasting_op<std::plus>(bro1, v1);
         std::cout << std::endl;
         std::cout << std::format("alg::inplace_shape_broadcasting_op<std::plus>({}, {})", type_name<T213>, get_type_name(v1)) << std::endl;
@@ -365,7 +365,7 @@ void test_array()
             120,121,122,123};
         */
         T234 t0{0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
-        auto idx = cpie::mpl::shape_idx::map_indices_2_linear_v<dimension_t<T234>, 1, 1, 2>;
+        auto idx = cpie::shape_idx::map_indices_2_linear_v<dimension_t<T234>, 1, 1, 2>;
         assert(idx == 18);
         set<1, 1, 2>(t0, 3.0f);
         assert((get<1, 1, 2>(t0)) == 3.0f);
@@ -384,7 +384,7 @@ void test_array()
 
         {
             // traits get set....
-            using namespace cpie::mpl;
+            using namespace cpie;
             {
                 traits::access<T234, 18>::set(t0, 99.0f);
                 assert((traits::access<T234, 18>::get(t0)) == 99.0f);
@@ -402,7 +402,7 @@ void test_array()
         {
             T213 add0 = {da0[0], da0[1], da0[2], da0[3], da0[4], da0[5]};
             T213 add1 = {da1[0], da1[1], da1[2], da1[3], da1[4], da1[5]};
-            assert((traits::access<T213, 4>::get(add0) == cpie::mpl::get<4>(add0)));
+            assert((traits::access<T213, 4>::get(add0) == cpie::get<4>(add0)));
         }
     }
 

@@ -1,4 +1,4 @@
-namespace cpie::mpl
+namespace cpie
 {
     template <typename T>
     struct value_type

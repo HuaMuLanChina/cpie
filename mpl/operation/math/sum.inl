@@ -2,7 +2,7 @@
 #include "mpl/core/shape.hpp"
 #include "mpl/algorithm/accumulate.hpp"
 
-namespace cpie::mpl::math
+namespace cpie::math
 {
 #pragma region sum
     template <typename T>
@@ -46,4 +46,4 @@ namespace cpie::mpl::math
         return alg::Accumulate_m<AXIS, std::plus, keepdims>(v, r, mask, initial);
     }
 #pragma endregion // sum
-} // namespace cpie::mpl::math
+} // namespace cpie::math

@@ -3,7 +3,7 @@
 #include "mpl/core/shape.hpp"
 #include "dimension.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -124,4 +124,4 @@ namespace cpie::mpl
     {
         set<shape_idx::normalize_selection_t<dimension_t<T>, IdxSeq>>(p, v);
     }
-} /*end cpie::mpl*/
+} /*end cpie*/

@@ -7,7 +7,7 @@
 #include "mpl/common_concepts.hxx"
 #include "mpl/common_types.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace idx_seq
     {
@@ -437,6 +437,6 @@ namespace cpie::mpl
         concept PieAselectSeq = idx_seq::is_aselect_seq_v<T>;
     }
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif

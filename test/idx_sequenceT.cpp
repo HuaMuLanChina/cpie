@@ -5,7 +5,7 @@
 
 #pragma region idx_sequence
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 void test_Idx()
 {
@@ -110,12 +110,12 @@ void test_Idx()
         static_assert(!is_unqiue_v<idx_sequence<t_dimension, i0, i0, i2, i3>>);
         static_assert(!is_unqiue_v<idx_sequence<t_dimension, i0, i0, i0, i3>>);
         static_assert(!is_unqiue_v<idx_sequence<t_dimension, i0, i0, i0, i0>>);
-        static_assert(!all_v<idx_sequence<t_dimension, i0, i1, i2, i3>, cpie::mpl::common::x_compare_to<t_dimension, i1>::equal_to>);
-        static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::mpl::common::x_compare_to<t_dimension, i1>::equal_to>);
-        static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::mpl::common::x_compare_to<t_dimension, i0>::greater>);
-        static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::mpl::common::x_compare_to<t_dimension, i2>::less>);
-        static_assert(equal_v<filter_t<T, cpie::mpl::common::x_compare_to<t_dimension, 1>::equal_to>, idx_sequence<t_dimension, i0, i2, i3>>);
-        static_assert(equal_v<filter_t<T, cpie::mpl::common::x_compare_to<t_dimension, 2>::greater>, idx_sequence<t_dimension, i0, i1, i2>>);
+        static_assert(!all_v<idx_sequence<t_dimension, i0, i1, i2, i3>, cpie::common::x_compare_to<t_dimension, i1>::equal_to>);
+        static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::common::x_compare_to<t_dimension, i1>::equal_to>);
+        static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::common::x_compare_to<t_dimension, i0>::greater>);
+        static_assert(all_v<idx_sequence<t_dimension, i1, i1, i1, i1>, cpie::common::x_compare_to<t_dimension, i2>::less>);
+        static_assert(equal_v<filter_t<T, cpie::common::x_compare_to<t_dimension, 1>::equal_to>, idx_sequence<t_dimension, i0, i2, i3>>);
+        static_assert(equal_v<filter_t<T, cpie::common::x_compare_to<t_dimension, 2>::greater>, idx_sequence<t_dimension, i0, i1, i2>>);
         static_assert(is_empty_v<N0>);
         static_assert(!is_empty_v<T>);
         static_assert(std::is_same_v<to_type_t<T, int>, idx_sequence<int, i0, i1, i2, i3>>);
@@ -131,8 +131,8 @@ void test_Idx()
         // std::conditional_t<T::size() == TR::size(), std::true_type, std::false_type>::value;
 
         static_assert(equal_v<T, TR>);
-        static_assert(details::all2T<T, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::equal_to>::type::value);
-        static_assert(!details::all2T<T, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::less>::type::value);
+        static_assert(details::all2T<T, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::equal_to>::type::value);
+        static_assert(!details::all2T<T, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::less>::type::value);
 
         // static_assert(!equal_v<T, N0>);
         const bool h = std::less<t_dimension>{}(2, 3);
@@ -142,23 +142,23 @@ void test_Idx()
         // details::AllT<T, TR, std::less>::type;
         // details::AllT<T, TR, std::equal_to>::type;
 
-        static_assert(all2_v<T, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::equal_to>);
-        static_assert(!all2_v<T, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::less>);
-        static_assert(all2_v<T, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::less_equal>);
-        static_assert(!all2_v<T, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::greater>);
-        static_assert(all2_v<T, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::greater_equal>);
+        static_assert(all2_v<T, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::equal_to>);
+        static_assert(!all2_v<T, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::less>);
+        static_assert(all2_v<T, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::less_equal>);
+        static_assert(!all2_v<T, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::greater>);
+        static_assert(all2_v<T, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::greater_equal>);
 
-        static_assert(all2_v<N0, N0, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::equal_to>);
-        static_assert(all2_v<N0, N0, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::less>);
-        static_assert(all2_v<N0, N0, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::less_equal>);
-        static_assert(all2_v<N0, N0, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::greater>);
-        static_assert(all2_v<N0, N0, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::greater_equal>);
+        static_assert(all2_v<N0, N0, cpie::common::x_compare_to_x<t_dimension, t_dimension>::equal_to>);
+        static_assert(all2_v<N0, N0, cpie::common::x_compare_to_x<t_dimension, t_dimension>::less>);
+        static_assert(all2_v<N0, N0, cpie::common::x_compare_to_x<t_dimension, t_dimension>::less_equal>);
+        static_assert(all2_v<N0, N0, cpie::common::x_compare_to_x<t_dimension, t_dimension>::greater>);
+        static_assert(all2_v<N0, N0, cpie::common::x_compare_to_x<t_dimension, t_dimension>::greater_equal>);
 
-        // static_assert(!all2_v<N0, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::equal_to>);
-        // static_assert(!all2_v<T, N0, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::less>);
-        // static_assert(!all2_v<N0, TR, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::less_equal>);
-        // static_assert(!all2_v<T, N0, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::greater>);
-        // static_assert(!all2_v<T, N0, cpie::mpl::common::x_compare_to_x<t_dimension, t_dimension>::greater_equal>);
+        // static_assert(!all2_v<N0, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::equal_to>);
+        // static_assert(!all2_v<T, N0, cpie::common::x_compare_to_x<t_dimension, t_dimension>::less>);
+        // static_assert(!all2_v<N0, TR, cpie::common::x_compare_to_x<t_dimension, t_dimension>::less_equal>);
+        // static_assert(!all2_v<T, N0, cpie::common::x_compare_to_x<t_dimension, t_dimension>::greater>);
+        // static_assert(!all2_v<T, N0, cpie::common::x_compare_to_x<t_dimension, t_dimension>::greater_equal>);
     } // namespace shape_idx
 }
 #pragma endregion

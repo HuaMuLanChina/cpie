@@ -2,7 +2,7 @@
 #include "mpl/utls/shape_format.hpp"
 #include "VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -37,7 +37,7 @@ namespace cpie::mpl
             {
                 // shape_idx::map_linear_2_select_t<shape, K> linear index K to select index shape(idx_sequence) within shape
                 // map_slice_i_2_base_i_t transform to original select index shape(idx_sequence) within _base_shape;
-                return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_ref);
+                return cpie::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_ref);
             }
 
             /// @brief Get a coordinate
@@ -45,21 +45,21 @@ namespace cpie::mpl
             /// @return the coordinate
             CPIE_VIEW_TENSOR_KS_GET_DECLARE
             {
-                return cpie::mpl::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_ref);
+                return cpie::get<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_ref);
             }
 
             /// @brief Set a coordinate
             /// @tparam K coordinate to set
             CPIE_VIEW_TENSOR_K_SET_DECLARE
             {
-                cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_ref, v);
+                cpie::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::map_linear_2_select_t<shape, K>>>(_ref, v);
             }
 
             /// @brief Set a coordinate
             /// @tparam K coordinate to set
             CPIE_VIEW_TENSOR_KS_SET_DECLARE
             {
-                cpie::mpl::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_ref, v);
+                cpie::set<shape_slc::map_slice_i_2_base_i_t<_base_shape, slices, shape_idx::shape<K...>>>(_ref, v);
             }
 
         private:

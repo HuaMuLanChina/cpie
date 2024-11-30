@@ -7,7 +7,7 @@
 #include "mpl/utls/for_range_i.hpp"
 #include "mpl/operation/math/min.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace minT_test_data
 {

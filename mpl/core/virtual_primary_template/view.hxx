@@ -1,7 +1,7 @@
 #ifndef CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HXX
 #define CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HXX
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace traits
     {
@@ -24,6 +24,6 @@ namespace cpie::mpl
         concept PieViewMoveConstructible = concepts::PieView<T> || concepts::PieArithmetic<T>;
 
     } // namespace concepts
-} /*end cpie::mpl*/
+} /*end cpie*/
 
 #endif // CPIE_MPL_VIRTUAL_PRIMARY_TEMPLATE_VIEWS_HPP

@@ -1,4 +1,4 @@
-namespace cpie::mpl::alg
+namespace cpie::alg
 {
     namespace details
     {
@@ -189,7 +189,7 @@ namespace cpie::mpl::alg
     inline constexpr auto accumulate_inplace(T &v, BinaryOp bop, const I &initial)
     {
         using result_shape = accumulate_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::mpl::tensor<value_type_t<T>, result_shape>;
+        using result_type = cpie::tensor<value_type_t<T>, result_shape>;
         result_type r;
         details::accumulate_axis_with_initial_inplaceT<T, I, result_type, bool, BinaryOp, shape_idx::axis_v<dimension_t<T>, AXIS>>::apply(v, true, r, bop, initial);
         return result_type{r};
@@ -230,7 +230,7 @@ namespace cpie::mpl::alg
     inline constexpr auto accumulate_m_inplace(T &v, const Tmask &mask, BinaryOp bop, const I &initial)
     {
         using result_shape = accumulate_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::mpl::tensor<value_type_t<T>, result_shape>;
+        using result_type = cpie::tensor<value_type_t<T>, result_shape>;
         result_type r;
         details::accumulate_axis_with_initial_inplaceT<T, I, result_type, Tmask, BinaryOp, shape_idx::axis_v<dimension_t<T>, AXIS>>::apply(v, mask, r, bop, initial);
         return result_type{r};
@@ -268,4 +268,4 @@ namespace cpie::mpl::alg
         Accumulate_m_inplace<AXIS, keepdims>(v, r, mask, Op{}, initial);
     }
 
-} // namespace cpie::mpl::alg
+} // namespace cpie::alg

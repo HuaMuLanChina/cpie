@@ -6,7 +6,7 @@
 #include "mpl/utls/to_string.hxx"
 #include "mpl/core/virtual_primary_template/type_name.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace concepts
     {
@@ -442,6 +442,6 @@ namespace cpie::mpl
         template <t_dimension... _Tindices>
         struct type_name<shape_idx::shape<_Tindices...>>;
     }
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif

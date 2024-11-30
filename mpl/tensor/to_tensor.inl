@@ -1,6 +1,6 @@
 #include "mpl/tensor/tensor.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace details
     {
@@ -33,7 +33,7 @@ namespace cpie::mpl
                 template <mem_order Order, concepts::PieTensorLike T>
                 _NODISCARD constexpr auto operator()(const T &v) const
                 {
-                    return cpie::mpl::to_tensor<Order, T>(v);
+                    return cpie::to_tensor<Order, T>(v);
                 }
             };
         } // namespace details
@@ -50,4 +50,4 @@ namespace cpie::mpl
         }
     }
 
-} // namespace cpie::mpl
+} // namespace cpie

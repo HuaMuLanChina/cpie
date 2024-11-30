@@ -6,7 +6,7 @@
 #include "mpl/tensor/TENSOR_DECLARE.HXX"
 #include "mpl/OPERATOR_PIPES.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {

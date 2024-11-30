@@ -2,7 +2,7 @@
 #include "mpl/core/shape.hpp"
 #include "mpl/algorithm/accumulate.hpp"
 
-namespace cpie::mpl::arg
+namespace cpie::arg
 {
     namespace details
     {
@@ -120,7 +120,7 @@ namespace cpie::mpl::arg
                             auto s = x_slice<slices>(v);
                             auto m_slice = x_slice<mask_slice>(mask);
                             auto argmax = std::get<0>(argmaxT<decltype(s), CompF, decltype(m_slice), shape_idx::front_t<shape>::value - 1>::result(s, CompF{}, m_slice));
-                            cpie::mpl::set<sel>(r, argmax);
+                            cpie::set<sel>(r, argmax);
                         });
                 }
                 else
@@ -183,7 +183,7 @@ namespace cpie::mpl::arg
     _NODISCARD inline constexpr auto argmax(const T &v)
     {
         using result_shape = argmax_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::mpl::tensor<t_dimension, result_shape>;
+        using result_type = cpie::tensor<t_dimension, result_shape>;
         using Op = functional::binary::greater<value_type_t<T>>;
         result_type r;
         details::argmax_along_axisT<T, result_type, Op, bool, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, r);
@@ -213,7 +213,7 @@ namespace cpie::mpl::arg
     _NODISCARD inline constexpr auto argmax_m(const T &v, const Tmask &mask)
     {
         using result_shape = argmax_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::mpl::tensor<t_dimension, result_shape>;
+        using result_type = cpie::tensor<t_dimension, result_shape>;
         using Op = functional::binary::greater<value_type_t<T>>;
         result_type r;
         details::argmax_along_axisT<T, result_type, Op, Tmask, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, mask, r);
@@ -243,7 +243,7 @@ namespace cpie::mpl::arg
     _NODISCARD inline constexpr auto argmin(const T &v)
     {
         using result_shape = argmax_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::mpl::tensor<t_dimension, result_shape>;
+        using result_type = cpie::tensor<t_dimension, result_shape>;
         using Op = functional::binary::less<value_type_t<T>>;
         result_type r;
         details::argmax_along_axisT<T, result_type, Op, bool, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, r);
@@ -273,7 +273,7 @@ namespace cpie::mpl::arg
     _NODISCARD inline constexpr auto argmin_m(const T &v, const Tmask &mask)
     {
         using result_shape = argmax_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::mpl::tensor<t_dimension, result_shape>;
+        using result_type = cpie::tensor<t_dimension, result_shape>;
         using Op = functional::binary::less<value_type_t<T>>;
         result_type r;
         details::argmax_along_axisT<T, result_type, Op, Tmask, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, mask, r);
@@ -289,4 +289,4 @@ namespace cpie::mpl::arg
         details::argmax_along_axisT<T, Result, Op, Tmask, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, mask, r);
     };
 #pragma endregion min
-} // namespace cpie::mpl::alg
+} // namespace cpie::alg

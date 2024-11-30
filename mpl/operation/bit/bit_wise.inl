@@ -4,7 +4,7 @@
 #include "mpl/algorithm/element_wise.hpp"
 #include "mpl/algorithm/broadcasting.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     inline constexpr concepts::PieExp auto x_bitwise_not(const concepts::PieTensorLike auto &arg)
     {
@@ -108,4 +108,4 @@ namespace cpie::mpl
         return lhs;
     }
 
-} // namespace cpie::mpl
+} // namespace cpie

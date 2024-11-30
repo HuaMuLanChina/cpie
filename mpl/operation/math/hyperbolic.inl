@@ -1,7 +1,7 @@
 #include "mpl/common_concepts.hxx"
 #include "mpl/algorithm/element_wise.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     CPIE_EXP_FUNCTION_DEF_UNARY(sinh)
     CPIE_EXP_FUNCTION_DEF_UNARY(cosh)

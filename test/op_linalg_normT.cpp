@@ -5,7 +5,7 @@
 #include "mpl/op_math.hpp"
 #include "mpl/operation/linalg/norm.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 // refer to https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html
 namespace math_linalg_normT_test_data

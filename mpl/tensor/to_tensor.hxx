@@ -3,7 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace details
     {
@@ -36,6 +36,6 @@ namespace cpie::mpl
         constexpr auto operator|(const T &, details::dummy_to_tensorT dummy);
     } // namespace operators::pipes
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif // CPIE_MPL_TENSOR_VIEWS_TO_TENSOR_HXX

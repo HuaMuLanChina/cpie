@@ -4,7 +4,7 @@
 #include "mpl/tensor.hpp"
 #include "mpl/op_logic.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace view_subT_test_data
 {

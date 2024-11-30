@@ -1,7 +1,7 @@
 #include "order.hpp"
 #include "mpl/operation/math/sum.hpp"
 
-namespace cpie::mpl::linalg
+namespace cpie::linalg
 {
     namespace details
     {

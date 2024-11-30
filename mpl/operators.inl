@@ -3,7 +3,7 @@
 #include "mpl/op_bit.hpp"
 #include "mpl/op_logic.hpp"
 
-namespace cpie::mpl::operators
+namespace cpie::operators
 {
 #pragma region Assignment operators
     /*
@@ -208,4 +208,4 @@ namespace cpie::mpl::operators
     }
 
 #pragma endregion
-} // namespace cpie::mpl::operator
+} // namespace cpie::operator

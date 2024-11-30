@@ -6,7 +6,7 @@
 #include "mpl/algorithm/accumulate.hxx"
 #include "mpl/core/shape.hxx"
 
-namespace cpie::mpl::logic
+namespace cpie::logic
 {
     template <typename T, t_axis AXIS, bool keepdims = false>
     using any_result_shape_t = alg::accumulate_result_shape_t<T, AXIS, keepdims>;

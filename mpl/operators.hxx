@@ -3,7 +3,7 @@
 
 #include "mpl/virtual_primary_template.hpp"
 
-namespace cpie::mpl::operators
+namespace cpie::operators
 {
 #pragma region Assignment operators
     /*
@@ -97,6 +97,6 @@ namespace cpie::mpl::operators
     _NODISCARD inline constexpr concepts::PieBoolExp auto operator>=(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
     // _NODISCARD inline constexpr concepts::PieExp auto operator<=>(concepts::PieTensorLikeRef auto &&lhs,  concepts::PieTensorLikeRef auto &&rhs);
 #pragma endregion
-} // namespace cpie::mpl::operator
+} // namespace cpie::operator
 
 #endif

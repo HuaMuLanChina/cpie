@@ -1,6 +1,6 @@
 #include "VIEW_DEFINATION.HXX"
 
-namespace cpie::mpl
+namespace cpie
 {
     namespace views
     {
@@ -38,9 +38,9 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    return cpie::mpl::get<sel>(_ref0);
+                    return cpie::get<sel>(_ref0);
                 else
-                    return cpie::mpl::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_ref1);
+                    return cpie::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_ref1);
             }
 
             /// @brief Get use a flattened linear address K
@@ -50,9 +50,9 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    return cpie::mpl::get<K...>(_ref0);
+                    return cpie::get<K...>(_ref0);
                 else
-                    return cpie::mpl::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_ref1);
+                    return cpie::get<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_ref1);
             }
 
             /// @brief Set use a flattened linear address K
@@ -61,9 +61,9 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::map_linear_2_select_t<shape, K>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    cpie::mpl::set<sel>(_ref0, v);
+                    cpie::set<sel>(_ref0, v);
                 else
-                    cpie::mpl::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_ref1, v);
+                    cpie::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_ref1, v);
             }
 
             /// @brief Use indices K to select data
@@ -72,9 +72,9 @@ namespace cpie::mpl
             {
                 using sel = shape_idx::select<K...>;
                 if constexpr (shape_idx::nth_t<sel, _AXIS>::value < shape_idx::nth_t<shape0, _AXIS>::value)
-                    cpie::mpl::set<K...>(_ref0, v);
+                    cpie::set<K...>(_ref0, v);
                 else
-                    cpie::mpl::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_ref1, v);
+                    cpie::set<shape_idx::set_nth_t<sel, _AXIS, shape_idx::nth_t<sel, _AXIS>::value - shape_idx::nth_t<shape0, _AXIS>::value>>(_ref1, v);
             }
 
         private:
@@ -171,7 +171,7 @@ namespace cpie::mpl
                 template <typename T0>
                 _NODISCARD constexpr auto operator()(T0 &&v)
                 {
-                    return cpie::mpl::v_concat<_AXIS>(std::forward<T0>(v), rhs);
+                    return cpie::v_concat<_AXIS>(std::forward<T0>(v), rhs);
                 }
             };
 
@@ -183,7 +183,7 @@ namespace cpie::mpl
                 template <typename T0>
                 _NODISCARD constexpr auto operator()(T0 &&v)
                 {
-                    return cpie::mpl::x_concat<_AXIS>(std::forward<T0>(v), rhs);
+                    return cpie::x_concat<_AXIS>(std::forward<T0>(v), rhs);
                 }
             };
 
@@ -195,7 +195,7 @@ namespace cpie::mpl
                 template <typename T0>
                 _NODISCARD constexpr auto operator()(T0 &&v)
                 {
-                    return cpie::mpl::v_Concat<_AXIS>(std::forward<T0>(v), rhs);
+                    return cpie::v_Concat<_AXIS>(std::forward<T0>(v), rhs);
                 }
             };
 
@@ -207,7 +207,7 @@ namespace cpie::mpl
                 template <typename T0>
                 _NODISCARD constexpr auto operator()(T0 &&v)
                 {
-                    return cpie::mpl::x_Concat<_AXIS>(std::forward<T0>(v), rhs);
+                    return cpie::x_Concat<_AXIS>(std::forward<T0>(v), rhs);
                 }
             };
         } // namespace details
@@ -265,4 +265,4 @@ namespace cpie::mpl
         }
 
     } // namespace operators::pipes
-} // namespace cpie::mpl
+} // namespace cpie

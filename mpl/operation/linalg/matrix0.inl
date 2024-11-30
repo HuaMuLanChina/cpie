@@ -5,7 +5,7 @@
 #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"
 
-namespace cpie::mpl::linalg
+namespace cpie::linalg
 {
     namespace details
     {

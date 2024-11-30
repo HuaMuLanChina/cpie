@@ -4,7 +4,7 @@
 #include "mpl/virtual_primary_template.hpp"
 #include "tensor.hxx"
 
-namespace cpie::mpl
+namespace cpie
 {
     template <typename Data_Type, t_dimension D>
     using vec = tensor<Data_Type, shape_idx::shape<D>>;
@@ -60,6 +60,6 @@ namespace cpie::mpl
         concept PieVec2 = std::is_same_v<dimension_t<T>, shape_idx::shape<2>>;
     }
 
-} // namespace cpie::mpl
+} // namespace cpie
 
 #endif

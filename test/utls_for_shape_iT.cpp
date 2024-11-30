@@ -7,12 +7,12 @@
 #include "mpl/tensor.hpp"
 #include "mpl/core/shape.hpp"
 
-using namespace cpie::mpl;
+using namespace cpie;
 
 namespace for_shape_i_test_data
 {
     static const float row_major[24] = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23, 100, 101, 102, 103, 110, 111, 112, 113, 120, 121, 122, 123};
-    using T = cpie::mpl::tensor<float, cpie::mpl::shape_idx::shape<2, 3, 4>>;
+    using T = cpie::tensor<float, cpie::shape_idx::shape<2, 3, 4>>;
 } // namespace tensorT_test_data
 
 void test_for_shape_i()

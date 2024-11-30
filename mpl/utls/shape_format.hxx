@@ -5,14 +5,11 @@
 
 namespace cpie
 {
-    namespace mpl
+    namespace utls
     {
-        namespace utls
-        {
-            template <typename _T>
-            constexpr std::string shape_format(const _T &v);
-        } // namespace utls
-    } // namespace mpl
+        template <typename _T>
+        constexpr std::string shape_format(const _T &v);
+    } // namespace utls
 } // namespace cpie
 
-#endif//CPIE_MPL_UTLS_SHAPE_FORMAT_HXX
+#endif // CPIE_MPL_UTLS_SHAPE_FORMAT_HXX
