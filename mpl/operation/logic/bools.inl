@@ -38,44 +38,58 @@ namespace cpie
         refer to https://en.cppreference.com/w/cpp/utility/functional#Transparent_function_objects
     */
 
-    inline constexpr concepts::PieBoolExp auto x_logical_not(const concepts::PieBoolTestalbe auto &arg)
+    inline constexpr concepts::PieBoolExp auto x_logical_not(concepts::PieBoolTestalbeRef auto &&arg)
     {
-        return x_unary<std::logical_not>(arg);
+        return x_unary<std::logical_not>(static_cast<decltype(arg)>(arg));
     }
 
-    inline constexpr concepts::PieBoolExp auto x_logical_and(const concepts::PieBoolTestalbe auto &lhs, const concepts::PieBoolTestalbe auto &rhs)
+    inline constexpr concepts::PieBoolExp auto x_logical_and(concepts::PieBoolTestalbeRef auto &&lhs, concepts::PieBoolTestalbeRef auto &&rhs)
     {
-        return x_binary(lhs, rhs, std::logical_and<void>{});
+        return x_binary(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs), std::logical_and<void>{});
     }
 
-    inline constexpr concepts::PieBoolExp auto x_logical_or(const concepts::PieBoolTestalbe auto &lhs, const concepts::PieBoolTestalbe auto &rhs)
+    inline constexpr concepts::PieBoolExp auto x_logical_or(concepts::PieBoolTestalbeRef auto &&lhs, concepts::PieBoolTestalbeRef auto &&rhs)
     {
 
-        return x_binary(lhs, rhs, std::logical_or<void>{});
+        return x_binary(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs), std::logical_or<void>{});
     }
 
-    inline constexpr concepts::PieBoolExp auto x_logical_xor(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    inline constexpr concepts::PieBoolExp auto x_logical_xor(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
 
-        return x_binary<functional::binary::logical_xor>(lhs, rhs);
+        return x_binary<functional::binary::logical_xor>(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs));
     }
 
-    inline constexpr concepts::PieBoolExp auto &i_logical_not(concepts::PieBoolTestalbe auto &arg)
+    inline constexpr concepts::PieBoolRef auto &i_logical_not(concepts::PieBoolTestalbeRef auto &&arg)
     {
-        inplace_element_wise_op<std::logical_not>(arg);
+        alg::inplace_element_wise_op<std::logical_not>(static_cast<decltype(arg)>(arg));
         return arg;
     }
 
-    inline constexpr concepts::PieBoolExp auto &i_logical_not(concepts::PieBoolTestalbe auto &arg, const concepts::PieMask auto &mask)
+    inline constexpr concepts::PieBoolRef auto &i_logical_not_m(concepts::PieBoolTestalbeRef auto &&arg, concepts::PieMaskRef auto &&mask)
     {
-        inplace_element_wise_mop<std::logical_not>(arg, mask);
+        alg::inplace_element_wise_mop<std::logical_not>(static_cast<decltype(arg)>(arg), static_cast<decltype(mask)>(mask));
         return arg;
     }
 
     template <typename Tconfig>
-    _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
+    _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(concepts::PieTensorLikeRef auto &lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
-        return x_binary(lhs, rhs, details::isclostT<Tconfig>{});
+        return x_binary(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs), details::isclostT<Tconfig>{});
     }
 
+    CPIE_MPL_PIPES_DEF(x_logical_not)
+    CPIE_MPL_PIPES_BINARY_DEF(x_logical_and)
+    CPIE_MPL_PIPES_BINARY_DEF(x_logical_or)
+    CPIE_MPL_PIPES_BINARY_DEF(x_logical_xor)
+
+    CPIE_MPL_PIPES_DEF_INPLACE(i_logical_not)
+    CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_logical_not_m)
+
+    CPIE_EXP_FUNCTION_DEF_UNARY_T(isfinite, functional::unary::isfinite)
+    CPIE_EXP_FUNCTION_DEF_UNARY_T(isinf, functional::unary::isinf)
+    CPIE_EXP_FUNCTION_DEF_UNARY_T(isnan, functional::unary::isnan)
+    CPIE_EXP_FUNCTION_DEF_UNARY_T(isnormal, functional::unary::isnormal)
+    CPIE_EXP_FUNCTION_DEF_UNARY_T(signbit, functional::unary::signbit)
+    CPIE_EXP_FUNCTION_DEF_BINARY_T(isunordered, functional::binary::isunordered)
 } // namespace cpie

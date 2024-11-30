@@ -84,17 +84,6 @@ namespace cpie
 
 #pragma region Classification and comparison
     CPIE_EXP_FUNCTION_DEC_UNARY(fpclassify)
-    CPIE_EXP_FUNCTION_DEC_UNARY(isfinite)
-    CPIE_EXP_FUNCTION_DEC_UNARY(isinf)
-    CPIE_EXP_FUNCTION_DEC_UNARY(isnan)
-    CPIE_EXP_FUNCTION_DEC_UNARY(isnormal)
-    CPIE_EXP_FUNCTION_DEC_UNARY(signbit)
-    CPIE_EXP_FUNCTION_DEC_BINARY(isgreater)
-    CPIE_EXP_FUNCTION_DEC_BINARY(isgreaterequal)
-    CPIE_EXP_FUNCTION_DEC_BINARY(isless)
-    CPIE_EXP_FUNCTION_DEC_BINARY(islessequal)
-    CPIE_EXP_FUNCTION_DEC_BINARY(islessgreater)
-    CPIE_EXP_FUNCTION_DEC_BINARY(isunordered)
 #pragma endregion
 
 #pragma region Mathematical special functions

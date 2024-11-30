@@ -48,5 +48,7 @@ target("cpie-test")
         "view_tileT.cpp",
         "op_math_trigonometryT.cpp",
         "op_arithmT.cpp",
-        "op_math_hyperbolicT.cpp"
+        "op_math_hyperbolicT.cpp",
+        "op_logic_comparsT.cpp",
+        "op_logic_boolsT.cpp"
         )

@@ -8,6 +8,9 @@ reverse slice?[::-1]???
 slice[0:2,...,3] ???
 linalg solve svd inverse ?  waiting for std::linalg
 -----------------------------------------------------------------------
+x_isclose pipes
 AsType();
+adapt to eigen/opencv
+AsRange()
 operator | curry
 add short cut function like x_sin ?

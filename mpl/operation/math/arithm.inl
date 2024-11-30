@@ -74,17 +74,7 @@ namespace cpie
 
 #pragma region Classification and comparison
     CPIE_EXP_FUNCTION_DEF_UNARY_T(fpclassify, functional::unary::fpclassify)
-    CPIE_EXP_FUNCTION_DEF_UNARY_T(isfinite, functional::unary::isfinite)
-    CPIE_EXP_FUNCTION_DEF_UNARY_T(isinf, functional::unary::isinf)
-    CPIE_EXP_FUNCTION_DEF_UNARY_T(isnan, functional::unary::isnan)
-    CPIE_EXP_FUNCTION_DEF_UNARY_T(isnormal, functional::unary::isnormal)
-    CPIE_EXP_FUNCTION_DEF_UNARY_T(signbit, functional::unary::signbit)
-    CPIE_EXP_FUNCTION_DEF_BINARY_T(isgreater, functional::binary::isgreater)
-    CPIE_EXP_FUNCTION_DEF_BINARY_T(isgreaterequal, functional::binary::isgreaterequal)
-    CPIE_EXP_FUNCTION_DEF_BINARY_T(isless, functional::binary::isless)
-    CPIE_EXP_FUNCTION_DEF_BINARY_T(islessequal, functional::binary::islessequal)
-    CPIE_EXP_FUNCTION_DEF_BINARY_T(islessgreater, functional::binary::islessgreater)
-    CPIE_EXP_FUNCTION_DEF_BINARY_T(isunordered, functional::binary::isunordered)
+    
 #pragma endregion
 
 #pragma region utls
