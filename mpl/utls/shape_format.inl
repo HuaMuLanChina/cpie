@@ -8,7 +8,9 @@
 #include "mpl/functional.hpp"
 #include "for_range_i.hpp"
 
+// #ifdef __cpp_lib_format
 #include <format>
+// #endif
 
 namespace cpie
 {
@@ -59,11 +61,19 @@ namespace cpie
                             {
                                 if constexpr (i == Last - 1)
                                 {
+                                    // #ifdef __cpp_lib_format
                                     empty += std::format("{:{}}", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
+                                    // #else
+                                    // empty += std::to_string(get<shape_idx::push_back_t<_Tselect, i>>(v));
+                                    // #endif
                                 }
                                 else
                                 {
+                                    // #ifdef __cpp_lib_format
                                     empty += std::format("{:{}},", get<shape_idx::push_back_t<_Tselect, i>>(v), max_len);
+                                    // #else
+                                    // empty += std::to_string(get<shape_idx::push_back_t<_Tselect, i>>(v));
+                                    // #endif
                                 }
                             });
                         return empty;
@@ -83,11 +93,19 @@ namespace cpie
                         {
                             if constexpr (i == front::value - 1)
                             {
+                                // #ifdef __cpp_lib_format
                                 empty += std::format("{:{}}", get<i>(v), max_len);
+                                // #else
+                                // empty += std::to_string(get<i>(v));
+                                // #endif
                             }
                             else
                             {
+                                // #ifdef __cpp_lib_format
                                 empty += std::format("{:{}},", get<i>(v), max_len);
+                                // #else
+                                // empty += std::to_string(get<i>(v));
+                                // #endif
                             }
                         });
                     empty += "]";
@@ -128,7 +146,11 @@ namespace cpie
             {
                 using shape = dimension_t<_T>;
                 auto max = cpie::mpl::alg::accumulate<functional::binary::acc_max_format_str_len>(v);
+                // #ifdef __cpp_lib_format
                 std::size_t max_len = std::format("{}", max).length();
+                // #else
+                // std::size_t max_len = std::to_string(max).length();
+                // #endif
                 if constexpr (shape::size() > 1)
                 {
                     return details::_shape_fomat(v, max_len);

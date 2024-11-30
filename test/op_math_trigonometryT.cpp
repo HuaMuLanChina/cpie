@@ -109,7 +109,7 @@ void test_math_trigonometry()
 
     {
         auto x = angel_a * (std::numbers::pi_v<float> / 180) | to_tensor();
-        x | i_sin_m(sin_mask|to_tensor()); // tempary mask allowed
+        x | i_sin_m(sin_mask | to_tensor()); // tempary mask allowed
         assert(logic::allclose_m(x, r, sin_mask));
     }
 
@@ -155,7 +155,17 @@ void test_math_trigonometry()
     }
 
     {
+        auto x = (tatan2_y | x_atan2(tatan2_x)) * 180 / std::numbers::pi_v<double>;
+        assert(logic::allclose(x, tatan2_r));
+    }
+
+    {
         auto x = x_sinc(sinc);
+        assert(logic::allclose(x, sinc_r));
+    }
+
+    {
+        auto x = sinc | x_sinc();
         assert(logic::allclose(x, sinc_r));
     }
 }

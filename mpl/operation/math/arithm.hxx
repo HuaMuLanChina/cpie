@@ -4,94 +4,122 @@
 #include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hxx"
 #include "mpl/concepts.hxx"
-#include "mpl/OPERATOR_PIPES.HXX"
+#include "mpl/operation/EXP_FUNCTION.HXX"
 
 namespace cpie::mpl
 {
 #pragma region Arithmetic
-    _NODISCARD inline constexpr concepts::PieExp auto x_add(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_subtract(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_multiply(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_divide(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_mod(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_negative(concepts::PieTensorLikeRef auto &&arg);
+    CPIE_EXP_FUNCTION_DEC_BINARY(add)
+    CPIE_EXP_FUNCTION_DEC_BINARY(subtract)
+    CPIE_EXP_FUNCTION_DEC_BINARY(multiply)
+    CPIE_EXP_FUNCTION_DEC_BINARY(divide)
+    CPIE_EXP_FUNCTION_DEC_BINARY(mod)
 
-    // inplace op
-    inline constexpr concepts::PieTensorLikeRef auto &i_add(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_add_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+    CPIE_EXP_FUNCTION_DEC_UNARY(negative)
+#pragma endregion
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_subtract(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_subtract_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+#pragma region Basic operations
+    CPIE_EXP_FUNCTION_DEC_UNARY(fabs)
+    CPIE_EXP_FUNCTION_DEC_BINARY(fmod)
+    CPIE_EXP_FUNCTION_DEC_BINARY(remainder)
+    CPIE_EXP_FUNCTION_DEC_BINARY(remquo)
+    // no triple for fma 3 inputs  fused multiply-add operation
+    CPIE_EXP_FUNCTION_DEC_BINARY(fmax)
+    CPIE_EXP_FUNCTION_DEC_BINARY(fmin)
+    CPIE_EXP_FUNCTION_DEC_BINARY(fdim)
+    // no test on strings for nan
+#pragma endregion
+// Linear interpolation
+//  no triple for lerp 3 inputs  fused multiply-add operation
+#pragma region Exponential functions
+    CPIE_EXP_FUNCTION_DEC_UNARY(exp)
+    CPIE_EXP_FUNCTION_DEC_UNARY(exp2)
+    CPIE_EXP_FUNCTION_DEC_UNARY(expm1)
+    CPIE_EXP_FUNCTION_DEC_UNARY(log)
+    CPIE_EXP_FUNCTION_DEC_UNARY(log10)
+    CPIE_EXP_FUNCTION_DEC_UNARY(log2)
+    CPIE_EXP_FUNCTION_DEC_UNARY(log1p)
+#pragma endregion
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_multiply(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_multiply_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+#pragma region Exponential functions
+    CPIE_EXP_FUNCTION_DEC_BINARY(pow)
+    CPIE_EXP_FUNCTION_DEC_UNARY(sqrt)
+    CPIE_EXP_FUNCTION_DEC_UNARY(cbrt)
+    CPIE_EXP_FUNCTION_DEC_UNARY(hypot)
+#pragma endregion
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_divide(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_divide_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+#pragma region Error and gamma functions
+    CPIE_EXP_FUNCTION_DEC_UNARY(erf)
+    CPIE_EXP_FUNCTION_DEC_UNARY(erfc)
+    CPIE_EXP_FUNCTION_DEC_UNARY(tgamma)
+    CPIE_EXP_FUNCTION_DEC_UNARY(lgamma)
+#pragma endregion
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_mod(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    inline constexpr concepts::PieTensorLikeRef auto &i_mod_m(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs, concepts::PieMask auto &&mask);
+#pragma region Nearest integer floating-point operations
+    CPIE_EXP_FUNCTION_DEC_UNARY(ceil)
+    CPIE_EXP_FUNCTION_DEC_UNARY(floor)
+    CPIE_EXP_FUNCTION_DEC_UNARY(trunc)
+    CPIE_EXP_FUNCTION_DEC_UNARY(round)
+    CPIE_EXP_FUNCTION_DEC_UNARY(lround)
+    CPIE_EXP_FUNCTION_DEC_UNARY(llround)
+    CPIE_EXP_FUNCTION_DEC_UNARY(nearbyint)
+    CPIE_EXP_FUNCTION_DEC_UNARY(rint)
+    CPIE_EXP_FUNCTION_DEC_UNARY(lrint)
+    CPIE_EXP_FUNCTION_DEC_UNARY(llrint)
+#pragma endregion
 
-    inline constexpr concepts::PieTensorLikeRef auto &i_negative(concepts::PieTensorLikeRef auto &&arg);
-    inline constexpr concepts::PieTensorLikeRef auto &i_negative_m(concepts::PieTensorLikeRef auto &&arg, concepts::PieMask auto &&mask);
+#pragma region Floating-point manipulation functions
+    // later for frexp
+    CPIE_EXP_FUNCTION_DEC_BINARY(ldexp)
+    // later for modf
+    //_NODISCARD inline constexpr auto x_modf(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs); // return tuple;
+    CPIE_EXP_FUNCTION_DEC_BINARY(scalbn)
+    CPIE_EXP_FUNCTION_DEC_BINARY(scalbln)
+    CPIE_EXP_FUNCTION_DEC_UNARY(ilogb)
+    CPIE_EXP_FUNCTION_DEC_UNARY(logb)
+    CPIE_EXP_FUNCTION_DEC_BINARY(nextafter)
+    CPIE_EXP_FUNCTION_DEC_BINARY(nexttoward)
+    CPIE_EXP_FUNCTION_DEC_BINARY(copysign)
+#pragma endregion
 
-    // TODO
-    _NODISCARD inline constexpr concepts::PieExp auto x_hypot(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_deg2rad(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_rad2deg(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_round(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_floor(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_ceil(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_trunc(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_exp(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_expm1(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_exp2(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_log(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_log10(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_log2(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_log1p(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_copysign(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_lcm(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_gcd(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr concepts::PieExp auto x_reciprocal(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_power(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-    _NODISCARD inline constexpr auto x_modf(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs); // return tuple;
-    _NODISCARD inline constexpr concepts::PieExp auto x_angle(concepts::PieTensorLikeRef auto &&arg);
+#pragma region Classification and comparison
+    CPIE_EXP_FUNCTION_DEC_UNARY(fpclassify)
+    CPIE_EXP_FUNCTION_DEC_UNARY(isfinite)
+    CPIE_EXP_FUNCTION_DEC_UNARY(isinf)
+    CPIE_EXP_FUNCTION_DEC_UNARY(isnan)
+    CPIE_EXP_FUNCTION_DEC_UNARY(isnormal)
+    CPIE_EXP_FUNCTION_DEC_UNARY(signbit)
+    CPIE_EXP_FUNCTION_DEC_BINARY(isgreater)
+    CPIE_EXP_FUNCTION_DEC_BINARY(isgreaterequal)
+    CPIE_EXP_FUNCTION_DEC_BINARY(isless)
+    CPIE_EXP_FUNCTION_DEC_BINARY(islessequal)
+    CPIE_EXP_FUNCTION_DEC_BINARY(islessgreater)
+    CPIE_EXP_FUNCTION_DEC_BINARY(isunordered)
+#pragma endregion
+
+#pragma region Mathematical special functions
+#pragma endregion
+
+#pragma region utls
+    CPIE_EXP_FUNCTION_DEC_UNARY(deg2rad)
+    CPIE_EXP_FUNCTION_DEC_UNARY(rad2deg)
+    CPIE_EXP_FUNCTION_DEC_UNARY(reciprocal)
+    CPIE_EXP_FUNCTION_DEC_UNARY(sign)
+#pragma endregion
+
+#pragma region complex
     _NODISCARD inline constexpr concepts::PieExp auto x_real(concepts::PieTensorLikeRef auto &&arg);
     _NODISCARD inline constexpr concepts::PieExp auto x_imag(concepts::PieTensorLikeRef auto &&arg);
     _NODISCARD inline constexpr concepts::PieExp auto x_conj(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_sqrt(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_cbrt(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_square(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_absolute(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_sign(concepts::PieTensorLikeRef auto &&arg);
-    _NODISCARD inline constexpr concepts::PieExp auto x_heaviside(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
-
+    _NODISCARD inline constexpr concepts::PieExp auto x_angle(concepts::PieTensorLikeRef auto &&arg);
 #pragma endregion
 
-    namespace operators::pipes
-    {
-        CPIE_MPL_PIPES_BINARY_DEC(x_add)
-        CPIE_MPL_PIPES_BINARY_DEC(x_subtract)
-        CPIE_MPL_PIPES_BINARY_DEC(x_multiply)
-        CPIE_MPL_PIPES_BINARY_DEC(x_divide)
-        CPIE_MPL_PIPES_BINARY_DEC(x_mod)
-        CPIE_MPL_PIPES_DEC(x_negative)
-
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_add)
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_subtract)
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_multiply)
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_divide)
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE(i_mod)
-        CPIE_MPL_PIPES_DEC_INPLACE(i_negative)
-
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_add_m)
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_subtract_m)
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_multiply_m)
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_divide_m)
-        CPIE_MPL_PIPES_BINARY_DEC_INPLACE_MASK(i_mod_m)
-        CPIE_MPL_PIPES_DEC_INPLACE_MASK(i_negative_m)
-    } // namespace operators::pipes
+#pragma region numeric
+    CPIE_EXP_FUNCTION_DEC_BINARY(lcm)
+    CPIE_EXP_FUNCTION_DEC_BINARY(gcd)
+#pragma endregion
+    // TODO
+    _NODISCARD inline constexpr concepts::PieExp auto x_heaviside(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
 
 } // namespace cpie::mpl::math
 

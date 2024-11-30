@@ -3,6 +3,5 @@
 
 #include "arithm.hxx"
 #include "arithm.inl"
-#include "arithm_inplace.inl"
 
 #endif

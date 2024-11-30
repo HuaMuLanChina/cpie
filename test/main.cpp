@@ -41,6 +41,7 @@
 #include "view_tileT.hpp"
 #include "op_math_trigonometryT.hpp"
 #include "op_arithmT.hpp"
+#include "op_math_hyperbolicT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -86,5 +87,6 @@ int main(int argc, char *arg[])
     test_math_trigonometry();
     test_operator_arithm();
     test_op_arithm();
+    test_math_hyperbolic();
     test_compiler_macro();
 }
