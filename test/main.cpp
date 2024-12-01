@@ -44,6 +44,7 @@
 #include "op_math_hyperbolicT.hpp"
 #include "op_logic_comparsT.hpp"
 #include "op_logic_boolsT.hpp"
+#include "exp_astypeT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -92,5 +93,6 @@ int main(int argc, char *arg[])
     test_math_hyperbolic();
     test_op_logic_compars();
     test_op_logic_bools();
+    test_exp_astype();
     test_compiler_macro();
 }

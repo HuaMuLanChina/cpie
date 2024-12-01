@@ -25,17 +25,17 @@
     CPIE_MPL_PIPES_DEC(v_##name)    \
     CPIE_MPL_PIPES_DEC(x_##name)
 
-#define CPIE_MPL_PIPES_DEF_DUMMY(x)                      \
-    namespace details                                    \
-    {                                                    \
-        struct dummy_##x##T                              \
-        {                                                \
-            template <typename T>                        \
-            _NODISCARD constexpr auto operator()(T &&v)  \
-            {                                            \
-                return cpie::x(std::forward<T>(v)); \
-            }                                            \
-        };                                               \
+#define CPIE_MPL_PIPES_DEF_DUMMY(x)                     \
+    namespace details                                   \
+    {                                                   \
+        struct dummy_##x##T                             \
+        {                                               \
+            template <typename T>                       \
+            _NODISCARD constexpr auto operator()(T &&v) \
+            {                                           \
+                return cpie::x(std::forward<T>(v));     \
+            }                                           \
+        };                                              \
     }
 
 #define CPIE_MPL_PIPES_DEF_FUNC(x)      \
@@ -73,17 +73,17 @@
     CPIE_MPL_PIPES_DEC_FUNC(name)        \
     CPIE_MPL_PIPES_DEC_PIPE_INPLACE(name)
 
-#define CPIE_MPL_PIPES_DEF_DUMMY_INPLACE(x)              \
-    namespace details                                    \
-    {                                                    \
-        struct dummy_##x##T                              \
-        {                                                \
-            template <typename T>                        \
-            constexpr auto &operator()(T &&v)            \
-            {                                            \
+#define CPIE_MPL_PIPES_DEF_DUMMY_INPLACE(x)         \
+    namespace details                               \
+    {                                               \
+        struct dummy_##x##T                         \
+        {                                           \
+            template <typename T>                   \
+            constexpr auto &operator()(T &&v)       \
+            {                                       \
                 return cpie::x(std::forward<T>(v)); \
-            }                                            \
-        };                                               \
+            }                                       \
+        };                                          \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE_INPLACE(x)                        \
@@ -119,19 +119,19 @@
     CPIE_MPL_PIPES_DEC_FUNC_INPLACE_MASK(name)  \
     CPIE_MPL_PIPES_DEC_PIPE_INPLACE_MASK(name)
 
-#define CPIE_MPL_PIPES_DEF_DUMMY_INPLACE_MASK(x)               \
-    namespace details                                          \
-    {                                                          \
-        template <typename Mask>                               \
-        struct dummy_##x##_maskT                               \
-        {                                                      \
-            const Mask &mask;                                  \
-            template <typename T>                              \
-            constexpr auto &operator()(T &&v)                  \
-            {                                                  \
+#define CPIE_MPL_PIPES_DEF_DUMMY_INPLACE_MASK(x)          \
+    namespace details                                     \
+    {                                                     \
+        template <typename Mask>                          \
+        struct dummy_##x##_maskT                          \
+        {                                                 \
+            const Mask &mask;                             \
+            template <typename T>                         \
+            constexpr auto &operator()(T &&v)             \
+            {                                             \
                 return cpie::x(std::forward<T>(v), mask); \
-            }                                                  \
-        };                                                     \
+            }                                             \
+        };                                                \
     }
 
 #define CPIE_MPL_PIPES_DEF_FUNC_INPLACE_MASK(x)                                                     \
@@ -164,18 +164,38 @@
         struct dummy_##x##T;               \
     }
 
+#define CPIE_MPL_PIPES_BINARY_DEC_DUMMY_TARGS(x, TARGS_DECS) \
+    namespace details                                        \
+    {                                                        \
+        template <TARGS_DECS, typename RHT>                  \
+        struct dummy_##x##T;                                 \
+    }
+
 #define CPIE_MPL_PIPES_BINARY_DEC_FUNC(x) \
     template <typename RHT>               \
+    _NODISCARD constexpr auto x(RHT &&);
+
+#define CPIE_MPL_PIPES_BINARY_DEC_FUNC_TARGS(x, TARGS_DECS) \
+    template <TARGS_DECS, typename RHT>                     \
     _NODISCARD constexpr auto x(RHT &&);
 
 #define CPIE_MPL_PIPES_BINARY_DEC_PIPE(x) \
     template <typename LHT, typename RHT> \
     _NODISCARD constexpr auto operator|(LHT &&, details::dummy_##x##T<RHT> dummy);
 
+#define CPIE_MPL_PIPES_BINARY_DEC_PIPE_TARGS(x, TARGS_DECS, TARGS) \
+    template <TARGS_DECS, typename LHT, typename RHT>              \
+    _NODISCARD constexpr auto operator|(LHT &&, details::dummy_##x##T<TARGS, RHT> dummy);
+
 #define CPIE_MPL_PIPES_BINARY_DEC(name)   \
     CPIE_MPL_PIPES_BINARY_DEC_DUMMY(name) \
     CPIE_MPL_PIPES_BINARY_DEC_FUNC(name)  \
     CPIE_MPL_PIPES_BINARY_DEC_PIPE(name)
+
+#define CPIE_MPL_PIPES_BINARY_DEC_TARGS(name, TARGS_DECS, TARGS) \
+    CPIE_MPL_PIPES_BINARY_DEC_DUMMY_TARGS(name, TARGS_DECS)      \
+    CPIE_MPL_PIPES_BINARY_DEC_FUNC_TARGS(name, TARGS_DECS)       \
+    CPIE_MPL_PIPES_BINARY_DEC_PIPE_TARGS(name, TARGS_DECS, TARGS)
 
 #define CPIE_MPL_PIPES_BINARY_DEF_DUMMY(x)                                                                                                                \
     namespace details                                                                                                                                     \
@@ -188,7 +208,23 @@
             template <typename LHT>                                                                                                                       \
             _NODISCARD constexpr auto operator()(LHT &&lhs) const                                                                                         \
             {                                                                                                                                             \
-                return cpie::x(std::forward<LHT>(lhs), rhs);                                                                                         \
+                return cpie::x(std::forward<LHT>(lhs), rhs);                                                                                              \
+            }                                                                                                                                             \
+        };                                                                                                                                                \
+    }
+
+#define CPIE_MPL_PIPES_BINARY_DEF_DUMMY_TARGS(x, TARGS_DECS, TARGS)                                                                                       \
+    namespace details                                                                                                                                     \
+    {                                                                                                                                                     \
+        template <TARGS_DECS, typename RHT>                                                                                                               \
+        struct dummy_##x##T                                                                                                                               \
+        {                                                                                                                                                 \
+            using rhs_refer_type = std::conditional_t<concepts::PieView<RHT>, std::add_const_t<RHT>, std::add_lvalue_reference_t<std::add_const_t<RHT>>>; \
+            rhs_refer_type rhs;                                                                                                                           \
+            template <typename LHT>                                                                                                                       \
+            _NODISCARD constexpr auto operator()(LHT &&lhs) const                                                                                         \
+            {                                                                                                                                             \
+                return cpie::x<TARGS>(std::forward<LHT>(lhs), rhs);                                                                                       \
             }                                                                                                                                             \
         };                                                                                                                                                \
     }
@@ -201,6 +237,14 @@
         return details::dummy_##x##T<NoRefer>{std::forward<RHT>(rhs)}; \
     }
 
+#define CPIE_MPL_PIPES_BINARY_DEF_FUNC_TARGS(x, TARGS_DECS, TARGS)            \
+    template <TARGS_DECS, typename RHT>                                       \
+    constexpr auto x(RHT &&rhs)                                               \
+    {                                                                         \
+        using NoRefer = std::remove_reference_t<RHT>;                         \
+        return details::dummy_##x##T<TARGS, NoRefer>{std::forward<RHT>(rhs)}; \
+    }
+
 #define CPIE_MPL_PIPES_BINARY_DEF_PIPE(x)                                 \
     template <typename LHT, typename RHT>                                 \
     constexpr auto operator|(LHT &&lhs, details::dummy_##x##T<RHT> dummy) \
@@ -208,11 +252,22 @@
         return dummy.template operator()(std::forward<LHT>(lhs));         \
     }
 
+#define CPIE_MPL_PIPES_BINARY_DEF_PIPE_TARGS(x, TARGS_DECS, TARGS)               \
+    template <TARGS_DECS, typename LHT, typename RHT>                            \
+    constexpr auto operator|(LHT &&lhs, details::dummy_##x##T<TARGS, RHT> dummy) \
+    {                                                                            \
+        return dummy.template operator()(std::forward<LHT>(lhs));                \
+    }
+
 #define CPIE_MPL_PIPES_BINARY_DEF(name)   \
     CPIE_MPL_PIPES_BINARY_DEF_DUMMY(name) \
     CPIE_MPL_PIPES_BINARY_DEF_FUNC(name)  \
     CPIE_MPL_PIPES_BINARY_DEF_PIPE(name)
 
+#define CPIE_MPL_PIPES_BINARY_DEF_TARGS(name, TARGS_DECS, TARGS)   \
+    CPIE_MPL_PIPES_BINARY_DEF_DUMMY_TARGS(name, TARGS_DECS, TARGS) \
+    CPIE_MPL_PIPES_BINARY_DEF_FUNC_TARGS(name, TARGS_DECS, TARGS)  \
+    CPIE_MPL_PIPES_BINARY_DEF_PIPE_TARGS(name, TARGS_DECS, TARGS)
 // inplace
 
 #define CPIE_MPL_PIPES_BINARY_DEC_PIPE_INPLACE(x) \
@@ -235,7 +290,7 @@
             template <typename LHT>                                                                                                                       \
             constexpr auto &operator()(LHT &&lhs) const                                                                                                   \
             {                                                                                                                                             \
-                return cpie::x(std::forward<LHT>(lhs), rhs);                                                                                         \
+                return cpie::x(std::forward<LHT>(lhs), rhs);                                                                                              \
             }                                                                                                                                             \
         };                                                                                                                                                \
     }
@@ -285,7 +340,7 @@
             template <typename LHT>                                                                                                                       \
             constexpr auto &operator()(LHT &&lhs) const                                                                                                   \
             {                                                                                                                                             \
-                return cpie::x(std::forward<LHT>(lhs), rhs, mask);                                                                                   \
+                return cpie::x(std::forward<LHT>(lhs), rhs, mask);                                                                                        \
             }                                                                                                                                             \
         };                                                                                                                                                \
     }
@@ -453,7 +508,7 @@
             template <typename T>                                                \
             _NODISCARD constexpr auto operator()(T &&v)                          \
             {                                                                    \
-                return cpie::x<TEMPLATE_ARGS>(std::forward<T>(v));          \
+                return cpie::x<TEMPLATE_ARGS>(std::forward<T>(v));               \
             }                                                                    \
         };                                                                       \
     }
@@ -467,7 +522,7 @@
             template <typename T>                                                                                         \
             _NODISCARD constexpr auto operator()(T &&v)                                                                   \
             {                                                                                                             \
-                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                  \
+                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                       \
             }                                                                                                             \
         };                                                                                                                \
         template <DEC_TEMPLATE_ARGS1>                                                                                     \
@@ -476,7 +531,7 @@
             template <typename T>                                                                                         \
             _NODISCARD constexpr auto operator()(T &&v)                                                                   \
             {                                                                                                             \
-                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                  \
+                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                       \
             }                                                                                                             \
         };                                                                                                                \
     }
@@ -490,7 +545,7 @@
             template <typename T>                                                                                                                             \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                      \
+                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                           \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
         template <DEC_TEMPLATE_ARGS1>                                                                                                                         \
@@ -499,7 +554,7 @@
             template <typename T>                                                                                                                             \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                      \
+                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                           \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
         template <DEC_TEMPLATE_ARGS2>                                                                                                                         \
@@ -508,7 +563,7 @@
             template <typename T>                                                                                                                             \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                       \
             {                                                                                                                                                 \
-                return cpie::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                      \
+                return cpie::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                           \
             }                                                                                                                                                 \
         };                                                                                                                                                    \
     }
@@ -522,7 +577,7 @@
             template <typename T>                                                                                                                                                                 \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                                                          \
+                return cpie::x<TEMPLATE_ARGS0>(std::forward<T>(v));                                                                                                                               \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS1>                                                                                                                                                             \
@@ -531,7 +586,7 @@
             template <typename T>                                                                                                                                                                 \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                                                          \
+                return cpie::x<TEMPLATE_ARGS1>(std::forward<T>(v));                                                                                                                               \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS2>                                                                                                                                                             \
@@ -540,7 +595,7 @@
             template <typename T>                                                                                                                                                                 \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                                                          \
+                return cpie::x<TEMPLATE_ARGS2>(std::forward<T>(v));                                                                                                                               \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
         template <DEC_TEMPLATE_ARGS3>                                                                                                                                                             \
@@ -549,7 +604,7 @@
             template <typename T>                                                                                                                                                                 \
             _NODISCARD constexpr auto operator()(T &&v)                                                                                                                                           \
             {                                                                                                                                                                                     \
-                return cpie::x<TEMPLATE_ARGS3>(std::forward<T>(v));                                                                                                                          \
+                return cpie::x<TEMPLATE_ARGS3>(std::forward<T>(v));                                                                                                                               \
             }                                                                                                                                                                                     \
         };                                                                                                                                                                                        \
     }

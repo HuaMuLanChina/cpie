@@ -20,6 +20,8 @@ namespace operator_arithm_test_data
     static const int int0[6] = {i0, i1, i2, i3, i4, i5};
     static const int int1[6] = {i0 * 2, i1 * 2, i2 * 2, i3 * 2, i4 * 2, i5 * 2};
     static const int mod[6] = {0, 0, 0, 0, 0, 0};
+    static const double reciprocal_a[3] = {1, 2., 3.33};
+    static const double reciprocal_r[3] = {1., 0.5, 0.3003003};
 
 } // namespace name
 
@@ -143,5 +145,10 @@ void test_operator_arithm()
         auto x = to_tensor(ir);
         x >>= 1;
         assert(logic::all(x == int0));
+    }
+
+    {
+        auto x = reciprocal_a | x_reciprocal();
+        assert(logic::allclose(x, reciprocal_r));
     }
 }

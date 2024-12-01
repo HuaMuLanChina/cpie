@@ -73,18 +73,23 @@ namespace cpie
     }
 
     template <typename Tconfig>
-    _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(concepts::PieTensorLikeRef auto &lhs, concepts::PieTensorLikeRef auto &&rhs)
+    _NODISCARD inline constexpr concepts::PieBoolExp auto x_isclose(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs)
     {
         return x_binary(static_cast<decltype(lhs)>(lhs), static_cast<decltype(rhs)>(rhs), details::isclostT<Tconfig>{});
     }
 
-    CPIE_MPL_PIPES_DEF(x_logical_not)
-    CPIE_MPL_PIPES_BINARY_DEF(x_logical_and)
-    CPIE_MPL_PIPES_BINARY_DEF(x_logical_or)
-    CPIE_MPL_PIPES_BINARY_DEF(x_logical_xor)
+    namespace operators::pipes
+    {
+        CPIE_MPL_PIPES_DEF(x_logical_not)
+        CPIE_MPL_PIPES_BINARY_DEF(x_logical_and)
+        CPIE_MPL_PIPES_BINARY_DEF(x_logical_or)
+        CPIE_MPL_PIPES_BINARY_DEF(x_logical_xor)
 
-    CPIE_MPL_PIPES_DEF_INPLACE(i_logical_not)
-    CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_logical_not_m)
+        CPIE_MPL_PIPES_DEF_INPLACE(i_logical_not)
+        CPIE_MPL_PIPES_DEF_INPLACE_MASK(i_logical_not_m)
+
+        CPIE_MPL_PIPES_BINARY_DEF_TARGS(x_isclose, typename Tconfig, Tconfig)
+    }
 
     CPIE_EXP_FUNCTION_DEF_UNARY_T(isfinite, functional::unary::isfinite)
     CPIE_EXP_FUNCTION_DEF_UNARY_T(isinf, functional::unary::isinf)

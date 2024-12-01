@@ -67,15 +67,16 @@ namespace cpie::functional::unary
     template <typename _Ty>
     struct deg2rad
     {
+        // x * pi / 180
         _NODISCARD constexpr auto operator()(const _Ty &_Oprand) const
         {
             if constexpr (concepts::PieSinglePre<_Ty>)
             {
-                return _Oprand / std::numbers::pi_v<float>;
+                return _Oprand * std::numbers::pi_v<float> / 180;
             }
             else
             {
-                return _Oprand / std::numbers::pi_v<_Ty>;
+                return _Oprand * std::numbers::pi_v<_Ty> / 180;
             }
         }
     };
@@ -83,15 +84,16 @@ namespace cpie::functional::unary
     template <typename _Ty>
     struct rad2deg
     {
+        // 180 * x / pi
         _NODISCARD constexpr auto operator()(const _Ty &_Oprand) const
         {
             if constexpr (concepts::PieSinglePre<_Ty>)
             {
-                return _Oprand * std::numbers::pi_v<float>;
+                return 180 * _Oprand / std::numbers::pi_v<float>;
             }
             else
             {
-                return _Oprand * std::numbers::pi_v<_Ty>;
+                return 180 * _Oprand / std::numbers::pi_v<_Ty>;
             }
         }
     };

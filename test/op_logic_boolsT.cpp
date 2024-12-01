@@ -16,6 +16,9 @@ namespace op_logic_bools_test_data
     static const bool _or[4] = {true, false, true, true};
     static const bool _nota[4] = {false, true, true, true};
     static const bool _xor[4] = {true, false, true, true};
+    static const double isclose_a[2] = {1e10, 1e-7};
+    static const double isclose_b[2] = {1.00001e10, 1e-8};
+    static const bool isclose_r[2] = {true, false};
 } // namespace op_logic_compars_test_data
 
 void test_op_logic_bools()
@@ -78,5 +81,10 @@ void test_op_logic_bools()
         auto x = a | to_tensor();
         x | i_logical_not();
         assert(logic::all(x == _nota));
+    }
+
+    {
+        auto x = x_isclose(isclose_a, isclose_b);
+        assert(logic::all(x == isclose_r));
     }
 }

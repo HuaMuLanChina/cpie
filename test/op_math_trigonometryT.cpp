@@ -81,6 +81,12 @@ void test_math_trigonometry()
     }
 
     {
+        auto x = x_sin(x_deg2rad(angel_a));
+        assert(logic::allclose(x, r));
+        static_assert(std::is_same_v<float, value_type_t<decltype(x)>>);
+    }
+
+    {
         auto x = angel_a * (std::numbers::pi_v<float> / 180) | x_sin();
         assert(logic::allclose(x, r));
         static_assert(std::is_same_v<float, value_type_t<decltype(x)>>);
