@@ -1,4 +1,5 @@
 #include <functional>
+#include <bit>
 #include "mpl/virtual_primary_template.hpp"
 #include "mpl/functional.hpp"
 #include "mpl/algorithm/element_wise.hpp"
@@ -6,106 +7,11 @@
 
 namespace cpie
 {
-    inline constexpr concepts::PieExp auto x_bitwise_not(const concepts::PieTensorLike auto &arg)
-    {
-        return x_unary(arg, std::bit_not<void>{});
-    }
-
-    inline constexpr concepts::PieExp auto x_bitwise_and(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        return x_binary(lhs, rhs, std::bit_and<void>{});
-    }
-
-    inline constexpr concepts::PieExp auto x_bitwise_or(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        return x_binary(lhs, rhs, std::bit_or<void>{});
-    }
-
-    inline constexpr concepts::PieExp auto x_bitwise_xor(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        return x_binary(lhs, rhs, std::bit_xor<void>{});
-    }
-
-    inline constexpr concepts::PieExp auto x_bitwise_left_shift(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        return x_binary(lhs, rhs, functional::binary::bitwise_left_shift<void>{});
-    }
-
-    inline constexpr concepts::PieExp auto x_bitwise_right_shift(const concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        return x_binary(lhs, rhs, functional::binary::bitwise_right_shift<void>{});
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_not(concepts::PieTensorLike auto &arg)
-    {
-        alg::inplace_element_wise_op(arg, std::bit_not<void>{});
-        return arg;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_not(concepts::PieTensorLike auto &arg, const concepts::PieMask auto &mask)
-    {
-        alg::inplace_element_wise_mop(arg, mask, std::bit_not<void>{});
-        return arg;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_and(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        alg::inplace_shape_broadcasting_op(lhs, rhs, std::bit_and<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_and(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs, const concepts::PieMask auto &mask)
-    {
-        alg::inplace_shape_broadcasting_mop(lhs, rhs, mask, std::bit_and<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_or(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        alg::inplace_shape_broadcasting_op(lhs, rhs, std::bit_or<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_or(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs, const concepts::PieMask auto &mask)
-    {
-        alg::inplace_shape_broadcasting_mop(lhs, rhs, mask, std::bit_or<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_xor(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        alg::inplace_shape_broadcasting_op(lhs, rhs, std::bit_xor<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_xor(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs, const concepts::PieMask auto &mask)
-    {
-        alg::inplace_shape_broadcasting_mop(lhs, rhs, mask, std::bit_xor<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_left_shift(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        alg::inplace_shape_broadcasting_op(lhs, rhs, functional::binary::bitwise_left_shift<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_left_shift(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs, const concepts::PieMask auto &mask)
-    {
-        alg::inplace_shape_broadcasting_mop(lhs, rhs, mask, functional::binary::bitwise_left_shift<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_right_shift(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs)
-    {
-        alg::inplace_shape_broadcasting_op(lhs, rhs, functional::binary::bitwise_right_shift<void>{});
-        return lhs;
-    }
-
-    inline constexpr concepts::PieTensorLike auto &i_bitwise_right_shift(concepts::PieTensorLike auto &lhs, const concepts::PieTensorLike auto &rhs, const concepts::PieMask auto &mask)
-    {
-        alg::inplace_shape_broadcasting_mop(lhs, rhs, mask, functional::binary::bitwise_right_shift<void>{});
-        return lhs;
-    }
-
+    CPIE_EXP_FUNCTION_DEF_UNARY_F(bitwise_not, std::bit_not<void>{})
+    CPIE_EXP_FUNCTION_DEF_BINARY_F(bitwise_and, std::bit_and<void>{})
+    CPIE_EXP_FUNCTION_DEF_BINARY_F(bitwise_or, std::bit_or<void>{})
+    CPIE_EXP_FUNCTION_DEF_BINARY_F(bitwise_xor, std::bit_xor<void>{})
+    CPIE_EXP_FUNCTION_DEF_BINARY_F(bitwise_left_shift, functional::binary::bitwise_left_shift<void>{})
+    CPIE_EXP_FUNCTION_DEF_BINARY_F(bitwise_right_shift, functional::binary::bitwise_right_shift<void>{})
+    CPIE_EXP_FUNCTION_DEF_UNARY_F(bitwise_count, std::popcount<std::remove_reference_t<decltype(arg)>>)
 } // namespace cpie

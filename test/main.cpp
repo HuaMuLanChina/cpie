@@ -45,6 +45,7 @@
 #include "op_logic_comparsT.hpp"
 #include "op_logic_boolsT.hpp"
 #include "exp_astypeT.hpp"
+#include "op_math_arithmT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -94,5 +95,6 @@ int main(int argc, char *arg[])
     test_op_logic_compars();
     test_op_logic_bools();
     test_exp_astype();
+    test_op_math_arithm();
     test_compiler_macro();
 }

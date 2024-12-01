@@ -25,11 +25,32 @@ void test_operator_bit_wise()
 {
     using namespace operator_bit_wise_test_data;
     using namespace operators;
+    using namespace operators::pipes;
 
     auto bit_l = T4{x0};
 
     std::cout << "}-----test_operator_bit_wise-----{" << std::endl;
-    
+
+    {
+        // x1 = x0 | mask
+        auto x = x_bitwise_or(bit_l, mask);
+        utls::for_range_i<4>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == x1);
+            });
+    }
+
+    {
+        // x1 = x0 | mask
+        auto x = bit_l | x_bitwise_or(mask);
+        utls::for_range_i<4>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == x1);
+            });
+    }
+
     {
         // x1 = x0 | mask
         auto x = bit_l | mask;
@@ -44,6 +65,28 @@ void test_operator_bit_wise()
         // x1 = x0 | mask
         auto x = to_tensor(bit_l);
         x |= mask;
+        utls::for_range_i<4>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == x1);
+            });
+    }
+
+    {
+        // x1 = x0 | mask
+        auto x = to_tensor(bit_l);
+        i_bitwise_or(x, mask);
+        utls::for_range_i<4>(
+            [&](auto i)
+            {
+                assert(get<i>(x) == x1);
+            });
+    }
+
+    {
+        // x1 = x0 | mask
+        auto x = to_tensor(bit_l);
+        x | i_bitwise_or(mask);
         utls::for_range_i<4>(
             [&](auto i)
             {

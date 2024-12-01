@@ -30,7 +30,7 @@ namespace cpie
     // no test on strings for nan
 #pragma endregion
 // Linear interpolation
-//  no triple for lerp 3 inputs  fused multiply-add operation
+//  no triple for lerp 3 inputs lerp
 #pragma region Exponential functions
     CPIE_EXP_FUNCTION_DEC_UNARY(exp)
     CPIE_EXP_FUNCTION_DEC_UNARY(exp2)
@@ -108,7 +108,8 @@ namespace cpie
     CPIE_EXP_FUNCTION_DEC_BINARY(gcd)
 #pragma endregion
     // TODO
-    _NODISCARD inline constexpr concepts::PieExp auto x_heaviside(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    // _NODISCARD inline constexpr concepts::PieExp auto x_heaviside(concepts::PieTensorLikeRef auto &&lhs, concepts::PieTensorLikeRef auto &&rhs);
+    CPIE_EXP_FUNCTION_DEC_BINARY(heaviside)
 
 } // namespace cpie::math
 

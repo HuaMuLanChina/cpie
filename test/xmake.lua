@@ -51,5 +51,6 @@ target("cpie-test")
         "op_math_hyperbolicT.cpp",
         "op_logic_comparsT.cpp",
         "op_logic_boolsT.cpp",
-        "exp_astypeT.cpp"
+        "exp_astypeT.cpp",
+        "op_math_arithmT.cpp"
         )

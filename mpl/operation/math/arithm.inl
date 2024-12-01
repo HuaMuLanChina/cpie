@@ -5,6 +5,24 @@
 
 namespace cpie
 {
+    namespace details
+    {
+        /*
+                              0   if x1 < 0
+        heaviside(x1, x2) =  x2   if x1 == 0
+                              1   if x1 > 0
+        */
+
+        template <typename _Ty>
+        struct heavisideT
+        {
+            _NODISCARD constexpr auto operator()(const _Ty &lhs, const _Ty &rhs) const
+            {
+                return lhs == 0 ? rhs : (lhs < 0 ? _Ty{0} : _Ty{1});
+            }
+        };
+    } // namespace details
+
 #pragma region Arithmetic
     CPIE_EXP_FUNCTION_DEF_BINARY_T(add, std::plus)
     CPIE_EXP_FUNCTION_DEF_BINARY_T(subtract, std::minus)
@@ -74,7 +92,7 @@ namespace cpie
 
 #pragma region Classification and comparison
     CPIE_EXP_FUNCTION_DEF_UNARY_T(fpclassify, functional::unary::fpclassify)
-    
+
 #pragma endregion
 
 #pragma region utls
@@ -91,4 +109,5 @@ namespace cpie
 #endif
 #pragma endregion
 
+    CPIE_EXP_FUNCTION_DEF_BINARY_T(heaviside, cpie::details::heavisideT)
 }

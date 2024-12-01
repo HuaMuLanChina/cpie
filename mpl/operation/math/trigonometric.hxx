@@ -17,7 +17,6 @@ namespace cpie
     CPIE_EXP_FUNCTION_DEC_UNARY(acos)
     CPIE_EXP_FUNCTION_DEC_UNARY(atan)
     CPIE_EXP_FUNCTION_DEC_UNARY(sinc)
-    
     CPIE_EXP_FUNCTION_DEC_BINARY(atan2)
 }
 
