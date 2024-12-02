@@ -1,7 +1,7 @@
 target("cpie-test")
     set_kind("binary")
     add_includedirs("../")
-    add_cxxflags("clang::-stdlib=libc++")
+    add_cxxflags("clang::-stdlib=libc++","clang::-ftemplate-backtrace-limit=0")
     add_ldflags("-stdlib=libc++")
     add_files(
         "main.cpp",
@@ -52,5 +52,6 @@ target("cpie-test")
         "op_logic_comparsT.cpp",
         "op_logic_boolsT.cpp",
         "exp_astypeT.cpp",
-        "op_math_arithmT.cpp"
+        "op_math_arithmT.cpp",
+        "bigT.cpp"
         )
