@@ -8,14 +8,12 @@
 namespace cpie::alg
 {
     template <compute_order order, concepts::PieTensorLike T0, concepts::PieTensorLike T1, typename BinaryOp>
-        requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type>)
     inline constexpr void inplace_element_wise_op(T0 &p, const T1 &v, BinaryOp op)
     {
-        utls::for_range_ib_inplace<shape_idx::prod_v<dimension_t<T0>>, order>(p, v, true, op);
+        utls::for_range_ib_inplace<std::min(shape_idx::prod_v<dimension_t<T0>>, shape_idx::prod_v<dimension_t<T1>>), order>(p, v, true, op);
     };
 
     template <template <typename> class BinaryOp, compute_order order, concepts::PieTensorLike T0, concepts::PieTensorLike T1>
-        requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type>)
     inline constexpr void inplace_element_wise_op(T0 &p, const T1 &v)
     {
         using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
@@ -39,21 +37,17 @@ namespace cpie::alg
     }
 
     template <compute_order order, concepts::PieTensorLike T0, concepts::PieTensorLike T1, concepts::PieMask Tmask, typename BinaryOp>
-        requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> &&
-                 shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
+        requires(shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
     inline constexpr void inplace_element_wise_mop(T0 &p, const T1 &v, const Tmask &mask, BinaryOp bop)
     {
-        utls::for_range_ib_inplace<shape_idx::prod_v<dimension_t<T0>>, order>(p, v, mask, bop);
+        utls::for_range_ib_inplace<std::min(shape_idx::prod_v<dimension_t<T0>>, shape_idx::prod_v<dimension_t<T1>>), order>(p, v, mask, bop);
     }
 
     template <template <typename> class BinaryOp, compute_order order, concepts::PieTensorLike T0, concepts::PieTensorLike T1, concepts::PieMask Tmask>
-        requires(shape_idx::shape_equivalent_v<typename dimension<T0>::type, typename dimension<T1>::type> &&
-                 shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
+        requires(shape_idx::is_shape_broadcasting_v<dimension_t<T0>, dimension_t<Tmask>>)
     inline constexpr void inplace_element_wise_mop(T0 &p, const T1 &v, const Tmask &mask)
     {
         // 现在访问内部元素用的是shape展开flatten之后的线性索引，索引没有轴数必须和tensor的shape的axis相等的约束所以现在可以这样实现
-        using d0 = shape_idx::decay_t<typename dimension<T0>::type>;
-        using d1 = shape_idx::decay_t<typename dimension<T1>::type>;
         using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
         using op = BinaryOp<compute_type>;
         inplace_element_wise_mop<order>(p, v, mask, op{});

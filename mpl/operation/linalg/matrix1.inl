@@ -74,7 +74,7 @@ namespace cpie::linalg
     */
     template <typename _Tl, typename _Tr>
         requires shape_idx::is_shape_can_do_matrix_mult_v<dimension_t<_Tl>, dimension_t<_Tr>>
-    inline constexpr auto matrix_multiply(const _Tl &l, const _Tr &r)
+    inline constexpr auto matmul(const _Tl &l, const _Tr &r)
     {
         return details::_matrix_multiply<_Tl, _Tr>::result(l, r);
     }

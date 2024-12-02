@@ -20,7 +20,7 @@ namespace cpie::graphic
         using result_type = mat4x4<compute_type>;
         result_type result{m};
         auto rcol3 = v_slice<_lranges<_lrange1<3>, _lrange2<0, 4>>>(result);
-        alg::inplace_element_wise_op<functional::binary::pick_2nd>(rcol3, linalg::matrix_multiply(m, t));
+        alg::inplace_element_wise_op<functional::binary::pick_2nd>(rcol3, linalg::matmul(m, t));
         return result_type{result};
     }
 

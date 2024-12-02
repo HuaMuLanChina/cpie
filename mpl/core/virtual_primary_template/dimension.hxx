@@ -8,9 +8,6 @@ namespace cpie
 {
     namespace traits
     {
-        /*
-            shape of T
-        */
         template <typename T>
         struct dimension;
     }

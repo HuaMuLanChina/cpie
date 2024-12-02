@@ -90,18 +90,18 @@ void test_tensor_matrix()
     m232 n(range);
     // matrix matrix_multiply (3,4)@(4,3)=(3,3)
     {
-        auto c = linalg::matrix_multiply(a, b);
+        auto c = linalg::matmul(a, b);
         assert(logic::allclose(c, result3x3));
     }
     // matrix matrix_multiply (3,4)@(3)=(3)
     {
         vec4f t0(vec4f_data);
-        auto d = linalg::matrix_multiply(a, t0);
+        auto d = linalg::matmul(a, t0);
         assert(logic::allclose(d, result_vec));
     }
 
     {
-        auto c = linalg::matrix_multiply(m, n);
+        auto c = linalg::matmul(m, n);
         assert(logic::allclose(c, result2x2x2));
     }
 
