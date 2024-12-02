@@ -1,0 +1,10 @@
+target("cpie-test_adatpor")
+    set_kind("binary")
+    add_includedirs("../")
+    add_packages("eigen")
+    add_cxxflags("clang::-stdlib=libc++")
+    add_ldflags("-stdlib=libc++")
+    add_files(
+        "main.cpp",
+        "adapt_eigenT.cpp"
+        )

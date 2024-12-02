@@ -14,37 +14,33 @@
     TRAITS_DECLARE0(X)    \
     TRAITS_DECLARE1(X)
 
-namespace cpie
+namespace cpie::traits
 {
-    namespace traits
-    {
-        TRAITS_DECLARE(is_tensor_like)
-        TRAITS_DECLARE(is_const)
-        TRAITS_DECLARE(is_bijective)
-        TRAITS_DECLARE(is_contiguous)
-        TRAITS_DECLARE(is_view)
-        TRAITS_DECLARE(dimension)
-        TRAITS_DECLARE(value_type)
-        TRAITS_DECLARE(type_name)
-        TRAITS_DECLARE(repr)
+    TRAITS_DECLARE(is_tensor_like)
+    TRAITS_DECLARE(is_const)
+    TRAITS_DECLARE(is_bijective)
+    TRAITS_DECLARE(is_contiguous)
+    TRAITS_DECLARE(is_view)
+    TRAITS_DECLARE(dimension)
+    TRAITS_DECLARE(value_type)
+    TRAITS_DECLARE(type_name)
+    TRAITS_DECLARE(repr)
 
-        template <typename T, std::size_t N, t_dimension... K>
-        struct access<std::array<T, N>, K...>;
+    template <typename T, std::size_t N, t_dimension... K>
+    struct access<std::array<T, N>, K...>;
 
-        template <typename T, std::size_t N, t_dimension K>
-            requires(N > K)
-        struct access<std::array<T, N>, K>;
+    template <typename T, std::size_t N, t_dimension K>
+        requires(N > K)
+    struct access<std::array<T, N>, K>;
 
-        template <typename T, std::size_t N, t_dimension... K>
-        struct access<const std::array<T, N>, K...>;
+    template <typename T, std::size_t N, t_dimension... K>
+    struct access<const std::array<T, N>, K...>;
 
-        template <typename T, std::size_t N, t_dimension K>
-            requires(N > K)
-        struct access<const std::array<T, N>, K>;
+    template <typename T, std::size_t N, t_dimension K>
+        requires(N > K)
+    struct access<const std::array<T, N>, K>;
 
-    } // namespace traits
-
-} // namespace cpie
+} // namespace cpie::traits
 
 #undef TRAITS_DECLARE0
 #undef TRAITS_DECLARE1

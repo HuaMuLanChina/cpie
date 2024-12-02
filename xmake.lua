@@ -4,3 +4,4 @@ set_encodings("source:utf-8", "target:utf-8")
 add_requires("eigen")
 
 includes("test")
+includes("test_adaptor")

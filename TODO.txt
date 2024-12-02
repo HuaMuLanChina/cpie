@@ -7,8 +7,8 @@ slice[0:2,...] lranges_from_idx_r
 reverse slice?[::-1]???
 slice[0:2,...,3] ???
 linalg solve svd inverse ?  waiting for std::linalg
------------------------------------------------------------------------
 slice use literals
-adapt to eigen/opencv
 AsRange()
+-----------------------------------------------------------------------
+adapt to eigen/opencv
 operator | curry
