@@ -21,12 +21,12 @@ void test_big()
     // using next = shape_idx::inc_t<shape0, shape_idx::select<0, 0>>;
     // std::cout << type_name<next> << std::endl;
 
-    utls::for_range_i<shape_idx::prod_v<broad_casting_shape>>(
-        [](auto i)
-        {
-            using sel = shape_idx::map_linear_2_select_t<broad_casting_shape,i>;
-        }
-    );
+    // utls::for_range_i<shape_idx::prod_v<broad_casting_shape>>(
+    //     [](auto i)
+    //     {
+    //         using sel = shape_idx::map_linear_2_select_t<broad_casting_shape,i>;
+    //     }
+    // );
 
     // utls::for_shape_i<broad_casting_shape>(
     //     [&](auto... i)
