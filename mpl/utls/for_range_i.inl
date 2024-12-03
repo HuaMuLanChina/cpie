@@ -15,7 +15,6 @@ namespace cpie
                 constexpr static inline void apply(F f)
                 {
                     f(std::integral_constant<size_t, Start>());
-                    // std::cout << "start:" << Start << ":";
                     for_each_i<Start + 1, End>::apply(f);
                 }
             };
