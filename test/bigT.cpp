@@ -65,12 +65,11 @@ struct for_each_i<0>
 void test_big()
 {
     std::cout << "------------------test_big------------------" << std::endl;
-    using shape0 = shape_idx::shape<11, 11>;
+    using shape0 = shape_idx::shape<128, 128>;
     using shape1 = shape_idx::shape<1>;
 
     using T = tensor<float, shape0>;
     T v{};
-    // repr(v);
 
     utls::for_shape_i<shape_idx::select<0, 0, 1>, shape_idx::select<1, 2, 1>>(
         [&](auto... i)
@@ -78,6 +77,10 @@ void test_big()
             ((std::cout << i << ' '), ...);
             std::cout << std::endl;
         });
-    utls::details::for_shape_iv2T<shape_idx::select<1, 0>, shape_idx::select<2, 3>>::apply(f);
-    // utls::details::for_shape_iv2T<shape_idx::select<1, 2, 1>>::apply(f);
+
+    auto f = [](auto... i)
+    {
+        using sel = shape_idx::shape<i...>;
+    };
+    utls::details::for_shape_iv2T<shape_idx::select<1, 0>, shape0>::apply(f);
 }
