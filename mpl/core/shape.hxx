@@ -188,6 +188,9 @@ namespace cpie
             struct alignr_paddingT;
 
             template <typename _TshapeRef, typename _Tshape>
+            struct alignr_padding0T;
+
+            template <typename _TshapeRef, typename _Tshape>
             struct alignl_padding0T;
 
             template <concepts::PieShape _Tshape0, concepts::PieShape _Tshape1>
@@ -244,8 +247,8 @@ namespace cpie
         using normalize_selection = details::normalize_selectionT<_Tshape, _Taselect>;
 
         /// @brief aselect signed indices selection to unsigned indices selection
-        /// @tparam _Tshape 
-        /// @tparam _Taselect 
+        /// @tparam _Tshape
+        /// @tparam _Taselect
         template <typename _Tshape, typename _Taselect>
         using normalize_selection_t = normalize_selection<_Tshape, _Taselect>::type;
 
@@ -367,6 +370,9 @@ namespace cpie
         template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
             requires(_TshapeRef::size() > _Tshape::size())
         using alignr_padding_t = typename details::alignr_paddingT<_TshapeRef, _Tshape>::type;
+
+        template <concepts::PieShape _TshapeRef, concepts::PieShape _Tshape>
+        using alignr_padding0_t = typename details::alignr_padding0T<_TshapeRef, _Tshape>::type;
 
         template <typename _TshapeRef, typename _Tshape>
             requires(_TshapeRef::size() >= _Tshape::size())

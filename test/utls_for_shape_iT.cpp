@@ -32,7 +32,7 @@ void test_for_shape_i()
     }
 
     {
-        utls::for_shape_i<shape_idx::shape<3, 3, 3>, shape_idx::select<0, 0, 1>, shape_idx::select<1, 2, 1>>(
+        utls::for_shape_i<shape_idx::select<0, 0, 1>, shape_idx::select<1, 2, 1>>(
             [&](auto... i)
             {
                 ((std::cout << i << ' '), ...);
