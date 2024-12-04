@@ -28,6 +28,7 @@ namespace cpie::traits
     TRAITS_DECLARE(value_type)
     TRAITS_DECLARE(type_name)
     TRAITS_DECLARE(repr)
+    TRAITS_DECLARE(value_ptr)
 
     template <typename T, int Rows, int Cols, t_dimension L>
     struct access<Eigen::Matrix<T, Rows, Cols>, L>;

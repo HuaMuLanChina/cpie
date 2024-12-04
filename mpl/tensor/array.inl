@@ -225,7 +225,7 @@ namespace cpie
             inline constexpr static const std::string name()
             {
                 // return "Array" + type_name<dimension_t<_T>>;
-                return "const " +type_name<_Arr[N]>::name();
+                return "const " + type_name<_Arr[N]>::name();
             }
         };
 
@@ -246,6 +246,26 @@ namespace cpie
             constexpr static std::string str(const _T &v)
             {
                 return utls::shape_format(v);
+            }
+        };
+
+        template <typename _Arr, size_t N>
+        struct value_ptr<_Arr[N]>
+        {
+            using _T = _Arr[N];
+            static const auto ptr(const _T &arr)
+            {
+                return &(cpie::get<0>(arr));
+            }
+        };
+
+        template <typename _Arr, size_t N>
+        struct value_ptr<const _Arr[N]>
+        {
+            using _T = _Arr[N];
+            static auto ptr(const _T &arr)
+            {
+                return &(cpie::get<0>(arr));
             }
         };
     } // namespace traits

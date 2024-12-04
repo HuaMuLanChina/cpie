@@ -176,4 +176,22 @@ namespace cpie::traits
             return utls::shape_format(v);
         }
     };
+
+    template <typename T, int Rows, int Cols>
+    struct value_ptr<Eigen::Matrix<T, Rows, Cols>>
+    {
+        static auto ptr(const Eigen::Matrix<T, Rows, Cols> &v)
+        {
+            return v.data();
+        }
+    };
+
+    template <typename T, int Rows, int Cols>
+    struct value_ptr<const Eigen::Matrix<T, Rows, Cols>>
+    {
+        static auto ptr(const Eigen::Matrix<T, Rows, Cols> &v)
+        {
+            return v.data();
+        }
+    };
 } // namespace cpie::traits

@@ -30,7 +30,7 @@ namespace cpie
         {
             if constexpr (is_contiguous_v<T>)
             {
-                const value_type *p = &(cpie::get<0>(v));
+                const value_type *p = value_ptr<T>(v);
                 std::copy(p, p + (... * Dim), _value);
             }
             else
@@ -213,6 +213,16 @@ namespace cpie
         };
 
         template <typename Data_Type, typename Shape, mem_order order>
+        struct value_ptr<tensor<Data_Type, Shape, order>>
+        {
+            using T = tensor<Data_Type, Shape, order>;
+            static auto ptr(const T &v)
+            {
+                return &(cpie::get<0>(v));
+            }
+        };
+
+        template <typename Data_Type, typename Shape, mem_order order>
         struct is_tensor_like<Tensor<Data_Type, Shape, order>> : std::true_type
         {
         };
@@ -280,5 +290,23 @@ namespace cpie
                 return utls::shape_format(v);
             }
         };
+
+        template <typename Data_Type, typename Shape, mem_order order>
+        struct value_ptr<Tensor<Data_Type, Shape, order>>
+        {
+            using T = Tensor<Data_Type, Shape, order>;
+            static auto ptr(const T &v)
+            {
+                return &(cpie::get<0>(v));
+            }
+        };
+
+#ifndef CPIE_USE_CUSTOM_MAKE
+        template <typename Type, typename Shape>
+        struct make
+        {
+            using type = tensor<Type, Shape>;
+        };
+#endif
     } // namespace traits
 } // namespace cpie

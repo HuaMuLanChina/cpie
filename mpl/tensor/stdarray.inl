@@ -142,4 +142,24 @@ namespace cpie::traits
         }
     };
 
+    template <typename T, std::size_t N>
+    struct value_ptr<std::array<T, N>>
+    {
+        using _T = std::array<T, N>;
+        static value_type_t<_T> *ptr(const T &arr)
+        {
+            return arr.data();
+        }
+    };
+
+    template <typename T, std::size_t N>
+    struct value_ptr<const std::array<T, N>>
+    {
+        using _T = std::array<T, N>;
+        static const value_type_t<_T> *ptr(const T &arr)
+        {
+            return arr.data();
+        }
+    };
+
 } // namespace cpie::traits

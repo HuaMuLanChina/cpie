@@ -5,23 +5,8 @@
 
 namespace cpie
 {
-    namespace details
-    {
-        template <concepts::PieTensorLike T, mem_order Order = mem_order::col_major>
-        struct to_tensorT;
-
-        template <concepts::PieTensorLike T, mem_order Order = mem_order::col_major>
-        struct to_TensorT;
-    } // namespace details
-
-    template <concepts::PieTensorLike T, mem_order Order = mem_order::col_major>
-    using to_tensor_t = typename details::to_tensorT<T, Order>::type;
-
-    template <concepts::PieTensorLike T, mem_order Order = mem_order::col_major>
-    using to_Tensor_t = typename details::to_TensorT<T, Order>::type;
-
-    template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T>
-    _NODISCARD constexpr auto to_tensor(const T &);
+    template <concepts::PieTensorLikeRef T>
+    _NODISCARD constexpr auto to_tensor(T &&);
 
     namespace operators::pipes
     {
@@ -32,8 +17,8 @@ namespace cpie
 
         constexpr auto to_tensor();
 
-        template <mem_order Order = mem_order::col_major, concepts::PieTensorLike T>
-        constexpr auto operator|(const T &, details::dummy_to_tensorT dummy);
+        template <concepts::PieTensorLikeRef T>
+        constexpr auto operator|(T &&, details::dummy_to_tensorT dummy);
     } // namespace operators::pipes
 
 } // namespace cpie

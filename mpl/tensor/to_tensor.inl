@@ -2,26 +2,11 @@
 
 namespace cpie
 {
-    namespace details
+    template <concepts::PieTensorLikeRef T>
+    constexpr auto to_tensor(T &&v)
     {
-        template <concepts::PieTensorLike T, mem_order Order>
-        struct to_tensorT
-        {
-            using type = tensor<value_type_t<T>, dimension_t<T>, Order>;
-        };
-
-        template <concepts::PieTensorLike T, mem_order Order>
-        struct to_TensorT
-        {
-            using type = Tensor<value_type_t<T>, dimension_t<T>, Order>;
-        };
-    } // namespace details
-
-    template <mem_order Order, concepts::PieTensorLike T>
-    constexpr auto to_tensor(const T &v)
-    {
-        using result_type = to_tensor_t<T, Order>;
-        return result_type{v};
+        using result_type = make_t<value_type_t<T>, dimension_t<T>>;
+        return result_type{std::forward<T>(v)};
     };
 
     namespace operators::pipes
@@ -30,10 +15,10 @@ namespace cpie
         {
             struct dummy_to_tensorT
             {
-                template <mem_order Order, concepts::PieTensorLike T>
-                _NODISCARD constexpr auto operator()(const T &v) const
+                template <concepts::PieTensorLikeRef T>
+                _NODISCARD constexpr auto operator()(T &&v) const
                 {
-                    return cpie::to_tensor<Order, T>(v);
+                    return cpie::to_tensor(std::forward<T>(v));
                 }
             };
         } // namespace details
@@ -43,10 +28,10 @@ namespace cpie
             return details::dummy_to_tensorT{};
         }
 
-        template <mem_order Order, concepts::PieTensorLike T>
-        constexpr auto operator|(const T &v, details::dummy_to_tensorT dummy)
+        template <concepts::PieTensorLikeRef T>
+        constexpr auto operator|(T &&v, details::dummy_to_tensorT dummy)
         {
-            return dummy.template operator()<Order>(v);
+            return dummy.template operator()(std::forward<T>(v));
         }
     }
 
