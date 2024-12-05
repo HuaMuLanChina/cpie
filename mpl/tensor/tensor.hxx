@@ -5,7 +5,7 @@
 #include "mpl/common_defines.hxx"
 #include "mpl/virtual_primary_template.hxx"
 #include "mpl/core/shape.hxx"
-#include "mpl/mem_order.hpp"
+#include "mpl/core/mem_order.hpp"
 #include "TENSOR_DECLARE.HXX"
 
 namespace cpie

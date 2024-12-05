@@ -1,6 +1,3 @@
-#ifndef CPIE_MPL_MEM_ORDER_HPP
-#define CPIE_MPL_MEM_ORDER_HPP
-
 namespace cpie
 {
     enum class mem_order
@@ -9,4 +6,3 @@ namespace cpie
         row_major
     };
 }
-#endif
