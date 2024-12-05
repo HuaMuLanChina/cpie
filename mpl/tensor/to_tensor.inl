@@ -5,8 +5,7 @@ namespace cpie
     template <concepts::PieTensorLikeRef T>
     constexpr auto to_tensor(T &&v)
     {
-        using result_type = make_t<value_type_t<T>, dimension_t<T>>;
-        return result_type{std::forward<T>(v)};
+        return __make_from_tensor_like(std::forward<T>(v));
     };
 
     namespace operators::pipes

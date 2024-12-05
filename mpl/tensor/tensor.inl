@@ -300,13 +300,5 @@ namespace cpie
                 return &(cpie::get<0>(v));
             }
         };
-
-#ifndef CPIE_USE_CUSTOM_MAKE
-        template <typename Type, typename Shape>
-        struct make
-        {
-            using type = tensor<Type, Shape>;
-        };
-#endif
     } // namespace traits
 } // namespace cpie

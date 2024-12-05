@@ -17,7 +17,7 @@ namespace cpie::linalg
             using dim_r = dimension_t<_Tr>;
             using result_shape = shape_idx::result_shape_of_matrix_multiply<dim_l, dim_r>;
             using compute_type = std::common_type_t<value_type_t<_Tl>, value_type_t<_Tr>>;
-            using result_type = tensor<compute_type, result_shape>;
+            using result_type = make_tensor_like_t<compute_type, result_shape>;
 
             template <concepts::PieMatrix _TmatMxN, concepts::PieVec _TvecN>
             inline static constexpr result_type result(const _TmatMxN &l, const _TvecN &r)

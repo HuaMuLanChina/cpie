@@ -17,7 +17,7 @@ namespace cpie::graphic
         using Data_Type_mat = value_type_t<_T4x4>;
         using Data_Type_vec = value_type_t<_T4>;
         using compute_type = std::common_type_t<Data_Type_mat, Data_Type_vec>;
-        using result_type = mat4x4<compute_type>;
+        using result_type = make_tensor_like_t<compute_type, shape_idx::shape<4, 4>>;
         result_type result{m};
         auto rcol3 = v_slice<_lranges<_lrange1<3>, _lrange2<0, 4>>>(result);
         alg::inplace_element_wise_op<functional::binary::pick_2nd>(rcol3, linalg::matmul(m, t));
@@ -40,7 +40,7 @@ namespace cpie::graphic
         using Data_Type_mat = value_type_t<_T4x4>;
         using Data_Type_vec = value_type_t<_T3>;
         using compute_type = std::common_type_t<Data_Type_mat, Data_Type_vec>;
-        using result_type = mat4x4<compute_type>;
+        using result_type = make_tensor_like_t<compute_type, shape_idx::shape<4, 4>>;
         vec<Data_Type_vec, 4> v4({get<0>(v3), get<1>(v3), get<2>(v3), 1});
         return translate(m, v4);
     }
@@ -66,7 +66,7 @@ namespace cpie::graphic
     inline constexpr auto rotation_from_axis(const _Tv3 &axis, const _T &radian)
     {
         using Data_Type = std::common_type_t<value_type_t<_Tv3>, _T>;
-        using result_type = mat3x3<Data_Type>;
+        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<3, 3>>;
         Data_Type s = sin(radian);
         Data_Type c = cos(radian);
         Data_Type l_c = 1 - c;

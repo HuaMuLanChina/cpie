@@ -183,7 +183,7 @@ namespace cpie::arg
     _NODISCARD inline constexpr auto argmax(const T &v)
     {
         using result_shape = argmax_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::tensor<t_dimension, result_shape>;
+        using result_type = make_tensor_like_t<t_dimension, result_shape>;
         using Op = functional::binary::greater<value_type_t<T>>;
         result_type r;
         details::argmax_along_axisT<T, result_type, Op, bool, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, r);
@@ -213,7 +213,7 @@ namespace cpie::arg
     _NODISCARD inline constexpr auto argmax_m(const T &v, const Tmask &mask)
     {
         using result_shape = argmax_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::tensor<t_dimension, result_shape>;
+        using result_type = make_tensor_like_t<t_dimension, result_shape>;
         using Op = functional::binary::greater<value_type_t<T>>;
         result_type r;
         details::argmax_along_axisT<T, result_type, Op, Tmask, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, mask, r);
@@ -243,7 +243,7 @@ namespace cpie::arg
     _NODISCARD inline constexpr auto argmin(const T &v)
     {
         using result_shape = argmax_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::tensor<t_dimension, result_shape>;
+        using result_type = make_tensor_like_t<t_dimension, result_shape>;
         using Op = functional::binary::less<value_type_t<T>>;
         result_type r;
         details::argmax_along_axisT<T, result_type, Op, bool, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, r);
@@ -273,7 +273,7 @@ namespace cpie::arg
     _NODISCARD inline constexpr auto argmin_m(const T &v, const Tmask &mask)
     {
         using result_shape = argmax_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::tensor<t_dimension, result_shape>;
+        using result_type = make_tensor_like_t<t_dimension, result_shape>;
         using Op = functional::binary::less<value_type_t<T>>;
         result_type r;
         details::argmax_along_axisT<T, result_type, Op, Tmask, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, mask, r);

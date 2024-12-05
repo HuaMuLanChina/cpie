@@ -224,7 +224,7 @@ namespace cpie::alg
     _NODISCARD inline constexpr auto accumulate(const T &v, BinaryOp bop)
     {
         using result_shape = accumulate_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::tensor<value_type_t<T>, result_shape>;
+        using result_type = make_tensor_like_t<value_type_t<T>, result_shape>;
         result_type r;
         details::accumulate_axisT<T, result_type, bool, BinaryOp, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, r, bop, true);
         return result_type{r};
@@ -279,7 +279,7 @@ namespace cpie::alg
     _NODISCARD inline constexpr auto accumulate_m(const T &v, const Tmask &mask, BinaryOp bop)
     {
         using result_shape = accumulate_result_shape_t<T, AXIS, keepdims>;
-        using result_type = cpie::tensor<value_type_t<T>, result_shape>;
+        using result_type = make_tensor_like_t<value_type_t<T>, result_shape>;
         result_type r;
         details::accumulate_axisT<T, result_type, Tmask, BinaryOp, keepdims, shape_idx::axis_v<dimension_t<T>,AXIS>>::apply(v, r, bop, mask);
         return result_type{r};

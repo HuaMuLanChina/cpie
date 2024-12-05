@@ -3,8 +3,8 @@
 #define CPIE_MLP_TENSOR_TENSOR_HXX
 
 #include "mpl/common_defines.hxx"
-#include "mpl/virtual_primary_template.hpp"
-#include "mpl/core/shape.hpp"
+#include "mpl/virtual_primary_template.hxx"
+#include "mpl/core/shape.hxx"
 #include "mpl/mem_order.hpp"
 #include "TENSOR_DECLARE.HXX"
 

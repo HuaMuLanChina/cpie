@@ -6,5 +6,6 @@ target("cpie-test_adatpor")
     add_ldflags("-stdlib=libc++")
     add_files(
         "main.cpp",
-        "adapt_eigenT.cpp"
+        "adapt_eigenT.cpp",
+        "adapt_eigen_customT.cpp"
         )

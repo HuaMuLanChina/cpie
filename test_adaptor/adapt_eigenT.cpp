@@ -8,24 +8,6 @@
 #include <chrono>
 #include <iomanip>
 
-#define CPIE_USE_CUSTOM_MAKE
-namespace cpie::traits
-{
-    template <typename Type, t_dimension Rows, t_dimension Cols>
-    struct make<Type, shape_idx::shape<Rows, Cols>>
-    {
-        using type = Eigen::Matrix<Type, Rows, Cols>;
-    };
-} // namespace cpie::traits
-
-void test_custom()
-{
-    auto x = cpie::x_Reshape<2, -1>(cpie::x_arange<float, 6.f>());
-    // auto y = cpie::to_tensor(x);
-    // cpie::repr(y);
-}
-#undef CPIE_USE_CUSTOM_MAKE
-
 using namespace cpie;
 
 #define REPEAT 1000
@@ -35,6 +17,7 @@ void test_adaptor_eigen()
     Eigen::Vector3f v{1, 2, 3};
     const Eigen::Vector3f cv{2, 3, 4};
 
+    std::cout << "----------------test_adaptor_eigen----------------" << std::endl;
     std::cout << "is_tensor_like_v<Eigen::Vector3f>:" << is_tensor_like_v<Eigen::Vector3f> << std::endl;
     std::cout << "is_const_v<Eigen::Vector3f>:" << is_const_v<Eigen::Vector3f> << std::endl;
     std::cout << "is_bijective_v<Eigen::Vector3f>:" << is_bijective_v<Eigen::Vector3f> << std::endl;
@@ -53,10 +36,7 @@ void test_adaptor_eigen()
 
     {
         auto x = to_tensor(v);
-    }
-
-    {
-        test_custom();
+        repr(x);
     }
 
     {

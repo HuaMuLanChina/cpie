@@ -45,7 +45,7 @@ namespace cpie::linalg
             inline static constexpr auto result(const T0 &t0, const T1 &t1)
             {
                 using compute_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
-                using result_type = vec3<compute_type>;
+                using result_type = make_tensor_like_t<compute_type, shape_idx::shape<3>>;
                 return result_type({get<1>(t0) * get<2>(t1) - get<2>(t0) * get<1>(t1),
                                     get<2>(t0) * get<0>(t1) - get<0>(t0) * get<2>(t1),
                                     get<0>(t0) * get<1>(t1) - get<1>(t0) * get<0>(t1)});

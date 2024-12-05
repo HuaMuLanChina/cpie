@@ -2,5 +2,6 @@
 #define CPIE_MPL_CORE_VIRTUAL_PRIMARY_TEMPLATE_MAKE_HPP
 
 #include "make.hxx"
+#include "make.inl"
 
 #endif // CPIE_MPL_CORE_VIRTUAL_PRIMARY_TEMPLATE_MAKE_HPP
