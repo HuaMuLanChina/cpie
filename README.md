@@ -11,6 +11,7 @@ shape概念一致
 一致的brodcasting机制
 只有2个轴的定义为matrix
 只有1个轴的定义为vec
+但需要-1这样选择最后一个轴的时候需要用对应的大写指令（如对于对shape(6) 进行reshape(2,3)时可以x_reshape<2,3>()或x_Reshape<2,-1>）
 
 #### 软件说明
 fashion的numpy配fashion的模板元functional,view等
