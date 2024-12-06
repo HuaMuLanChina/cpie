@@ -1,8 +1,7 @@
 remove const_tensor use const tensor; 不能返回 const tensor in return; 
 using accumulate with initial and numeric_limits on sum max min 暂时没问题
 view construct with view use value, with value use reference for pipes 完美转发steal data 可以 但没必要 语义也会产生歧义
-slice[...,0:2] lranges_from_idx
-slice[0:2,...] lranges_from_idx_r
+
 -----------------------------------------------------------------------
 reverse slice?[::-1]???
 slice[0:2,...,3] ???
@@ -13,3 +12,5 @@ AsRange()
 adapt to eigen/opencv
 operator | curry
 tracing
+slice[...,0:2] lranges_from_idx 重写设计
+slice[0:2,...] lranges_from_idx_r 重写设计
