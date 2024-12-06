@@ -1,6 +1,6 @@
 #include "adapt_eigenT.hpp"
 
-#include "mpl/adaptor/eigen.hpp"
+#include "test_adaptor/adaptor/eigen.hpp"
 #include "mpl/operators.hpp" //using namespace operators;
 #include "mpl/alg.hpp"
 #include "mpl/functional.hpp"

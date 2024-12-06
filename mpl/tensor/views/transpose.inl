@@ -157,7 +157,7 @@ namespace cpie
     //------------------------------swap_axis------------------------------
 
     template <t_normalized_axis A0, t_normalized_axis A1, typename T>
-    _NODISCARD constexpr auto v_swap_axis(T &&v)
+    _NODISCARD constexpr auto v_swapaxes(T &&v)
     {
         using NoRefer = std::remove_reference_t<T>;
         using FROM = shape_idx::u_range_to_t<dimension_t<T>::size()>;
@@ -166,7 +166,7 @@ namespace cpie
     };
 
     template <t_normalized_axis A0, t_normalized_axis A1, typename T>
-    _NODISCARD constexpr auto x_swap_axis(T &&v)
+    _NODISCARD constexpr auto x_swapaxes(T &&v)
     {
         using NoRefer = std::remove_reference_t<T>;
         using FROM = shape_idx::u_range_to_t<dimension_t<T>::size()>;
@@ -211,7 +211,7 @@ namespace cpie
                                             CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To), CPIE_MACRO_ARG(_From, _To),
                                             CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To), CPIE_MACRO_ARG(_From, _To))
 
-        CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(swap_axis,
+        CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(swapaxes,
                                          CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),
                                          CPIE_MACRO_ARG(A0, A1))
 

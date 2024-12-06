@@ -1,5 +1,5 @@
 #include "adapt_eigen_customT.hpp"
-#include "mpl/adaptor/eigen.hpp"
+#include "test_adaptor/adaptor/eigen.hpp"
 
 #define CPIE_USE_CUSTOM_MAKE
 namespace cpie::traits

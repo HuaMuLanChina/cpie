@@ -241,37 +241,37 @@ static void test_swap_axis()
     using namespace operators;
     using namespace operators::pipes;
     {
-        auto x = x_swap_axis<1, 2>(arr);
+        auto x = x_swapaxes<1, 2>(arr);
         auto mt = x_MT(arr);
         assert(logic::all(x == mt));
     }
 
     {
-        auto x = x_swap_axis<1, 2>(x_swap_axis<1, 2>(arr));
+        auto x = x_swapaxes<1, 2>(x_swapaxes<1, 2>(arr));
         assert(logic::all(x == arr));
     }
 
     {
-        auto x = arr | x_swap_axis<1, 2>();
+        auto x = arr | x_swapaxes<1, 2>();
         auto mt = x_MT(arr);
         assert(logic::all(x == mt));
     }
 
     {
-        auto x = arr | x_swap_axis<1, 2>() | x_swap_axis<1, 2>();
+        auto x = arr | x_swapaxes<1, 2>() | x_swapaxes<1, 2>();
         assert(logic::all(x == arr));
     }
 
     {
         auto _x = arr | to_tensor();
-        auto x = v_swap_axis<1, 2>(_x);
+        auto x = v_swapaxes<1, 2>(_x);
         auto mt = v_MT(arr);
         assert(logic::all(x == mt));
     }
 
     {
         auto _x = arr | to_tensor();
-        auto x = _x | v_swap_axis<1, 2>() | v_swap_axis<1, 2>();
+        auto x = _x | v_swapaxes<1, 2>() | v_swapaxes<1, 2>();
         assert(logic::all(x == arr));
     }
 };
