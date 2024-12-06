@@ -177,4 +177,23 @@ int main(int argc, char *arg[])
         auto x = x_arange<int, 6>() | x_reshape<2, 3>() | x_concat<1>(x_arange<int, 6>() | x_reshape<2, 3>());
         repr(x);
     }
+
+    {
+        {
+            using T0 = shape_idx::shape<3, 2>;
+            using T1 = shape_idx::shape<3, 1>;
+            std::cout << std::format("for_broadcasting_i:{}:{}", type_name<T0>, type_name<T1>) << std::endl;
+            auto f = [&](auto... i)
+            {
+                return [=](auto... j)
+                {
+                    ((std::cout << i << ' '), ...);
+                    std::cout << ":";
+                    ((std::cout << j << ' '), ...);
+                    std::cout << std::endl;
+                };
+            };
+            cpie::utls::for_broadcasting_i<T0, T1>(f);
+        }
+    }
 }
