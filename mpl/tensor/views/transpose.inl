@@ -129,11 +129,12 @@ namespace cpie
     }
 
     template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, typename T>
-    _NODISCARD constexpr auto v_moveaxis(T &&v)
+    _NODISCARD constexpr auto v_Moveaxis(T &&v)
     {
+        using shape = dimension_t<T>;
         using NoRefer = std::remove_reference_t<T>;
-        using FROM = shape_idx::normalize_axis_selection_t<_From, NoRefer::size()>;
-        using TO = shape_idx::normalize_axis_selection_t<_To, NoRefer::size()>;
+        using FROM = shape_idx::normalize_axis_selection_t<_From, shape::size()>;
+        using TO = shape_idx::normalize_axis_selection_t<_To, shape::size()>;
         static_assert(concepts::PieNonConstTensorLike<T>, "no set for const tensor-like, use x_somefunc instead.");
         return views::transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     }
@@ -146,11 +147,12 @@ namespace cpie
     }
 
     template <concepts::PieAxisAselect _From, concepts::PieAxisAselect _To, typename T>
-    _NODISCARD constexpr auto x_moveaxis(T &&v)
+    _NODISCARD constexpr auto x_Moveaxis(T &&v)
     {
+        using shape = dimension_t<T>;
         using NoRefer = std::remove_reference_t<T>;
-        using FROM = shape_idx::normalize_axis_selection_t<_From, NoRefer::size()>;
-        using TO = shape_idx::normalize_axis_selection_t<_To, NoRefer::size()>;
+        using FROM = shape_idx::normalize_axis_selection_t<_From, shape::size()>;
+        using TO = shape_idx::normalize_axis_selection_t<_To, shape::size()>;
         return views::const_transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     }
 
@@ -165,6 +167,13 @@ namespace cpie
         return views::transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     };
 
+    template <t_axis A0, t_axis A1, typename T>
+    _NODISCARD constexpr auto v_Swapaxes(T &&v)
+    {
+        using shape = dimension_t<T>;
+        return v_swapaxes<shape_idx::axis_v<shape, A0>, shape_idx::axis_v<shape, A1>>(std::forward<T>(v));
+    }
+
     template <t_normalized_axis A0, t_normalized_axis A1, typename T>
     _NODISCARD constexpr auto x_swapaxes(T &&v)
     {
@@ -173,6 +182,13 @@ namespace cpie
         using TO = shape_idx::swap_t<FROM, A0, A1>;
         return views::const_transpose<NoRefer, FROM, TO>(std::forward<T>(v));
     };
+
+    template <t_axis A0, t_axis A1, typename T>
+    _NODISCARD constexpr auto x_Swapaxes(T &&v)
+    {
+        using shape = dimension_t<T>;
+        return x_swapaxes<shape_idx::axis_v<shape, A0>, shape_idx::axis_v<shape, A1>>(std::forward<T>(v));
+    }
 
     namespace traits
     {
@@ -207,12 +223,20 @@ namespace cpie
 
         CPIE_MPL_PIPES_DEF_XV(MT)
 
-        CPIE_MPL_PIPES_DEF_XV_O1_WITH_TARGS(moveaxis,
-                                            CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To), CPIE_MACRO_ARG(_From, _To),
-                                            CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To), CPIE_MACRO_ARG(_From, _To))
+        CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(moveaxis,
+                                            CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To),
+                                            CPIE_MACRO_ARG(_From, _To))
+
+        CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(Moveaxis,
+                                            CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To),
+                                            CPIE_MACRO_ARG(_From, _To))
 
         CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(swapaxes,
                                          CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),
+                                         CPIE_MACRO_ARG(A0, A1))
+
+        CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(Swapaxes,
+                                         CPIE_MACRO_ARG(t_axis A0, t_axis A1),
                                          CPIE_MACRO_ARG(A0, A1))
 
     } // namespace operators::pipes

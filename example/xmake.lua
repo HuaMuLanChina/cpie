@@ -1,4 +1,4 @@
-target("cpie-test")
+target("example")
     set_kind("binary")
     add_includedirs("../")
     add_cxxflags("clang::-stdlib=libc++","clang::-ftemplate-backtrace-limit=0")

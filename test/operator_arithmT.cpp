@@ -54,6 +54,10 @@ void test_operator_arithm()
     // }
 
     {
+        auto x = l + 1;
+    }
+
+    {
         auto x = l + r;
         assert(logic::all(x == add));
     }

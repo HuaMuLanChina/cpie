@@ -56,7 +56,7 @@ namespace cpie
     CPIE_EXP_FUNCTION_DEF_BINARY(pow)
     CPIE_EXP_FUNCTION_DEF_UNARY(sqrt)
     CPIE_EXP_FUNCTION_DEF_UNARY(cbrt)
-    CPIE_EXP_FUNCTION_DEF_UNARY(hypot)
+    CPIE_EXP_FUNCTION_DEF_BINARY(hypot)
 #pragma endregion
 
 #pragma region Error and gamma functions
