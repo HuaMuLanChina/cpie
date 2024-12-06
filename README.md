@@ -33,9 +33,9 @@ fashion的numpy配fashion的模板元functional,view等
 
 #### 使用说明
 
-1.  gcc14 clang18(std::format support version) 
+1.  gcc14 clang18(std::format gcc clang 需要较新才支持 而且只有repr调用 之后可能优化掉 支持更广泛) 
 2.  没有文档具体使用参见example测试项目
-3.  个人项目，本作测试的力度不强
+3.  xmake 编译测试项目
 
 #### 未来
 个人项目资源人力有限，量力而行。
