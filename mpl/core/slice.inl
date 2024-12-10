@@ -239,6 +239,22 @@ namespace cpie::views::shape_slc::details
     };
 
     //-----------------------------------------------------
+    template <typename TselectORaselect>
+    struct select_2_lidxT;
+
+    template <t_dimension... Idx>
+    struct select_2_lidxT<shape_idx::select<Idx...>>
+    {
+        using type = _lranges<_lidx1<Idx>...>;
+    };
+
+    template <t_aselect... Idx>
+    struct select_2_lidxT<shape_idx::aselect<Idx...>>
+    {
+        using type = lranges<lidx1<Idx>...>;
+    };
+
+    //-----------------------------------------------------
     template <typename Tshape, typename Tselect>
     struct slice_selectT
     {
@@ -255,6 +271,16 @@ namespace cpie::views::shape_slc::details
         using _fronts = type_list::repeat_t<slice_defaultT, Tshape::size() - Tselect::size()>;
         using _backs = typename select_2_slicesT<Tselect>::type;
         using type = type_list::concatenate_t<_fronts, _backs>;
+    };
+
+    //-----------------------------------------------------
+    template <typename Tshape, typename Fsel, typename Bsel>
+    struct slice_select_mT
+    {
+        using _sel_all = type_list::repeat_t<slice_defaultT, Tshape::size() - Fsel::size() - Bsel::size()>;
+        using _front_sel = select_2_lidxT<Fsel>::type;
+        using _back_sel = select_2_lidxT<Bsel>::type;
+        using type = type_list::concatenate_t<type_list::concatenate_t<_front_sel, _sel_all>, _back_sel>;
     };
 
     //-----------------------------------------------------

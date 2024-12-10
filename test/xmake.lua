@@ -53,5 +53,6 @@ target("cpie-test")
         "op_logic_boolsT.cpp",
         "exp_astypeT.cpp",
         "op_math_arithmT.cpp",
-        "bigT.cpp"
+        "bigT.cpp",
+        "exp_accT.cpp"
         )

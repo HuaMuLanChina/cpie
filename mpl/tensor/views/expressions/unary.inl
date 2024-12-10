@@ -72,32 +72,7 @@ namespace cpie
 
     namespace operators::pipes
     {
-        namespace details
-        {
-            template <typename _UnaryOp>
-            struct dummy_x_unaryFT
-            {
-                _UnaryOp uop;
-                template <typename T>
-                _NODISCARD constexpr auto operator()(T &&v) const
-                {
-                    return cpie::x_unary(std::forward<T>(v), uop);
-                }
-            };
-        } // namespace details
-
-        template <typename _UnaryOp>
-        constexpr auto x_unary(_UnaryOp uop)
-        {
-            return details::dummy_x_unaryFT<_UnaryOp>{uop};
-        }
-
-        template <typename _UnaryOp, typename T>
-        constexpr auto operator|(T &&v, details::dummy_x_unaryFT<_UnaryOp> dummy)
-        {
-            return dummy.template operator()(std::forward<T>(v));
-        }
-
+        CPIE_MPL_PIPES_DEF_FN(x_unary, CPIE_MACRO_ARG(typename _UnaryOp), _UnaryOp)
         CPIE_MPL_PIPES_DEF_WITH_TARGS(x_unary, CPIE_MACRO_ARG(template <typename> class _TUnaryOp), CPIE_MACRO_ARG(_TUnaryOp))
     } // namespace operators::pipes
 } // namespace cpie

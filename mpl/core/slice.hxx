@@ -46,6 +46,10 @@ namespace cpie::views::shape_slc
         struct aselect_idx_2_slicesT;
 
         //-----------------------------------------
+        template <typename TselectORaselect>
+        struct select_2_lidxT;
+
+        //-----------------------------------------
         template <typename Ishape>
         struct select_2_slicesT;
 
@@ -56,6 +60,11 @@ namespace cpie::views::shape_slc
         //-----------------------------------------
         template <typename Tshape, typename Tselect>
         struct slice_select_rT;
+
+        //-----------------------------------------
+
+        template <typename Tshape, typename Fsel, typename Bsel>
+        struct slice_select_mT;
 
         //-----------------------------------------
         template <typename Tshape, t_dimension... Iselect>
@@ -233,18 +242,18 @@ namespace cpie::views::shape_slc
     using _lranges = type_list::typelist<slices...>;
 
     //-----------------------------------------//-----------------------------------------
-    template <t_dimension... Idx>
-    using _lranges_of_range1_from_idx = typename details::dimension_idx_2_slicesT<Idx...>::type;
+    // template <t_dimension... Idx>
+    // using _lranges_of_range1_from_idx = typename details::dimension_idx_2_slicesT<Idx...>::type;
 
-    template <t_aselect... Idx>
-    using lranges_of_range1_from_idx = typename details::aselect_idx_2_slicesT<Idx...>::type;
+    // template <t_aselect... Idx>
+    // using lranges_of_range1_from_idx = typename details::aselect_idx_2_slicesT<Idx...>::type;
 
-    //-----------------------------------------//-----------------------------------------
-    template <concepts::PieDimensionSeq Tselect>
-    using _lranges_of_range1_from_select = typename details::select_2_slicesT<Tselect>::type;
+    // //-----------------------------------------//-----------------------------------------
+    // template <concepts::PieDimensionSeq Tselect>
+    // using _lranges_of_range1_from_select = typename details::select_2_slicesT<Tselect>::type;
 
-    template <concepts::PieAselectSeq Taselect>
-    using lranges_of_range1_from_select = typename details::select_2_slicesT<Taselect>::type;
+    // template <concepts::PieAselectSeq Taselect>
+    // using lranges_of_range1_from_select = typename details::select_2_slicesT<Taselect>::type;
     //-----------------------------------------//-----------------------------------------
 
     /*!
@@ -284,6 +293,10 @@ namespace cpie::views::shape_slc
     template <typename Tshape, concepts::PieAselectSeq Taselect>
     using lranges_from_select_r = typename details::slice_select_rT<Tshape, Taselect>::type;
 
+    //-----------------------------------------//-----------------------------------------
+
+    template <typename Tshape, typename Fsel, typename Bsel>
+    using lranges_from_select_m = details::slice_select_mT<Tshape, Fsel, Bsel>::type;
     // namespace traits
     // {
     //     template <typename _From, typename _To, typename _Step>

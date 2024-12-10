@@ -12,5 +12,6 @@ AsRange()
 adapt to eigen/opencv
 operator | curry
 tracing
+partition
 slice[...,0:2] lranges_from_idx 重写设计
 slice[0:2,...] lranges_from_idx_r 重写设计

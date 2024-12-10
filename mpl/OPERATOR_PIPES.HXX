@@ -9,17 +9,37 @@
         struct dummy_##x##T;        \
     }
 
+#define CPIE_MPL_PIPES_DEC_DUMMY_FN(x, DEC_TEMPLATE_FUNC) \
+    namespace details                                     \
+    {                                                     \
+        template <DEC_TEMPLATE_FUNC>                      \
+        struct dummy_##x##FT;                             \
+    }
+
 #define CPIE_MPL_PIPES_DEC_FUNC(x) \
     _NODISCARD constexpr auto x();
+
+#define CPIE_MPL_PIPES_DEC_FUNC_FN(x, DEC_TEMPLATE_FUNC, FUNC) \
+    template <DEC_TEMPLATE_FUNC>                               \
+    _NODISCARD constexpr auto x(FUNC f);
 
 #define CPIE_MPL_PIPES_DEC_PIPE(x) \
     template <typename T>          \
     _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##T dummy);
 
+#define CPIE_MPL_PIPES_DEC_PIPE_FN(x, DEC_TEMPLATE_FUNC, FUNC) \
+    template <DEC_TEMPLATE_FUNC, typename T>                   \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##FT<FUNC> dummy);
+
 #define CPIE_MPL_PIPES_DEC(name)   \
     CPIE_MPL_PIPES_DEC_DUMMY(name) \
     CPIE_MPL_PIPES_DEC_FUNC(name)  \
     CPIE_MPL_PIPES_DEC_PIPE(name)
+
+#define CPIE_MPL_PIPES_DEC_FN(name, DEC_TEMPLATE_FUNC, FUNC)  \
+    CPIE_MPL_PIPES_DEC_DUMMY_FN(name, DEC_TEMPLATE_FUNC)      \
+    CPIE_MPL_PIPES_DEC_FUNC_FN(name, DEC_TEMPLATE_FUNC, FUNC) \
+    CPIE_MPL_PIPES_DEC_PIPE_FN(name, DEC_TEMPLATE_FUNC, FUNC)
 
 #define CPIE_MPL_PIPES_DEC_XV(name) \
     CPIE_MPL_PIPES_DEC(v_##name)    \
@@ -38,10 +58,32 @@
         };                                              \
     }
 
+#define CPIE_MPL_PIPES_DEF_DUMMY_FN(x, DEC_TEMPLATE_FUNC, FUNC) \
+    namespace details                                           \
+    {                                                           \
+        template <DEC_TEMPLATE_FUNC>                            \
+        struct dummy_##x##FT                                    \
+        {                                                       \
+            FUNC f;                                             \
+            template <typename T>                               \
+            _NODISCARD constexpr auto operator()(T &&v)         \
+            {                                                   \
+                return cpie::x(std::forward<T>(v), f);          \
+            }                                                   \
+        };                                                      \
+    }
+
 #define CPIE_MPL_PIPES_DEF_FUNC(x)      \
     constexpr auto x()                  \
     {                                   \
         return details::dummy_##x##T{}; \
+    }
+
+#define CPIE_MPL_PIPES_DEF_FUNC_FN(x, DEC_TEMPLATE_FUNC, FUNC) \
+    template <DEC_TEMPLATE_FUNC>                               \
+    constexpr auto x(FUNC f)                                   \
+    {                                                          \
+        return details::dummy_##x##FT<FUNC>{f};                \
     }
 
 #define CPIE_MPL_PIPES_DEF_PIPE(x)                               \
@@ -51,10 +93,22 @@
         return dummy.template operator()(std::forward<T>(v));    \
     }
 
+#define CPIE_MPL_PIPES_DEF_PIPE_FN(x, DEC_TEMPLATE_FUNC, FUNC)          \
+    template <DEC_TEMPLATE_FUNC, typename T>                            \
+    constexpr auto operator|(T &&v, details::dummy_##x##FT<FUNC> dummy) \
+    {                                                                   \
+        return dummy.template operator()(std::forward<T>(v));           \
+    }
+
 #define CPIE_MPL_PIPES_DEF(name)   \
     CPIE_MPL_PIPES_DEF_DUMMY(name) \
     CPIE_MPL_PIPES_DEF_FUNC(name)  \
     CPIE_MPL_PIPES_DEF_PIPE(name)
+
+#define CPIE_MPL_PIPES_DEF_FN(name, DEC_TEMPLATE_FUNC, FUNC)   \
+    CPIE_MPL_PIPES_DEF_DUMMY_FN(name, DEC_TEMPLATE_FUNC, FUNC) \
+    CPIE_MPL_PIPES_DEF_FUNC_FN(name, DEC_TEMPLATE_FUNC, FUNC)  \
+    CPIE_MPL_PIPES_DEF_PIPE_FN(name, DEC_TEMPLATE_FUNC, FUNC)
 
 #define CPIE_MPL_PIPES_DEF_XV(name) \
     CPIE_MPL_PIPES_DEF(v_##name)    \
@@ -374,6 +428,13 @@
         struct dummy_##x##T;                                      \
     }
 
+#define CPIE_MPL_PIPES_DEC_DUMMY_WITH_TARGS_FN(x, DEC_TEMPLATE_ARGS, DEC_TEMPLATE_FUNC) \
+    namespace details                                                                   \
+    {                                                                                   \
+        template <DEC_TEMPLATE_FUNC, DEC_TEMPLATE_ARGS>                                 \
+        struct dummy_##x##FT;                                                           \
+    }
+
 #define CPIE_MPL_PIPES_DEC_DUMMY_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1) \
     namespace details                                                                     \
     {                                                                                     \
@@ -411,6 +472,10 @@
     template <DEC_TEMPLATE_ARGS>                                 \
     _NODISCARD constexpr auto x();
 
+#define CPIE_MPL_PIPES_DEC_FUNC_WITH_TARGS_FN(x, DEC_TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC) \
+    template <DEC_TEMPLATE_ARGS, DEC_TEMPLATE_FUNC>                                          \
+    _NODISCARD constexpr auto x(FUNC f);
+
 #define CPIE_MPL_PIPES_DEC_FUNC_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1) \
     template <DEC_TEMPLATE_ARGS0>                                                        \
     _NODISCARD constexpr auto x();                                                       \
@@ -438,6 +503,10 @@
 #define CPIE_MPL_PIPES_DEC_PIPE_WITH_TARGS(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS, typename T>                                    \
     _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##T<TEMPLATE_ARGS> dummy);
+
+#define CPIE_MPL_PIPES_DEC_PIPE_WITH_TARGS_FN(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC) \
+    template <DEC_TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, typename T>                                             \
+    _NODISCARD constexpr auto operator|(T &&, details::dummy_##x##FT<FUNC, TEMPLATE_ARGS> dummy);
 
 #define CPIE_MPL_PIPES_DEC_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
     template <DEC_TEMPLATE_ARGS0, typename T>                                                                            \
@@ -467,6 +536,11 @@
     CPIE_MPL_PIPES_DEC_DUMMY_WITH_TARGS(name, DEC_TEMPLATE_ARGS)              \
     CPIE_MPL_PIPES_DEC_FUNC_WITH_TARGS(name, DEC_TEMPLATE_ARGS)               \
     CPIE_MPL_PIPES_DEC_PIPE_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)
+
+#define CPIE_MPL_PIPES_DEC_WITH_TARGS_FN(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC) \
+    CPIE_MPL_PIPES_DEC_DUMMY_WITH_TARGS_FN(name, DEC_TEMPLATE_ARGS, DEC_TEMPLATE_FUNC)                    \
+    CPIE_MPL_PIPES_DEC_FUNC_WITH_TARGS_FN(name, DEC_TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC)               \
+    CPIE_MPL_PIPES_DEC_PIPE_WITH_TARGS_FN(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC)
 
 #define CPIE_MPL_PIPES_DEC_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
     CPIE_MPL_PIPES_DEC_DUMMY_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1)                               \
@@ -511,6 +585,21 @@
                 return cpie::x<TEMPLATE_ARGS>(std::forward<T>(v));               \
             }                                                                    \
         };                                                                       \
+    }
+
+#define CPIE_MPL_PIPES_DEF_DUMMY_WITH_TARGS_FN(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC) \
+    namespace details                                                                                        \
+    {                                                                                                        \
+        template <DEC_TEMPLATE_FUNC, DEC_TEMPLATE_ARGS>                                                      \
+        struct dummy_##x##FT                                                                                 \
+        {                                                                                                    \
+            FUNC _F;                                                                                         \
+            template <typename T>                                                                            \
+            _NODISCARD constexpr auto operator()(T &&v)                                                      \
+            {                                                                                                \
+                return cpie::x<TEMPLATE_ARGS>(std::forward<T>(v), _F);                                       \
+            }                                                                                                \
+        };                                                                                                   \
     }
 
 #define CPIE_MPL_PIPES_DEF_DUMMY_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
@@ -616,6 +705,13 @@
         return details::dummy_##x##T<TEMPLATE_ARGS>{};                          \
     }
 
+#define CPIE_MPL_PIPES_DEF_FUNC_WITH_TARGS_FN(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC) \
+    template <DEC_TEMPLATE_ARGS, DEC_TEMPLATE_FUNC>                                                         \
+    constexpr auto x(FUNC f)                                                                                \
+    {                                                                                                       \
+        return details::dummy_##x##FT<FUNC, TEMPLATE_ARGS>{f};                                              \
+    }
+
 #define CPIE_MPL_PIPES_DEF_FUNC_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
     template <DEC_TEMPLATE_ARGS0>                                                                                        \
     constexpr auto x()                                                                                                   \
@@ -674,6 +770,13 @@
         return dummy.template operator()(std::forward<T>(v));                   \
     }
 
+#define CPIE_MPL_PIPES_DEF_PIPE_WITH_TARGS_FN(x, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC) \
+    template <DEC_TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, typename T>                                             \
+    constexpr auto operator|(T &&v, details::dummy_##x##FT<FUNC, TEMPLATE_ARGS> dummy)                      \
+    {                                                                                                       \
+        return dummy.template operator()(std::forward<T>(v));                                               \
+    }
+
 #define CPIE_MPL_PIPES_DEF_PIPE_O1_WITH_TARGS(x, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \
     template <DEC_TEMPLATE_ARGS0, typename T>                                                                            \
     constexpr auto operator|(T &&v, details::dummy_##x##T<TEMPLATE_ARGS0> dummy)                                         \
@@ -729,6 +832,11 @@
     CPIE_MPL_PIPES_DEF_DUMMY_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS) \
     CPIE_MPL_PIPES_DEF_FUNC_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)  \
     CPIE_MPL_PIPES_DEF_PIPE_WITH_TARGS(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS)
+
+#define CPIE_MPL_PIPES_DEF_WITH_TARGS_FN(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC)   \
+    CPIE_MPL_PIPES_DEF_DUMMY_WITH_TARGS_FN(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC) \
+    CPIE_MPL_PIPES_DEF_FUNC_WITH_TARGS_FN(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC)  \
+    CPIE_MPL_PIPES_DEF_PIPE_WITH_TARGS_FN(name, DEC_TEMPLATE_ARGS, TEMPLATE_ARGS, DEC_TEMPLATE_FUNC, FUNC)
 
 #define CPIE_MPL_PIPES_DEF_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1)   \
     CPIE_MPL_PIPES_DEF_DUMMY_O1_WITH_TARGS(name, DEC_TEMPLATE_ARGS0, TEMPLATE_ARGS0, DEC_TEMPLATE_ARGS1, TEMPLATE_ARGS1) \

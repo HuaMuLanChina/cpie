@@ -47,6 +47,7 @@
 #include "exp_astypeT.hpp"
 #include "op_math_arithmT.hpp"
 #include "bigT.hpp"
+#include "exp_accT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -98,5 +99,6 @@ int main(int argc, char *arg[])
     test_exp_astype();
     test_op_math_arithm();
     test_big();
+    test_exp_acc();
     test_compiler_macro();
 }

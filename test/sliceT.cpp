@@ -20,17 +20,17 @@ void test_slice()
     static_assert(is_signed_slice_v<lrange2<1, -2>>);
     static_assert(is_signed_slice_v<lrange3<1, -2, 3>>);
     //------------------------------------------------------------------------------------------------------------------
-    static_assert(std::is_same_v<_lranges_of_range1_from_idx<1, 2, 3>, typelist<_lrange1<1>, _lrange1<2>, _lrange1<3>>>);
-    static_assert(std::is_same_v<_lranges_of_range1_from_idx<0, 2, 3>, typelist<_lrange1<0>, _lrange1<2>, _lrange1<3>>>);
+    // static_assert(std::is_same_v<_lranges_of_range1_from_idx<1, 2, 3>, typelist<_lrange1<1>, _lrange1<2>, _lrange1<3>>>);
+    // static_assert(std::is_same_v<_lranges_of_range1_from_idx<0, 2, 3>, typelist<_lrange1<0>, _lrange1<2>, _lrange1<3>>>);
     //------------------------------------------------------------------------------------------------------------------
-    static_assert(std::is_same_v<lranges_of_range1_from_idx<-1, 2, 3>, typelist<lrange1<-1>, lrange1<2>, lrange1<3>>>);
-    static_assert(std::is_same_v<lranges_of_range1_from_idx<0, -2, 3>, typelist<lrange1<0>, lrange1<-2>, lrange1<3>>>);
-    static_assert(std::is_same_v<lranges_of_range1_from_idx<0, 2, -3>, typelist<lrange1<0>, lrange1<2>, lrange1<-3>>>);
+    // static_assert(std::is_same_v<lranges_of_range1_from_idx<-1, 2, 3>, typelist<lrange1<-1>, lrange1<2>, lrange1<3>>>);
+    // static_assert(std::is_same_v<lranges_of_range1_from_idx<0, -2, 3>, typelist<lrange1<0>, lrange1<-2>, lrange1<3>>>);
+    // static_assert(std::is_same_v<lranges_of_range1_from_idx<0, 2, -3>, typelist<lrange1<0>, lrange1<2>, lrange1<-3>>>);
     //------------------------------------------------------------------------------------------------------------------
-    static_assert(std::is_same_v<_lranges_of_range1_from_select<shape_idx::shape<0, 2, 3>>, typelist<_lrange1<0>, _lrange1<2>, _lrange1<3>>>);
+    // static_assert(std::is_same_v<_lranges_of_range1_from_select<shape_idx::shape<0, 2, 3>>, typelist<_lrange1<0>, _lrange1<2>, _lrange1<3>>>);
     //------------------------------------------------------------------------------------------------------------------
-    static_assert(std::is_same_v<lranges_of_range1_from_select<shape_idx::aselect<0, -2, 3>>, typelist<lrange1<0>, lrange1<-2>, lrange1<3>>>);
-    static_assert(std::is_same_v<lranges_of_range1_from_select<shape_idx::aselect<0, -2, -3>>, typelist<lrange1<0>, lrange1<-2>, lrange1<-3>>>);
+    // static_assert(std::is_same_v<lranges_of_range1_from_select<shape_idx::aselect<0, -2, 3>>, typelist<lrange1<0>, lrange1<-2>, lrange1<3>>>);
+    // static_assert(std::is_same_v<lranges_of_range1_from_select<shape_idx::aselect<0, -2, -3>>, typelist<lrange1<0>, lrange1<-2>, lrange1<-3>>>);
     //------------------------------------------------------------------------------------------------------------------
     static_assert(std::is_same_v<_lranges_from_idx<shape_idx::shape<3, 4, 5, 6>, 1, 2>, typelist<_lrange1<1>, _lrange1<2>, _lrange0, _lrange0>>);
     static_assert(std::is_same_v<lranges_from_idx<shape_idx::shape<3, 4, 5, 6>, 1, -2>, typelist<lrange1<1>, lrange1<-2>, _lrange0, _lrange0>>);
