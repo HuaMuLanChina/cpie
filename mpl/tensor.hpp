@@ -16,6 +16,7 @@
 #include "mpl/tensor/views/sub.hpp"
 #include "mpl/tensor/views/transpose.hpp"
 #include "mpl/tensor/views/expressions/acc.hpp"
+#include "mpl/tensor/views/expressions/broadcast_to.hpp"
 #include "mpl/tensor/views/expressions/binary.hpp"
 #include "mpl/tensor/views/expressions/astype.hpp"
 #include "mpl/tensor/views/expressions/unary.hpp"

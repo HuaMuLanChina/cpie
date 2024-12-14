@@ -54,5 +54,6 @@ target("cpie-test")
         "exp_astypeT.cpp",
         "op_math_arithmT.cpp",
         "bigT.cpp",
-        "exp_accT.cpp"
+        "exp_accT.cpp",
+        "exp_broadcast_toT.cpp"
         )

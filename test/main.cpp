@@ -48,6 +48,7 @@
 #include "op_math_arithmT.hpp"
 #include "bigT.hpp"
 #include "exp_accT.hpp"
+#include "exp_broadcast_toT.hpp"
 
 int main(int argc, char *arg[])
 {
@@ -100,5 +101,6 @@ int main(int argc, char *arg[])
     test_op_math_arithm();
     test_big();
     test_exp_acc();
+    test_exp_broadcast_to();
     test_compiler_macro();
 }
