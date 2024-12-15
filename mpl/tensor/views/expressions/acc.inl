@@ -119,6 +119,12 @@ namespace cpie
         {
         };
 
+        template <typename T, typename BinaryOp, t_normalized_axis N_AXIS, bool keepdims>
+        struct trace<acc<T, BinaryOp, N_AXIS, keepdims>>
+        {
+            using type = T;
+        };
+
         CPIE_EXP_TRAITS_DEFINE_KS(
             CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS4(acc, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_ARGS1(BinaryOp), CPIE_MACRO_TEMPLATE_ARGS1(N_AXIS), CPIE_MACRO_TEMPLATE_ARGS1(keepdims)),
             CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_ARGS_DEC1(BinaryOp), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(t_normalized_axis, N_AXIS), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(bool, keepdims)),

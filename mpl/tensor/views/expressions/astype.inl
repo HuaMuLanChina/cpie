@@ -57,6 +57,12 @@ namespace cpie
         {
         };
 
+        template <typename T, typename AsType>
+        struct trace<astype<T, AsType>>
+        {
+            using type = T;
+        };
+
         CPIE_EXP_TRAITS_DEFINE_KS_T2(astype, T, AsType, astype)
     } // namespace traits
 

@@ -6,30 +6,30 @@ namespace cpie
     {
         namespace details
         {
-            template <typename _T0, typename _T1, size_t _AXIS>
+            template <typename _T, typename _Another, size_t _AXIS>
             struct concatenate_result_shapeT
             {
-                using d0 = dimension_t<_T0>;
-                using d1 = dimension_t<_T1>;
+                using d0 = dimension_t<_T>;
+                using d1 = dimension_t<_Another>;
                 using type = shape_idx::set_nth_t<d0, _AXIS, shape_idx::nth_t<d0, _AXIS>::value + shape_idx::nth_t<d1, _AXIS>::value>;
             };
 
         } // namespace details
 
-        template <concepts::PieTensorLike T0, concepts::PieTensorLike T1, t_normalized_axis _AXIS>
+        template <concepts::PieTensorLike T, concepts::PieTensorLike Another, t_normalized_axis _AXIS>
         class concatenate
         {
         private:
-            using shape0 = dimension_t<T0>;
-            using shape1 = dimension_t<T1>;
+            using shape0 = dimension_t<T>;
+            using shape1 = dimension_t<Another>;
 
         public:
-            using refer_type0 = std::conditional_t<concepts::PieView<T0>, T0, std::add_lvalue_reference_t<T0>>;
-            using refer_type1 = std::conditional_t<concepts::PieView<T1>, T1, std::add_lvalue_reference_t<T1>>;
-            using value_type = std::common_type_t<value_type_t<T0>, value_type_t<T1>>;
-            using shape = concatenate_result_shape_t<T0, T1, _AXIS>;
+            using refer_type0 = std::conditional_t<concepts::PieView<T>, T, std::add_lvalue_reference_t<T>>;
+            using refer_type1 = std::conditional_t<concepts::PieView<Another>, Another, std::add_lvalue_reference_t<Another>>;
+            using value_type = std::common_type_t<value_type_t<T>, value_type_t<Another>>;
+            using shape = concatenate_result_shape_t<T, Another, _AXIS>;
 
-            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T2(concatenate, T0, T1, _ref0, _ref1)
+            CPIE_VIEW_CLS_CONSTRUCTOR_DEFINE_T2(concatenate, T, Another, _ref0, _ref1)
 
             /// @brief Get use a flattened linear address K
             /// @tparam K  to get
@@ -82,79 +82,79 @@ namespace cpie
             refer_type1 _ref1;
         };
 
-        template <concepts::PieTensorLike T0, concepts::PieTensorLike T1, t_normalized_axis _AXIS>
+        template <concepts::PieTensorLike T, concepts::PieTensorLike Another, t_normalized_axis _AXIS>
         class const_concatenate
         {
         public:
-            using ref_type = concatenate<const T0, const T1, _AXIS>;
+            using ref_type = concatenate<const T, const Another, _AXIS>;
             using value_type = ref_type::value_type;
             using shape = ref_type::shape;
 
-            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T2(concatenate, T0, T1, _ref)
+            CPIE_VIEW_CONST_CLS_CONSTRUCTOR_DEFINE_T2(concatenate, T, Another, _ref)
 
             CPIE_VIEW_CONST_CLS_GET_DEFINE(_ref)
 
         private:
-            concatenate<const T0, const T1, _AXIS> _ref;
+            concatenate<const T, const Another, _AXIS> _ref;
         };
 
     } // namespace views
 
-    template <t_normalized_axis _AXIS, typename T0, typename T1>
-    _NODISCARD constexpr auto v_concat(T0 &&v0, T1 &&v1)
+    template <t_normalized_axis _AXIS, typename T, typename Another>
+    _NODISCARD constexpr auto v_concat(T &&v0, Another &&v1)
     {
-        using NoRefer0 = std::remove_reference_t<T0>;
-        using NoRefer1 = std::remove_reference_t<T1>;
-        return views::concatenate<NoRefer0, NoRefer1, _AXIS>(std::forward<T0>(v0), std::forward<T1>(v1));
+        using NoRefer0 = std::remove_reference_t<T>;
+        using NoRefer1 = std::remove_reference_t<Another>;
+        return views::concatenate<NoRefer0, NoRefer1, _AXIS>(std::forward<T>(v0), std::forward<Another>(v1));
     }
 
-    template <t_normalized_axis _AXIS, typename T0, typename T1>
-    _NODISCARD constexpr auto x_concat(T0 &&v0, T1 &&v1)
+    template <t_normalized_axis _AXIS, typename T, typename Another>
+    _NODISCARD constexpr auto x_concat(T &&v0, Another &&v1)
     {
-        using NoRefer0 = std::remove_reference_t<T0>;
-        using NoRefer1 = std::remove_reference_t<T1>;
-        return views::const_concatenate<NoRefer0, NoRefer1, _AXIS>(std::forward<T0>(v0), std::forward<T1>(v1));
+        using NoRefer0 = std::remove_reference_t<T>;
+        using NoRefer1 = std::remove_reference_t<Another>;
+        return views::const_concatenate<NoRefer0, NoRefer1, _AXIS>(std::forward<T>(v0), std::forward<Another>(v1));
     }
 
-    template <t_axis _AXIS, typename T0, typename T1>
-    constexpr auto v_Concat(T0 &&v0, T1 &&v1)
+    template <t_axis _AXIS, typename T, typename Another>
+    constexpr auto v_Concat(T &&v0, Another &&v1)
     {
-        return v_concat<shape_idx::axis_v<dimension_t<T0>, _AXIS>>(std::forward<T0>(v0), std::forward<T1>(v1));
+        return v_concat<shape_idx::axis_v<dimension_t<T>, _AXIS>>(std::forward<T>(v0), std::forward<Another>(v1));
     }
 
-    template <t_axis _AXIS, typename T0, typename T1>
-    constexpr auto x_Concat(T0 &&v0, T1 &&v1)
+    template <t_axis _AXIS, typename T, typename Another>
+    constexpr auto x_Concat(T &&v0, Another &&v1)
     {
-        return x_concat<shape_idx::axis_v<dimension_t<T0>, _AXIS>>(std::forward<T0>(v0), std::forward<T1>(v1));
+        return x_concat<shape_idx::axis_v<dimension_t<T>, _AXIS>>(std::forward<T>(v0), std::forward<Another>(v1));
     }
 
     namespace traits
     {
         // using namespace views;
-        template <typename T0, typename T1, size_t _AXIS>
-        struct is_bijective<concatenate<T0, T1, _AXIS>> : std::bool_constant<is_bijective_v<T0> && is_bijective_v<T1>>
+        template <typename T, typename Another, size_t _AXIS>
+        struct is_bijective<concatenate<T, Another, _AXIS>> : std::bool_constant<is_bijective_v<T> && is_bijective_v<Another>>
         {
         };
 
-        template <typename T0, typename T1, size_t _AXIS>
-        struct is_bijective<const_concatenate<T0, T1, _AXIS>> : std::bool_constant<is_bijective_v<T0> && is_bijective_v<T1>>
+        template <typename T, typename Another, size_t _AXIS>
+        struct is_bijective<const_concatenate<T, Another, _AXIS>> : std::bool_constant<is_bijective_v<T> && is_bijective_v<Another>>
         {
         };
 
-        template <typename T0, typename T1, size_t _AXIS>
-        struct is_contiguous<concatenate<T0, T1, _AXIS>> : std::false_type
+        template <typename T, typename Another, size_t _AXIS>
+        struct is_contiguous<concatenate<T, Another, _AXIS>> : std::false_type
         {
         };
 
-        template <typename T0, typename T1, size_t _AXIS>
-        struct is_contiguous<const_concatenate<T0, T1, _AXIS>> : std::false_type
+        template <typename T, typename Another, size_t _AXIS>
+        struct is_contiguous<const_concatenate<T, Another, _AXIS>> : std::false_type
         {
         };
 
         CPIE_VIEW_TRAITS_DEFINE_KS(
-            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(concatenate, CPIE_MACRO_TEMPLATE_ARGS1(T0), CPIE_MACRO_TEMPLATE_ARGS1(T1), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),
-            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CONST_CLS3(concatenate, CPIE_MACRO_TEMPLATE_ARGS1(T0), CPIE_MACRO_TEMPLATE_ARGS1(T1), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),
-            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T0), CPIE_MACRO_TEMPLATE_ARGS_DEC1(T1), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(size_t, _AXIS)),
+            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CLS3(concatenate, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_ARGS1(Another), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),
+            CPIE_MACRO_INVOKE_CPIE_MACRO_TEMPLATE_CONST_CLS3(concatenate, CPIE_MACRO_TEMPLATE_ARGS1(T), CPIE_MACRO_TEMPLATE_ARGS1(Another), CPIE_MACRO_TEMPLATE_ARGS1(_AXIS)),
+            CPIE_MACRO_ARG(CPIE_MACRO_TEMPLATE_ARGS_DEC1(T), CPIE_MACRO_TEMPLATE_ARGS_DEC1(Another), CPIE_MACRO_TEMPLATE_NONTYPE_ARGS_DEC1(size_t, _AXIS)),
             concat)
 
     } // namespace traits
@@ -163,105 +163,105 @@ namespace cpie
     {
         namespace details
         {
-            template <t_normalized_axis _AXIS, typename T1>
+            template <t_normalized_axis _AXIS, typename Another>
             struct dummpy_v_concatT
             {
-                using rhs_refer_type = std::conditional_t<concepts::PieView<T1>, T1, std::add_lvalue_reference_t<T1>>;
+                using rhs_refer_type = std::conditional_t<concepts::PieView<Another>, Another, std::add_lvalue_reference_t<Another>>;
                 rhs_refer_type rhs;
-                template <typename T0>
-                _NODISCARD constexpr auto operator()(T0 &&v)
+                template <typename T>
+                _NODISCARD constexpr auto operator()(T &&v)
                 {
-                    return cpie::v_concat<_AXIS>(std::forward<T0>(v), rhs);
+                    return cpie::v_concat<_AXIS>(std::forward<T>(v), rhs);
                 }
             };
 
-            template <t_normalized_axis _AXIS, typename T1>
+            template <t_normalized_axis _AXIS, typename Another>
             struct dummpy_x_concatT
             {
-                using rhs_refer_type = std::conditional_t<concepts::PieView<T1>, std::add_const_t<T1>, std::add_lvalue_reference_t<std::add_const_t<T1>>>;
+                using rhs_refer_type = std::conditional_t<concepts::PieView<Another>, std::add_const_t<Another>, std::add_lvalue_reference_t<std::add_const_t<Another>>>;
                 rhs_refer_type rhs;
-                template <typename T0>
-                _NODISCARD constexpr auto operator()(T0 &&v)
+                template <typename T>
+                _NODISCARD constexpr auto operator()(T &&v)
                 {
-                    return cpie::x_concat<_AXIS>(std::forward<T0>(v), rhs);
+                    return cpie::x_concat<_AXIS>(std::forward<T>(v), rhs);
                 }
             };
 
-            template <t_axis _AXIS, typename T1>
+            template <t_axis _AXIS, typename Another>
             struct dummpy_v_ConcatT
             {
-                using rhs_refer_type = std::conditional_t<concepts::PieView<T1>, T1, std::add_lvalue_reference_t<T1>>;
+                using rhs_refer_type = std::conditional_t<concepts::PieView<Another>, Another, std::add_lvalue_reference_t<Another>>;
                 rhs_refer_type rhs;
-                template <typename T0>
-                _NODISCARD constexpr auto operator()(T0 &&v)
+                template <typename T>
+                _NODISCARD constexpr auto operator()(T &&v)
                 {
-                    return cpie::v_Concat<_AXIS>(std::forward<T0>(v), rhs);
+                    return cpie::v_Concat<_AXIS>(std::forward<T>(v), rhs);
                 }
             };
 
-            template <t_axis _AXIS, typename T1>
+            template <t_axis _AXIS, typename Another>
             struct dummpy_x_ConcatT
             {
-                using rhs_refer_type = std::conditional_t<concepts::PieView<T1>, std::add_const_t<T1>, std::add_lvalue_reference_t<std::add_const_t<T1>>>;
+                using rhs_refer_type = std::conditional_t<concepts::PieView<Another>, std::add_const_t<Another>, std::add_lvalue_reference_t<std::add_const_t<Another>>>;
                 rhs_refer_type rhs;
-                template <typename T0>
-                _NODISCARD constexpr auto operator()(T0 &&v)
+                template <typename T>
+                _NODISCARD constexpr auto operator()(T &&v)
                 {
-                    return cpie::x_Concat<_AXIS>(std::forward<T0>(v), rhs);
+                    return cpie::x_Concat<_AXIS>(std::forward<T>(v), rhs);
                 }
             };
         } // namespace details
 
-        template <t_normalized_axis _AXIS, typename T1>
-        _NODISCARD constexpr auto v_concat(T1 &&rhs)
+        template <t_normalized_axis _AXIS, typename Another>
+        _NODISCARD constexpr auto v_concat(Another &&rhs)
         {
-            using NoRefer = std::remove_reference_t<T1>;
-            return details::dummpy_v_concatT<_AXIS, NoRefer>{std::forward<T1>(rhs)};
+            using NoRefer = std::remove_reference_t<Another>;
+            return details::dummpy_v_concatT<_AXIS, NoRefer>{std::forward<Another>(rhs)};
         }
 
-        template <t_normalized_axis _AXIS, typename T0, typename T1>
-        constexpr auto operator|(T0 &&v, details::dummpy_v_concatT<_AXIS, T1> dummy)
+        template <t_normalized_axis _AXIS, typename T, typename Another>
+        constexpr auto operator|(T &&v, details::dummpy_v_concatT<_AXIS, Another> dummy)
         {
-            return dummy.template operator()(std::forward<T0>(v));
+            return dummy.template operator()(std::forward<T>(v));
         }
 
-        template <t_normalized_axis _AXIS, typename T1>
-        _NODISCARD constexpr auto x_concat(T1 &&rhs)
+        template <t_normalized_axis _AXIS, typename Another>
+        _NODISCARD constexpr auto x_concat(Another &&rhs)
         {
-            using NoRefer = std::remove_reference_t<T1>;
-            return details::dummpy_x_concatT<_AXIS, NoRefer>{std::forward<T1>(rhs)};
+            using NoRefer = std::remove_reference_t<Another>;
+            return details::dummpy_x_concatT<_AXIS, NoRefer>{std::forward<Another>(rhs)};
         }
 
-        template <t_normalized_axis _AXIS, typename T0, typename T1>
-        constexpr auto operator|(T0 &&v, details::dummpy_x_concatT<_AXIS, T1> dummy)
+        template <t_normalized_axis _AXIS, typename T, typename Another>
+        constexpr auto operator|(T &&v, details::dummpy_x_concatT<_AXIS, Another> dummy)
         {
-            return dummy.template operator()(std::forward<T0>(v));
+            return dummy.template operator()(std::forward<T>(v));
         }
 
-        template <t_axis _AXIS, typename T1>
-        _NODISCARD constexpr auto v_Concat(T1 &&rhs)
+        template <t_axis _AXIS, typename Another>
+        _NODISCARD constexpr auto v_Concat(Another &&rhs)
         {
-            using NoRefer = std::remove_reference_t<T1>;
-            return details::dummpy_v_ConcatT<_AXIS, NoRefer>{std::forward<T1>(rhs)};
+            using NoRefer = std::remove_reference_t<Another>;
+            return details::dummpy_v_ConcatT<_AXIS, NoRefer>{std::forward<Another>(rhs)};
         }
 
-        template <t_axis _AXIS, typename T0, typename T1>
-        constexpr auto operator|(T0 &&v, details::dummpy_v_ConcatT<_AXIS, T1> dummy)
+        template <t_axis _AXIS, typename T, typename Another>
+        constexpr auto operator|(T &&v, details::dummpy_v_ConcatT<_AXIS, Another> dummy)
         {
-            return dummy.template operator()(std::forward<T0>(v));
+            return dummy.template operator()(std::forward<T>(v));
         }
 
-        template <t_axis _AXIS, typename T1>
-        _NODISCARD constexpr auto x_Concat(T1 &&rhs)
+        template <t_axis _AXIS, typename Another>
+        _NODISCARD constexpr auto x_Concat(Another &&rhs)
         {
-            using NoRefer = std::remove_reference_t<T1>;
-            return details::dummpy_x_ConcatT<_AXIS, NoRefer>{std::forward<T1>(rhs)};
+            using NoRefer = std::remove_reference_t<Another>;
+            return details::dummpy_x_ConcatT<_AXIS, NoRefer>{std::forward<Another>(rhs)};
         }
 
-        template <t_axis _AXIS, typename T0, typename T1>
-        constexpr auto operator|(T0 &&v, details::dummpy_x_ConcatT<_AXIS, T1> dummy)
+        template <t_axis _AXIS, typename T, typename Another>
+        constexpr auto operator|(T &&v, details::dummpy_x_ConcatT<_AXIS, Another> dummy)
         {
-            return dummy.template operator()(std::forward<T0>(v));
+            return dummy.template operator()(std::forward<T>(v));
         }
 
     } // namespace operators::pipes

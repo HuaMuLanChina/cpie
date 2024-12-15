@@ -88,6 +88,12 @@ namespace cpie
         {
         };
 
+        template <typename T0, typename T1, typename _BinaryOp>
+        struct trace<binary<T0, T1, _BinaryOp>>
+        {
+            using type = T0;
+        };
+
         CPIE_EXP_TRAITS_DEFINE_KS_T3(binary, T0, T1, _BinaryOp, binary)
 
     } // namespace traits

@@ -224,12 +224,12 @@ namespace cpie
         CPIE_MPL_PIPES_DEF_XV(MT)
 
         CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(moveaxis,
-                                            CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To),
-                                            CPIE_MACRO_ARG(_From, _To))
+                                         CPIE_MACRO_ARG(concepts::PieAxisSelect _From, concepts::PieAxisSelect _To),
+                                         CPIE_MACRO_ARG(_From, _To))
 
         CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(Moveaxis,
-                                            CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To),
-                                            CPIE_MACRO_ARG(_From, _To))
+                                         CPIE_MACRO_ARG(concepts::PieAxisAselect _From, concepts::PieAxisAselect _To),
+                                         CPIE_MACRO_ARG(_From, _To))
 
         CPIE_MPL_PIPES_DEF_XV_WITH_TARGS(swapaxes,
                                          CPIE_MACRO_ARG(t_normalized_axis A0, t_normalized_axis A1),

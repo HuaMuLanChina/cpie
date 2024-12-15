@@ -11,7 +11,7 @@ namespace cpie
         template <typename T>
         struct type_name
         {
-            static std::string name();
+            static const std::string name();
         };
     }
 

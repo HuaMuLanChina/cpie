@@ -66,6 +66,12 @@ namespace cpie
         {
         };
 
+        template <typename T, typename _UnaryOp>
+        struct trace<unary<T, _UnaryOp>>
+        {
+            using type = T;
+        };
+
         CPIE_EXP_TRAITS_DEFINE_KS_T2(unary, T, _UnaryOp, unary)
 
     } // namespace traits

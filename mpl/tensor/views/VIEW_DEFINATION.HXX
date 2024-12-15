@@ -246,6 +246,18 @@
         }                                                                       \
     };
 
+#define CPIE_VIEW_TRAITS_DEFINE_TRACE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS) \
+    template <DEC_TEMPLATE_ARGS>                                                 \
+    struct trace<DEC_CLS>                                                        \
+    {                                                                            \
+        using type = T;                                                          \
+    };                                                                           \
+    template <DEC_TEMPLATE_ARGS>                                                 \
+    struct trace<CONST_DEC_CLS>                                                  \
+    {                                                                            \
+        using type = T;                                                          \
+    };
+
 #define CPIE_EXP_TRAITS_DEFINE_REPR(DEC_CLS, DEC_TEMPLATE_ARGS) \
     template <DEC_TEMPLATE_ARGS>                                \
     struct repr<DEC_CLS>                                        \
@@ -305,6 +317,7 @@ need 1 more after CPIE_VIEW_TRAITS_DEFINE CPIE_VIEW_TRAITS_DEFINE defines is_con
     CPIE_VIEW_TRAITS_DEFINE_DIMENSION(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)       \
     CPIE_VIEW_TRAITS_DEFINE_VALUE_TYPE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)      \
     CPIE_VIEW_TRAITS_DEFINE_REPR(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)            \
+    CPIE_VIEW_TRAITS_DEFINE_TRACE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)           \
     CPIE_VIEW_TRAITS_DEFINE_TYPE_NAME(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS, REPR) \
     CPIE_VIEW_TRAITS_DEFINE_ACCESS_KS(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)       \
     CPIE_VIEW_TRAITS_DEFINE_ACCESS_K(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)
@@ -329,6 +342,7 @@ need 1 more after CPIE_VIEW_TRAITS_DEFINE CPIE_VIEW_TRAITS_DEFINE defines is_con
     CPIE_VIEW_TRAITS_DEFINE_DIMENSION(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)       \
     CPIE_VIEW_TRAITS_DEFINE_VALUE_TYPE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)      \
     CPIE_VIEW_TRAITS_DEFINE_REPR(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)            \
+    CPIE_VIEW_TRAITS_DEFINE_TRACE(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)           \
     CPIE_VIEW_TRAITS_DEFINE_TYPE_NAME(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS, REPR) \
     CPIE_VIEW_TRAITS_DEFINE_ACCESS_K(DEC_CLS, CONST_DEC_CLS, DEC_TEMPLATE_ARGS)
 

@@ -65,6 +65,12 @@ namespace cpie
         {
         };
 
+        template <typename T, typename Shape>
+        struct trace<broadcast_to<T, Shape>>
+        {
+            using type = T;
+        };
+
         CPIE_EXP_TRAITS_DEFINE_KS_T2(broadcast_to, T, Shape, broadcast_to)
 
     } // namespace traits

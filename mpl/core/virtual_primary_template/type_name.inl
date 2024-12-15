@@ -6,6 +6,12 @@ namespace cpie
     namespace traits
     {
         template <typename T>
+        const std::string type_name<T>::name()
+        {
+            return "unknow type";
+        }
+
+        template <typename T>
         struct _type_name
         {
             inline constexpr static const char *value = "*";
@@ -102,7 +108,7 @@ namespace cpie
         return traits::type_name<std::remove_reference_t<T>>::name();
     }
 
-    //refer to https://zhuanlan.zhihu.com/p/435605194
+    // refer to https://zhuanlan.zhihu.com/p/435605194
     template <typename T>
     std::string type_to_string()
     {

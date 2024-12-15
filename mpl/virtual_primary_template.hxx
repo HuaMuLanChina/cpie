@@ -2,6 +2,7 @@
 #include "mpl/core/virtual_primary_template/bijective.hxx"
 #include "mpl/core/virtual_primary_template/value_type.hxx"
 #include "mpl/core/virtual_primary_template/dimension.hxx"
+#include "mpl/core/virtual_primary_template/trace.hxx"
 #include "mpl/core/virtual_primary_template/type_name.hxx"
 #include "mpl/core/virtual_primary_template/repr.hxx"
 #include "mpl/core/virtual_primary_template/view.hxx"

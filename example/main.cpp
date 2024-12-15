@@ -10,37 +10,43 @@ int main(int argc, char *arg[])
     {
         // np.arange(6)
         auto x = x_arange<int, 6>();
-        repr(x);
+        trace(x);
+        std::cout << "---------------------" << std::endl;
     }
 
     {
         // np.arange(6).reshape(2,-1)
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
         // np.arange(6).reshape(2,-1).transpose()
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
         // np.tile(np.arange(6).reshape(2,-1).transpose(),2)
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
         // np.expand_dims(np.tile(np.arange(6).reshape(2,-1).transpose(),2),-1)
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
         // np.expand_dims(np.tile(np.arange(6).reshape(2,-1).transpose(),2),-1).swapaxes(1,-1)
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -48,7 +54,8 @@ int main(int argc, char *arg[])
         using From = shape_idx::axis_aselect<0, 1>;
         using To = shape_idx::axis_aselect<1, -1>;
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -56,7 +63,8 @@ int main(int argc, char *arg[])
         using From = shape_idx::axis_aselect<0, 1>;
         using To = shape_idx::axis_aselect<1, -1>;
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>() | x_Repeat<-1, 3>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -64,7 +72,8 @@ int main(int argc, char *arg[])
         using From = shape_idx::axis_aselect<0, 1>;
         using To = shape_idx::axis_aselect<1, -1>;
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>() | x_Repeat<-1, 3>() | x_flip<1>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -72,7 +81,8 @@ int main(int argc, char *arg[])
         using From = shape_idx::axis_aselect<0, 1>;
         using To = shape_idx::axis_aselect<1, -1>;
         auto x = x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>() | x_Repeat<-1, 3>() | x_flip<1>() | x_sub<2, 1>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -80,7 +90,8 @@ int main(int argc, char *arg[])
         using From = shape_idx::axis_aselect<0, 1>;
         using To = shape_idx::axis_aselect<1, -1>;
         auto x = (x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>() | x_Repeat<-1, 3>() | x_flip<1>() | x_sub<2, 1>()) + 1;
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -88,7 +99,8 @@ int main(int argc, char *arg[])
         using From = shape_idx::axis_aselect<0, 1>;
         using To = shape_idx::axis_aselect<1, -1>;
         auto x = ((x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>() | x_Repeat<-1, 3>() | x_flip<1>() | x_sub<2, 1>()) + 1) == 2;
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -97,7 +109,8 @@ int main(int argc, char *arg[])
         using To = shape_idx::axis_aselect<1, -1>;
         int add[3] = {1, 2, 3};
         auto x = ((x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>() | x_Repeat<-1, 3>() | x_flip<1>() | x_sub<2, 1>()) + add);
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -106,7 +119,8 @@ int main(int argc, char *arg[])
         using To = shape_idx::axis_aselect<1, -1>;
         int add[3] = {1, 2, 3};
         auto x = ((x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>() | x_Repeat<-1, 3>() | x_flip<1>() | x_sub<2, 1>()) + add) > 2;
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -115,7 +129,8 @@ int main(int argc, char *arg[])
         using To = shape_idx::axis_aselect<1, -1>;
         int add[3] = {1, 2, 3};
         auto x = ((x_arange<int, 6>() | x_Reshape<2, -1>() | x_MT() | x_tile<2>() | x_Expand_dims<-1>() | x_Swapaxes<1, -1>() | x_Moveaxis<From, To>() | x_Repeat<-1, 3>() | x_flip<1>() | x_sub<2, 1>()) + add) | x_hypot(add);
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -123,7 +138,8 @@ int main(int argc, char *arg[])
         using namespace views::shape_slc;
         using sl = lranges<lidx1<1>, lidx1<-1>, lrange2<1, 3>>;
         auto x = x_arange<int, 24>() | x_reshape<2, 3, 4>() | x_Slice<sl>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -131,19 +147,22 @@ int main(int argc, char *arg[])
         using namespace views::shape_slc;
         using sl = lranges<lidx1<1>, lidx1<-1>, lrangeN<2, 1, 3>>;
         auto x = x_arange<int, 24>() | x_reshape<2, 3, 4>() | x_Slice<sl>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
         // np.arange(24).reshape(2,3,4)[-1,...]
         auto x = x_arange<int, 24>() | x_reshape<2, 3, 4>() | x_Sub<-1>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
         // np.arange(24).reshape(2,3,4)[-1,...]
         auto x = x_arange<int, 24>() | x_reshape<2, 3, 4>() | x_Sub<-1>();
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -153,7 +172,8 @@ int main(int argc, char *arg[])
             return std::sin(i / 24.f) + std::cos(i / 25.f);
         };
         auto x = x_arange<float, 5.0f>() | x_unary(f);
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
@@ -163,19 +183,22 @@ int main(int argc, char *arg[])
             return std::sin(i / 24.f) + std::cos(j / 25.f);
         };
         auto x = x_arange<float, 5.0f>() | x_binary(x_arange<float, 5.0f>(), f);
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
         // np.concat([np.arange(6).reshape(2,3),np.arange(6).reshape(2,3)],axis=0)
         auto x = x_arange<int, 6>() | x_reshape<2, 3>() | x_concat<0>(x_arange<int, 6>() | x_reshape<2, 3>());
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
         // np.concat([np.arange(6).reshape(2,3),np.arange(6).reshape(2,3)],axis=1)
         auto x = x_arange<int, 6>() | x_reshape<2, 3>() | x_concat<1>(x_arange<int, 6>() | x_reshape<2, 3>());
-        repr(x);
+        trace(x);
+        std::cout << "--------------------------" << std::endl;
     }
 
     {
