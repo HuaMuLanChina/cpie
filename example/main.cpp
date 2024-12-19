@@ -222,7 +222,7 @@ int main(int argc, char *arg[])
         }
     }
 
-    // op_math.hpp
+    // op_math.hpp bypass cmath https://en.cppreference.com/w/cpp/numeric/math
     {
         // np.add(np.arange(3),np.arange(2,5))
         auto x = x_add(x_arange<int, 3>(), x_arange<float, 2.0f, 5.0f>());
