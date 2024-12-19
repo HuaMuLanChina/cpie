@@ -22,7 +22,7 @@ namespace cpie
     CPIE_EXP_FUNCTION_DEC_UNARY(fabs)
     CPIE_EXP_FUNCTION_DEC_BINARY(fmod)
     CPIE_EXP_FUNCTION_DEC_BINARY(remainder)
-    CPIE_EXP_FUNCTION_DEC_BINARY(remquo)
+    // CPIE_EXP_FUNCTION_DEC_BINARY(remquo)
     // no triple for fma 3 inputs  fused multiply-add operation
     CPIE_EXP_FUNCTION_DEC_BINARY(fmax)
     CPIE_EXP_FUNCTION_DEC_BINARY(fmin)
@@ -97,6 +97,7 @@ namespace cpie
 #pragma endregion
 
 #pragma region complex
+//not impliment
     _NODISCARD inline constexpr concepts::PieExp auto x_real(concepts::PieTensorLikeRef auto &&arg);
     _NODISCARD inline constexpr concepts::PieExp auto x_imag(concepts::PieTensorLikeRef auto &&arg);
     _NODISCARD inline constexpr concepts::PieExp auto x_conj(concepts::PieTensorLikeRef auto &&arg);

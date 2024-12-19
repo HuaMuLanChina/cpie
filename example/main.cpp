@@ -1,6 +1,8 @@
 #include "mpl/tensor.hpp"
 #include "mpl/operators.hpp"
 
+#include "mpl/op_math.hpp"
+
 using namespace cpie;
 using namespace operators;
 using namespace operators::pipes;
@@ -218,5 +220,186 @@ int main(int argc, char *arg[])
             };
             cpie::utls::for_broadcasting_i<T0, T1>(f);
         }
+    }
+
+    // op_math.hpp
+    {
+        // np.add(np.arange(3),np.arange(2,5))
+        auto x = x_add(x_arange<int, 3>(), x_arange<float, 2.0f, 5.0f>());
+        repr(x);
+    }
+
+    {
+        // np.subtract(np.arange(2,5),np.arange(3))
+        auto x = x_subtract(x_arange<float, 2.0f, 5.0f>(), x_arange<int, 3>());
+        repr(x);
+    }
+
+    {
+        // np.multiply(np.arange(2,5),np.arange(3))
+        auto x = x_multiply(x_arange<float, 2.0f, 5.0f>(), x_arange<int, 3>());
+        repr(x);
+    }
+
+    {
+        // np.divide(np.arange(2,5),np.arange(3))
+        auto x = x_divide(x_arange<float, 2.0f, 5.0f>(), x_arange<int, 3>());
+        repr(x);
+    }
+
+    {
+        // np.mod(np.arange(2,5),np.arange(1,4))
+        auto x = x_mod(x_arange<int, 2, 5>(), x_arange<int, 1, 4>());
+        repr(x);
+    }
+
+    {
+        // np.negative(np.arange(-5,-2))
+        auto x = x_negative(x_arange<int, -5, -2>());
+        repr(x);
+    }
+
+    {
+        // np.negative(np.arange(-5,-2))
+        auto x = x_negative(x_arange<int, -5, -2>());
+        repr(x);
+    }
+
+    {
+        // np.fabs([-1.2, 1.2])
+        float t[2] = {-1.2, 1.2};
+        auto x = x_fabs(t);
+        repr(x);
+    }
+
+    {
+        // a = np.arange(-3, 3).reshape(3, 2)
+        // np.fmod(a, [2,2])
+        float t[2] = {2, 2};
+        auto x = x_arange<float, -3.0f, 3.0f>() | x_reshape<3, 2>() | x_fmod(t);
+        repr(x);
+    }
+
+    {
+        // a = np.arange(-3, 3).reshape(3, 2)
+        // np.fmod(a, [2,2])
+        float t[2] = {2, 2};
+        auto x = x_arange<float, -3.0f, 3.0f>() | x_reshape<3, 2>() | x_fmod(t);
+        repr(x);
+    }
+
+    {
+        // np.remainder([-3, -2, -1, 1, 2, 3], 2)
+        float t[] = {-3, -2, -1, 1, 2, 3};
+        auto x = x_remainder(t, 2) | x_copysign(2); // x_remainder work as std::remainder unlike python
+        repr(x);
+    }
+
+    {
+        // np.remainder([-3, -2, -1, 1, 2, 3], 2)
+        float t[] = {-3, -2, -1, 1, 2, 3};
+        auto x = x_remainder(t, 2) | x_copysign(2); // x_remainder work as std::remainder unlike python
+        repr(x);
+    }
+
+    {
+        // np.remainder([-3, -2, -1, 1, 2, 3], 2)
+        float t[] = {-3, -2, -1, 1, 2, 3};
+        auto x = x_remainder(t, 2) | x_copysign(2); // x_remainder work as std::remainder unlike python
+        repr(x);
+    }
+
+    {
+        // np.fmax([2, 3, 4], [1, 5, 2])
+        float t0[] = {2, 3, 4};
+        float t1[] = {1, 5, 2};
+        auto x = x_fmax(t0, t1);
+        repr(x);
+    }
+
+    {
+        // np.fmin([2, 3, 4], [1, 5, 2])
+        float t0[] = {2, 3, 4};
+        float t1[] = {1, 5, 2};
+        auto x = x_fmin(t0, t1);
+        repr(x);
+    }
+
+    {
+        // https://en.cppreference.com/w/cpp/numeric/math/fdim
+        double t0[] = {4, 1, 4, 1, 1e308};
+        double t1[] = {1, 4, -1, -4, -1e308};
+        auto x = x_fdim(t0, t1);
+        repr(x);
+    }
+
+    {
+        // np.exp([1,-1])
+        float t[] = {1, -1};
+        auto x = x_exp(t);
+        repr(x);
+    }
+
+    {
+        // np.exp2([2, 3])
+        float t[] = {2, 3};
+        auto x = x_exp2(t);
+        repr(x);
+    }
+
+    {
+        // np.expm1(1e-10)
+        auto x = x_expm1(1e-10);
+        repr(x);
+    }
+
+    {
+        // np.log([np.e, np.e**2])
+        double t[2] = {1, 2};
+        auto x = x_log(x_exp(t));
+        repr(x);
+    }
+
+    {
+        // np.log2([0, 1, 2, 2**4])
+        double t[] = {0, 1, 2, 16};
+        auto x = x_log2(t);
+        repr(x);
+    }
+
+    {
+        // np.log1p([1e-99,1 + 1e-99])
+        double t[] = {1e-99, 1 + 1e-99};
+        auto x = x_log1p(t);
+        repr(x);
+    }
+
+    {
+        // np.power([0, 1, 2, 3, 4, 5],3)
+        double t[] = {0, 1, 2, 3, 4, 5};
+        auto x = x_pow(t, 3);
+        repr(x);
+    }
+
+    {
+        // np.sqrt([1,4,9])
+        double t[] = {1, 4, 9};
+        auto x = x_sqrt(t);
+        repr(x);
+    }
+
+    {
+        // np.cbrt([1,8,27])
+        double t[] = {1, 8, 27};
+        auto x = x_cbrt(t);
+        repr(x);
+    }
+
+    {
+        // np.hypot(3*np.ones((3, 3)), 4*np.ones((3, 3)))
+        auto a = x_constants<float, 1.f, 3, 3>() * 3;
+        auto b = x_constants<float, 1.f, 3, 3>() * 4;
+        auto x = x_hypot(a, b);
+        repr(x);
     }
 }
