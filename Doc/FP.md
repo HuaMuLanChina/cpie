@@ -16,7 +16,7 @@ const int b = a + 1;
 
 1.  
 ```
-auto pureFn(const T&,...)
+VALUE auto pureFn(const T&,...)
 ```
 2.  无隐含输入输出
 
