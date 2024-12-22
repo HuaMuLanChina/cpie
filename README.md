@@ -49,4 +49,5 @@ fashion的numpy配fashion的模板元functional,view等
 #### 相关
 
 [打开新世界大门？用张量运算再解释矩阵乘法](https://www.bilibili.com/video/BV1WDmbYEErZ/?share_source=copy_web&vd_source=f1061ac70718ab42a7642947f637b0db)
+
 [cpie numpy 调用对比测试](https://www.bilibili.com/video/BV12XiBYmELo/?share_source=copy_web&vd_source=f1061ac70718ab42a7642947f637b0db)
