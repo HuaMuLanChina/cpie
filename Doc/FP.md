@@ -40,8 +40,11 @@ for == recursive
 #### view/expression
 
 view: get/set(lvalue like)
-
 expression: get
+
+#### lazyness
+
+   eval when get
 
 #### curry
 
