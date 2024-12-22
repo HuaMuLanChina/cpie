@@ -1,5 +1,5 @@
 ## compile time
-    没有循环，全展开，以及其它编译器计算(访问偏移)
+    没有循环，全展开，以及其它编译期计算(访问偏移)
 ## mp/core
 
     std::integer_sequence<T, Idx...> -> idx_sequence 
