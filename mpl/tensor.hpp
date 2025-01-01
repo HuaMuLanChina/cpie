@@ -6,6 +6,7 @@
 #include "mpl/tensor/matrix.hpp"
 #include "mpl/tensor/vec.hpp"
 #include "mpl/tensor/to_tensor.hpp"
+#include "mpl/tensor/views/Tensor.hpp"
 #include "mpl/tensor/views/slice_view.hpp"
 #include "mpl/tensor/views/shape_view.hpp"
 #include "mpl/tensor/views/flatten.hpp"

@@ -1,3 +1,4 @@
+#include "views/Tensor.hxx"
 #include "views/shape_view.hxx"
 #include "views/slice_view.hxx"
 #include "views/flatten.hxx"
