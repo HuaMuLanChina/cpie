@@ -93,7 +93,12 @@ void test_tensor_matrix()
         auto c = linalg::matmul(a, b);
         assert(logic::allclose(c, result3x3));
     }
-    // matrix matrix_multiply (3,4)@(3)=(3)
+
+    {
+        auto c = x_matmul(a, b);
+        assert(logic::allclose(c, result3x3));
+    }
+    // matrix matrix_multiply (3,4)@(4)=(3)
     {
         vec4f t0(vec4f_data);
         auto d = linalg::matmul(a, t0);

@@ -78,5 +78,22 @@ namespace cpie::linalg
     {
         return details::_matrix_multiply<_Tl, _Tr>::result(l, r);
     }
+} // namespace cpie::linalg
 
+namespace cpie
+{
+    constexpr concepts::PieExp auto x_matmul(concepts::PieMatrixRef auto &&lhs, concepts::PieMatrixRef auto &&rhs)
+    {
+        using dim_l = dimension_t<decltype(lhs)>;
+        using dim_r = dimension_t<decltype(rhs)>;
+
+        using lTshape = shape_idx::transpose_t<dim_l, true>;
+        using xN1Kshape = shape_idx::insert_nth_t<dim_r, shape_idx::axis_v<dim_r, -1>, 1>;
+        auto NxM = x_MT(lhs);
+        auto NxMx1 = x_reshape<shape_idx::push_back_t<lTshape, 1>>(NxM);
+        auto Nx1xK = x_reshape<xN1Kshape>(rhs);
+        auto x = x_multiply(NxMx1, Nx1xK);
+
+        return x_Acc<-3, std::plus>(x);
+    }
 } // namespace cpie

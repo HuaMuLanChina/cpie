@@ -83,7 +83,6 @@ int main(int argc, char *arg[])
     test_std_arrayT();
     test_operator_bit_wise();
     test_operator_logic();
-    test_tensor_matrix();
     test_type_list();
     test_view_repeat();
     test_view_tile();
@@ -102,5 +101,6 @@ int main(int argc, char *arg[])
     test_big();
     test_exp_acc();
     test_exp_broadcast_to();
+    test_tensor_matrix();
     test_compiler_macro();
 }

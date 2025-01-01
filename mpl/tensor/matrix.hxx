@@ -46,6 +46,9 @@ namespace cpie
         concept PieMatrix = shape_idx::is_matrix_v<dimension_t<T>>;
 
         template <typename T>
+        concept PieMatrixRef = shape_idx::is_matrix_v<std::remove_reference_t<dimension_t<T>>>;
+
+        template <typename T>
         concept PieMatrix4x4 = std::is_same_v<dimension_t<T>, shape_idx::shape<4, 4>>;
 
         template <typename T>
