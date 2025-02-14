@@ -19,7 +19,7 @@ namespace cpie::graphic
         using compute_type = std::common_type_t<Data_Type_mat, Data_Type_vec>;
         using result_type = make_tensor_like_t<compute_type, shape_idx::shape<4, 4>>;
         result_type result{m};
-        auto rcol3 = v_slice<_lranges<_lrange1<3>, _lrange2<0, 4>>>(result);
+        auto rcol3 = v_slice<_lranges<_lrange1<3>, _lrange0>>(result);
         alg::inplace_element_wise_op<functional::binary::pick_2nd>(rcol3, linalg::matmul(m, t));
         return result_type{result};
     }

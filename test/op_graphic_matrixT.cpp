@@ -1,0 +1,44 @@
+#include "op_graphic_matrixT.hpp"
+
+#include <iostream>
+#include <cassert>
+
+#include "mpl/tensor.hpp"
+#include "mpl/operation/graphic/matrix.hpp"
+#include "mpl/operation/logic/allclose.hpp"
+
+using namespace cpie;
+
+namespace op_graphic_matrix_test_data
+{
+    static const float translate_vec[3] = {1, 0, 1};
+    static const float translate[4][4] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1};
+    static const float rotX45[3][3] = {1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107};
+}
+
+void test_op_graphic_matrix()
+{
+    using namespace op_graphic_matrix_test_data;
+    // matrix translate
+    {
+        auto id44 = to_tensor(x_identity<float, 4, 4>());
+        using T = decltype(id44);
+        {
+            vec3f to(translate_vec);
+            auto trans = graphic::translate(id44, to);
+            assert(logic::allclose(trans, translate));
+        }
+
+        {
+            vec4f to0({translate_vec[0], translate_vec[1], translate_vec[2], 1});
+            auto trans0 = graphic::translate(id44, to0);
+            assert(logic::allclose(trans0, translate));
+        }
+
+        {
+            vec3f to0({1, 0, 0});
+            auto rotate0 = graphic::rotation_from_axis(to0, float((45.0f / 180) * std::numbers::pi));
+            assert(logic::allclose(rotate0, rotX45));
+        }
+    }
+}

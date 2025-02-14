@@ -46,6 +46,7 @@
 #include "op_logic_boolsT.hpp"
 #include "exp_astypeT.hpp"
 #include "op_math_arithmT.hpp"
+#include "op_graphic_matrixT.hpp"
 #include "bigT.hpp"
 #include "exp_accT.hpp"
 #include "exp_broadcast_toT.hpp"
@@ -101,6 +102,7 @@ int main(int argc, char *arg[])
     test_big();
     test_exp_acc();
     test_exp_broadcast_to();
+    test_op_graphic_matrix();
     test_tensor_matrix();
     test_compiler_macro();
 }

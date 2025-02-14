@@ -1,0 +1,1 @@
+void test_op_graphic_matrix();

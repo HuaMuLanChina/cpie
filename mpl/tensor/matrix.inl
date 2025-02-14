@@ -35,28 +35,66 @@ namespace cpie
             template <typename _Tsl, typename _Tsr>
             struct result_shape_of_matrix_multiplyT;
 
-            template <t_dimension Idxl, t_dimension Idxr>
-            struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idxl>, shape_idx::shape<Idxr>>
+            // shape<Idx0l,D> @ shape<D,Idx1r> = shape<Idx0l,Idx1r>
+            // 2,2=2
+            template <t_dimension Idxl, t_dimension D, t_dimension Idxr>
+            struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idxl, D>, shape_idx::shape<D, Idxr>>
+            {
+                using type = shape_idx::shape<Idxl, Idxr>;
+            };
+
+            // vec dot
+            // 1,1=1
+            template <t_dimension D>
+            struct result_shape_of_matrix_multiplyT<shape_idx::shape<D>, shape_idx::shape<D>>
             {
                 using type = shape_idx::shape<1>;
             };
 
-            template <typename _Tsl, t_dimension Idxr>
-            struct result_shape_of_matrix_multiplyT<_Tsl, shape_idx::shape<Idxr>>
+            // N,1=N
+            template <typename _Tsl, t_dimension D>
+                requires(_Tsl::size() > 2)
+            struct result_shape_of_matrix_multiplyT<_Tsl, shape_idx::shape<D>>
             {
-                using type = idx_seq::pop_back_t<_Tsl>;
+                using type = shape_idx::pop_back_t<_Tsl>;
             };
 
-            template <t_dimension Idxl, typename _Tsr>
-            struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idxl>, _Tsr>
+            // N,2=N
+            template <typename _Tsl, t_dimension D, t_dimension Idxr>
+                requires(_Tsl::size() > 2)
+            struct result_shape_of_matrix_multiplyT<_Tsl, shape_idx::shape<D, Idxr>>
             {
-                using type = idx_seq::pop_front_t<_Tsr>;
+                using type = idx_seq::push_back_t<idx_seq::pop_back_t<_Tsl>, Idxr>;
             };
 
-            template <t_dimension Idx0l, t_dimension Idx1l, t_dimension Idx0r, t_dimension Idx1r>
-            struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idx0l, Idx1l>, shape_idx::shape<Idx0r, Idx1r>>
+            // 1,2=1
+            // template <t_dimension D, t_dimension Idxr>
+            // struct result_shape_of_matrix_multiplyT<shape_idx::shape<D>, shape_idx::shape<D, Idxr>>
+            // {
+            //     using type = shape_idx::shape<Idxr>;
+            // };
+
+            // 1,N=N-1
+            template <t_dimension D, typename _Tsr>
+                requires(_Tsr::size() > 1)
+            struct result_shape_of_matrix_multiplyT<shape_idx::shape<D>, _Tsr>
             {
-                using type = shape_idx::shape<Idx0l, Idx1r>;
+                using type = shape_idx::remove_nth_t<_Tsr, _Tsr::size() - 2>;
+            };
+
+            // 2,1=1
+            template <t_dimension Idxl, t_dimension D>
+            struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idxl, D>, shape_idx::shape<D>>
+            {
+                using type = shape_idx::shape<Idxl>;
+            };
+
+            // 2,N = N
+            template <t_dimension Idxl, t_dimension D, typename _Tsr>
+                requires(_Tsr::size() > 1)
+            struct result_shape_of_matrix_multiplyT<shape_idx::shape<Idxl, D>, _Tsr>
+            {
+                using type = shape_idx::set_nth_t<_Tsr, _Tsr::size() - 2, Idxl>;
             };
 
             template <typename _Tsl, typename _Tsr>
