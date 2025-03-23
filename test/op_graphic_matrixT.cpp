@@ -36,9 +36,17 @@ void test_op_graphic_matrix()
         }
 
         {
+            using namespace views::shape_slc;
             vec3f to0({1, 0, 0});
-            auto rotate0 = graphic::rotation_from_axis(to0, float((45.0f / 180) * std::numbers::pi));
+            float th = float((45.0f / 180) * std::numbers::pi);
+            auto rotate0 = graphic::rotation_from_axis(to0, th);
             assert(logic::allclose(rotate0, rotX45));
+
+            auto axis_angle = graphic::axis_from_rotation(rotate0);
+            auto axis = x_slice<_lranges<_lrange2<0, 3>>>(axis_angle);
+            auto th0 = get<3>(axis_angle);
+            assert(logic::allclose(axis, to0));
+            assert(logic::allclose(th0, th));
         }
     }
 }

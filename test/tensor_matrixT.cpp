@@ -95,8 +95,9 @@ void test_tensor_matrix()
     }
 
     {
-        // auto x = linalg::matmul(m334, b);
-        // repr(x);
+        auto x = linalg::matmul(m334, b);
+        auto r = x_Reshape<-1, 3, 3>(x_tile<3,1>(result3x3));
+        assert(logic::allclose(x, r));
     }
 
     {

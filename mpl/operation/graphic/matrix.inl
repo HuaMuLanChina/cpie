@@ -85,4 +85,78 @@ namespace cpie::graphic
         set<2, 2>(result, c + l_c * (get<2>(axis) * get<2>(axis)));
         return result_type{result};
     }
+
+    template <concepts::PieMatrix3x3 _T3x3>
+    constexpr auto axis_from_rotation(const _T3x3 &rotation)
+    {
+        using Data_Type = value_type_t<_T3x3>;
+        using result_type = vec<Data_Type, 4>;
+        Data_Type th = acos((get<0, 0>(rotation) + get<1, 1>(rotation) + get<2, 2>(rotation) - 1) * Data_Type{0.5});
+        Data_Type f = 1 / (2 * sin(th));
+        return result_type({f * (get<2, 1>(rotation) - get<1, 2>(rotation)), f * (get<0, 2>(rotation) - get<2, 0>(rotation)), f * (get<1, 0>(rotation) - get<0, 1>(rotation)), th});
+    }
+
+    template <concepts::PieMatrix4x4 _T4x4>
+    constexpr auto axis_from_rotation(const _T4x4 &rotation)
+    {
+        using namespace views::shape_slc;
+        auto rot3x3 = x_slice<_lranges<_lrange2<0, 3>, _lrange2<0, 3>>>(rotation);
+        return axis_from_rotation(rot3x3);
+    }
+
+    template <concepts::PieArithmetic _T>
+    constexpr auto rotation2D(const _T &radian)
+    {
+        using Data_Type = _T;
+        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<2, 2>>;
+        Data_Type s = sin(radian);
+        Data_Type c = cos(radian);
+        result_type result;
+        set<0, 0>(result, c);
+        set<0, 1>(result, -s);
+        set<1, 0>(result, s);
+        set<1, 1>(result, c);
+    }
+
+    template <concepts::PieArithmetic _T>
+    constexpr auto rotationX(const _T &radian)
+    {
+        using Data_Type = _T;
+        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<2, 2>>;
+        Data_Type s = sin(radian);
+        Data_Type c = cos(radian);
+        result_type result{};
+        set<1, 0>(result, c);
+        set<1, 1>(result, -s);
+        set<2, 0>(result, s);
+        set<2, 1>(result, c);
+    }
+
+    template <concepts::PieArithmetic _T>
+    constexpr auto rotationY(const _T &radian)
+    {
+        using Data_Type = _T;
+        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<2, 2>>;
+        Data_Type s = sin(radian);
+        Data_Type c = cos(radian);
+        result_type result{};
+        set<0, 0>(result, c);
+        set<0, 1>(result, -s);
+        set<2, 0>(result, s);
+        set<2, 1>(result, c);
+    }
+
+    template <concepts::PieArithmetic _T>
+    constexpr auto rotationZ(const _T &radian)
+    {
+        using Data_Type = _T;
+        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<2, 2>>;
+        Data_Type s = sin(radian);
+        Data_Type c = cos(radian);
+        result_type result{};
+        set<0, 0>(result, c);
+        set<0, 1>(result, -s);
+        set<1, 0>(result, s);
+        set<1, 1>(result, c);
+    }
 }
