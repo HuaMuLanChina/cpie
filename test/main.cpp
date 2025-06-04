@@ -102,7 +102,7 @@ int main(int argc, char *arg[])
     test_big();
     test_exp_acc();
     test_exp_broadcast_to();
-    test_op_graphic_matrix();
     test_tensor_matrix();
+    test_op_graphic_matrix();
     test_compiler_macro();
 }

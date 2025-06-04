@@ -61,6 +61,7 @@ namespace cpie::graphic
     \tparam _T
     \param axis 旋转轴 normalized vector
     \param radian  角度
+    \return shape<3,3> tensor
     */
     template <concepts::PieVec3 _Tv3, concepts::PieArithmetic _T>
     inline constexpr auto rotation_from_axis(const _Tv3 &axis, const _T &radian)
@@ -116,13 +117,14 @@ namespace cpie::graphic
         set<0, 1>(result, -s);
         set<1, 0>(result, s);
         set<1, 1>(result, c);
+        return result_type{result};
     }
 
     template <concepts::PieArithmetic _T>
     constexpr auto rotationX(const _T &radian)
     {
         using Data_Type = _T;
-        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<2, 2>>;
+        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<3, 3>>;
         Data_Type s = sin(radian);
         Data_Type c = cos(radian);
         result_type result{};
@@ -130,13 +132,14 @@ namespace cpie::graphic
         set<1, 1>(result, -s);
         set<2, 0>(result, s);
         set<2, 1>(result, c);
+        return result_type{result};
     }
 
     template <concepts::PieArithmetic _T>
     constexpr auto rotationY(const _T &radian)
     {
         using Data_Type = _T;
-        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<2, 2>>;
+        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<3, 3>>;
         Data_Type s = sin(radian);
         Data_Type c = cos(radian);
         result_type result{};
@@ -144,13 +147,14 @@ namespace cpie::graphic
         set<0, 1>(result, -s);
         set<2, 0>(result, s);
         set<2, 1>(result, c);
+        return result_type{result};
     }
 
     template <concepts::PieArithmetic _T>
     constexpr auto rotationZ(const _T &radian)
     {
         using Data_Type = _T;
-        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<2, 2>>;
+        using result_type = make_tensor_like_t<Data_Type, shape_idx::shape<3, 3>>;
         Data_Type s = sin(radian);
         Data_Type c = cos(radian);
         result_type result{};
@@ -158,5 +162,6 @@ namespace cpie::graphic
         set<0, 1>(result, -s);
         set<1, 0>(result, s);
         set<1, 1>(result, c);
+        return result_type{result};
     }
 }

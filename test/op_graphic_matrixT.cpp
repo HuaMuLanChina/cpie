@@ -22,6 +22,8 @@ void test_op_graphic_matrix()
     // matrix translate
     {
         auto id44 = to_tensor(x_identity<float, 4, 4>());
+        float th = float((45.0f / 180) * std::numbers::pi);
+
         using T = decltype(id44);
         {
             vec3f to(translate_vec);
@@ -38,7 +40,6 @@ void test_op_graphic_matrix()
         {
             using namespace views::shape_slc;
             vec3f to0({1, 0, 0});
-            float th = float((45.0f / 180) * std::numbers::pi);
             auto rotate0 = graphic::rotation_from_axis(to0, th);
             assert(logic::allclose(rotate0, rotX45));
 
@@ -47,6 +48,26 @@ void test_op_graphic_matrix()
             auto th0 = get<3>(axis_angle);
             assert(logic::allclose(axis, to0));
             assert(logic::allclose(th0, th));
+        }
+
+        {
+            auto rot = graphic::rotation2D(th);
+            repr(rot);
+        }
+
+        {
+            auto rot = graphic::rotationX(th);
+            repr(rot);
+        }
+
+        {
+            auto rot = graphic::rotationY(th);
+            repr(rot);
+        }
+
+        {
+            auto rot = graphic::rotationZ(th);
+            repr(rot);
         }
     }
 }
