@@ -4,11 +4,12 @@
 #include "mpl/op_math.hpp"
 
 using namespace cpie;
-using namespace operators;
-using namespace operators::pipes;
 
 int main(int argc, char *arg[])
 {
+    using namespace operators;
+    using namespace operators::pipes;
+
     {
         // np.arange(6)
         auto x = x_arange<int, 6>();
