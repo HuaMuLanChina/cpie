@@ -1,3 +1,6 @@
 [submodule "mpl/operation/graphic"]
 	path = mpl/operation/graphic
 	url = https://gitee.com/Pe73Hua/cpie-op-graphic.git
+[submodule "test/op_graphic"]
+	path = test/op_graphic
+	url = git@gitee.com:Pe73Hua/cpie-op-graphic-test.git
